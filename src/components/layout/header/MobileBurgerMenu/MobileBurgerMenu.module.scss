@@ -101,7 +101,6 @@
             margin-left: auto;
             margin-right: auto;
             margin-top: 64px;
-            align-self: center;
 
             @include respond-to($mobile) {
                 padding: 17px 28px;
