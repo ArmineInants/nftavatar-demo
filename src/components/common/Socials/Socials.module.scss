@@ -3,7 +3,6 @@
 
 .socials {
     display: flex;
-    margin-right: 32px;
 
     @include respond-to($mobile) {
         margin-bottom: 24px;

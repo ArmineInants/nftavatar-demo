@@ -12,7 +12,6 @@ import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 // import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
-import { CURRENT_YEAR } from 'constants/constants';
 // import { Notification } from 'components/layout/header/Notification/Notification';
 import { browserType } from 'utils/browser';
 import { EBrowser } from 'enum/browser';
@@ -20,7 +19,6 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { MetamaskConnection } from '../MetaMaskConnection/MetamaskConnection';
 import { web3Controller } from 'controllers/Web3Controller';
 import { Socials } from 'components/common/Socials/Socials';
-import { ERoute } from 'enum/route';
 // import { Loader } from 'components/common/Loader/Loader';
 
 export const MobileBurgerMenu: React.FC<{
@@ -162,9 +160,7 @@ export const MobileBurgerMenu: React.FC<{
 							onClick={gameStartHandler}
 							size="large"
 							fontSize="large"
-							buttonType="void"
 							fullWidth={true}
-							icon
 						>
 							{langService.getTranslationText(
 								(path) => path('common', 'connectWallet'),
@@ -174,44 +170,7 @@ export const MobileBurgerMenu: React.FC<{
 					)}
 				</div>
 				<div className={style.mobileBurgerMenu__footer}>
-					<Socials theme="short" />
-					<div>
-						<Link
-							onClick={() => setIsOpenedMenu(false)}
-							className={cx(
-								'body-micro-font',
-								'moon-font-color',
-								style.mobileBurgerMenu__footer__link
-							)}
-							to={ERoute.TermsOfUse}
-							target="_blank"
-							rel="noreferrer"
-						>
-							{langService.getTranslationByPath('pages', 'terms', 'title')}
-						</Link>
-						<Link
-							onClick={() => setIsOpenedMenu(false)}
-							className={cx(
-								'body-micro-font',
-								'moon-font-color',
-								style.mobileBurgerMenu__footer__link
-							)}
-							to={ERoute.PrivacyPolicy}
-							target="_blank"
-							rel="noreferrer"
-						>
-							{langService.getTranslationByPath('pages', 'privacy', 'title')}
-						</Link>
-					</div>
-					<span
-						className={cx(
-							'body-micro-font',
-							'moon-font-color',
-							style.mobileBurgerMenu__footer__rights
-						)}
-					>
-						{`© ${CURRENT_YEAR} Novatar. All rights reserved.`}
-					</span>
+					<Socials />
 				</div>
 			</div>
 		</div>

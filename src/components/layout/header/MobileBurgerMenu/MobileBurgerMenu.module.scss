@@ -36,10 +36,10 @@
         &.safariFix {
             height: calc(100% - 57px);
         }
-        background-color: $cosmos_2;
         //margin-top: 16px;
         //margin-left: -16px;
         padding: 36px 24px 16px 24px;
+        background-color: $burger_bg;
 
         visibility: hidden;
         opacity: 0;
@@ -54,7 +54,7 @@
             &__item {
                 display: flex;
                 align-items: center;
-                margin-bottom: 24px;
+                margin-bottom: 32px;
 
                 &__icon {
                     display: flex;
@@ -98,6 +98,8 @@
         }
 
         &__connectButton {
+            margin-left: auto;
+            margin-right: auto;
             margin-top: 64px;
 
             @include respond-to($mobile) {
@@ -158,21 +160,9 @@
     }
     
     &__footer {
+        display: flex;
+        justify-content: center;
         margin: 24px 0 16px 0;
-
-        &__link {
-            border-bottom: 1px solid $rain_400; 
-            padding-bottom: 2px;
-
-            & + & {
-                margin-left: 16px;
-            }
-        }
-
-        &__rights {
-            display: block;
-            margin-top: 12px;
-        }
     }
 
     .active {
