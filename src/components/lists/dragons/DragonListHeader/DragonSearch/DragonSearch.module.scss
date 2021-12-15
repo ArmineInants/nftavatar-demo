@@ -1,0 +1,17 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.dragonSearchWrapper {
+	max-width: 272px;
+	width:100%;
+
+	@include respond-to($tablet) {
+		max-width: 100%;
+		margin-top: 16px;
+	}
+
+	@include respond-to($mobile) {
+		max-width: 100%;
+		margin-bottom: 16px;
+	}
+}

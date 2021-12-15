@@ -1,0 +1,467 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 64px;
+    margin-bottom: 120px;
+    position: relative;
+    // overflow-x: hidden;
+    // overflow-y: visible;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        width: 1136px;
+        // height: 570px;
+        background: #0C0E4E;
+        border-radius: 24px;
+        position: relative;
+        padding: 64px;
+        overflow: hidden;
+        margin: auto;
+        display: flex;
+        .leftBlock {
+            width: calc(100% - 368px - 79px);
+            @include respond-to($tablet) {
+                width: 100%;
+                margin-bottom: 56px;
+            }
+        }
+        .rightBlock {
+            width: 368px !important;
+            margin-left: 79px;
+        }
+        @include respond-to($laptop) {
+            width: 1040px;
+            // height: 570px;
+            padding: 56px;
+            .rightBlock {
+                width: 368px;
+                margin-left: 64px;
+            }
+        }
+        @include respond-to($tablet) {
+            width: 688px;
+            // height: 920px;
+            padding: 64px;
+            flex-direction: column;
+            .rightBlock {
+                width: 368px;
+                margin-left: 0;
+            }
+        }
+        @include respond-to($mobile) {
+            width: 328px;
+            height: auto;
+            padding: 24px;
+            .rightBlock {
+                width: 100% !important;
+            }
+        }
+        @include respond-to($watch) {
+            width: 288px;
+            padding: 20px;
+        }
+        .title {
+            font-weight: 500;
+            font-size: 64px;
+            line-height: 70px;
+            color: #fff;
+            margin-bottom: 24px;
+            z-index: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            .coinText {
+                display: flex;
+                align-items: center;
+                img {
+                    height: 57px;
+                    margin-right: 4px;
+                }
+            }
+            @include respond-to($laptop) {
+                font-size: 56px;
+                line-height: 62px;
+                .coinText {
+                    img {
+                        height: 52px;
+                        margin-right: 4px;
+                    }
+                }
+            }
+            @include respond-to($tablet) {
+                font-size: 48px;
+                line-height: 54px;
+                flex-direction: row;
+                .coinText {
+                    img {
+                        height: 42.5px;
+                        margin-right: 4px;
+                        margin-left: 12px;
+                    }
+                }
+            }
+            @include respond-to($mobile) {
+                font-size: 30px;
+                line-height: 32px;
+                margin-bottom: 16px;
+                flex-direction: column;
+                .coinText {
+                    img {
+                        height: 30px;
+                        margin-left: 0px;
+                    }
+                }
+            }
+        }
+        p {
+            font-size: 19px;
+            line-height: 30px;
+            color: #B0B1CA;
+            margin-bottom: 40px;
+            @include respond-to($mobile) {
+                font-size: 19px;
+                margin-bottom: 24px;
+            }
+            @include respond-to($watch) {
+                font-size: 18px;
+            }
+        }
+        .row {
+            display: flex;
+            width: 100%;
+            & > div {
+                width: 40%;
+            }
+            & > div:first-child {
+                width: 60%;
+            }
+            p {
+                margin-bottom: 9px;
+            }
+            @include respond-to($mobile) {
+                flex-direction: column;
+                & > div {
+                    width: 100%;
+                }
+            }
+        }
+        .supply {
+            font-weight: 500;
+            font-size: 36px;
+            line-height: 40px;
+            @include respond-to($mobile) {
+                margin-bottom: 24px;
+            }
+        }
+        .network {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            font-size: 30px;
+            line-height: 32px;
+            @include respond-to($mobile) {
+                margin-bottom: 24px;
+            }
+            img {
+                margin-right: 13px;
+            }
+        }
+
+        .contracts {
+            display: flex;
+            padding-top: 43px;
+            z-index: 1;
+            position: relative;
+            & > div {
+                width: 40%;
+            }
+            & > div:first-child {
+                width: 60%;
+            }
+            @include respond-to($mobile) {
+                padding-top: 0px;
+                flex-direction: column-reverse;
+                & > div {
+                    width: 100%;
+                }
+            }
+            .contract {
+                transition: all 0.2s;
+                cursor: pointer;
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                padding: 12px 20px;
+                width: 240px;
+                height: 56px;
+                border: 2px solid rgba(255, 255, 255, 0.15);
+                border-radius: 48px;
+                margin-right: 20px;
+                background-repeat: no-repeat;
+                background-position: 210px 10px;
+                background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.5'%3E%3Cpath d='M0 1H7M7 1V8M7 1L1 7' stroke='white' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E%0A");
+                // @include respond-to($mobile) {
+                //     margin-bottom: 24px;
+                // }
+                &:hover {
+                    transform: scale(1.015);
+                    transition: all 0.2s;
+                    background-color: #150a5c;
+                }
+                span {
+                    color: #fff;
+                    font-size: 20px;
+                    line-height: 24px;
+                    margin-left: 10px;
+                }
+            }
+            .verifiedByHackenWrapper {
+                display: flex;
+                align-items: center;
+                font-size: 12px;
+                line-height: 18px;
+                a, a:active, a:focus, a:hover {
+                    outline: none;
+                    background-color: transparent;
+                }
+                @include respond-to($mobile) {
+                    margin-bottom: 24px;
+                }
+                .hackenLogo {
+                    display: flex;
+                    align-items: center;
+                    text-decoration: none;
+                    color: rgba(255, 255, 255, 0.6);
+                    transition: all 0.2s ease;
+                    transform: scale(1);
+                    position: relative;
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        width: 285px;
+                        height: 258px;
+                        left: -41px;
+                        top: -122px;
+                        pointer-events: none;
+                        background: url("../../../../../static/images/MainPage/preSaleMainScreen/verified-by-hacken-bg.png") no-repeat center;
+                        z-index: -1;
+                    }
+                    .hackenlogoSvg {
+                        width: 40px;
+                        height: 40px;
+                        margin-right: 12px;
+                    }
+            
+                    .wellSecured {
+                        color: #25D366;
+                        font-weight: 600;
+                        text-align: left;
+                        font-size: 16px;
+                        line-height: 20px;
+                    }
+            
+                    &:hover {
+                        transform: scale(1.03);
+                        @include respond-to($mobile) {
+                            transform: scale(1);
+                        }
+                    }
+                    .verifiedByHackenTextWrapper {
+                        position: relative;
+                        .dot {
+                            margin: 0 4px;
+                        }
+                        svg {
+                            margin-left: 4px;
+                        }
+                    }
+                }
+            }
+        }
+        .titleBlock {
+            color: #fff;
+            margin-bottom: 16px;
+            .smalltitle {
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 30px;
+                margin-bottom: 0;
+                display: inline;
+                @include respond-to($watch) {
+                    font-size: 20px;
+                }
+            }
+        }
+        .subtitle {
+            font-weight: 500;
+            font-size: 24px;
+            line-height: 30px;
+            margin-bottom: 0;
+            color: #7B41FF;
+            z-index: 1;
+            position: relative;
+            // display: block;
+            width: auto;
+            @include respond-to($watch) {
+                font-size: 20px;
+            }
+            img {
+                position: absolute;
+                width: 299px;
+                bottom: 0px;
+                left: 0;
+                // @include respond-to($laptop) {
+                //     width: 284px;
+                // }
+                // @include respond-to($tablet) {
+                //     width: 227px;
+                // }
+                @include respond-to($mobile) {
+                    width: 145px;
+                    left: -5px;
+                }
+                @include respond-to($watch) {
+                    width: 120px;
+                }
+            }
+        }
+        .eggsRow {
+            display: flex;
+            justify-content: space-between;
+            .eggsCol {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                img {
+                    width: 120px;
+                    height: 120px;
+                    @include respond-to($mobile) {
+                        width: 96px;
+                        height: 96px;
+                    }
+                    @include respond-to($watch) {
+                        width: 86px;
+                        height: 86px;
+                    }
+                }
+                .label {
+                    font-size: 16px;
+                    line-height: 150%;
+                    color: #fff;
+                    padding: 3px 12px;
+                    border-radius: 10px;
+                    width: fit-content;
+                    text-align: center;
+                    position: relative;
+                    top: -30px;
+                    @include respond-to($mobile) {
+                        font-size: 10px;
+                        line-height: 18px;
+                        padding: 0px 7px;
+                        border-radius: 6px;
+                    }
+                }
+                .random {
+                    background: #FF0099;
+                }
+                .epic {
+                    background: #7742EE;
+                }
+                .legendary {
+                    background: #FA6900;
+                }
+                .number {
+                    font-weight: 500;
+                    font-size: 20px;
+                    line-height: 22px;
+                    color: #fff;
+                    @include respond-to($mobile) {
+                        font-size: 14px;
+                        line-height: 24px;
+                    }
+                    @include respond-to($watch) {
+                        font-size: 12px;
+                        line-height: 16px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.box {
+    position: relative;
+}
+
+.eclipse {
+    height: 692px;
+    width: 692px;
+    top: -220px;
+    left: -50px;
+    pointer-events: none;
+    position: absolute;
+    background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+    background-size: cover;
+
+    @include respond-to($mobile) {
+        display: none;
+        // left: 0;
+        // top: -150px;
+        // height: 460px;
+        // width: 460px;
+    }
+    // @include respond-to($watch) {
+    //     left: 0;
+    //     top: -100px;
+    //     height: 360px;
+    //     width: 360px;
+    // }
+}
+
+.eclipse2 {
+    height: 692px;
+    width: 692px;
+    bottom: -220px;
+    right: -50px;
+    pointer-events: none;
+    position: absolute;
+    background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+    background-size: cover;
+    @include respond-to($mobile) {
+        display: none;
+        // right: 0;
+        // bottom: -150px;
+        // height: 460px;
+        // width: 460px;
+    }
+    // @include respond-to($watch) {
+    //     right: 0;
+    //     bottom: -100px;
+    //     height: 360px;
+    //     width: 360px;
+    // }
+}
+
+.rightBlock {
+    p {
+        font-size: 19px;
+        line-height: 30px;
+        color: #B0B1CA;
+        margin-bottom: 30px;
+        @include respond-to($mobile) {
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+        @include respond-to($watch) {
+            font-size: 18px;
+        }
+    }
+}

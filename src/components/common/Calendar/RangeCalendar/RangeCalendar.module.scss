@@ -1,0 +1,67 @@
+@import "src/styles/common/mixins";
+@import 'src/styles/common/variables';
+
+.rangeCalendar {
+    display: flex;
+    background-color: #fff;
+    padding: 28px;
+    transition: 0.2s;
+    box-shadow: 0 8px 18px -6px rgba(24, 39, 75, 0.12), 0 12px 42px -4px rgba(24, 39, 75, 0.12), 0 0 1px rgba(24, 39, 75, 0.35);
+    border-radius: 20px;
+    width: max-content;
+
+    @include respond-to($mobile){
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        box-shadow: none;
+        border-radius: unset;
+        padding: unset;
+        > * {
+            margin-bottom: 40px;
+        }
+    }
+
+    &__start {
+        margin-right: 24px;
+
+        @include respond-to($mobile){
+            margin-right: unset;
+        }
+    }
+
+    &__range {
+        :global {
+            .react-datepicker {
+                &__day {
+                    &--keyboard-selected:not(.react-datepicker__day--in-range):not(.react-datepicker__day--in-selecting-range) {
+                        color: inherit;
+                        background-color: #fff;
+
+                        &:hover {
+                            background-color: $rain_300;
+                        }
+                    }
+
+                    &--keyboard-selected.react-datepicker__day--in-range:not(.react-datepicker__day--range-end) {
+                        color: $accentPrimary_1;
+                        background-color: $accentPrimary_2;
+                        border-radius: 0;
+                    }
+                }
+
+                &__week {
+                    margin: 2px 0;
+
+                    .react-datepicker__day:first-child {
+                        border-radius: 8px 0 0 8px;
+                    }
+
+                    .react-datepicker__day:last-child {
+                        border-radius: 0 8px 8px 0;
+                    }
+                }
+            }
+        }
+    }
+}

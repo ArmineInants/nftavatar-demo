@@ -1,0 +1,27 @@
+@import 'src/styles/common/mixins';
+
+.disableWallet {
+    padding-bottom: 32px;
+
+    &__buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 32px;
+        margin-top: 32px;
+
+        &__confirm {
+            @include respond-to($mobile) {
+                margin-bottom: 16px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+    }
+
+    @include respond-to($mobile) {
+        padding: 16px 0;
+    }
+}

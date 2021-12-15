@@ -1,0 +1,85 @@
+{
+   "commit_digest_to_dynamodb_amd64_linux": {
+      "cache": { },
+      "dependencies": [
+         "docker_amd64_linux"
+      ],
+      "image": {
+         "entrypoint": [
+            ""
+         ],
+         "name": "gitlab.allabout.me:4567/infra/tools/release-tags-dynamodb:v0-1-2"
+      },
+      "script": [
+         "AWS_ACCESS_KEY_ID=\"${CI_AWS_ACCESS_KEY_ID}\" AWS_SECRET_ACCESS_KEY=\"${CI_AWS_SECRET_ACCESS_KEY}\" AWS_DEFAULT_REGION=\"eu-west-1\" python /app/add_item_to_tags_table.py --database-name \"dragons_release_tags_v1\" --project \"${CI_PROJECT_PATH}\" --image-digest-linux-amd64 \"gitlab.allabout.me:4567/${CI_PROJECT_PATH}@$(cat ${CI_PROJECT_DIR}/digest-linux-amd64.txt)\" --image-tag \"gitlab.allabout.me:4567/${CI_PROJECT_PATH}:${CI_COMMIT_REF_SLUG}\" --commit-is-tag \"${CI_COMMIT_TAG:+true}\" --commit-ref \"${CI_COMMIT_REF_NAME}\" --commit-hash \"${CI_COMMIT_SHA}\" --commit-user \"${GITLAB_USER_EMAIL}\" --commit-title \"${CI_COMMIT_TITLE}\" --commit-message \"${CI_COMMIT_MESSAGE}\" --job-url \"${CI_JOB_URL}\" --project-languages \"${CI_PROJECT_REPOSITORY_LANGUAGES}\" --values values.yml"
+      ],
+      "stage": "docker_commit_digest",
+      "tags": [
+         "k8s",
+         "unprivileged",
+         "pull-ifNotPresent",
+         "amd64"
+      ],
+      "variables": {
+         "GIT_STRATEGY": "fetch"
+      }
+   },
+   "docker_amd64_linux": {
+      "artifacts": {
+         "paths": [
+            "digest-linux-amd64.txt"
+         ],
+         "when": "always"
+      },
+      # "before_script": [
+      #    "ls -la",
+      #    "cat package.json"
+      # ],
+      "cache": { },
+      "dependencies": [ ],
+      "image": {
+         "entrypoint": [
+            ""
+         ],
+         "name": "gcr.io/kaniko-project/executor:v1.5.2-debug"
+      },
+      "script": [
+         "echo \"{\\\"auths\\\": {\\\"${CI_REGISTRY}\\\": {\\\"password\\\": \\\"${CI_REGISTRY_PASSWORD}\\\",\\\"username\\\": \\\"${CI_REGISTRY_USER}\\\"}}}\" > /kaniko/.docker/config.json",
+         "echo \"${SSH_PRIVATE_KEY_CI}\" > ssh_private_key_ci.pem",
+         "chmod 600 ssh_private_key_ci.pem",
+         "mkdir -p -m 0600 ~/.ssh",
+         "/kaniko/executor --context ${CI_PROJECT_DIR} --single-snapshot --digest-file ${CI_PROJECT_DIR}/digest-linux-amd64.txt --build-arg SSH_PRIVATE_KEY_CI=\"${SSH_PRIVATE_KEY_CI}\" --build-arg DEPLOY_GO_CI_USER=${DEPLOY_GO_CI_USER} --build-arg NPM_REGISTRY_URL=${NPM_REGISTRY_URL} --build-arg NPM_TOKEN=${NPM_TOKEN} --build-arg REACT_APP_SENTRY_DSN=${REACT_APP_SENTRY_DSN} --dockerfile $CI_PROJECT_DIR/Dockerfile --log-timestamp=true --destination $IMAGE_gitlab"
+      ],
+      "stage": "docker_build",
+      "tags": [
+         "k8s",
+         "unprivileged",
+         "pull-ifNotPresent",
+         "amd64"
+      ],
+      "variables": {
+         "GIT_STRATEGY": "fetch",
+         "IMAGE_gitlab": "$CI_REGISTRY/${CI_PROJECT_PATH}:${CI_COMMIT_REF_SLUG}",
+      }
+   },
+   "pulumi_up": {
+      "stage": "deploy",
+         "trigger": {
+            "project": "infra/gitops/pulumi/dragons/env",
+            "branch": "master"
+        },
+   },
+   "stages": [
+      "docker_build",
+      "docker_push",
+      "docker_commit_digest",
+      "deploy"
+   ],
+   "variables": {
+      "AWS_ACCESS_KEY_ID": "$CI_AWS_ACCESS_KEY_ID",
+      "AWS_REGION": "eu-west-1",
+      "AWS_SECRET_ACCESS_KEY": "$CI_AWS_SECRET_ACCESS_KEY",
+      "GIT_STRATEGY": "fetch",
+      "IMAGE_gitlab": "${CI_REGISTRY}/${CI_PROJECT_PATH}:${CI_COMMIT_REF_SLUG}"
+   }
+}

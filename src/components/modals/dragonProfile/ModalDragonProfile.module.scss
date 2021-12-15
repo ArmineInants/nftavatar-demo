@@ -1,0 +1,139 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.dragonCard {
+    margin-top: 15px;
+    margin-bottom: 44px;
+
+    @include respond-to($mobile) {
+        margin-top: 24px;
+        margin-bottom: 40px;
+    }
+}
+
+.dragonInfo {
+    &Name {
+        margin-bottom: 40px;
+    }
+
+    &Bio {
+        margin-bottom: 58px;
+    }
+
+    .removeFromArenaButton {
+        margin-top: 40px;
+        margin-bottom: 24px;
+        max-width: 172px;
+        height: 48px;
+    }
+}
+
+.modalFooter {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include respond-to($mobile) {
+        height: 64px;
+    }
+
+    &ProfileBtn {
+        height: 48px;
+        max-width: 190px;
+        width: 100%;
+
+        @include respond-to($mobile) {
+            max-width: 144px;
+        }
+    }
+
+    &ActionBtn {
+        cursor: pointer;
+        transform: rotate(-3deg);
+        display: flex;
+        flex-direction: column;
+        width: 126px;
+        height: 53px;
+        border-radius: 12px;
+        align-items: center;
+        justify-content: center;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background: $dragonArena;
+        box-shadow: 0px 0.6px 1.2px rgba(187, 129, 76, 0.7), 0px 3.6px 6px rgba(187, 129, 76, 0.4);
+        border: none;
+
+        @include respond-to($mobile) {
+            width: 104px;
+            height: 43px;
+            border-radius: 10px;
+        }
+
+        &:before {
+            content: 'FIGHT';
+            position: absolute;
+            top: -5px;
+            font-size: 12px;
+            color: $mythical_1;
+            font-weight: bold;
+        }
+
+        .text {
+            font-size: 16px;
+            line-height: 24px;
+            font-weight: normal;
+            color: $dragonArenaText;
+        }
+    }
+}
+
+.tabs {
+    display: flex;
+    padding: 0 16px;
+    border-bottom: 1px solid $rain_300;
+    height: 56px;
+    padding-bottom: 2px;
+    margin-bottom: 24px;
+
+    @include respond-to($mobile) {
+        margin: 0 -16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .switchButton {
+        padding-right: 24px;
+        height: 100%;
+
+        &:last-child {
+            padding-right: 16px;
+        }
+
+        &Counter {
+            background: $mythical_1 !important;
+
+            h6 {
+                color: #fff !important;
+            }
+        }
+    }
+}
+
+.requestsList {
+    margin-top: 24px;
+
+    &Item {
+        height: 164px;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+}

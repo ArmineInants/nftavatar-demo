@@ -1,0 +1,40 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.contractWrapper {
+    background-color: #0C0E4E;
+    border-radius: 20px;
+    padding: 28px;
+    cursor: pointer;
+
+    width: 100%;
+
+    &:hover {
+        background-color: #020445;
+    }
+
+    @include respond-to($mobile) {
+        padding: 10px;
+    }
+
+    @include respond-to($watch) {
+        padding: 8px;
+    }
+
+    .title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 11px;
+    }
+
+    .address {
+        display: flex;
+        align-items: flex-start;
+
+        span {
+            margin-right: 4px;
+        }
+    }
+}

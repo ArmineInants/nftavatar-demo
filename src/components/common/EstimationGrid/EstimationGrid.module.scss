@@ -1,0 +1,53 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/mixins";
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 560px;
+
+  .feesWrapper {
+    border: 2px solid $rain_100;
+    border-radius: 16px;
+
+    .feeWrapper {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 2px solid $rain_100;
+      color: $rain_1000;
+
+      .feeTitle {
+        @include respond-to($watch) {
+          width: min-content;
+        }
+      }
+    }
+
+    .totalFeeWrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+
+      .costWrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+
+        @include respond-to($watch) {
+          width: 145px;
+        }
+      }
+    }
+
+    .info {
+      text-align: center;
+      padding: 12px 24px;
+      color: $rain_1000;
+    }
+  }
+}

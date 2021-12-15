@@ -1,0 +1,188 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.mobileBurgerMenu {
+    position: relative;
+    height: 100%;
+    align-items: center;
+    min-width: 40px;
+    display: flex;
+
+    .notifications {
+        left: 14px;
+    }
+
+    &__icon {
+        cursor: pointer;
+
+        &--whiteStroke path {
+            stroke: #fff;
+            fill: #fff;
+        }
+    }
+
+    &__bodyWrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow-y: auto;
+
+        position: fixed;
+        z-index: 115;
+        width: 100%;
+        top: 57px;
+        left: 0px;
+        height: calc(100vh - 57px);
+        &.safariFix {
+            height: calc(100% - 57px);
+        }
+        background-color: $cosmos_2;
+        //margin-top: 16px;
+        //margin-left: -16px;
+        padding: 36px 24px 16px 24px;
+
+        visibility: hidden;
+        opacity: 0;
+
+        transition: 0.2s;
+    }
+
+    &__body {
+        &__nav {
+            margin-bottom: 24px;
+
+            &__item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 24px;
+
+                &__icon {
+                    display: flex;
+                    margin-right: 8px;
+
+                    & svg {
+                        width: 32px;
+                        height: 32px;
+                    }
+                }
+
+                &__text {
+                    position: relative;
+                    font-size: 24px;
+                    line-height: 34px;
+                    color: #fff;
+
+                    .notification {
+                        position: absolute;
+                        right: -10px;
+                        top: 2px;
+                        background-color: $mythical_1;
+                        border-radius: 50%;
+                        width: 6px;
+                        height: 6px;
+                        box-sizing: unset;
+                        border: 2px solid #fff;
+            
+                        visibility: hidden;
+                        opacity: 0;
+            
+                        transition: 0.2s;
+            
+                        &--showed {
+                            visibility: visible;
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+
+        &__connectButton {
+            margin-top: 64px;
+
+            @include respond-to($mobile) {
+                padding: 17px 28px;
+            }
+        }
+
+        .totalEarned {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 48px;
+    
+            &__amount {
+                display: flex;
+                align-items: center;
+
+                font-size: 24px;
+                line-height: 34px;
+
+                &__icon {
+                    margin-right: 4px;
+                }
+            }
+    
+            @include respond-to($tablet) {
+                margin-right: 14px;
+            }
+        }
+    
+        .userBar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+            
+            &__nicknameWrapper {
+                display: flex;
+            }
+    
+            &__nickname {
+                display: block;
+                max-width: 140px; 
+                margin-right: 4px;
+                font-size: 20px;
+                line-height: 30px;
+                color: #fff;
+            }
+    
+            &__info {
+                margin-left: 12px;
+            }
+    
+            .rotatedAngleIcon {
+                transform: rotate(180deg);
+            }
+        }
+    }
+    
+    &__footer {
+        margin: 24px 0 16px 0;
+
+        &__link {
+            border-bottom: 1px solid $rain_400; 
+            padding-bottom: 2px;
+
+            & + & {
+                margin-left: 16px;
+            }
+        }
+
+        &__rights {
+            display: block;
+            margin-top: 12px;
+        }
+    }
+
+    .active {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.whiteStroke {
+    & path {
+        stroke: #fff;
+    }
+}

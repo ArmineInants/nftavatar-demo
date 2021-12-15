@@ -1,0 +1,23 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.dragonListNoResultsWrapper {
+	min-height: 600px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	@include respond-to($mobile) {
+		min-height: 250px;
+	}
+	img {
+		height: 56px;
+		margin-bottom: 17px;
+	}
+
+	h1 {
+		margin-bottom: 16px;
+        color:white;
+	}
+}

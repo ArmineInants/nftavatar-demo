@@ -1,0 +1,36 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.dragonRangeFilter {
+    width: 320px;
+    padding: 0 4px;
+
+    &__fields {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        &__field {
+            width: 140px;
+
+            @include respond-to($mobile) {
+                width: 130px;
+            }
+        }
+
+        .line {
+            width: 10px;
+            height: 1px;
+            background-color: $textPrimary_1000;
+            margin: 24px 8px 0 8px;
+        }
+    }
+
+    &__rangeWrapper {
+        margin: 32px 0;
+    }
+
+    @include respond-to($mobile) {
+        width: unset;
+    }
+}

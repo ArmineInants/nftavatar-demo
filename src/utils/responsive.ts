@@ -1,0 +1,42 @@
+import { mobile, tablet } from 'constants/CSS';
+import { isCoinbaseBrowser } from 'utils/browser';
+
+export const isMobileOrTablet = (): boolean => {
+	return /(android|iphone|ipad|mobile)/i.test(navigator.userAgent);
+};
+
+export const isAndroid = (): boolean => {
+	return /(android|mobile)/i.test(navigator.userAgent);
+};
+
+export const isMobileWidth = (): boolean => {
+	return window.innerWidth <= mobile;
+};
+
+export const isMobileOrTabletWidth = (): boolean => {
+	return window.innerWidth <= tablet;
+};
+
+export const isMoreThenMobileWidth = (): boolean => {
+	return window.innerWidth > mobile;
+};
+
+export const addPaddingForKeyboard = (
+	node: HTMLDivElement | null,
+	config = {
+		isSet100Height: false,
+		isMinKeyboard: false,
+	}
+): void => {
+	if (node === null || !isAndroid() || !isCoinbaseBrowser()) return;
+	if (config.isMinKeyboard) node.classList.add('min-keyboard');
+	else node.classList.add('keyboard');
+	if (config.isSet100Height) node.classList.add('height100-for-keyboard');
+};
+
+export const removePaddingForKeyboard = (node: HTMLDivElement | null): void => {
+	if (node === null) return;
+	node.classList.remove('keyboard');
+	node.classList.remove('min-keyboard');
+	node.classList.remove('height100-for-keyboard');
+};

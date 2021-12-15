@@ -1,0 +1,81 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.modalContent {
+    &--bigMargin {
+        margin-top: 72px;
+    }
+
+    &Title {
+        text-align: center;
+    }
+
+    .shareWrapper {
+        overflow-x: auto;
+        margin: 32px -10px 0 -10px;
+        padding: 0 10px;
+        text-align: center;
+        white-space: nowrap;
+
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &>*+* {
+            margin-left: 16px;
+        }
+
+        @include respond-to($mobile) {
+            margin-top: 24px;
+        }
+
+        ;
+    }
+
+    .copyField {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid $rain_400;
+        background-color: $rain_100;
+        padding: 2px;
+
+        &__input {
+            flex-grow: 1;
+            min-width: 100px;
+            background-color: transparent;
+            border: none;
+            padding: 8px 0 8px 12px;
+        }
+
+        &__button {
+            min-width: 120px;
+        }
+    }
+
+    .footnote {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 32px 0 24px 0;
+
+        &__line {
+            width: 16px;
+            height: 1px;
+            background-color: $rain_500;
+            margin: 0 8px;
+        }
+
+        @include respond-to($mobile) {
+            margin-top: 24px;
+        }
+    }
+
+    @include respond-to($mobile) {
+        margin-top: 0;
+        padding-bottom: 16px;
+    }
+}

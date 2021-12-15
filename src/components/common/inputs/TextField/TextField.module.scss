@@ -1,0 +1,116 @@
+@import 'src/styles/common/variables';
+
+.text-field-wrapper {
+	position: relative;
+	width: max-content;
+
+	&--full-width {
+		width: 100%;
+	}
+
+	&--left-side-icon {
+		.text-field__icon {
+			right: unset;
+			left: 16px;
+		}
+
+		.text-field--icon-padding {
+			padding-right: 16px;
+			padding-left: 52px;
+		}
+   }
+
+   &--right-side-icon {
+		.text-field__icon {
+			left: unset;
+			right: 16px;
+		}
+
+		.text-field--icon-padding {
+			padding-left: 16px;
+			padding-right: 52px;
+		}
+   }
+}
+
+.text-field {
+    box-sizing: border-box;
+    width: 100%;
+    border-radius: 12px;
+    padding: 11px 16px;
+    transition: 0.2s;
+
+	$textFieldContext: &;
+
+	&--dark {
+		border: none;
+		background-color: $unknown_500;
+		color: #fff;
+		caret-color: #fff;
+
+		&::placeholder {
+			color: $darkTheme_rain;
+		}
+
+		&:focus {
+			border-color: $rare_2;
+			box-shadow: 0px 0px 0px 3px rgba(255, 255, 255, 0.35);
+		}
+	
+		&:disabled {
+			background-color: $rain_100;
+			border-color: $rain_400;
+			color: $rain_700;
+			cursor: not-allowed;
+		}
+	}
+
+	&--light {
+		border: 1px solid $rain_400;
+		background-color: #fff;
+		caret-color: $textPrimary_1000;
+
+		&::placeholder {
+			color: $rain_700;
+		}
+	
+		&:focus {
+			border-color: $rare_2;
+			box-shadow: $shadowRareBorder;
+		}
+	
+		&:disabled {
+			background-color: $rain_100;
+			border-color: $rain_400;
+			color: $rain_700;
+			cursor: not-allowed;
+		}
+	}
+
+	&__icon {
+		position: absolute;
+		display: flex;
+		transform: translate(0%, -50%);
+    	top: 50%;
+
+		& > *:first-child {
+			max-width: 24px;
+		}
+
+		&--pointer {
+			cursor: pointer;
+		}
+	}
+
+	&--cursor-pointer {
+		cursor: pointer;
+	}
+
+	&--icon-padding {
+		padding-right: 38px;
+	}
+
+	&:disabled + &__icon {
+		cursor: not-allowed;
+	}
+}

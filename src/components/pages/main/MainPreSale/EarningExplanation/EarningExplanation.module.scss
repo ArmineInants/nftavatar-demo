@@ -1,0 +1,192 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+@mixin earningBlock {
+    position: relative;
+    padding: 36px;
+    box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.5);
+    border-radius: 24px;
+
+    @include respond-to($mobile) {
+        padding: 24px;
+    }
+}
+
+.earningsExplanationWrapper {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 44px;
+
+    .purpleBG {
+        position: absolute;
+        top: -80px;
+    }
+
+    .orPurple {
+        position: absolute;
+        left: -55px;
+        top: 65px;
+        height: 90px;
+        width: 90px;
+        z-index: 1;
+
+        @include respond-to($tablet) {
+            left: unset;
+            right: 45%;
+            top: -55px;
+        }
+
+        @include respond-to($mobile) {
+            height: 77px;
+            width: 77px;
+        }
+    }
+
+    .downBlue {
+        position: absolute;
+        right: 45%;
+        bottom: -50px;
+        height: 68px;
+        width: 68px;
+        z-index: 1;
+    }
+
+    .title {
+        z-index: 2;
+        position: relative;
+        margin-bottom: 72px;
+
+        font-weight: 500;
+        font-size: 64px;
+        line-height: 110%;
+        text-align: center;
+        white-space: pre-line;
+        display: flex;
+        justify-content: center;
+        .titleLimiter {
+            display: flex;
+            max-width: 793px;
+        }
+        color: #FFFFFF;
+
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 38px;
+            font-weight: 500;
+
+            margin-bottom: 36px;
+        }
+    }
+
+    .blocksWrapper {
+        z-index: 3;
+        position: relative;
+        margin-bottom: 44px;
+        color: #FFFFFF;
+
+        display: grid;
+        grid-template-areas:
+            'step1 step2'
+            'buy breed'
+        ;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 18px;
+
+        word-break: break-word;
+        font-weight: 400;
+        line-height: 32px;
+
+        @include respond-to($tablet) {
+            grid-template-areas:
+            'step1'
+            'buy'
+            'step2'
+            'breed'
+        ;
+            grid-template-columns: 1fr;
+            font-size: 20px;
+            line-height: 28px;
+        }
+
+        .gradientText {
+            font-weight: 500;
+            font-size: 52px;
+            line-height: 36px;
+            margin-bottom: -22px;
+            padding: 0 36px;
+
+            &__step1 {
+                grid-area: step1;
+            }
+
+            &__step2 {
+                grid-area: step2;
+            }
+        }
+
+        .boldText {
+            font-weight: 500;
+            font-size: 30px;
+            line-height: 32px;
+
+            @include respond-to($mobile) {
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 32px;
+            }
+        }
+
+        .buttonWrapper {
+            width: 272px;
+            align-self: end;
+
+            @include respond-to($watch) {
+                width: 100%;
+            }
+        }
+
+        .buyAnEgg {
+            grid-area: buy;
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            grid-gap: 18px;
+            background: #1B1D54FF url(../../../../../static/images/MainPage/earning-expanation/buy-egg-egg.png) no-repeat bottom right;
+            background-size: 220px;
+            @include earningBlock;
+
+            @include respond-to($mobile) {
+                padding-bottom: 120px;
+            }
+        }
+
+        .buyARandomEgg {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            grid-gap: 18px;
+            background: #1B1D54FF url(../../../../../static/images/MainPage/earning-expanation/buy-random-egg-eggs.png) no-repeat bottom right;
+            @include earningBlock;
+
+            @include respond-to($mobile) {
+                padding-bottom: 120px;
+            }
+        }
+
+        .breedYourDragon {
+            grid-area: breed;
+            background: #1B1D54FF;
+            @include earningBlock;
+        }
+
+        .border {
+            position: absolute;
+            border-radius: 24px;
+            left: -2px;
+            top: -2px;
+            z-index: -1;
+            width: calc(100% + 4px);
+            height: 100%;
+            background: rgb(255,255,255);
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 34%, rgba(27, 29, 84, 1) 100%);
+        }
+    }
+}

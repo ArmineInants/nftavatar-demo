@@ -1,0 +1,67 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.dragonBio {
+   grid-area: dragon-biography;
+   display: grid;
+   grid-gap: 30px;
+
+   &__bioText {
+      color: $rain_1000;
+      word-break: break-word;
+   }
+
+   &__titleWrapper {
+
+      &__title {
+         display: flex;
+         flex-direction: row;
+         width: fit-content;
+
+         &:hover {
+            .dragonBio__titleWrapper__title__button {
+               visibility: visible;
+            }
+         }
+
+         &__button {
+            visibility: hidden;
+            align-items: flex-start;
+            cursor: pointer;
+            border: none;
+            background: #fff;
+            margin-left: 4px;
+
+            @include respond-to($tablet) {
+               visibility: visible;
+            }
+         }
+      }
+   }
+
+   &__changeBioControl {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, min-content);
+      grid-gap: 16px;
+
+      &__button {
+         width: 112px;
+      }
+   }
+
+   &__userAndBirthday {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: center;
+      justify-content: space-between;
+      grid-gap: 16px;
+
+      @include respond-to($mobile) {
+         grid-template-rows: repeat(2, max-content);
+         grid-template-columns: max-content;
+         grid-gap: 18px;
+      }
+
+   }
+}

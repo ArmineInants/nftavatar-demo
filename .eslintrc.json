@@ -1,0 +1,57 @@
+{
+  "env": {
+    "browser": true,
+    "es2020": true
+  },
+  "extends": [
+    "react-app",
+    "react-app/jest",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react-hooks/recommended",
+    "prettier"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaFeatures": {
+      "tsx": true
+    },
+    "sourceType": "module"
+  },
+  "plugins": [
+    "react-hooks",
+    "prettier",
+    "@typescript-eslint",
+    "react"
+  ],
+  "settings": {
+    "import/resolver": {
+      "node": {
+        "paths": [
+          "src"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "react-hooks/rules-of-hooks": "error",
+    "require-jsdoc": "off",
+    "@typescript-eslint/ban-ts-comment": "off",
+    "@typescript-eslint/ban-types": "off",
+    "@typescript-eslint/no-unused-expressions": "off",
+    "jsx-a11y/alt-text": "off",
+    "jsx-a11y/anchor-is-valid": "off",
+    "react-hooks/exhaustive-deps": "off", // TODO при рефакторинге детально разобраться с кейсами дабы ошибок избежать
+    "@typescript-eslint/no-explicit-any": "off", // Пока выключил, но надо будет включить, когда будем изгонять any из разрешенных типов
+    "@typescript-eslint/explicit-module-boundary-types": "off" // Пока выключил, но надо будет включить, когда будем изгонять any из разрешенных типов
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.stories.*"
+      ],
+      "rules": {
+        "import/no-anonymous-default-export": "off"
+      }
+    }
+  ]
+}

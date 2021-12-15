@@ -1,0 +1,41 @@
+@import 'src/styles/common/mixins';
+
+.ModalReportUser{
+    padding-bottom: 4px;
+
+    &Description{
+        margin-bottom: 24px;
+
+        @include respond-to($mobile) {
+            margin-top: 16px;
+        }
+    }
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+    padding-bottom: 32px;
+
+    @include respond-to($mobile) {
+        margin-top: 24px;
+        padding-bottom: 20px;
+    }
+
+    &__submit {
+        margin-left: 32px;
+        
+        @include respond-to($mobile) {
+            margin-left: 12px;
+        }
+    }
+
+    & > button {
+        width: 50%;
+    }
+}
+
+.modalContent {
+    height: 100%;
+}

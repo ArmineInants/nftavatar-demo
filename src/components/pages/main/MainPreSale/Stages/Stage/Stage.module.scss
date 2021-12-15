@@ -1,0 +1,523 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.stage {
+    position: relative;
+    display: inline-block;
+    .badge {
+        position: absolute;
+        left: 20px;
+        bottom: -26px;
+        height: 39px;
+        z-index: 2;
+        img {
+            height: 100%;
+        }
+    }
+
+    // @include respond-to($mobile) {
+    //     max-width: 280px;
+    // }
+    &:not(:first-child) {
+        margin-left: 20px;
+
+        &:before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 1px;
+            height: 184px;
+            background-image: url("data:image/svg+xml,%3Csvg width='1' height='184' viewBox='0 0 1 184' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1' height='8' fill='%237742EE'/%3E%3Crect y='16' width='1' height='8' fill='%237742EE'/%3E%3Crect y='32' width='1' height='8' fill='%237742EE'/%3E%3Crect y='48' width='1' height='8' fill='%237742EE'/%3E%3Crect y='64' width='1' height='8' fill='%237742EE'/%3E%3Crect y='80' width='1' height='8' fill='%237742EE'/%3E%3Crect y='96' width='1' height='8' fill='%237742EE'/%3E%3Crect y='112' width='1' height='8' fill='%237742EE'/%3E%3Crect y='128' width='1' height='8' fill='%237742EE'/%3E%3Crect y='144' width='1' height='8' fill='%237742EE'/%3E%3Crect y='160' width='1' height='8' fill='%237742EE'/%3E%3Crect y='176' width='1' height='8' fill='%237742EE'/%3E%3C/svg%3E%0A");
+        }
+    }
+
+    &:not(.stageActive) {
+        padding-top: 16px;
+    }
+
+    &:last-child {
+        .egg {
+            width: 156px;
+        }
+
+        .actionBadge {
+            display: none;
+        }
+
+        .stageNumber {
+            &Title {
+                font-size: 20px !important;
+                line-height: 22px !important;
+            }
+        }
+    }
+
+    &:first-child {
+
+        .stageNumber:before,
+        .stageNumber:after {
+            width: 50px;
+            left: auto;
+        }
+    }
+
+    &Header {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .title {
+        margin-bottom: 24px;
+    }
+
+    .actionBadge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        transform: rotate(-3deg);
+        display: flex;
+        flex-direction: column;
+        width: 104px;
+        height: 43px;
+        border-radius: 10px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: $rare_6;
+        box-shadow: 0px 0.5px 1px rgba(242, 237, 254, 0.7), 0px 3px 5px rgba(150, 139, 175, 0.4);
+        cursor: not-allowed;
+
+        .ethPrice {
+            font-size: 14px;
+            color: #6A6B70;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            margin-bottom: 1px;
+            margin-top: 1px;
+            white-space: nowrap;
+
+            .priceIcon {
+                width: 12px;
+                height: 12px;
+                display: flex;
+                margin-right: 2px;
+                background-image: url("data:image/svg+xml,%3Csvg width='13' height='13' viewBox='0 0 13 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M2.12519 2.52632C2.10351 2.11267 2.42126 1.75977 2.83491 1.73809L9.326 1.39791C9.73965 1.37623 10.0925 1.69398 10.1142 2.10763C10.1359 2.52127 9.81815 2.87417 9.40451 2.89585L2.91341 3.23604C2.49977 3.25771 2.14687 2.93996 2.12519 2.52632ZM3.33316 6.4685C3.31148 6.05485 3.62924 5.70195 4.04288 5.68027L8.53672 5.44476C8.95036 5.42308 9.30326 5.74084 9.32494 6.15448C9.34662 6.56813 9.02887 6.92103 8.61522 6.94271L4.12139 7.17822C3.70774 7.1999 3.35484 6.88214 3.33316 6.4685ZM3.2536 9.72713C2.83995 9.74881 2.5222 10.1017 2.54388 10.5154C2.56556 10.929 2.91846 11.2468 3.3321 11.2251L9.82319 10.8849C10.2368 10.8632 10.5546 10.5103 10.5329 10.0967C10.5112 9.68302 10.1583 9.36527 9.74469 9.38694L3.2536 9.72713Z' fill='%236A6B70'/%3E%3C/svg%3E%0A");
+            }
+        }
+
+        .dollarPrice {
+            font-size: 10px;
+            color: $textPrimary_1000;
+            opacity: 0.4;
+        }
+
+        &Active {
+            cursor: pointer;
+            background: $dragonCoupon;
+            box-shadow: 0px 0.5px 1px rgba(187, 161, 76, 0.7), 0px 3px 5px rgba(187, 161, 76, 0.4);
+
+            &:hover {
+                box-shadow: 0px 1px 2px rgba(187, 161, 76, 0.7), 0px 4px 8px rgba(187, 161, 76, 0.4);
+                transition: .05s;
+                transform: scale(1.03) rotate(-3deg);
+            }
+
+            &:active {
+                box-shadow: 0px 0.5px 1px rgba(187, 161, 76, 0.7), 0px 1px 2px rgba(187, 161, 76, 0.4);
+            }
+
+            .ethPrice {
+                color: $dragonPrice;
+
+                .priceIcon {
+                    background-image: url("data:image/svg+xml,%3Csvg width='12' height='13' viewBox='0 0 12 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M2 2.25C2 1.83579 2.33579 1.5 2.75 1.5H9.25C9.66421 1.5 10 1.83579 10 2.25C10 2.66421 9.66421 3 9.25 3H2.75C2.33579 3 2 2.66421 2 2.25ZM3 6.25C3 5.83579 3.33579 5.5 3.75 5.5H8.25C8.66421 5.5 9 5.83579 9 6.25C9 6.66421 8.66421 7 8.25 7H3.75C3.33579 7 3 6.66421 3 6.25ZM2.75 9.5C2.33579 9.5 2 9.83579 2 10.25C2 10.6642 2.33579 11 2.75 11H9.25C9.66421 11 10 10.6642 10 10.25C10 9.83579 9.66421 9.5 9.25 9.5H2.75Z' fill='%235F4A00'/%3E%3C/svg%3E%0A");
+                }
+            }
+        }
+    }
+
+    &Eggs {
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 22px;
+    }
+
+    &Number {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border-radius: 8px;
+        padding: 12px 12px 12px 20px;
+        height: 64px;
+        z-index: 1;
+
+        &:before,
+        &:after {
+            content: "";
+            position: absolute;
+            height: 36px;
+            left: -6px;
+            right: -6px;
+            border-radius: 8px;
+            background: $cosmos_9;
+            background: linear-gradient(90deg, #4e5074 1.58%, #181a55 100%);
+            z-index: -1;
+        }
+
+        &:before {
+            top: 0;
+            transform: skewX(25deg);
+        }
+
+        &:after {
+            bottom: 0;
+            transform: skewX(-25deg);
+        }
+
+        &Title {
+            color: #fff;
+            font-weight: 500;
+            font-size: 24px;
+            line-height: 26px;
+        }
+
+        &Soon {
+            position: absolute;
+            left: 16px;
+            bottom: -21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: $nipple_1;
+            border-radius: 40px;
+            transform: rotate(-4.35deg);
+            width: 58px;
+            height: 28px;
+            color: #fff;
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+
+    &Active {
+        .title {
+            margin-bottom: 4px;
+        }
+
+        .stageNumber {
+            position: relative;
+            padding: 12px 24px;
+
+            &Title {
+                font-size: 24px;
+                line-height: 32px;
+                color: $cosmos_2;
+                @include respond-to($mobile) {
+                    font-size: 24px;
+                    line-height: 26px;
+                }
+            }
+
+            &:before,
+            &:after {
+                background-color: #fff;
+            }
+        }
+    }
+
+    &Completed {
+        .title {
+            margin-bottom: 4px;
+        }
+
+        .stageNumber {
+            position: relative;
+            background-color: #3D3F6E;
+            padding: 12px 24px;
+
+            &Title {
+                font-size: 24px;
+                line-height: 32px;
+                color: #fff;
+                @include respond-to($mobile) {
+                    font-size: 24px;
+                    line-height: 26px;
+                }
+            }
+
+            &:before,
+            &:after {
+                background-color: #3D3F6E;
+            }
+        }
+    }
+
+    .egg {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        background: $cosmos_1;
+        border-radius: 20px;
+        padding: 20px;
+        height: 170px;
+        width: 220px;
+        
+        @include respond-to($mobile) {
+            padding: 18px;
+        }
+        
+        &:not(:last-child) {
+            margin-right: 4px;
+        }
+        
+        &Active {
+            background: $nipple_3;
+            box-shadow: 0px 8px 20px rgba(119, 66, 238, 0.3), inset -1px -1px 2px rgba(17, 17, 17, 0.15), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
+            height: 186px;
+            width: 288px;
+            .eggContent {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .eggImage {
+                left: -12px;
+                top: -74px;
+                animation: up-down 4s cubic-bezier(.36,.07,.19,.97) both infinite;
+                img {
+                    max-width: 164px;
+                }
+            }
+
+            .eggNumber {
+                width: 32px;
+                height: 40px;
+                font-size: 30px;
+                line-height: 36px;
+                background-color: #fff;
+                color: $textPrimary_1000;
+
+                &:before {
+                    background: $nipple_3;
+                }
+            }
+        }
+
+        &Image {
+            position: absolute;
+            left: 0;
+            top: -9px;
+        }
+
+        &Left {
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        &Minting {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+            white-space: nowrap;
+        }
+
+        &Current {
+            display: flex;
+            align-items: flex-end;
+        }
+
+        &CountDown {
+            display: flex;
+        }
+
+        &Number {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            // background: rgba(255, 255, 255, 0.2);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.15) 2.09%, rgba(255, 255, 255, 0.015) 91.1%);
+            border-radius: 4px;
+            width: 28px;
+            height: 36px;
+            font-size: 27px;
+            line-height: 32px;
+            font-weight: 500;
+            color: #fff;
+
+            &:not(:first-child) {
+                margin-left: 1px;
+            }
+
+            &:before {
+                content: "";
+                height: 1px;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 50%;
+                background: $cosmos_1;
+            }
+        }
+
+        &From {
+            margin-left: 16px;
+
+            &Count {
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 22px;
+            }
+        }
+    }
+}
+
+.nextWrap {
+    width: calc(100% - 400px);
+    @include respond-to($mobile) {
+        width: 280px;
+    }
+}
+
+.nextStage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $cosmos_1;
+    border-radius: 20px;
+    padding: 20px;
+    height: 170px;
+    width: 220px;
+    margin-bottom: 22px;
+
+    @include respond-to($mobile) {
+        padding: 18px;
+    }
+    img {
+        height: 120px;
+    }
+}
+
+.Completed {
+    // padding-top: 0 !important;
+    .stageCompleted {
+        background-color: #0B0E42;
+        // box-shadow: 0px 8px 20px rgba(119, 66, 238, 0.3), inset -1px -1px 2px rgba(17, 17, 17, 0.15), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
+        height: 170px;
+        width: 288px;
+        margin-bottom: 22px;
+        position: relative;
+        border-radius: 20px;
+        padding: 13px 20px 24px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+
+        .eggsSold {
+            position: absolute;
+            left: 62px;
+            top: -25px;
+            text-align: center;
+            color: #fff;
+            .soldOut {
+                position: absolute;
+                left: 21%;
+                bottom: -13px;
+                width: 98px;
+            }
+            // .text {
+            //     font-weight: 500;
+            //     font-size: 18px;
+            //     line-height: 20px;
+            // }
+            .number {
+                font-style: italic;
+                font-weight: 600;
+                font-size: 54px;
+                line-height: 110%;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                img {
+                    width: 64px;
+                    height: 64px;
+                }
+            }
+            margin-bottom: 25px;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 24px;
+            color: #fff;
+            .amount {
+                color: #7AC033;
+            }
+        }
+    
+        .eggNumber {
+            width: 32px;
+            height: 40px;
+            font-size: 30px;
+            line-height: 36px;
+            background-color: #3D3F6E;
+            color: #fff;
+    
+            &:before {
+                background-color: #3D3F6E;
+            }
+        }
+    
+        .title {
+            margin-bottom: 4px;
+        }
+
+    }
+
+    .stageNumber {
+        position: relative;
+        background-color: #3D3F6E !important;
+        padding: 12px 24px;
+
+        &Title {
+            font-size: 24px;
+            line-height: 32px;
+            color: #fff;
+            @include respond-to($mobile) {
+                font-size: 24px;
+                line-height: 26px;
+            }
+        }
+
+        &:before,
+        &:after {
+            background-color: #3D3F6E !important;
+        }
+    }
+}
+.comingSoon {
+    padding: 8px 16px;
+    background-color: #FF3D00;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #fff;
+    margin-bottom: 12px;
+    align-self: flex-end;
+}
+
+@keyframes up-down {
+    0% {
+        transform: translate3d(0, -5px, 0);
+    }
+    50% {
+        transform: translate3d(0, 5px, 0);
+    }
+    100% {
+        transform: translate3d(0, -5px, 0);
+    }
+}

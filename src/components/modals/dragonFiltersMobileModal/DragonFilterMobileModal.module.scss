@@ -1,0 +1,51 @@
+@import 'src/styles/common/variables';
+
+.dragonFilterMobileWrapper {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    padding-top: 60px;
+    z-index: 0;
+}
+
+.filterSectionHeader {
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+}
+
+.filterSectionWrapper {
+    border-top: 1px solid $rain_400;
+    padding: 24px 16px;
+
+    &:first-child {
+        border: none;
+    }
+}
+
+.scrollableWrapper {
+    overflow: auto;
+    padding-bottom: 64px;
+}
+
+.filterControls {
+    position: absolute;
+    z-index: 5;
+    bottom: 0;
+
+    width: 100%;
+    padding: 7px 16px 8px;
+    border-top: 1px solid $rain_400;
+    background-color: #fff;
+
+    &Inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 40px;
+        height: 48px;
+    }
+}

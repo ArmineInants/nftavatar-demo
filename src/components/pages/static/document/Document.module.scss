@@ -1,0 +1,53 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/typography";
+@import "src/styles/common/font-colors";
+
+.document {
+    &__content {
+        color:white;
+        line-height: 22px;
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+            line-height: 35px;
+        }
+        a {
+            color: #FF0099;
+        }
+        h2,h3,h4 {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            line-height: 30px;
+        }
+        em {
+            color: #bdbdbd;
+        }
+
+        p {
+            padding: 10px 0px;
+        }
+
+        ol {
+            list-style: decimal inside;
+            li {
+                padding-top: 10px;
+            }
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: circle inside;
+            li {
+                padding-top: 7px;
+                ul {
+                    list-style: none;
+                    li {
+                        padding-left: 22px;
+                    }
+                }
+            }
+            margin-bottom: 15px;
+        }
+    }
+}

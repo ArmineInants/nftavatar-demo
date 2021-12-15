@@ -1,0 +1,30 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/mixins";
+
+.constrainedWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  .constrainedBox {
+    width: 100%;
+    max-width: 1136px;
+
+    @include respond-to($laptop) {
+      max-width: 1040px;
+    }
+
+    @include respond-to($tablet) {
+      max-width: 688px;
+    }
+
+    @include respond-to($mobile) {
+      max-width: 360px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    @include respond-to($watch) {
+      max-width: 320px;
+    }
+  }
+}

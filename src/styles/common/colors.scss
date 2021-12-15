@@ -1,0 +1,122 @@
+$textPrimary_1000: #1A1C23;
+$textAccent_1: linear-gradient(90.94deg, #FF54BB 0%, #483CFF 68.83%);
+$textAccent_2: linear-gradient(90.44deg, #3223FF 0%, #FF3DB1 100%);
+$textAccent_3: linear-gradient(97.27deg, #7B41FF 0%, #FF54BB 100%);
+
+$unknown_500: #323465;
+
+$rain_1000: #6A6B70;
+$rain_800: #544AA0;
+$rain_700: #C0C0C0;
+$rain_500: #D9D9D9;
+$rain_400: #E4E4E4;
+$rain_300: #F0F0F0;
+$rain_100: #F6F6F6;
+$rain_50: #F4F4FC;
+
+$darkTheme_rain: #ADAEC1;
+
+$alpha_900: rgba(26, 28, 35, 0.9);
+$alpha_700: rgba(26, 28, 35, 0.7);
+$alpha_500: rgba(26, 28, 35, 0.5);
+$alpha_100: rgba(26, 28, 35, 0.1);
+
+$accentPrimary_1: linear-gradient(130deg, #483CFF 0%, #FF54BB 100%);
+$accentPrimary_2: linear-gradient(86.57deg, rgba(72, 60, 255, 0.08) 5.66%, rgba(255, 84, 187, 0.08) 94.34%);
+$accentPrimary_3: linear-gradient(130deg, #FF54BB 0%, #483CFF 100%);
+$accentSecondary: linear-gradient(97.27deg, #F53636 0%, #FF8E3C 100%);
+$accentSecondary_2: linear-gradient(97.27deg, #EF1B1B 0%, #F97D23 100%);
+$activeNavLink: linear-gradient(180deg, rgba(27, 29, 84, 0) 0%, #1B1D54 100%), linear-gradient(86.57deg, rgba(72, 60, 255, 0.2) 5.66%, rgba(255, 84, 187, 0.2) 94.34%);
+
+$success_1: #7AC033;
+$success_2: #DDF8C2;
+$success_3: #54A005;
+
+$heart_1: #FF3D3D;
+$heart_2: #AA0000;
+
+$rare_1: #7742EE;
+$rare_2: #AD8EF5;
+$rare_3: #E1D3FF;
+$rare_4: rgba(119, 66, 238, 0.1);
+$rare_5: #EBE3FC;
+$rare_6: #F2EDFE;
+
+$mythical_1: #FA6900;
+$mythical_2: #FFF3EB;
+$mythical_3: #FFF8F2;
+
+$random: linear-gradient(97.27deg, rgba(72, 60, 255, 0.15) 0%, rgba(255, 84, 187, 0.15) 100%);
+
+$cloud: #F9F1F7;
+
+$dragonPrice: #5F4A00;
+$dragonCoupon: #FFE99D;
+$dragonSire: #E6DDFC;
+$dragonArena: #FFD9B6;
+$dragonArenaText: #994A00;
+
+$fight_1: #63D0FF;
+$fight_2: #27ACE6;
+
+$win_1: #FFAE26;
+$win_2: #E28D00;
+
+$male: #006FEC;
+$female: #FF2C84;
+
+$borderPrimary: rgba(0, 0, 0, 0.04);
+$borderSecondary_1: rgba(24, 39, 75, 0.04);
+$borderSecondary_2: rgba(24, 39, 75, 0.08);
+
+$shadow_1: 0px 2px 4px rgba(0, 0, 0, 0.04), 0px 4px 16px rgba(92, 0, 151, 0.08), inset -1px -1px 2px rgba(0, 0, 0, 0.08);
+$shadow_1_2: 0px 2px 4px rgba(0, 0, 0, 0.04), 0px 6px 24px rgba(92, 0, 151, 0.16), inset -1px -1px 2px rgba(0, 0, 0, 0.08);
+$shadow_1_3: 0px 2px 4px rgba(0, 0, 0, 0.04), 0px 4px 8px rgba(92, 0, 151, 0.08), inset -1px -1px 2px rgba(0, 0, 0, 0.08);
+$shadow_2: 0px 8px 18px -6px rgba(24, 39, 75, 0.12), 0px 12px 42px -4px rgba(24, 39, 75, 0.12);
+$shadow_3: 0px 0px 1px rgba(24, 39, 75, 0.35), 0px 8px 18px -6px rgba(24, 39, 75, 0.12), 0px 12px 42px -4px rgba(24, 39, 75, 0.12);
+$shadow_4: 0px 5.17647px 11.6471px -3.88235px rgba(24, 39, 75, 0.12), 0px 7.76471px 27.1765px -2.58824px rgba(24, 39, 75, 0.12);
+$shadow_5: 0px 2px 10px rgba(24, 39, 75, 0.04), 0px 4px 10px rgba(24, 39, 75, 0.08);
+$shadow_6: 0px 3.18182px 12.7273px rgba(0, 0, 0, 0.1), 0px 0px 1.59091px rgba(0, 0, 0, 0.16);
+$shadow_7: 0px 3px 10px rgba(0, 0, 0, 0.1), 0px 0px 1px rgba(0, 0, 0, 0.16);
+
+$shadowAccentPrimary_1: 0px 4px 16px -8px rgba(92, 0, 151, 0.4), inset -1.5px -1.5px 1.5px rgba(0, 0, 0, 0.11), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.35);
+$shadowAccentPrimary_2: 0px 8px 24px -8px rgba(92, 0, 151, 0.4), inset -2px -2px 2px rgba(0, 0, 0, 0.11), inset 2px 2px 2px rgba(255, 255, 255, 0.35);
+$shadowAccentPrimary_3: 0px 10px 32px -8px rgba(92, 0, 151, 0.4), inset -2px -2px 2px rgba(0, 0, 0, 0.11), inset 2px 2px 2px rgba(255, 255, 255, 0.35);
+$shadowAccentPrimary_4: 0px 4px 16px -8px rgba(92, 0, 151, 0.4), inset -2px -2px 2px rgba(0, 0, 0, 0.11), inset 2px 2px 2px rgba(255, 255, 255, 0.35);
+$shadowAccentSecondary_1: 0px 4px 16px -8px #FFB28F, inset -1.5px -1.5px 1.5px rgba(0, 0, 0, 0.11), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.35);
+$shadowAccentSecondary_2: 0px 4px 16px -8px rgba(223, 70, 0, 0.4), inset -1.5px -1.5px 1.5px rgba(0, 0, 0, 0.11), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.35);
+$shadowAccentSecondary_3: 0px 6px 24px -8px rgba(223, 70, 0, 0.4), inset -1.5px -1.5px 1.5px rgba(0, 0, 0, 0.11), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.35);
+$shadowAccentSecondary_4: 0px 4px 8px -8px rgba(223, 70, 0, 0.4), inset -1.5px -1.5px 1.5px rgba(0, 0, 0, 0.11), inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.35);
+$shadowAccentSecondary_5: 0px 8px 24px -8px rgba(0, 8, 92, 0.9), inset -2px -2px 2px rgba(0, 0, 0, 0.11), inset 2px 2px 2px rgba(255, 255, 255, 0.35);
+
+
+$shadowUnusualBorder: 0px 0px 0px 4px rgba(122, 192, 51, 0.15);
+$shadowRareBorder: 0px 0px 0px 4px rgba(119, 66, 238, 0.15);
+$shadowMythicalBorder: 0px 0px 0px 4px rgba(250, 105, 0, 0.15);
+
+$primaryBlur: blur(64px);
+
+$gradientMythical: linear-gradient(90deg, #FFE9DC 0.01%, rgba(255, 233, 220, 0) 99.99%);
+$gradientUsually: linear-gradient(90deg, #E8F8FF 0%, rgba(232, 248, 255, 0) 107.01%);
+$gradientUnusual: linear-gradient(90deg, #EEFFD8 0%, rgba(238, 255, 216, 0) 107.01%);
+$gradientRare: linear-gradient(90deg, #E0E2FD 0.01%, rgba(224, 226, 253, 0) 99.99%);
+
+$gradientMythicalMobile: linear-gradient(5deg, transparent 50%, rgba(255, 233, 220, 0) 50%, #FFE9DC 65%);
+$gradientUsuallyMobile: linear-gradient(5deg, transparent 50%, rgba(232, 248, 255, 0) 50%, #E8F8FF 65%);
+$gradientUnusualMobile: linear-gradient(5deg, transparent 50%, rgba(238, 255, 216, 0) 50%, #EEFFD8 65%);
+$gradientRareMobile: linear-gradient(5deg, transparent 50%, rgba(224, 226, 253, 0) 50%, #E0E2FD 65%);
+
+$cosmos_1: #0C0E4E;
+$cosmos_2: rgba(25, 18, 80, 1);;
+$cosmos_3: #7F46FF;
+$cosmos_4: #7B41FF;
+$cosmos_5: #1DA1F2;
+$cosmos_6: #1BC7FF;
+$cosmos_7: #22245E;
+$cosmos_8: #7C43FE;
+$cosmos_9: #3E406E;
+$cosmos_10: #414379;
+
+$nipple_1: #56CCF2;
+$nipple_2: #F652BD;
+$nipple_3: #AD00EA;

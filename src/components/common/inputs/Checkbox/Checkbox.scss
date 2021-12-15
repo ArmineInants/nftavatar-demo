@@ -1,0 +1,83 @@
+@import 'src/styles/common/variables.scss';
+
+.checkbox {
+	&__input {
+		display: none;
+	}
+
+	&__check-icon {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		transform: translate(-50%, -50%);
+		user-select: none;
+
+		z-index: -1;
+	}
+
+	&__text {
+		font-size: 14px;
+		position: relative;
+		padding: 1px 0 0 32px;
+
+		&::before {
+			box-sizing: border-box;
+			content: '';
+			display: block;
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 20px;
+			height: 20px;
+			border-radius: 4px;
+			border: 2px solid $rain_300;
+			transition: 0.2s;
+		}
+
+		&:hover::before {
+			border-color: $rare_1;
+		}
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 10px;
+			left: 10px;
+			border-radius: 4px;
+			transform: translate(-50%, -50%);
+			background-color: $rare_1;
+			width: 0px;
+			height: 0px;
+			opacity: 0;
+			transition: 0.2s;
+		}
+
+		// &:hover::after {
+		// 	background-color: $rare_2;
+		// }
+	}
+
+	// &__input:checked + &__text::before {
+	// 	border-color: $accentPrimary;
+	// }
+
+	&__input:checked + &__text::after {
+		opacity: 1;
+		width: 20.5px;
+		height: 20.5px;
+	}
+
+	&__input:checked + &__text > &__check-icon {
+		z-index: 1;
+	}
+
+	&__input:disabled + &__text::before {
+		border-color: $rain_400;
+		background-color: $rain_300;
+	}
+
+	&__input:disabled + &__text::after {
+		background-color: $rain_400;
+	}
+}

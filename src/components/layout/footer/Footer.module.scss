@@ -1,0 +1,186 @@
+@import 'src/styles/common/colors';
+@import 'src/styles/common/mixins';
+
+.footerWrapper {
+    // background-color: rgba(246, 246, 246, 0.5);
+    background: rgba(25, 18, 80, 0.5);
+    padding: 48px 0 16px 0;
+
+    @include respond-to($mobile) {
+        padding: 35px 0 16px 0;
+    }
+
+    &Dark {
+        // background-color: $cosmos_7;
+
+        .usefulLinks {
+            :hover {
+                color: #FFFFFF;
+            }
+
+            &__list {
+                &__item {
+                    &>a {
+                        color: white;
+                    }
+                }
+            }
+        }
+
+        .contactUs {
+            &__socials {
+                &>a {
+                    border-bottom-color: rgba(255, 0, 153, 0.2);
+                    border-image: none;
+                }
+            }
+        }
+
+        .footerBottom {
+            &__infoLinks {
+                &__link {
+                    border-bottom-color: rgba(#fff, 0.1);
+                }
+            }
+        }
+    }
+}
+
+.footer {
+    display: grid;
+
+
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+      "logo links contacts"
+      "socials links contacts";
+
+    @include respond-to($tablet) {
+        grid-template-rows: 0.5fr 1fr 0.5fr;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas:
+          "logo logo logo"
+          "links links contacts"
+          "socials socials socials";
+    }
+
+    @include respond-to($mobile) {
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "logo logo"
+          "links links"
+          "contacts contacts"
+          "socials socials";
+    }
+}
+
+.logoAndCopyright {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    grid-area: logo;
+    &__logoWrapper {
+        display: flex;
+        max-width: max-content;
+    }
+
+    &__logoTitle {
+        display: flex;
+        align-items: center;
+        margin-left: 10px;
+    }
+
+    @include respond-to($mobile) {
+        margin-bottom: 35px;
+    }
+}
+
+.usefulLinks {
+    display: grid;
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    padding-right: 16px;
+    grid-area: links;
+    &__list {
+        &__item+&__item {
+            margin-top: 8px;
+        }
+    }
+}
+
+.contactUs {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    margin-right: 30px;
+    grid-area: contacts;
+    &__socials {
+        max-width: max-content;
+    }
+
+    &__email {
+        display: block;
+        max-width: max-content;
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 1px solid;
+        border-image: linear-gradient(90.44deg, rgba(50, 35, 255, 0.2) 0%, rgba(255, 61, 177, 0.2) 100%);
+        border-image-slice: 1;
+        margin: 4px 0 20px 0;
+
+        @include respond-to($mobile) {
+            font-size: 20px;
+            line-height: 30px;
+        }
+    }
+
+    &__socialLinks {
+        margin-bottom: 48px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 40px;
+        }
+    }
+
+    @include respond-to($mobile) {
+        justify-content: unset;
+        margin-right: unset;
+        margin-top: 32px;
+    }
+}
+
+.contactUsSocials {
+    grid-area: socials;
+}
+
+.footerBottom {
+    display: flex;
+    justify-content: space-between;
+
+    &__infoLinks {
+        :hover {
+            color: #FFFFFF;
+        }
+
+        &__link {
+            border-bottom: 1px solid $rain_400;
+            padding-bottom: 2px;
+
+            &+& {
+                margin-left: 16px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            margin-bottom: 12px;
+        }
+    }
+
+    @include respond-to($mobile) {
+        flex-direction: column-reverse;
+    }
+}

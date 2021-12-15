@@ -1,0 +1,82 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.cookieConsent {
+    position: fixed;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+
+    display: none;
+
+    &--opened {
+        display: flex;
+    }
+
+    &__messageWrapper {
+        display: flex;
+        justify-content: space-between;
+        width: 50%;
+        position: fixed;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #fff;
+        box-shadow: $shadow_2;
+        border: 1px solid $borderSecondary_1;
+        border-radius: 12px;
+        padding: 16px 20px;
+
+        @include respond-to($laptop) {
+            width: 70%;
+        }
+
+        @include respond-to($tablet) {
+            width: 75%;
+        }
+
+        &__buttons {
+            display: flex;
+            justify-content: space-between;
+
+            @include respond-to($mobile) {
+                justify-content: center;
+            }
+        }
+
+        &__button {
+            align-self: center;
+            margin-right: 12px;
+            padding: 6px 32px;
+            border-radius: 12px;
+
+            @include respond-to($mobile) {
+                margin-top: 10px;
+            }
+        }
+
+        &__message {
+            width: 80%;
+            align-self: center;
+            
+            margin-right: 10px;
+            @include respond-to($mobile) {
+                margin-right: 0;
+                width: 100%;
+                font-size: 14px;
+                line-height: 20px;
+            }
+        }
+        @include respond-to($mobile) {
+            flex-direction: column;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            transform: unset;
+            box-shadow: unset;
+            border-color: $borderPrimary;
+            border-radius: 12px 12px 0 0;
+            max-width: unset;
+        }
+    }
+}

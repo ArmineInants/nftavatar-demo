@@ -1,0 +1,61 @@
+@import 'src/styles/common/variables';
+
+.switch {
+	&__input {
+		display: none;
+	}
+
+	&__fake {
+		position: relative;
+		user-select: none;
+
+		&::before {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 44px;
+			height: 24px;
+			border-radius: 16px;
+			background-color: $rain_100;
+			border: 1px solid $rain_400;
+			transition: 0.2s;
+		}
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 13px;
+			left: 12px;
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			background-color: #fff;
+			width: 20px;
+			height: 20px;
+			transition: 0.2s;
+		}
+	}
+
+	&__input:checked + &__fake::before {
+		background-color: $rare_1;
+	}
+
+	&__input:checked + &__fake::after {
+		left: 32px;
+	}
+
+	&__input:disabled + &__fake::before {
+		opacity: 0.4;
+	}
+
+	// hover
+	&__input:checked:not(:disabled) + &__fake:hover::before {
+		background-color: $rare_1;
+	}
+
+	&__input:not(:checked):not(:disabled) + &__fake:hover::before {
+		background-color: $rain_400;
+	}
+}

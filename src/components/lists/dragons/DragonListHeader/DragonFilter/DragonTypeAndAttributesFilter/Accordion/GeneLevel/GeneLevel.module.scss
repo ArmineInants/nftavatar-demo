@@ -1,0 +1,24 @@
+@import 'src/styles/common/variables';
+
+.geneLevel {
+    background-color: $rain_300;
+    border-radius: 12px;
+    padding: 2px 7px;
+    margin: 2px;
+    padding-top: 2px;
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+        background-color: $rain_400;
+    }
+}
+
+.checkbox {
+    display: none;
+}
+
+.checkbox:checked ~ .geneLevel {
+    color: #fff;
+    background-color: $rare_1;
+}

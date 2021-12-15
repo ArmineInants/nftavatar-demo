@@ -1,0 +1,272 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/mixins";
+
+.battleItem {
+    $self: &;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 118px 1fr;
+    align-items: center;
+    border: 1px solid $borderSecondary_1;
+    box-shadow: 0px 2px 8px -2.6px rgba(24, 39, 75, 0.04);
+    border-radius: 16px;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #fff;
+    z-index: 2;
+
+    @include respond-to($mobile) {
+        height: 200px;
+        width: 328px;
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: auto;
+        box-shadow: 0px 2px 8px -2.58824px rgba(24, 39, 75, 0.04);
+    }
+
+    &::before,
+    &::after {
+        position: absolute;
+        content: '';
+        height: calc(100% - 8px);
+        width: 50%;
+        border-radius: 16px;
+        top: 4px;
+        z-index: -2;
+
+        @include respond-to($mobile) {
+            height: 95%;
+            width: auto;
+            left: 4px;
+            right: 4px;
+            border-radius: 12px 12px 0 0;
+        }
+    }
+
+    &::before {
+        left: 4px;
+
+        @include respond-to($mobile) {
+            top: 4px;
+        }
+    }
+
+    &::after {
+        right: 4px;
+        transform: rotate(-180deg);
+
+        @include respond-to($mobile) {
+            top: auto;
+            bottom: 4px;
+        }
+    }
+
+    &.defender {
+        &Z {
+            &::before {
+                background: $gradientMythical;
+
+                @include respond-to($mobile) {
+                    background: $gradientMythicalMobile;
+                }
+            }
+        }
+
+        &X,
+        &XY {
+            &::before {
+                background: $gradientUsually;
+
+                @include respond-to($mobile) {
+                    background: $gradientUsuallyMobile;
+                }
+            }
+        }
+
+        &YZ {
+            &::before {
+                background: $gradientUnusual;
+
+                @include respond-to($mobile) {
+                    background: $gradientUnusualMobile;
+                }
+            }
+        }
+
+        &Y {
+            &::before {
+                background: $gradientRare;
+
+                @include respond-to($mobile) {
+                    background: $gradientRareMobile;
+                }
+            }
+        }
+    }
+
+    &.attacker {
+        &Z {
+            &::after {
+                background: $gradientMythical;
+
+                @include respond-to($mobile) {
+                    background: $gradientMythicalMobile;
+                }
+            }
+        }
+
+        &X,
+        &XY {
+            &::after {
+                background: $gradientUsually;
+
+                @include respond-to($mobile) {
+                    background: $gradientUsuallyMobile;
+                }
+            }
+        }
+
+        &YZ {
+            &::after {
+                background: $gradientUnusual;
+
+                @include respond-to($mobile) {
+                    background: $gradientUnusualMobile;
+                }
+            }
+        }
+
+        &Y {
+            &::after {
+                background: $gradientRare;
+
+                @include respond-to($mobile) {
+                    background: $gradientRareMobile;
+                }
+            }
+        }
+    }
+
+    &Img {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 104px;
+        height: 100%;
+        width: 100%;
+
+        img {
+            position: absolute;
+            width: 100%;
+        }
+    }
+
+    &ViewFight {
+        position: relative;
+        justify-self: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: 112px;
+        height: 100%;
+        padding: 8px 0;
+        z-index: 2;
+
+        img {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 8px;
+
+            @include respond-to($mobile) {
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                display: block;
+                width: 64px;
+                height: 64px;
+            }
+        }
+
+        button {
+            width: 112px;
+            height: 40px;
+        }
+
+        @include respond-to($mobile) {
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            height: auto;
+            padding: 0;
+        }
+    }
+
+    &Dragon {
+        display: grid;
+        height: 100%;
+        align-items: center;
+        z-index: 1;
+
+        @include respond-to($mobile) {
+            padding: 16px 20px;
+        }
+
+        &Left {
+            grid-template-columns: 116px auto;
+
+            @include respond-to($mobile) {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            #{$self}InfoType {
+                justify-content: flex-start;
+            }
+
+            #{$self}Img {
+                @include respond-to($mobile) {
+                    order: 1;
+                    justify-self: flex-end;
+                }
+            }
+        }
+
+        &Right {
+            grid-template-columns: auto 116px;
+            text-align: right;
+
+            @include respond-to($mobile) {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            #{$self}Img {
+                justify-self: right;
+
+                @include respond-to($mobile) {
+                    order: -1;
+                    justify-self: flex-start;
+                }
+            }
+
+            #{$self}InfoType {
+                justify-content: flex-end;
+            }
+        }
+    }
+
+    &Info {
+        min-width: 110px;
+
+        &Name {
+            margin-bottom: 4px;
+        }
+
+        &Type {
+            display: flex;
+        }
+    }
+}

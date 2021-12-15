@@ -1,0 +1,54 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+.ownerContainer {
+    display: grid;
+    grid-gap: 18px;
+    grid-template-columns: repeat(2, max-content);
+    align-items: center;
+    justify-items: center;
+
+    &__avatarWrapper {
+        position: relative;
+        width: 48px;
+        height: 48px;
+        border-radius: 30px;
+        background: $accentPrimary_1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        &:before {
+            z-index: -1;
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 48px;
+            height: 48px;
+            margin-right: 4px;
+            border-radius: 30px;
+            background: $accentPrimary_1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        &:hover:before {
+            animation: resizeAvatar 1.2s cubic-bezier(.36,.07,.19,1) both infinite; 
+        }
+
+        &__inner {
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &__avatar {
+                width: 36px;
+                border-radius: 30px
+            }
+        }
+    }
+}

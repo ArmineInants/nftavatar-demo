@@ -1,0 +1,31 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.dragonCardBadgeWrapper {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    grid-gap: 12px;
+
+    @include respond-to($watch) {
+        grid-gap: 6px;
+    }
+
+    .title {
+        @include respond-to($mobile) {
+            font-size: 12px;
+            line-height: 18px;
+        }
+    }
+
+    .content {
+        font-style: normal;
+        font-weight: 400;
+        font-size: 22px;
+        line-height: 26.4px;
+
+        @include respond-to($mobile) {
+            font-size: 20px;
+            line-height: 24px;
+        }
+    }
+}

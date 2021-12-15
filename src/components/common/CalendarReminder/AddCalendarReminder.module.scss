@@ -1,0 +1,15 @@
+.addReminder {
+    color: #ADAEC1;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+    cursor: pointer;
+    svg {
+        margin-right: 9px;
+    }
+    transform: scale(1);
+    &:hover {
+        transform: scale(1.05);
+    }
+}

@@ -1,0 +1,33 @@
+.message {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: 32px 1fr;
+    margin: 6px 0;
+
+    &__content {
+        overflow: hidden;
+    }
+
+    &__nickname {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        word-break: break-all;
+    }
+
+    &__text {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        word-break: break-word;
+    }
+
+    &__avatar {
+        position: relative;
+        top: -2px;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+    }
+}

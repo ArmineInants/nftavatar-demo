@@ -1,0 +1,97 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.avatar-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+
+    @include respond-to($mobile){
+        width: 90px;
+        height: 90px;
+    }
+}
+
+.avatar {
+    position: relative;
+    z-index: 1;
+    border-radius: 50%;
+    box-shadow: $shadow_6;
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    background-color: $cosmos_10;
+    
+    width: 100%;
+    height: 100%;
+
+    transition: box-shadow 0.2s;
+
+    $avatarContext: &;
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+
+    &--pointer {
+        cursor: pointer;
+    }
+
+    &:hover {
+        #{$avatarContext}__change {
+            padding-top: 10px;
+            padding-bottom: 12px;
+        }
+    }
+
+    &__change {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 6px 0 8px 0;
+        color: #fff;
+        background-color: $alpha_500;
+        backdrop-filter: blur(4px);
+        text-align: center;
+        user-select: none;
+
+        transition: 0.2s;
+    }
+
+    &__evelation {
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        z-index: 0;
+        width: 220px;
+        height: 210px;
+
+        background-image: url("data:image/svg+xml,%3Csvg width='260' height='251' viewBox='0 0 260 251' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg filter='url(%23filter0_f)'%3E%3Cpath d='M210 133.104C210 179.002 178.959 201 133.077 201C87.1948 201 50 163.793 50 117.896C50 71.9984 81.041 50 126.923 50C172.805 50 210 87.2071 210 133.104Z' fill='url(%23paint0_linear)' fill-opacity='0.3'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_f' x='0.708523' y='0.708523' width='258.583' height='249.583' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/%3E%3CfeGaussianBlur stdDeviation='24.6457' result='effect1_foregroundBlur'/%3E%3C/filter%3E%3ClinearGradient id='paint0_linear' x1='126.923' y1='50' x2='126.923' y2='216.209' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23ADFF00' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%230277E7'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E%0A");
+        background-size: cover;
+
+        @include respond-to($mobile){
+            right: 0;
+            top: 0;
+            width: 120px;
+            height: 110px;
+        }
+    }
+
+    &__settingsButton {
+        display: flex;
+        position: absolute;
+        z-index: 2;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: white;
+        right: 0;
+        top: 0;
+        box-shadow: 0 3px 13px rgba(0, 0, 0, 0.1), 0 0 2px rgba(0, 0, 0, 0.16);
+        cursor: pointer;
+
+        justify-content: center;
+        align-items: center;
+    }
+}
+

@@ -1,0 +1,124 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.carouselWrapper {
+    padding: 72px 0 0 0;
+    position: relative;
+
+    @include respond-to($tablet) {
+        padding: 40px 0 0 0;
+    }
+
+    @include respond-to($mobile) {
+        padding: 10px 0 0 0;
+    }
+
+    a {
+        cursor: pointer;
+        text-decoration: none;
+
+        transform: scale(1);
+        transition: all 0.1s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+        & > * {
+            width: 100%;
+        }
+    }
+
+    .box {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        max-width: 100%;
+        .innerBox {
+            width:100%;
+            justify-content: center;
+            padding: 0 0px;
+            max-width: 100%;
+
+            @include respond-to($mobile) {
+                width: 100%;
+                padding: 0 0px;
+            }
+            .pressWrapper {
+                display: flex;
+                align-items: center;
+            }
+        }
+    }
+
+    .logoWrapper {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        .pressLinkWrapper {
+            cursor: pointer;
+            transform: scale(1);
+            transition: all 0.1s ease;
+
+            &:hover {
+                transform: scale(1.05);
+            }
+
+            img {
+                max-width: 218px;
+            }
+            a {
+                min-height: 105px;
+                display: flex;
+                align-items: center;
+                img {
+                    height: 127px;
+                }
+            }
+        }
+
+        @include respond-to($tablet) {
+            width: 100%;
+            padding: 0 40px;
+            overflow: visible;
+
+            display: block !important;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            @include respond-to($mobile) {
+                overflow-x: auto !important;
+                margin-top: 0px;
+                padding: 0 16px;
+            }
+
+            &>* {
+                display: inline-block;
+                margin-bottom: 0 !important;
+
+                margin-right: 20px;
+
+                @include respond-to($tablet) {
+                    margin-right: 16px;
+                }
+
+                @include respond-to($mobile) {
+                    width: 244px !important;
+                    margin: 0 6px;
+                }
+            }
+        }
+    }
+}

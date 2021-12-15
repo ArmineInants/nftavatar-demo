@@ -1,0 +1,67 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.avatars {
+    &__list {
+        margin: 0 -8px;
+        padding: 28px 4px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        column-gap: 24px;
+        row-gap: 24px;
+
+        @include respond-to($mobile) {
+            column-gap: 16px;
+            row-gap: 16px;
+            padding: 28px 0;
+        }
+
+        @include respond-to($watch) {
+            column-gap: 10px;
+            row-gap: 10px;
+        }
+    }
+
+    &__item-wrapper {
+        position: relative;
+        outline: none;
+        margin: auto;
+    }
+
+    &__item {
+        cursor: pointer;
+        box-shadow: unset;
+        border: unset;
+
+        // &--active {
+            
+        // }
+    }
+
+    &__check {
+        position: absolute;
+        z-index: 2;
+        bottom: 0;
+        left: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: #fff;
+        width: 40px;
+        height: 40px;
+        box-shadow: $shadow_6;
+        border-radius: 50%;
+        
+        visibility: hidden;
+        opacity: 0;
+
+        transition: 0.2s;
+    }
+}
+
+.active-check {
+    visibility: visible;
+    opacity: 1;
+}

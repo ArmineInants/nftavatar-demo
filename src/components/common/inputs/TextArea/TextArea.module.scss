@@ -1,0 +1,69 @@
+@import 'src/styles/common/variables';
+
+.textarea-wrapper {
+	position: relative;
+	border: 1px solid $rain_400;
+	background-color: #fff;
+	border-radius: 12px;
+	padding: 12px 6px;
+
+	transition: 0.2s;
+
+	&--focused {
+		border-color: $rare_1;
+		box-shadow: $shadowRareBorder;
+	}
+
+	&--error {
+		border-color: $mythical_1 !important;
+		box-shadow: $shadowMythicalBorder;
+	}
+
+	.textarea {
+		padding: 0 6px;
+		font-weight: normal;
+		font-size: 16px;
+		line-height: 24px;
+		border: none;
+		resize: none;
+	
+		&::-webkit-scrollbar-thumb {
+			width: 4px;
+			background-color: $rain_400;
+			border-radius: 24px;
+		}
+	
+		&::-webkit-scrollbar {
+			width: 4px;
+			opacity: 0;
+		}
+	
+		scrollbar-color: $rain_400 transparent;
+		scrollbar-width: thin;
+	
+		&--full-width {
+			width: 100%;
+		}
+	
+		&::placeholder {
+			color: $rain_700;
+		}
+	
+		&:disabled {
+			background-color: transparent;
+			color: $rain_700;
+			cursor: not-allowed;
+		}
+	
+		&__char-limit {
+			display: block;
+			position: absolute;
+			right: 8px;
+			bottom: 4px;
+			font-size: 10px;
+			line-height: 14px;
+			pointer-events: none;
+		}
+	}	
+}
+

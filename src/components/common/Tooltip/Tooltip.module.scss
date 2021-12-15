@@ -1,0 +1,108 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.tooltip {
+	position: relative;
+	z-index: 2;
+	flex-direction: column;
+	width: max-content;
+	padding: 16px;
+	border-radius: 8px;
+	box-shadow: $shadow_2;
+	text-align: center;
+
+	$tooltipContext: &;
+
+	&__label {
+		position: relative;
+		z-index: 2;
+		margin-bottom: 4px;
+	}
+
+	&__text {
+		position: relative;
+		z-index: 2;
+		display: block;
+		width: max-content;
+		margin: auto;
+
+		word-break: normal;
+
+		@include respond-to($mobile) {
+			max-width: 80vw;
+		}
+	}
+
+	&__side {
+		// Sides
+		&--left {
+			&::after {
+				left: -5px;
+				top: 12px;
+			}
+		}
+
+		&--top {
+			&::after {
+				left: 16px;
+				top: -5px;
+			}
+		}
+
+		&--right {
+			&::after {
+				right: -5px;
+				top: 12px;
+			}
+		}
+
+		&--bottom {
+			&::after {
+				left: calc(50% - 9px);
+				bottom: -5px;
+			}
+		}
+	}
+
+	&--common {
+		background-color: #fff;
+	}
+
+	&--warning {
+		background-color: $win_1;
+		color: #fff;
+
+		#{$tooltipContext}__label {
+			color: #fff;
+		}
+	}
+
+	&--error {
+		background-color: $heart_1;
+		color: #fff;
+
+		#{$tooltipContext}__label {
+			color: #fff;
+		}
+	}
+
+	&--hideArrowOnMobile {
+		@include respond-to($mobile) {
+			&::after {
+				display: none;
+			}
+		}
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		width: 18px;
+		height: 18px;
+
+		transform: rotateZ(45deg);
+		border-radius: 2px;
+		background-color: inherit;
+		z-index: 1;
+	}
+}

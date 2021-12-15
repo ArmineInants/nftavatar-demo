@@ -1,0 +1,203 @@
+@import './mixins';
+
+.big-title-font {
+	font-style: normal;
+	font-weight: 700;
+	font-size: 134px;
+	line-height: 148px;
+	text-transform: uppercase;
+
+	@include respond-to($tablet){
+		font-size: 88px;
+		line-height: 96px;
+	};
+
+	@include respond-to($mobile){
+		font-size: 40px;
+		line-height: 48px;
+	};
+}
+
+.headline-large-font {
+	font-weight: normal;
+	font-size: 96px;
+	line-height: 104%;
+	text-align: center;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #FFFFFF;
+	text-shadow: -1px -1px 0px rgba(255, 0, 0, 0.65), 1px 1px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
+
+	@include respond-to($tablet){
+		font-size: 80px;
+		line-height: 82px;
+	}
+
+	@include respond-to($mobile){
+		font-size: 56px;
+		line-height: 104%;
+	};
+
+    @include respond-to($watch) {
+        font-size: 48px;
+        line-height: 56px;
+    }
+}
+
+.headline-semi-large-font {
+	font-weight: normal;
+	font-size: 64px;
+	line-height: 104%;
+	text-align: center;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #FFFFFF;
+	text-shadow: -1px -1px 0px rgba(255, 0, 0, 0.65), 1px 1px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
+
+	@include respond-to($tablet){
+		font-size: 48px;
+		line-height: 52px;
+	};
+
+	@include respond-to($mobile){
+		font-size: 42px;
+		line-height: 46px;
+	};
+
+    @include respond-to($watch) {
+        font-size: 34px;
+		line-height: 38px;
+    }
+}
+
+.headline-medium-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 44px;
+	line-height: 48px;
+
+	@include respond-to($tablet){
+		font-size: 38px;
+		line-height: 42px;
+	};
+
+	@include respond-to($mobile){
+		font-size: 34px;
+		line-height: 38px;
+	};
+}
+
+.headline-small-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 36px;
+	line-height: 40px;
+
+    @include respond-to($mobile){
+		font-size: 30px;
+		line-height: 32px;
+	};
+}
+
+.headline-semi-small-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 30px;
+	line-height: 32px;
+
+	@include respond-to($mobile){
+		font-size: 24px;
+		line-height: 26px;
+	};
+}
+
+.headline-micro-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 24px;
+	line-height: 26px;
+
+	@include respond-to($mobile){
+		font-size: 20px;
+		line-height: 22px;
+	};
+}
+
+.headline-semi-micro-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 20px;
+	line-height: 22px;
+
+    @include respond-to($mobile){
+		font-size: 18px;
+		line-height: 20px;
+	};
+}
+
+.button-large-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 20px;
+	line-height: 30px;
+}
+
+.button-small-font {
+	font-style: normal;
+	font-weight: 500;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.button-micro-font {
+	font-style: normal;
+	font-weight: normal;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.body-font-20 {
+	// font-family: Inter;
+	font-weight: normal;
+	font-size: 20px;
+	line-height: 30px;
+	color: #ACDBFD;
+
+	// @include respond-to($mobile){
+	// 	font-size: 20px;
+	// 	line-height: 28px;
+	// };
+}
+
+.body-font-18 {
+	font-weight: normal;
+	font-size: 18px;
+	line-height: 28px;
+	color: #ACDBFD;
+	// @include respond-to($tablet){
+	// 	font-size: 18px;
+	// 	line-height: 26px;
+	// };
+}
+
+.body-font-16 {
+	font-style: normal;
+	font-weight: normal;
+	color: #ACDBFD;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.body-font-14 {
+	font-style: normal;
+	font-weight: normal;
+	font-size: 14px;
+	line-height: 16px;
+}
+
+.body-font-12 {
+	font-style: normal;
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 18px;
+}

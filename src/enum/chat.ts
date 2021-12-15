@@ -1,0 +1,7 @@
+export enum EChatConnectionStatus {
+	IDLE = 'IDLE',
+	CONNECTED = 'CONNECTED',
+	DISCONNECTED = 'DISCONNECTED',
+	PENDING = 'PENDING',
+	ERROR = 'ERROR',
+}

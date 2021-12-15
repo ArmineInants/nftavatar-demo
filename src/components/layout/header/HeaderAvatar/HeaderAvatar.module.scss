@@ -1,0 +1,21 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.avatar {
+    position: relative;
+
+    &__image {
+        box-sizing: unset;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        box-shadow: $shadow_7;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        background-color: $cosmos_10;
+
+        @include respond-to($mobile) {
+            width: 32px;
+            height: 32px;
+        }
+    }
+}

@@ -1,0 +1,93 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.about {
+    display: flex;
+    align-items: flex-start;
+
+    @include respond-to($mobile) {
+        display: block;
+    }
+
+    &__info {
+        min-width: 420px;
+        margin-right: 44px;
+
+        @include respond-to($tablet) {
+            min-width: unset;
+        }
+
+        @include respond-to($mobile) {
+            margin-right: 0;
+        }
+
+        &-title {
+            width: 340px;
+            margin-bottom: 24px;
+            color: #FF0099;
+
+            @include respond-to($mobile) {
+                width: 100%;
+            }
+        }
+
+        &-paragraph {
+            margin-bottom: 32px;
+
+            @include respond-to($mobile) {
+                margin-bottom: 24px;
+            }
+        }
+
+        &-love {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            @include respond-to($mobile) {
+                margin-bottom: 32px;
+            }
+
+            &__caption {
+                font-weight: 500;
+            }
+
+            &__icon {
+                margin-right: 4px;
+            }
+        }
+    }
+
+    &__contact {
+        border: 1px solid $rain_400;
+        border-radius: 16px;
+        padding: 24px 32px 24px 24px;
+        width: 100%;
+
+        &-email {
+            display: inline-block;
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+            border-bottom: 1px solid;
+            border-image: linear-gradient(90.44deg, rgba(50, 35, 255, 0.2) 0%, rgba(255, 61, 177, 0.2) 100%);
+            border-image-slice: 1;
+            margin: 4px 0 36px;
+            color: #FF0099;
+
+            @include respond-to($tablet) {
+                font-size: 20px;
+                line-height: 30px;
+            }
+
+            @include respond-to($watch) {
+                font-size: 18px;
+                line-height: 26px;
+            }
+        }
+
+        &-socials {
+            margin-top: 12px;
+        }
+    }
+}

@@ -1,0 +1,20 @@
+@import "src/styles/common/variables";
+
+.birthDateContainer {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    grid-gap: 18px;
+    justify-items: center;
+    align-items: center;
+
+    &__eggWrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        border: 2px solid $textPrimary_1000;
+        border-radius: 30px;
+        opacity: 0.3;
+    }
+}

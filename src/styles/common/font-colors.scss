@@ -1,0 +1,97 @@
+@import './colors';
+
+.primary-font-color {
+    color: $textPrimary_1000;
+}
+
+.ghost-primary-font-color {
+    color: rgba(26, 28, 35, 0.5);
+}
+
+.ghost-white-font-color {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.moon-font-color {
+    color: $rain_800;
+}
+
+.simple-font-color {
+    color: $darkTheme_rain;
+}
+
+.bucket-font-color {
+    color: $rain_700;
+}
+
+.mist-font-color {
+    color: $rain_1000;
+}
+
+.ravine-font-color {
+    color: $rain_50;
+}
+
+.party-font-color {
+    color: $success_1;
+}
+
+.flower-font-color {
+    color: $female;
+}
+
+.duck-font-color {
+    color: $male;
+}
+
+.love-font-color {
+    color: $heart_1;
+}
+
+.star-font-color {
+    color: $rare_1;
+}
+
+.lion-font-color {
+    color: $mythical_1;
+}
+
+.seer-font-color {
+    color: $rare_1;
+}
+
+.night-font-color {
+    color: $cosmos_4;
+}
+
+.sky-font-color {
+    color: #fff;
+}
+
+.nipple-font-color {
+    color: $nipple_1;
+}
+
+.accent-font-color {
+    color: transparent;
+    background-clip: text;
+    background-image: $accentPrimary_1;
+}
+
+.highlight-font-color-primary {
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: $textAccent_1;
+}
+
+.highlight-font-color-secondary {
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: $textAccent_2;
+}
+
+.highlight-font-color-tertiary {
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: $textAccent_3;
+}

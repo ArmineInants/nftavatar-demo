@@ -1,0 +1,163 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.counterWrapper {
+
+    .counter {
+        display: flex;
+        background-color: #fff;
+        border: 1px solid $rain_400;
+        padding: 3px 4px 3px 16px;
+        border-radius: 12px;
+        width: max-content;
+
+        transition: 0.2s;
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        $counterContext: &;
+
+        @include respond-to($mobile) {
+            padding: 3px 3px 3px 5px;
+            width: 110px;
+        }
+
+
+        &--disabled {
+            border-color: $rain_400;
+            background-color: $rain_100;
+
+            #{$counterContext}__value {
+                color: $rain_800;
+            }
+
+            #{$counterContext}__icon {
+                opacity: 0.3;
+            }
+
+            #{$counterContext}__arrows {
+                background-color: $rain_400;
+
+                &__arrow-up {
+                    $arrowContext: &;
+
+                    &__icon path {
+                        fill: $rain_800 !important;
+                    }
+
+                    &:active {
+                        background-color: $rain_400;
+                    }
+                }
+
+                &__arrow-down {
+                    $arrowContext: &;
+
+                    &__icon path {
+                        fill: $rain_800 !important;
+                    }
+
+                    &:active {
+                        background-color: $rain_400;
+                    }
+                }
+            }
+        }
+
+        &__icon-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        &__icon {
+            display: flex;
+            margin-right: 2px;
+
+            & > * {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        &__value {
+            border: none;
+            background-color: transparent;
+            width: 90px;
+            cursor: default;
+
+            @include respond-to($mobile) {
+                width: 62px;
+            }
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+        }
+
+        &__arrows {
+            background-color: $rain_100;
+            user-select: none;
+            border-radius: 9px;
+            cursor: pointer;
+
+            &__arrow-up {
+                padding: 2px;
+                display: flex;
+                border-top-right-radius: 9px;
+                border-top-left-radius: 9px;
+
+                $arrowContext: &;
+
+                &:active {
+                    background-color: $rare_5;
+                }
+
+                &:hover {
+                    #{$arrowContext}__icon > path {
+                        fill: $rare_1;
+                    }
+                }
+
+                &__icon {
+                    transform: rotate(180deg);
+                    z-index: 1;
+                }
+            }
+
+            &__arrow-down {
+                padding: 2px;
+                display: flex;
+                border-bottom-right-radius: 9px;
+                border-bottom-left-radius: 9px;
+
+                $arrowContext: &;
+
+                &:active {
+                    background-color: $rare_5;
+                }
+
+                &:hover {
+                    #{$arrowContext}__icon > path {
+                        fill: $rare_1;
+                    }
+                }
+            }
+        }
+
+        &:hover {
+            border-color: $rare_1;
+            box-shadow: $shadowRareBorder;
+        }
+    }
+
+    .errorWrapper {
+        position: absolute;
+        width: 110px;
+        color: $mythical_1;
+        word-break: break-all;
+    }
+}

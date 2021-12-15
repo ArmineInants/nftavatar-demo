@@ -1,0 +1,41 @@
+import React from 'react';
+import cx from 'classnames';
+
+import style from 'components/pages/main/MainPreSale/Evolution/Evolution.module.scss';
+
+import child from './components/child.png';
+import adult from './components/adult.png';
+
+import { ReactComponent as Arrow } from './components/Arrow.svg';
+
+// import { langService } from 'services/LangService';
+
+import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+
+export const Evolution: React.FC = () => {
+	return (
+		<section className={style.section}>
+			<ConstrainedBox boxClass={style.box}>
+				<div className={style.wrapper}>
+					<h1 className={cx(style.title, 'headline-semi-large-font')}>
+						Avatar evolution
+					</h1>
+					<div className={style.content}>
+						<div className={style.arrowBlock}>
+							{/* <p>IN 30 Days</p> */}
+							<Arrow />
+						</div>
+						<picture>
+							<source srcSet={child} media="(min-width: 768px)" />
+							<img src={child} alt="pogba" className={style.pogba} />
+						</picture>
+						<picture>
+							<source srcSet={adult} media="(min-width: 768px)" />
+							<img src={adult} alt="pogba" className={style.pogba} />
+						</picture>
+					</div>
+				</div>
+			</ConstrainedBox>
+		</section>
+	);
+};

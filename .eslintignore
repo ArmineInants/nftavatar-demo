@@ -1,0 +1,5 @@
+node_modules
+dist
+build
+coverage
+src/react-app-env.d.ts

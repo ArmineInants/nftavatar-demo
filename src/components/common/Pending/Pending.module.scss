@@ -1,0 +1,11 @@
+.pendingWrapper {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    grid-gap: 6px;
+    align-content: center;
+    justify-content: center;
+
+    .text {
+        color: #97979B;
+    }
+}

@@ -1,0 +1,72 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/colors';
+@import 'src/styles/common/font-colors';
+
+.buttonContainer {
+    height: 100%;
+
+    .shiftButton {
+        display: flex;
+        align-items: center;
+        font-weight: normal;
+        padding: 0;
+        background-color: #fff;
+        border: none;
+        height: 100%;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &.selectedButton {
+            &.small {
+                .title {
+                    @extend .accent-font-color;
+                }
+            }
+
+            .icon svg path {
+                stroke: $rare_1;
+            }
+
+            .counter {
+                background: $rare_5;
+
+                h6 {
+                    color: $rare_1;
+                }
+            }
+        }
+
+        &.default .title {
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 22px;
+        }
+
+        &.small .title {
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .icon {
+            display: flex;
+            margin-right: 8px;
+        }
+
+        .counter {
+            padding: 1px 6px;
+            border-radius: 12px;
+            background: $rain_400;
+            margin-left: 8px;
+            min-width: 20px;
+            min-height: 20px;
+        }
+    }
+
+    .underline {
+        height: 2px;
+        background: $accentPrimary_1;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+}

@@ -1,0 +1,163 @@
+import { action, computed, makeObservable, observable } from 'mobx';
+
+import { apiController } from 'controllers/ApiController';
+import { RootController } from 'controllers/RootController';
+import { UserProfileReportFormController } from 'controllers/user/userProfile/UserProfileReportFormController';
+import { DragonListController } from 'controllers/dragon/DragonListController';
+import { PageController } from 'controllers/PageController';
+
+import { EAsyncState } from 'enum/async';
+import { EPageStatuses } from 'enum/pageStatus';
+
+import { langService } from 'services/LangService';
+import { copyToClipboard } from 'utils/copyToClipboard';
+
+export class UserProfileController extends PageController {
+	root: RootController;
+
+	walletId: string | null = null;
+	nickname: string | null = null;
+	avatarId: number | null = null;
+	dragonListController?: DragonListController;
+
+	isBlocked = false;
+
+	totalDragons: number | null = null;
+
+	getUserInfoStatus: EAsyncState = EAsyncState.IDLE;
+	getDragonsStatus: EAsyncState = EAsyncState.IDLE;
+
+	form: UserProfileReportFormController;
+
+	isOpenedReportModal = false;
+
+	constructor(root: RootController) {
+		super();
+
+		this.root = root;
+
+		this.form = new UserProfileReportFormController();
+
+		makeObservable(this, {
+			loadingStatus: observable,
+			walletId: observable,
+			nickname: observable,
+			avatarId: observable,
+			isBlocked: observable,
+			dragonListController: observable,
+			getUserInfoStatus: observable,
+			getDragonsStatus: observable,
+			isOpenedReportModal: observable,
+			totalDragons: observable,
+			getUserInfoByWalletId: action,
+			isProfileWalletEqualCurrentUserWallet: computed,
+			// getDragonsByPaginate: action,
+		});
+	}
+
+	get isProfileWalletEqualCurrentUserWallet() {
+		return this.root.currentUser.walletId?.toUpperCase() === this.walletId?.toUpperCase();
+	}
+
+	getUserInfoByWalletId = async (walletId: string): Promise<void> => {
+		this.changePageStatus(EPageStatuses.LOADING);
+
+		// Если происходит попытка запросить юзера по кошельку текущего пользователя (например при заходе на свой профиль)
+		// то запрос на бек не будет выполнен, а в userProfile занесутся данные из currentUser
+		if (
+			this.root.currentUser.walletId?.toUpperCase() === walletId.toUpperCase() &&
+			this.root.currentUser.isRegistered()
+		) {
+			this.nickname = this.root.currentUser.nickname;
+			this.avatarId = this.root.currentUser.avatarId;
+			this.isBlocked = this.root.currentUser.isBlocked;
+			this.walletId = walletId;
+
+			this.changePageStatus(EPageStatuses.SUCCESS);
+
+			return;
+		}
+
+		this.getUserInfoStatus = EAsyncState.PENDING;
+
+		try {
+			const response = await apiController.getUserInfoByWalletId(walletId);
+
+			if (!response) {
+				this.changePageStatus(EPageStatuses.NOT_FOUND);
+
+				return;
+			}
+
+			this.nickname = response.data.nickname;
+			this.avatarId = response.data.avatarId;
+			this.isBlocked = response.data.isBlocked;
+
+			this.walletId = walletId;
+
+			this.getUserInfoStatus = EAsyncState.IDLE;
+			this.changePageStatus(EPageStatuses.SUCCESS);
+		} catch (e) {
+			this.getUserInfoStatus = EAsyncState.ERROR;
+
+			this.changePageStatus(EPageStatuses.NOT_FOUND);
+		}
+	};
+
+	reportUser = async (): Promise<void> => {
+		if (!this.form.isValidForm) return;
+
+		if (this.walletId === null) {
+			this.root.toast.makeToast(
+				langService.getTranslationByPath('errors', 'reportError'),
+				'error'
+			);
+			this.closeReportModal();
+			return;
+		}
+
+		apiController.reportUser(this.walletId, this.form.textFieldValue);
+		this.closeReportModal();
+		this.form.reset();
+		this.root.toast.makeToast(
+			langService.getTranslationByPath('notifications', 'reportSuccess')
+		);
+	};
+
+	openReportModal = async (): Promise<void> => {
+		const isAuthOk = await this.root.currentUser.checkAndTriggerAuth(
+			langService.getTranslationByPath('errors', 'authorizationReportError')
+		);
+
+		if (!isAuthOk) return;
+
+		if (this.root.currentUser.walletId === this.walletId)
+			return this.root.toast.makeToast(
+				langService.getTranslationByPath('errors', 'selfReportError'),
+				'error'
+			);
+
+		this.isOpenedReportModal = true;
+	};
+
+	closeReportModal = (): void => {
+		this.isOpenedReportModal = false;
+	};
+
+	copyWalletToClipboard = async (): Promise<void> => {
+		if (!this.walletId) return;
+
+		copyToClipboard(this.walletId);
+
+		this.root.toast.makeToast(langService.getTranslationByPath('notifications', 'copied'));
+	};
+
+	reset = (): void => {
+		this.walletId = null;
+		this.nickname = null;
+		this.avatarId = null;
+		this.dragonListController = undefined;
+		this.totalDragons = null;
+		this.isBlocked = false;
+	};
+}

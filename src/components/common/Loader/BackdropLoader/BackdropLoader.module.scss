@@ -1,0 +1,15 @@
+@import 'src/styles/common/variables';
+
+.backdropLoader {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    box-shadow: $shadow_2;
+    background-color: #323465;
+    border-radius: 16px;
+    border: 1px solid $borderSecondary_1;
+    z-index: 2;
+}

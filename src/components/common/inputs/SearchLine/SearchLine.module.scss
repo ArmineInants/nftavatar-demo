@@ -1,0 +1,30 @@
+@import 'src/styles/common/variables';
+
+.searchLine {
+    position: relative;
+
+    &__loupe {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 16px;
+        transform: translateY(-50%);
+    }
+
+    &__field {
+        padding-left: 48px !important;
+    }
+
+    .isFocused {
+        & path {
+            fill: $rare_1;
+        }
+    }
+    
+    .isNotFocused {
+        & path {
+            fill: $rain_800;
+        }
+    }
+
+}

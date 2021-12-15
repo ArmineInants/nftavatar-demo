@@ -1,0 +1,24 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.likeShare {
+    display: flex;
+    margin-left: 8px;
+
+    @include respond-to($mobile){
+        margin-left: unset;
+    }
+
+    .shareButton {
+        display: inline-grid;
+        grid-gap: 5px;
+        background: #fff;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border: 2px solid $rain_300;
+        border-radius: 50%;
+        cursor: pointer;
+        margin-left: 10px;
+    }
+}

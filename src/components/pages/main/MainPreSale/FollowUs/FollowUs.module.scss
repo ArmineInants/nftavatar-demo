@@ -1,0 +1,210 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 100px;
+    overflow: hidden;
+    @include respond-to($laptop) {
+        margin-top: 70px;
+        padding-top: 23px;
+    }
+    @include respond-to($mobile) {
+        margin-top: 56px;
+    }
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    .title {
+        position: relative;
+        text-align: center;
+
+        > img {
+            position: absolute;
+            width: 300px;
+            left: -55px;
+
+            @include respond-to($mobile) {
+                width: 240px;
+                left: -45px;
+            }
+        }
+    }
+}
+
+.gradientSvg {
+    top: 0;
+    left: -38px;
+    width: 230px;
+
+    @include respond-to($mobile) {
+        bottom: -4px;
+        left: -2px;
+    }
+}
+
+.socials {
+    margin-top: 60px;
+    margin-bottom: 40px;
+
+    @include respond-to($mobile) {
+        margin-top: 40px;
+        margin-bottom: 24px;
+    }
+
+    .socialsList {
+        a {
+            border:none;
+        }
+        @include respond-to($tablet) {
+            li {
+                margin: 4px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            li {
+                margin: 2px;
+
+                a {
+                    width: 48px;
+                    height: 48px;
+                }
+            }
+        }
+    }
+
+}
+
+.discordWrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    height: 450px;
+
+    @include respond-to($mobile) {
+        flex-direction: column;
+        width: 100%;
+        //max-width: 330px;
+        height: 500px;
+        justify-content: unset;
+    }
+    @include respond-to($watch) {
+        height: 100%;
+    }
+    .joinWrapper {
+        display: flex;
+        flex-direction: column;
+        min-width: 382px;
+        margin-top: 95px;
+
+        @include respond-to($mobile) {
+            width: 100%;
+            max-width: 330px;
+            min-width: 330px;
+            margin: 45px auto 0;
+
+            :global {
+                .buttonLinkWrapper {
+                    display: flex;
+                    justify-content: center;
+                }
+            }
+        }
+
+        @include respond-to($watch) {
+            min-width: 290px;
+        }
+    }
+
+    .discordTitle {
+        margin-top: 20px;
+        margin-bottom: 45px;
+
+        @include respond-to($tablet) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+
+        @include respond-to($mobile){
+            font-size: 34px;
+            line-height: 38px;
+            margin-bottom: 36px;
+        };
+    }
+}
+
+.joinButton {
+    width: 100%;
+    max-width: 265px;
+    height: 65px;
+
+    @include respond-to($mobile) {
+        max-width: none;
+    }
+}
+
+.discordLogo {
+    width: max-content;
+    height: max-content;
+
+    @include respond-to($mobile) {
+        width: 150px;
+    }
+}
+
+.card {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 840px;
+
+    @include respond-to($tablet) {
+        right: 100px;
+    }
+
+    @include respond-to($mobile) {
+        min-width: 320px;
+        max-width: 360px;
+        height: 220px;
+        margin: 0 auto;
+        right: initial;
+    }
+}
+
+.joinUsSection {
+    width: 100%;
+    position: relative;
+    background-color: #16184B;
+
+    .glow {
+        position: absolute;
+        z-index: 1;
+
+        &--first {
+            background: url("../../../../../components/pages/main/MainPreSale/FollowUs/components/images/glow1.png") no-repeat center;
+            background-size: cover;
+            width: 500px;
+            height: 600px;
+            left: -340px;
+            top: -400px;
+        }
+
+        &--second {
+            background: url("../../../../../components/pages/main/MainPreSale/FollowUs/components/images/glow2.png") no-repeat center;
+            background-size: cover;
+            width: 300px;
+            height: 400px;
+            right: -100px;
+            top: -230px;
+
+            @include respond-to($tablet) {
+                right: -150px;
+            }
+        }
+    }
+}

@@ -1,0 +1,472 @@
+@use "sass:math";
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    padding: 0;
+    overflow: hidden;
+    @include respond-to($laptop) {
+        padding: 26px 0 68px 0;
+    }
+
+    @include respond-to($tablet) {
+        padding: 87px 0 36px 0;
+    }
+
+    @include respond-to($mobile) {
+        padding: 26px 0 0 0;
+    }
+
+    .commonType {
+        padding: 3px 12px;
+        background: #F0F0F0;
+        border-radius: 36px;
+        color: #6A6B70;
+    }
+
+    .epicType {
+        padding: 3px 12px;
+        background: #7742EE;
+        border-radius: 36px;
+        color: #fff;
+    }
+
+    .legendaryType {
+        padding: 3px 12px;
+        background: #FA6900;
+        border-radius: 36px;
+        color: #fff;
+    }
+}
+
+
+.title {
+    font-size: 64px;
+    line-height: 70px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 24px;
+
+    @include respond-to($tablet) {
+        font-size: 48px;
+        line-height: 110%;
+        margin-bottom: 17px;
+    }
+    
+    @include respond-to($mobile) {
+        font-size: 34px;
+        line-height: 38px;
+        text-align: start;
+        margin-bottom: 23px;
+    }
+    @include respond-to($watch) {
+        font-size: 30px;
+    }
+}
+
+.description {
+    color: #ADAEC1;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 36px;
+    text-align: center;
+    margin: auto;
+    width: 70%;
+
+    @include respond-to($laptop) {
+        width: 80%;
+    }
+
+    @include respond-to($tablet) {
+        width: 100%;
+    }
+    
+    @include respond-to($mobile) {
+        //text-align: left;
+        font-size: 18px;
+        line-height: 36px;
+        width: 100%;
+        max-width: 328px;
+        text-align: left;
+    }
+
+    .bold {
+        color: #fff;
+        font-weight: 600;
+        font-size: 28px;
+        line-height: 36px;
+
+        @include respond-to($mobile) {
+            font-size: 20px;
+            line-height: 36px;
+        }
+    }
+}
+
+.image {
+    width: 100%;
+}
+
+.sectionContent {
+    display: flex;
+    // align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding-top: 20px;
+    // height: 465px;
+    @include respond-to($laptop) {
+        max-width: 1280px;
+        height: 545px;
+    }
+    @include respond-to($tablet) {
+        max-width: 690px;
+        height: 360px;
+        position: relative;
+        top: 50px;
+    }
+    @include respond-to($mobile) {
+        max-width: 328px;
+        position: unset;
+        height: 660px;
+    }
+    @include respond-to($watch) {
+        max-width: 300px;
+        height: 610px;
+    }
+    @include respond-to($mobile) {
+        flex-direction: column;
+    }
+    .sectionLeft {
+        width: calc(100% - 368px);
+        @include respond-to($tablet) {
+            width: calc(100% - 268px);
+        }
+        @include respond-to($mobile) {
+            width: 100%;
+        }
+    }
+    .sectionBottom {
+        display: flex;
+        @include respond-to($mobile){
+            flex-direction: column;
+        };
+    }
+    .images {
+        display: flex;
+        position: relative;
+        left: -30px;
+        img {
+            width: 158%;
+        }
+        @include respond-to($tablet) {
+            position: unset;
+        }
+        @include respond-to($mobile){
+            justify-content: center;
+            margin-bottom: 10px;
+            img {
+                // width: 212%;
+                max-width: 100vw;
+            }
+        };
+    }
+    .imageEgg1 {
+        position: relative;
+        left: -30px;
+        animation: move-up-down-small 4s ease infinite 0s;
+
+        @include respond-to($tablet) {
+            left: -29px;
+            width: 111px;
+            top: 11px;
+        }
+
+        @include respond-to($mobile){
+            left: -5%;
+        };
+    }
+    .imageEgg2 {
+        position: relative;
+        left: -70px;
+        top: 35px;
+        z-index: 1;
+        animation: move-up-down 4s ease infinite 0.5s;
+
+        @include respond-to($tablet) {
+            left: -48px;
+            width: 135px;
+            top: 26px;
+        }
+
+        @include respond-to($mobile) {
+            left: -10%;
+            top: 20px;
+        }
+    }
+    .imageEgg3 {
+        position: relative;
+        left: -70px;
+        top: -10px;
+        z-index: 0;
+        animation: move-up-down-small 4s ease infinite 1s;
+
+        @include respond-to($tablet) {
+            left: -58px;
+            width: 107px;
+            top: 9px;
+        }
+
+        @include respond-to($mobile){
+            left: -12%;
+        };
+    }
+    .mintWrapper {
+        position: relative;
+        top: -51px;
+
+        @include respond-to($laptop) {
+            top: 0;
+        }
+
+        @include respond-to($tablet) {
+            top: 31px;
+            z-index: 2;
+        }
+        @include respond-to($mobile) {
+            top: 0px;
+            width: 100%;
+        }
+    }
+    //.mintText {
+    //    color: #fff;
+    //    line-height: 28px;
+    //    span {
+    //        color: #FF0099;
+    //    }
+    //    @include respond-to($tablet){
+    //        font-size: 18px;
+    //        line-height: 22px;
+    //    };
+    //    @include respond-to($mobile){
+    //        font-weight: 500;
+    //        font-size: 24px;
+    //        line-height: 28px;
+    //    };
+    //}
+
+    .sectionBottomMint {
+        display: flex;
+    }
+
+    .breakEggArrowMob {
+        display: none;
+        @include respond-to($mobile){
+            display: block;
+            height: 1px;
+            width: 1px;
+            position: relative;
+            img {
+                position: absolute;
+                top: -28px;
+                right: -15px;
+            }
+        };
+    }
+
+    .breakEggWrap {
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        position: relative;
+        top: 39px;
+        right: 16px;
+
+        @include respond-to($laptop) {
+            top: 55px;
+        }
+
+        @include respond-to($tablet) {
+            width: 101%;
+        }
+
+        @include respond-to($mobile){
+            flex-direction: column;
+            position: initial;
+            width: 89%;
+        };
+
+        .breakEggArrow {
+            width: 60%;
+            height: 200px;
+            position: relative;
+            top: -81px;
+            left: 10px;
+            img {
+                width: 130%;
+            }
+
+            @include respond-to($laptop) {
+                top: -35px;
+            }
+
+            @include respond-to($tablet) {
+                width: 30%;
+                top: -7px;
+                left: -288px;
+                img {
+                    width: 360px;
+                }
+            }
+            @include respond-to($mobile){
+                display: none;
+            };
+        }
+        .breakEggText {
+            width: 70%;
+
+            @include respond-to($tablet){
+                position: relative;
+                left: -30px;
+                width: 300px;
+                top: 177px;
+            };
+
+            @include respond-to($mobile){
+                position: initial;
+                margin-top: 20px;
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 28px;
+                width: 100%;
+            };
+        }
+    }
+
+    .buttonWrapper {
+        width: 272px;
+        margin-top: 26px;
+        z-index: 1;
+        button {
+            z-index: 2;
+        }
+        @include respond-to($tablet) {
+            width: 250px;
+        }
+        @include respond-to($mobile) {
+            width: 100%;
+            z-index: 2;
+        }
+    }
+}
+
+
+.card {
+    width: 381px;
+    padding-left: 8px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    @include respond-to($mobile) {
+        width: 100%;
+        max-width: 368px;
+        padding: 0;
+        margin: 0 auto;
+        position: initial;
+    }
+
+    &Content {
+        display: flex;
+        position: relative;
+        top: -156px;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 36px 44px;
+        border-radius: 28px;
+
+        &Random {
+            box-shadow: 0px 16px 48px rgba(0, 0, 0, 0.24), inset -2px -2px 2px rgba(0, 0, 0, 0.24), inset 2px 2px 2px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            background: linear-gradient(159.08deg, #F8992A 0.94%, #F54D42 100%);
+
+            &:hover {
+                box-shadow: 0px 16px 56px rgba(245, 77, 66, 0.6), inset -2px -2px 2px rgba(0, 0, 0, 0.24), inset 2px 2px 2px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        @include respond-to($tablet) {
+            padding: 30px 26px;
+        }
+
+        @include respond-to($mobile) {
+            padding: 32px 32px 24px;
+        }
+    }
+
+    &Image {
+        width: 100%;
+        img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+    }
+
+    &Header {
+        .eggType {
+            display: flex;
+            margin-bottom: 16px;
+        }
+
+        .description {
+            width: 100%;
+            font-size: 16px;
+            line-height: 22px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 16px;
+            text-align: left;
+            @include respond-to($watch) {
+                font-size: 14px;
+            }
+        }
+    }
+
+}
+
+.cardContentRandom {
+    min-height: 200px;
+    @include respond-to($laptop) {
+        min-height: 220px;
+    }
+    @include respond-to($tablet) {
+        min-height: 210px;
+    }
+    @include respond-to($mobile) {
+        min-height: 200px;
+    }
+}
+
+@keyframes move-up-down {
+    0% {
+        transform: translate(0px, 0px);
+    }
+    50% {
+        transform: translate(0px, 15px);
+    }
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+@keyframes move-up-down-small {
+    0% {
+        transform: translate(0px, 0px);
+    }
+    50% {
+        transform: translate(0px, 5px);
+    }
+    100% {
+        transform: translate(0px, 0px);
+    }
+}

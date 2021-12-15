@@ -1,0 +1,346 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.section {
+    background-size: contain;
+    padding-bottom: 130px;
+    @include respond-to($laptop) {
+        padding-bottom: 100px;
+    }
+
+    @include respond-to($tablet) {
+        padding: 16px 0 80px 0px;
+    }
+
+    @include respond-to($mobile) {
+        padding: 12px 0 30px 0px;
+    }
+    
+    .box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        @include respond-to($tablet) {
+            flex-direction: column-reverse;
+            width: 600px !important;
+            margin: 0 auto;
+        }
+        @include respond-to($mobile) {
+            max-width: 336px !important;
+        }
+        @include respond-to($watch) {
+            max-width: 300px !important;
+        }
+    }
+}
+
+.textWrapper {
+    display: flex;
+    width: 40%;
+    position: relative;
+    overflow: visible;
+    @include respond-to($tablet) {
+        width: 100%;
+        margin-top: 50px;
+    }
+    @include respond-to($mobile) {
+        width: 100%;
+        margin-top: 50px;
+    }
+    .infoBtn {
+        cursor: pointer;
+        height: 44px;
+        padding: 10px;
+
+        .tooltipTriangle {
+            display: block;
+            width: 0;
+            height: 0;
+            position: absolute;
+
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #fff;
+            transform: rotate(90deg);
+
+            top: 35px;
+            right: 20px;
+        }
+        .tooltipWrapper {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 45px;
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            color: black;
+            display: none;
+            word-break: break-word;
+            z-index: 10;
+        }
+    }
+}
+
+.textContent {
+    //width: 40%;
+    margin-bottom: 20px;
+
+    @include respond-to($mobile) {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .stepWrapper {
+        position: relative;
+    }
+    .stepImg {
+        background-repeat: no-repeat;
+        width: 87px;
+        height: 104px;
+        background-size: contain;
+        z-index: 0;
+        margin-bottom: -80px;
+        margin-left: -75px;
+        @include respond-to($tablet) {
+            margin-bottom: -69px;
+        }
+        @include respond-to($mobile) {
+            width: 36px;
+            height: 54px;
+            margin-bottom: -48px;
+            margin-left: -28px;
+        }
+        @include respond-to($watch) {
+            margin-left: -26px;
+        }
+    }
+
+    .title {
+        max-width: 460px;
+        font-weight: 500;
+        font-size: 56px;
+        line-height: 60px;
+        z-index: 2;
+
+        @include respond-to($tablet) {
+            font-weight: 500;
+            font-size: 48px;
+            line-height: 110%;
+        }
+        @include respond-to($tablet) {
+            font-weight: 500;
+            font-size: 40px;
+            line-height: 110%;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 38px;
+        }
+    }
+
+    .description {
+        color: #ADAEC1;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 30px;
+        margin-top: 24px;
+
+        @include respond-to($mobile) {
+            font-size: 18px;
+            line-height: 26px;
+        }
+    }
+
+    .commonType {
+        padding: 3px 12px;
+        border-radius: 36px;
+        background-color: $rain_400;
+        color: $rain_1000;
+    }
+    
+    .epicType {
+        padding: 3px 12px;
+        border-radius: 36px;
+        background-color: $rare_1;
+        color: #fff;
+    }
+    
+    .legendaryType {
+        padding: 3px 12px;
+        border-radius: 36px;
+        background-color: $mythical_1;
+        color: #fff;
+    }
+}
+
+.imageContent {
+    position: relative;
+    width: 60%;
+
+    @include respond-to($laptop) {
+        width: 55%;
+    }
+
+    @include respond-to($tablet) {
+        margin-top: 0;
+        width: 100%;
+    }
+
+    @include respond-to($mobile) {
+        width: 100%;
+        height: unset;
+        top: unset;
+    }
+
+    .rowEggs {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-end;
+        position: relative;
+        z-index: 2;
+        img {
+            width: 23%;
+        }
+        @include respond-to($laptop) {
+            justify-content: space-between;
+            img {
+                width: 23%;
+            }
+        }
+        @include respond-to($tablet) {
+            justify-content: space-between;
+            img {
+                width: 30%;
+            }
+        }
+        @include respond-to($mobile) {
+            justify-content: space-between;
+            img {
+                width: 30%;
+            }
+        }
+    }
+
+    .rowDragons {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-end;
+        transform: translateY(0%);
+        position: relative;
+        z-index: 4;
+        img {
+            width: auto;
+            height: 332px;
+        }
+        @include respond-to($laptop) {
+            img {
+                height: 303px;
+            }
+        }
+        @include respond-to($tablet) {
+            img {
+                height: 303px;
+            }
+        }
+        @include respond-to($mobile) {
+            margin-top: 50px;
+            img {
+                height: 166px;
+            }
+        }
+        @include respond-to($watch) {
+            img {
+                height: 156px;
+            }
+        }
+    }
+
+    .egg2 {
+        transform: translateY(10px);
+        @include respond-to($mobile) {
+            transform: translateY(8px);
+        }
+        @include respond-to($watch) {
+            transform: translateY(5px);
+        }
+    }
+
+    .planet {
+        position: absolute;
+        z-index: 0;
+        top: -100px;
+        left: 17%;
+        width: 600px;
+        height: 600px;
+        background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+        background-size: cover;
+
+        @include respond-to($tablet) {
+            display: none;
+        }
+    }
+
+    .orangeDragon {
+        transform: translateX(20px);
+        animation: leftAvatar-up-down 5s ease infinite 1s;
+        transition: 0.5s;
+    }
+
+    .lightBlueDragon {
+        animation: dragon-up-down 5s ease infinite 2s;
+    }
+
+    .blueDragon {
+        transform: translateX(-20px);
+        animation: rightAvatar-up-down 5s ease infinite 3s;
+    }
+}
+.appeared {
+    animation: appear 2s ease both;
+}
+
+@keyframes appear {
+    0% {
+        transform: translateY(50%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+@keyframes leftAvatar-up-down {
+    0% {
+        transform: translate(20px, 0px);
+    }
+    50% {
+        transform: translate(20px, 10px);
+    }
+    100% {
+        transform: translate(20px, 0px);
+    }
+}
+
+@keyframes dragon-up-down {
+    0% {
+        transform: translate(0px, 0px);
+    }
+    50% {
+        transform: translate(0px, 10px);
+    }
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+@keyframes rightAvatar-up-down {
+    0% {
+        transform: translate(-20px, 0px);
+    }
+    50% {
+        transform: translate(-20px, 10px);
+    }
+    100% {
+        transform: translate(-20px, 0px);
+    }
+}

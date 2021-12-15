@@ -1,0 +1,302 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/font-colors";
+
+@mixin setBackground($desktopBackgrounImg, $mobileBackgrounImg) {
+    background-image: url($desktopBackgrounImg);
+
+    @include respond-to($mobile) {
+        background-image: url($mobileBackgrounImg);
+    }
+}
+
+.section {
+    padding-top: 110px;
+    padding-bottom: 62px;
+
+    @include respond-to($laptop) {
+        padding-top: 40px;
+    }
+    @include respond-to($tablet) {
+        padding-top: 36px;
+    }
+    @include respond-to($mobile) {
+        padding-top: 32px;
+        padding-bottom: 60px;
+    }
+
+    .grid {
+        display: grid;
+        grid-auto-columns: 1fr;
+        grid-template-columns: 656px 1fr;
+        grid-template-rows: 464px 368px;
+        gap: 16px 16px;
+        grid-template-areas:
+            "owner limited"
+            "bottom bottom";
+
+/*        @include respond-to($tablet) {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: minmax(368px, auto) minmax(368px, auto);
+        }*/
+
+        @include respond-to($laptop) {
+            grid-template-columns: 600px 1fr;
+            grid-template-rows: 424px 336px;
+        }
+
+        @include respond-to($tablet) {
+            grid-template-columns: 1fr;
+            grid-template-rows: 340px 340px 1fr;
+            grid-template-areas:
+                "owner"
+                "limited"
+                "bottom";
+        }
+    }
+
+    .gridBottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 1fr;
+        column-gap: 16px;
+        grid-template-areas:
+            "nft fight genes";
+        grid-area: bottom;
+
+        @include respond-to($tablet) {
+            row-gap: 16px;
+            column-gap: 0;
+            grid-template-columns: 1fr;
+            grid-template-rows: 340px 340px 340px;
+            grid-template-areas:
+                "nft"
+                "fight"
+                "genes";
+        }
+    }
+
+    .owner {
+        position: relative;
+        grid-area: owner;
+        background-size: 62%;
+
+        @include respond-to($tablet) {
+            background-size: auto 100%;
+        }
+        @include respond-to($mobile) {
+            background-size: auto 63%;
+        }
+        @include setBackground('../../../../../static/images/MainPage/advantages/first-owners.jpg',
+            '../../../../../static/images/MainPage/advantages/first-owners-mobile.jpg'
+        );
+
+        .title {
+            max-width: 300px;
+
+            @include respond-to($laptop) {
+                max-width: 215px;
+            }
+
+            @include respond-to($tablet) {
+                max-width: 215px;
+            }
+
+            @include respond-to($mobile) {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        .subtitle {
+            max-width: 239px;
+
+            @include respond-to($laptop) {
+                max-width: 215px;
+            }
+
+            @include respond-to($tablet) {
+                max-width: 50%;
+            }
+            @include respond-to($mobile) {
+                max-width: 93%;
+            }
+        }
+    }
+
+    .limited {
+        grid-area: limited;
+        background-size: 100%;
+
+        @include respond-to($tablet) {
+            background-size: auto 80%;
+        }
+        @include respond-to($mobile) {
+            background-size: auto 63%;
+        }
+
+        @include setBackground('../../../../../static/images/MainPage/advantages/limited-collection.jpg',
+            '../../../../../static/images/MainPage/advantages/limited-collection-mobile.jpg'
+        );
+
+        .subtitle {
+            max-width: 240px;
+
+            @include respond-to($tablet) {
+                max-width: 300px;
+            }
+        }
+    }
+
+    .nft {
+        grid-area: nft;
+        background-size: auto 50%;
+
+        @include respond-to($tablet) {
+            background-size: auto 73%;
+        }
+
+        @include respond-to($mobile) {
+            background-size: auto 50%;
+        }
+
+        @include setBackground('../../../../../static/images/MainPage/advantages/dragon-language.jpg',
+            '../../../../../static/images/MainPage/advantages/dragon-language-mobile.jpg'
+        );
+    }
+
+    .fight {
+        grid-area: fight;
+        background-size: auto 51%;
+
+        @include respond-to($laptop) {
+            padding-right: 5px !important;
+        }
+
+        @include respond-to($tablet) {
+            background-size: auto 71%;
+        }
+
+        @include respond-to($mobile) {
+            background-size: auto 50%;
+        }
+
+        @include setBackground('../../../../../static/images/MainPage/advantages/fight-blockchain.jpg',
+            '../../../../../static/images/MainPage/advantages/fight-blockchain-mobile.jpg'
+        );
+    }
+
+    .genes {
+        grid-area: genes;
+        background-size: auto 51%;
+
+        @include respond-to($laptop) {
+            padding-right: 5px !important;
+        }
+
+        @include respond-to($tablet) {
+            background-size: auto 72%;
+        }
+
+        @include respond-to($mobile) {
+            background-size: auto 50%;
+        }
+
+        @include setBackground('../../../../../static/images/MainPage/advantages/unique-gene.jpg',
+            '../../../../../static/images/MainPage/advantages/unique-gene-mobile.jpg'
+        );
+    }
+
+    .gridItem {
+        padding: 32px;
+        border-radius: 20px;
+        background-color: $cosmos_1;
+        background-position: bottom right;
+        background-repeat: no-repeat;
+
+        @include respond-to($mobile) {
+            padding: 24px;
+        }
+    }
+
+    .title {
+        font-weight: 500;
+        font-size: 56px;
+        line-height: 60px;
+        margin-bottom: 24px;
+
+        @extend .sky-font-color;
+
+        @include respond-to($laptop) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+
+        @include respond-to($tablet) {
+            max-width: 50%;
+            margin-bottom: 16px;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 38px;
+            max-width: 260px;
+        }
+
+        b {
+            color: $nipple_1;
+            font-weight: inherit;
+        }
+    }
+
+    .subtitle {
+        font-size: 20px;
+        line-height: 30px;
+
+        @extend .ghost-white-font-color;
+
+        @include respond-to($tablet) {
+            max-width: 50%;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 16px !important;
+            line-height: 24px !important;
+            max-width: 260px;
+        }
+    }
+
+    .gridBottom {
+        .title {
+            font-size: 44px;
+            line-height: 48px;
+            margin-bottom: 16px;
+
+            @include respond-to($laptop) {
+                font-size: 36px;
+                line-height: 40px;
+            }
+
+            @include respond-to($tablet) {
+                font-size: 44px;
+                line-height: 48px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 34px;
+                line-height: 38px;
+            }
+        }
+
+        .subtitle {
+            font-size: 16px;
+            line-height: 24px;
+
+            @include respond-to($tablet) {
+                font-size: 20px;
+                line-height: 30px;
+            }
+        }
+    }
+}

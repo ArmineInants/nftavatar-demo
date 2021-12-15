@@ -1,0 +1,108 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+.about {
+    &__row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include respond-to($mobile) {
+            flex-direction: column;
+        }
+    }
+
+    &__content {
+        max-width: 464px;
+
+        @include respond-to($tablet) {
+            max-width: 380px;
+        }
+
+        @include respond-to($mobile) {
+            max-width: unset;
+        }
+    }
+
+    &__image {
+        position: relative;
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        @include respond-to($mobile) {
+            margin: 0 -16px 8px -16px;
+        }
+
+        &__element1 {
+            position: absolute;
+            top: 6%;
+            right: 25%;
+            animation: up-down 4s cubic-bezier(.36,.07,.19,.97) both infinite;
+            @include respond-to($mobile) {
+                width: 58px;
+            }
+        }
+
+        &__element2 {
+            position: absolute;
+            top: 35%;
+            left: 6%;
+            opacity: 0.4;
+            width: 70px;
+            animation: up-down 4s cubic-bezier(.36,.07,.19,.97) both infinite;
+            @include respond-to($mobile) {
+                width: 35px;
+            }
+        }
+
+        &__element3 {
+            position: absolute;
+            top: 30%;
+            right: 10%;
+            opacity: 0.2;
+            width: 50px;
+            animation: up-down 4s cubic-bezier(.36,.07,.19,.97) both infinite;
+            @include respond-to($mobile) {
+                width: 25px;
+            }
+        }
+    }
+
+    &__subtitle {
+        margin-bottom: 24px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 16px;
+        }
+    }
+
+    &__desc {
+        margin-bottom: 40px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 16px;
+        }
+    }
+
+    &__svg {
+        bottom: -5px;
+
+        @include respond-to($tablet) {
+            width: 300px;
+            bottom: -8px;
+        }
+
+        @include respond-to($mobile) {
+            width: 267px;
+        }
+    }
+
+    &__button {
+        max-width: 272px;
+        width: 100%;
+    }
+}

@@ -1,0 +1,52 @@
+import React from 'react';
+import cx from 'clsx';
+import { Link } from 'react-router-dom';
+
+import { SettingsIcon } from 'components/common/icons/SettingsIcon';
+import style from 'components/common/Avatar/Avatar.module.scss';
+
+import { langService } from 'services/LangService';
+
+import { ERoute } from 'enum/route';
+
+interface IAvatarProps {
+	src: string;
+	className?: string;
+	wrapperClass?: string;
+	settingsRoute?: ERoute;
+	onClick?: () => void;
+	elevation?: boolean;
+}
+
+export const Avatar: React.FC<IAvatarProps> = ({
+	src,
+	className,
+	wrapperClass,
+	settingsRoute,
+	onClick,
+	elevation = false,
+}) => {
+	return (
+		<div className={cx(style['avatar-wrapper'], wrapperClass)}>
+			<div
+				className={cx(style.avatar, onClick && style['avatar--pointer'], className)}
+				onClick={onClick}
+			>
+				<img src={src} alt="Avatar" />
+				{onClick && (
+					<div className={cx(style.avatar__change, 'body-micro-font')}>
+						{langService.getTranslationByPath('common', 'change')}
+					</div>
+				)}
+			</div>
+			{settingsRoute && (
+				<Link to={settingsRoute}>
+					<div className={style.avatar__settingsButton}>
+						<SettingsIcon />
+					</div>
+				</Link>
+			)}
+			{elevation && <div className={style.avatar__evelation} />}
+		</div>
+	);
+};

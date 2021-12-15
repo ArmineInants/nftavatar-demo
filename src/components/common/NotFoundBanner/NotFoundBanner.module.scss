@@ -1,0 +1,20 @@
+.banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    &__icon {
+        margin-bottom: 24px;
+    }
+
+    &__subtitle {
+        margin-top: 16px;
+    }
+
+    &__button {
+        margin-top: 32px;
+        padding: 12px 32px;
+    }
+}

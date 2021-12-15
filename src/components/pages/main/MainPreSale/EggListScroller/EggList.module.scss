@@ -1,0 +1,174 @@
+@import 'src/styles/common/mixins';
+
+.section {
+	position: relative;
+	@include respond-to($tablet) {
+		//padding-top: 28px;
+	}
+	@include respond-to($mobile) {
+		padding-top: 10px;
+		padding-bottom: 0;
+	}
+
+	.sectionHeader {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+		.title {
+			position: relative;
+			z-index: 1;
+			text-align: left;
+			font-size: 64px;
+			line-height: 70px;
+			font-weight: 500;
+			@include respond-to($mobile) {
+				font-size: 34px;
+				line-height: 38px;
+			}
+		}
+	}
+
+	.eggList {
+		margin: 56px 0 40px;
+
+		@include respond-to($mobile) {
+			margin: 12px 0 22px 0;
+		}
+	}
+
+	.buttonWrapper {
+		width: 270px;
+		margin: auto;
+
+		@include respond-to($mobile) {
+			width: 100%;
+		}
+	}
+
+	.purpleLight {
+		position: absolute;
+		left: -300px;
+		top: -200px;
+		width: 700px;
+		height: 700px;
+		background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+		background-size: cover;
+		pointer-events: none;
+
+		@include respond-to($tablet) {
+			width: 400px;
+			height: 400px;
+			left: -150px;
+			top: -50px;
+		}
+
+		@include respond-to($mobile) {
+			display: none;
+		}
+	}
+
+	.navigationWrapper {
+		display: flex;
+		justify-content: center;
+		.navigationButton {
+			width: 48px;
+			height: 48px;
+			background-color: rgba(255, 255, 255, 0.1);
+			border-radius: 12px;
+			//margin-left: 12px;
+			background-repeat: no-repeat;
+			background-position: center;
+			opacity: 0.5;
+			cursor: not-allowed;
+			&.navActive {
+				opacity: 1;
+				cursor: pointer;
+			}
+
+			&.navLeft {
+				transform: rotate(180deg);
+			}
+
+		}
+
+		@include respond-to($tablet) {
+			display: none;
+		}
+		.progressBar {
+			padding: 0 24px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			.progressPoint {
+				width: 8px;
+				height: 8px;
+				margin: 0 4px;
+				background: white;
+				border-radius: 50%;
+				opacity: 0.1;
+				&.activeProgressPoint {
+					opacity: 1;
+				}
+			}
+		}
+	}
+}
+
+.sliderList {
+	//margin: 0 -16px;
+
+	overflow: visible;
+	//overflow-y: unset !important;
+	//overflow-x: unset !important;
+
+	display: block !important;
+	padding: 12px 16px;
+	overflow-x: scroll;
+	overflow-y: hidden;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	@include respond-to($mobile) {
+		overflow-x: auto !important;
+		// display: grid !important;
+		// grid-gap: 8px;
+		// grid-template-columns: repeat(2, 1fr);
+	}
+
+
+	.sliderConstraintWrapper {
+		//max-width: 1000px;
+		display: flex;
+		justify-content: center;
+		width: 100%;
+
+		.sliderConstraintInner {
+			display: block;
+			@include respond-to($mobile) {
+				padding: 0;
+			}
+
+			& > * {
+				width: calc(34% - 16px) !important;
+				max-width: 368px;
+				display: inline-block;
+				margin-bottom: 0 !important;
+				margin-right: 16px;
+
+				@include respond-to($mobile) {
+					width: 244px !important;
+					height: 305px !important;
+					margin: 0 6px;
+				}
+			}
+		}
+	}
+}

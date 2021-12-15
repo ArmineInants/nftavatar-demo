@@ -1,0 +1,41 @@
+@import 'src/styles/common/mixins';
+@import 'src/styles/common/variables';
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+
+    &_wrap {
+        flex-wrap: wrap;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+
+        &:last-child {
+            overflow: hidden;
+        }
+    }
+
+    &__crumb {
+        display: block;
+        color: #fff;
+        font-size: 14px;
+
+        &--not-link {
+            color: $darkTheme_rain;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 12px;
+        }
+    }
+
+    &__dash {
+        min-width: 8px;
+        height: 1px;
+        background-color: $rain_800;
+        margin: 0 4px;
+    }
+}

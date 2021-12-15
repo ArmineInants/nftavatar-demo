@@ -1,0 +1,20 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.rarest {
+    &__svg {
+        left: 0;
+        bottom: -6px;
+
+        @include respond-to($tablet) {
+            width: 202px;
+            left: -2px;
+            bottom: -2px;
+        }
+
+        @include respond-to($mobile) {
+            width: 176px;
+            bottom: -5px;
+        }
+    }
+}

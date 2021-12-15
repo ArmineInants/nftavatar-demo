@@ -1,0 +1,105 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.fighting {
+    &__row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include respond-to($tablet) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    &__content {
+        max-width: 464px;
+        margin-right: 24px;
+
+        @include respond-to($tablet) {
+            max-width: 420px;
+        }
+
+        @include respond-to($mobile) {
+            max-width: unset;
+            margin-right: 0;
+        }
+    }
+
+    &__arenas {
+        width: 50%;
+        margin-left: 40px;
+
+        @include respond-to($tablet) {
+            margin-left: 0;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        @include respond-to($mobile) {
+            max-width: unset;
+            width: 100%;
+        }
+    }
+
+    &__list {
+        height: 330px;
+        overflow: hidden;
+        margin-bottom: 24px;
+
+        @include respond-to($mobile) {
+            height: unset;
+            margin: 0 -16px 8px;
+        }
+    }
+
+    &__subtitle {
+        margin-bottom: 24px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 16px;
+        }
+    }
+
+    &__desc {
+        margin-bottom: 40px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 16px;
+        }
+    }
+
+    &__svg {
+        left: -4px;
+        bottom: -9px;
+
+        @include respond-to($tablet) {
+            width: 184px;
+            bottom: -8px;
+        }
+
+        @include respond-to($mobile) {
+            left: -6px;
+            bottom: -7px;
+        }
+
+        &-wrapper {
+            display: none;
+
+            @include respond-to($mobile) {
+                display: inline-block;
+            }
+        }
+    }
+
+    &__button {
+        max-width: 272px;
+        width: 100%;
+
+        @include respond-to($tablet) {
+            margin: auto;
+        }
+    }
+}

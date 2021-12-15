@@ -1,0 +1,23 @@
+@import "../../../../../../../styles/common/mixins";
+@import "../../../../../../../styles/common/variables";
+
+.address {
+    width: 100%;
+    background: linear-gradient(97.27deg, rgba(72, 60, 255, 0.1) 0%, rgba(255, 84, 187, 0.1) 100%);
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 22px;
+    text-align: center;
+
+    @include respond-to($mobile) {
+        font-size: 18px;
+        line-height: 20px;
+        max-width: 100%;
+    }
+
+    .hash {
+        display: block;
+    }
+}

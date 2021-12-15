@@ -1,0 +1,60 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.edit-profile {
+    max-width: 368px;
+
+    @include respond-to($mobile) {
+        max-width: 100%;
+    }
+
+    &__title {
+        margin-bottom: 48px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 40px;
+        }
+    }
+
+    &__form {
+        margin-bottom: 40px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 32px;
+        }
+    }
+
+    &__submit {
+        max-width: max-content;
+
+        @include respond-to($mobile) {
+            max-width: unset;
+        }
+    }
+
+    &__submit-button {
+        padding: 17px 68px;
+    }
+
+    &__disable-wallet {
+        margin-top: 88px;
+
+        @include respond-to($mobile) {
+            margin-top: 72px;
+            margin-bottom: 24px;
+        }
+    }
+
+    &__wallet {
+        margin-bottom: 32px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 24px;
+        }
+
+        &__value {
+            display: block;
+            margin-top: 16px;
+        }
+    }
+}

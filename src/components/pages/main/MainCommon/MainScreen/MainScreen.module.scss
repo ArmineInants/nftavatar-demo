@@ -1,0 +1,171 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.main-screen {
+    height: 100vh;
+    min-height: 734px;
+    background: url('../../../../../static/images/MainPage/background-lines.svg'), $cloud;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-blend-mode: overlay;
+    border-radius: 0px 0px 104px 104px;
+    margin-top: -88px;
+    overflow: hidden;
+    position: relative;
+
+    @include respond-to($mobile) {
+        border-radius: 0px 0px 40px 40px;
+        background-position-x: center;
+        margin-top: -64px;
+    }
+
+    &__wrapper {
+        height: 100%;
+    }
+
+    &__box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .banner {
+        text-align: center;
+
+        @include respond-to($mobile) {
+            margin-bottom: 100px;
+        }
+
+        &__title {
+            margin-bottom: 24px;
+
+            @include respond-to($mobile) {
+                margin-bottom: 16px;
+            }
+        }
+
+        &__subtitle {
+            margin-bottom: 48px;
+
+            @include respond-to($mobile) {
+                margin-bottom: 32px;
+            }
+        }
+
+        &__connect {
+            max-width: 272px;
+            margin: 0 auto;
+
+            &-wrapper {
+                margin-bottom: 16px;
+            }
+
+            &-button {
+                padding-right: 24px;
+            }
+        }
+    }
+
+    .dragon {
+        position: absolute;
+        bottom: 14px;
+
+        @include respond-to($tablet) {
+            width: 38%;
+        }
+
+        @include respond-to($mobile) {
+            width: 200px;
+        }
+
+        &--left {
+            left: -16px;
+        }
+
+        &--right {
+            right: -16px;
+        }
+    }
+
+    .eclipse {
+        position: absolute;
+
+        &--large {
+            background: linear-gradient(180deg, #FF7BCA 0%, rgba(255, 197, 111, 0.46) 100%);
+            filter: blur(200px);
+            transform: translate(-50%, -50%);
+            width: 820px;
+            height: 820px;
+            left: 0;
+            top: 0;
+
+            @include respond-to($mobile) {
+                transform: translate(-50%, 0);
+                width: 496px;
+                height: 496px;
+            }
+        }
+
+        &--small {
+            background: linear-gradient(121deg, rgba(255, 125, 84, 0.3) 20%, rgba(255, 228, 188, 0) 86%);
+            filter: blur(124px);
+            width: 600px;
+            height: 600px;
+            right: -50px;
+            bottom: -250px;
+
+            @include respond-to($mobile) {
+                filter: blur(96px);
+                width: 466px;
+                height: 466px;
+                right: -150px;
+                bottom: -150px;
+            }
+        }
+    }
+
+
+    .scrollDownWrapper {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        @include respond-to($mobile){
+            display: none;
+        }
+
+        .scrollDown {
+            display: flex;
+            flex-direction: column;
+            align-items: center;  
+            
+            &__description {
+                color: $alpha_500;
+                font-weight: 500;
+                text-transform: uppercase;
+                margin-bottom: 16px;
+            }
+    
+            &__image {
+                width: 48px;
+                height: 48px;  
+
+                animation: move-down 3s ease infinite;
+            }
+        }
+    }
+}
+
+@keyframes move-down {
+    0% {
+        transform: translateY(0px);
+    }
+    15% {
+        transform: translateY(8px) scale(0.92);
+    }
+    30% {
+        transform: translateY(0px) scale(1);
+    }    
+}

@@ -1,0 +1,117 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.section {
+    padding: 110px 0;
+
+    @include respond-to($tablet) {
+        padding: 90px 0;
+    }
+
+    @include respond-to($mobile) {
+        padding: 48px 0;
+    }
+}
+
+.pressWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .titleWrapper {
+        width: 464px;
+        text-align: center;
+
+        @include respond-to($mobile) {
+            width: 320px;
+        }
+
+        @include respond-to($watch) {
+            width: 300px;
+        }
+
+        h2{
+            font-weight: 500;
+            font-size: 64px;
+            line-height: 70px;
+            margin-bottom: 24px;
+
+            @include respond-to($tablet) {
+                font-size: 44px;
+                line-height: 48px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 34px;
+                line-height: 38px;
+            }
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 30px;
+
+            @include respond-to($mobile) {
+                font-size: 18px;
+                line-height: 26px;
+            }
+        }
+    }
+
+    .logoWrapper {
+        width: 100%;
+
+        display: block !important;
+        padding: 12px 16px 12px 20vw;
+
+        overflow: visible;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+
+        @include respond-to($laptop) {
+            padding: 12px 16px 12px 10vw;
+        }
+
+        @include respond-to($tablet) {
+            padding: 12px 16px 12px 5vw;
+        }
+
+        @include respond-to($mobile) {
+            padding: 12px 16px 12px 0;
+
+            overflow-x: auto !important;
+        }
+
+        a {
+            cursor: pointer;
+
+            transform: scale(1);
+            transition: all 0.1s ease;
+
+            &:hover {
+                transform: scale(1.05);
+            }
+        }
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &>* {
+            display: inline-block;
+
+            margin-bottom: 0 !important;
+            margin-right: 50px;
+
+            @include respond-to($mobile) {
+                width: 244px !important;
+                margin: 0 6px;
+            }
+        }
+    }
+}

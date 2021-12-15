@@ -1,0 +1,46 @@
+@import 'src/styles/common/variables';
+
+.label-wrapper {
+	margin-bottom: 8px;
+
+	&__star {
+		color: $heart_1;
+		margin-left: 4px;
+	}
+}
+
+.text-wrapper {
+	position: relative;
+	flex-direction: column;
+
+	&--error  {
+		& input, textarea, .field {
+			border-color: $mythical_1 !important;
+			box-shadow: 0px 0px 0px 3px rgba(250, 105, 0, 0.2);
+		}
+	}
+
+	&--error {
+		& input:focus, textarea:focus, .field:focus {
+			box-shadow: 0px 0px 0px 3px rgba(250, 105, 0, 0.2);
+		}
+	}
+
+	&__help-text {
+		position: absolute;
+		display: block;
+		color: $rain_700;
+		margin-top: 8px;
+		margin-left: 16px;
+	}
+
+	&__tooltip-wrapper {
+		position: absolute;
+		top: -16px;
+		transform: translate(0, -100%);
+	}
+
+	&--error > &__help-text {
+		color: $mythical_1;
+	}
+}

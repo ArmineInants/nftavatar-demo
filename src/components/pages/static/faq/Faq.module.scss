@@ -1,0 +1,25 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.faq {
+    &__item {
+        margin-bottom: 48px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 40px;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &-title {
+            margin-bottom: 40px;
+            color: white;
+
+            @include respond-to($mobile) {
+                margin-bottom: 32px;
+            }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+@import "../../../../../../../styles/common/mixins";
+@import "../../../../../../../styles/common/variables";
+
+.soldOutBlock {
+    text-align: center;
+    height: 393px;
+
+    @include respond-to($tablet) {
+        height: initial;
+    }
+
+    img {
+        width: 180px;
+        height: 180px;
+
+        margin-top: 50px;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.6);
+
+        font-size: 14px;
+        line-height: 20px;
+        margin-top: 15px;
+    }
+
+    span {
+        display: inline-block;
+        font-size: 38px;
+        line-height: 120%;
+
+        color: #FFFFFF;
+
+        margin-top: 4px;
+    }
+}

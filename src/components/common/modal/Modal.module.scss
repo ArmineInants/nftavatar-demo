@@ -1,0 +1,305 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+$headerHeight: 64px;
+
+.modalWrapper {
+    background-color: $alpha_700;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    min-width: 100%;
+    min-height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 101;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.2s;
+
+    .modalBox {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        min-height: 200px;
+        max-height: 82%;
+        background-color: #fff;
+        border-radius: 20px;
+        padding: 0 12px 32px 12px;
+
+        transform: translateY(-50px);
+
+        transition: transform 0.2s;
+
+        &--center {
+            justify-content: center;
+        }
+
+        &--frameless {
+            background: transparent;
+            
+            @include respond-to($mobile) {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+
+        &--removedBottomPadding {
+            padding-bottom: 0 !important;
+        }
+
+        &--removedPaddingOnMobile {
+            @include respond-to($mobile) {
+                padding: 0 !important;
+            }
+        }
+
+        @include respond-to($mobile) {
+            transform: translateY(0px);
+            min-width: 100%;
+            height: 100%;
+            padding: 0;
+
+            max-height: unset;
+            min-height: unset;
+            border-radius: unset;
+        }
+    }
+
+    .modalHeader {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 0 20px;
+        margin-bottom: 16px;
+        min-height: $headerHeight;
+
+        &MobileText {
+            display: none;
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            line-height: 32px;
+
+            margin-bottom: 12px;
+
+            @include respond-to($mobile) {
+                display: block;
+            }
+        }
+
+        &Text {
+            margin-top: 24px;
+
+            @include respond-to($mobile) {
+                margin-top: unset;
+            }
+        }
+
+        &Image {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            &>img {
+                @include respond-to($mobile) {
+                    max-width: 80%;
+                }
+            }
+
+            @include respond-to($mobile) {
+                display: none;
+            }
+        }
+
+        &Exit {
+            position: absolute;
+            right: 28px;
+            top: 28px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: $rain_100;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            border: 1px solid #ffffff57;
+
+            transition: 0.2s;
+
+            &:hover {
+                background-color: $rain_300;
+            }
+
+            &Icon {
+                width: 14px;
+                height: 14px;
+
+                &--frameless > path {
+                    fill: #fff;
+                }
+            }
+
+            &--frameless {
+                background: rgba(255, 255, 255, 0.2);
+                top: -24px;
+                right: -24px;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.3);
+                }
+
+                @include respond-to($tablet) {
+                    right: 32px;
+                }
+            }
+
+            &--darkModeFrame {
+                background: rgba(255, 255, 255, 0.1) !important;
+                &:hover {
+                    background: rgb(255 255 255 / 16%) !important;
+                }
+            }
+
+            @include respond-to($mobile) {
+                right: 14px;
+                top: 16px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            position: absolute;
+            top: 0;
+            z-index: 8;
+            min-height: $headerHeight;
+            padding: 0 10px 0 10px;
+            background-color: #fff;
+            margin-bottom: unset;
+            border-bottom: 1px solid $alpha_100;
+        }
+    }
+    .darkHeader {
+        @include respond-to($mobile) {
+            background-color: #0B114F;
+        }
+    }
+    .transparentHeader {
+        background-color: transparent !important;
+    }
+
+    .modalContent {
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 20px;
+        padding-left: 20px;
+
+        &--frameless {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            margin-top: 32px;
+
+            @include respond-to($mobile) {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                margin-top: unset !important;
+            }
+        }
+
+        &--removeMarginOnMobile {
+            @include respond-to($mobile) {
+                margin-top: unset !important;
+            }
+        }
+
+        &::-webkit-scrollbar-thumb {
+            width: 6px;
+            background-color: $rain_400;
+            border-radius: 24px;
+        }
+
+        &::-webkit-scrollbar {
+            width: 6px;
+            opacity: 0;
+        }
+
+        scrollbar-color: $rain_400 transparent;
+        scrollbar-width: thin;
+
+        .headerImageInContent {
+            display: none;
+
+            @include respond-to($mobile) {
+                display: block;
+                margin: auto;
+                max-width: 80%;
+            }
+        }
+
+        @include respond-to($mobile) {
+            padding-right: 10px;
+            padding-left: 10px;
+            margin-top: $headerHeight;
+        }
+    }
+
+    .modalButtons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-right: 20px;
+        padding-left: 20px;
+        padding-top: 24px;
+
+        &Cancel {
+            width: 100%;
+            margin-right: 32px;
+
+            &>button {
+                border: 2px solid $rain_300;
+            }
+
+            @include respond-to($mobile) {
+                margin-right: 24px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            padding: 8px 10px;
+        }
+    }
+
+    .modalFooter {
+        padding-right: 20px;
+        padding-left: 20px;
+
+        @include respond-to($mobile) {
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+    }
+
+    &--active {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: unset;
+
+        .modalBox {
+            transform: translateY(0);
+        }
+    }
+
+    &--frameless {
+        @include respond-to($mobile) {
+            background-color: $textPrimary_1000;
+        }
+    }
+}

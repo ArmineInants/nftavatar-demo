@@ -1,0 +1,47 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.header {
+    display: flex;
+    padding: 0 16px;
+    border-bottom: 1px solid $rain_300;
+    height: 56px;
+    padding-bottom: 2px;
+
+    @include respond-to($mobile) {
+        margin: 0 -16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .switchButton {
+        padding-right: 24px;
+        height: 100%;
+
+        &:last-child {
+            padding-right: 16px;
+        }
+    }
+}
+
+.battlesContent {
+    display: block;
+    padding-top: 0;
+    padding-bottom: 0;
+
+    @include respond-to($tablet) {
+        height: 344px;
+    }
+
+    @include respond-to($mobile) {
+        margin: -8px -16px;
+        height: auto;
+    }
+}

@@ -1,0 +1,152 @@
+@import "src/styles/common/mixins";
+
+.breadcrumbs {
+    margin-bottom: 48px;
+
+    @include respond-to($mobile) {
+        margin-bottom: 24px;
+    }
+}
+
+.dragonInfo {
+   display: grid;
+   grid-template-areas:
+      "dragon-name go-to-arena"
+      "dragon-management dragon-icon"
+      "dragon-chart dragon-icon"
+      "dragon-biography dragon-icon"
+      "dragon-attributes dragon-icon"
+      "dragon-parents dragon-icon"
+      "dragon-children dragon-icon";
+   grid-template-columns: 1fr calc(100% / 2.44);
+   grid-gap: 24px 112px;
+
+   &__withoutArena {
+      grid-template-areas:
+      "dragon-name dragon-icon"
+      "dragon-management dragon-icon"
+      "dragon-chart dragon-icon"
+      "dragon-biography dragon-icon"
+      "dragon-attributes dragon-icon"
+      "dragon-parents dragon-icon"
+      "dragon-children dragon-icon";
+   }
+
+   @include respond-to($tablet) {
+      grid-template-areas:
+      "go-to-arena"
+      "dragon-icon"
+      "dragon-name"
+      "dragon-management"
+      "dragon-likeShare"
+      "dragon-chart"
+      "dragon-biography"
+      "dragon-attributes"
+      "dragon-parents"
+      "dragon-children";
+      grid-template-columns: 1fr;
+      grid-gap: 24px;
+   }
+
+   @include respond-to($mobile) {
+      grid-template-areas:
+      "dragon-icon"
+      "dragon-name"
+      "dragon-management"
+      "dragon-likeShare"
+      "go-to-arena"
+      "dragon-chart"
+      "dragon-biography"
+      "dragon-attributes"
+      "dragon-parents"
+      "dragon-children";
+      grid-template-columns: 1fr;
+      grid-gap: 24px;
+   }
+
+   .likeShareContainer {
+      grid-area: dragon-likeShare;
+
+      @include respond-to($desktop) {
+         display: none;
+      }
+
+      @include respond-to($laptop) {
+         display: none;
+      }
+
+      @include respond-to($mobile) {
+         display: inherit;
+      }
+   }
+
+   .dragonChildren {
+      grid-area: dragon-children;
+      width: 100%;
+   }
+}
+
+.notUserDragonInfo {
+   display: grid;
+   grid-template-areas:
+      "dragon-name dragon-icon"
+      "dragon-management dragon-icon"
+      "dragon-chart dragon-icon"
+      "dragon-biography dragon-icon"
+      "dragon-attributes dragon-icon"
+      "dragon-parents dragon-icon"
+      "dragon-children dragon-icon"
+      "dragon-report dragon-icon";
+   grid-template-columns: 1fr calc(100% / 2.44);
+   grid-gap: 24px 112px;
+   margin-bottom: 96px;
+
+   @include respond-to($tablet) {
+      grid-template-areas:
+      "dragon-icon"
+      "dragon-name"
+      "dragon-management"
+      "dragon-likeShare"
+      "dragon-chart"
+      "dragon-biography"
+      "dragon-attributes"
+      "dragon-parents"
+      "dragon-children"
+      "dragon-report";
+      grid-template-columns: 1fr;
+      grid-gap: 24px;
+   }
+
+   .likeShareContainer {
+      grid-area: dragon-likeShare;
+
+      @include respond-to($desktop) {
+         display: none;
+      }
+
+      @include respond-to($laptop) {
+         display: none;
+      }
+
+      @include respond-to($mobile) {
+         display: inherit;
+      }
+   }
+
+   .report {
+      grid-area: dragon-report;
+
+      &Button {
+        width: 176px;
+        height: 48px;
+      }
+   }
+}
+
+.dragonCard {
+   margin-bottom: 76px;
+
+   @include respond-to($mobile) {
+     margin-bottom: 0;
+   }
+}

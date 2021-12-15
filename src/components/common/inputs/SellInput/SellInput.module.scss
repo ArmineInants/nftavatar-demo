@@ -1,0 +1,56 @@
+@import 'src/styles/common/mixins';
+@import 'src/styles/common/variables';
+
+.sellInputWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+
+
+    &__textWrapper {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        grid-gap: 5px;
+
+        @include respond-to($watch) {
+            grid-gap: 0px;
+        }
+    }
+
+    &__label {
+        @include respond-to('(max-width: 380px)') {
+            font-size: 14px;
+        }
+    }
+
+    &__counterWrapper {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        justify-content: center;
+        align-items: center;
+        grid-gap: 16px;
+
+        @include respond-to($watch) {
+            grid-gap: 4px;
+        }
+
+        &__additionalText {
+            color: $rain_800;
+            width: 40px;
+        }
+    }
+
+    &__sellInput {
+        height: 100%;
+        width: 124px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 4px 4px 4px 16px;
+        border: 1px solid $rain_400;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 20px;
+    }
+}

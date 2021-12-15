@@ -1,0 +1,235 @@
+import React, { useRef, useEffect, createRef } from 'react';
+import cx from 'classnames';
+import style from 'components/common/modal/Modal.module.scss';
+import { Button } from 'components/common/buttons/Button/Button';
+import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
+import { EWindowEvent } from 'enum/windowEvents';
+import { ExitIcon } from 'components/common/icons/ExitIcon';
+import { langService } from 'services/LangService';
+import { controller } from 'controllers/RootController';
+
+interface IModalProps {
+	isOpened: boolean;
+	onCancel: () => void;
+	onSubmit?: () => void;
+	submitLabel?: string;
+	cancelLabel?: string;
+	isSubmitEnabled?: boolean;
+	header: {
+		type: 'text' | 'image' | 'custom';
+		content: React.ReactElement | string;
+		imageOffset?: string;
+		mobileTitle?: string;
+		classNames?: string;
+	};
+	maxWidth?: string;
+	footer?: React.ReactElement | boolean;
+	showSubmitButton?: boolean;
+	showCancelButton?: boolean;
+	showExitIcon?: boolean;
+	classNames?: string[];
+	contentClassNames?: string[];
+	frameless?: boolean;
+	isDarkMode?: boolean;
+	isRemovedBottomPadding?: boolean;
+	isRemovedMobalBoxPaddingOnMobile?: boolean;
+	isLoadingSubmitButton?: boolean;
+	isTransparentHeader?: boolean;
+}
+
+export const Modal: React.FC<IModalProps> = ({
+	header,
+	isOpened,
+	onCancel,
+	onSubmit,
+	children,
+	submitLabel,
+	cancelLabel,
+	isSubmitEnabled,
+	maxWidth = '370px',
+	footer,
+	showSubmitButton = true,
+	showCancelButton = false,
+	showExitIcon = true,
+	frameless = false,
+	isDarkMode,
+	isRemovedBottomPadding = false,
+	isRemovedMobalBoxPaddingOnMobile = false,
+	isLoadingSubmitButton = false,
+	classNames = [],
+	contentClassNames = [],
+	isTransparentHeader = false,
+}) => {
+	const { addOnCancelMethod, removeOnCancelMethod } = controller.modal;
+	const modalWrapperRef = useRef(null);
+	const modalContentRef = createRef<HTMLDivElement>();
+
+	useEffect(() => {
+		addOnCancelMethod(onCancel);
+
+		return () => {
+			removeOnCancelMethod(onCancel);
+		};
+	}, []);
+
+	useEffect(() => {
+		const body = document.body;
+
+		if (isOpened) {
+			body.classList.add('modal-open');
+		} else {
+			body.classList.remove('modal-open');
+		}
+
+		modalContentRef.current?.scrollTo({ top: 0 });
+	}, [isOpened]);
+
+	const closeWithClickAway = (e: any) => {
+		if (modalWrapperRef.current && e.target.contains(modalWrapperRef.current)) {
+			onCancel();
+		}
+	};
+
+	if (!isOpened) return null;
+
+	return (
+		<>
+			<WindowHandler event={EWindowEvent.mousedown} callback={closeWithClickAway} />
+			<div
+				ref={modalWrapperRef}
+				className={cx(
+					style.modalWrapper,
+					isOpened && style['modalWrapper--active'],
+					frameless && style['modalWrapper--frameless']
+				)}
+			>
+				<div
+					style={{ maxWidth: maxWidth }}
+					className={cx(
+						style.modalBox,
+						header.type === 'image' && style['modalBox--center'],
+						frameless && style['modalBox--frameless'],
+						isRemovedBottomPadding && style['modalBox--removedBottomPadding'],
+						isRemovedMobalBoxPaddingOnMobile &&
+							style['modalBox--removedPaddingOnMobile'],
+						classNames.join(' ')
+					)}
+				>
+					{showExitIcon && (
+						<div
+							onClick={onCancel}
+							className={cx(
+								style.modalHeaderExit,
+								frameless && style['modalHeaderExit--frameless'],
+								!!isDarkMode && style['modalHeaderExit--darkModeFrame']
+							)}
+						>
+							<ExitIcon
+								className={cx(
+									style['modalHeaderExitIcon'],
+									frameless && style['modalHeaderExitIcon--frameless']
+								)}
+							/>
+						</div>
+					)}
+					{!frameless && (
+						<>
+							{header.type !== 'custom' && (
+								<div
+									className={cx(
+										style.modalHeader,
+										!!isDarkMode && style.darkHeader,
+										!!isTransparentHeader && style.transparentHeader
+									)}
+								>
+									{header.type === 'text' && (
+										<div
+											className={cx(
+												style.modalHeaderText,
+												'accent-font-color',
+												'headline-micro-font',
+												header.classNames
+											)}
+										>
+											{header.content}
+										</div>
+									)}
+									{header.mobileTitle && header.type === 'image' && (
+										<div
+											className={cx(
+												style.modalHeaderMobileText,
+												'accent-font-color',
+												'headline-micro-font'
+											)}
+										>
+											{header.mobileTitle}
+										</div>
+									)}
+									{header.type === 'image' && header.content !== '' && (
+										<div
+											className={style.modalHeaderImage}
+											style={{ top: header.imageOffset || '0' }}
+										>
+											<img src={String(header.content)} alt="Dragons" />
+										</div>
+									)}
+								</div>
+							)}
+							{header.type === 'custom' && header.content}
+						</>
+					)}
+					<div
+						className={cx(
+							style.modalContent,
+							frameless && style['modalContent--frameless'],
+							header.type === 'custom' && style['modalContent--removeMarginOnMobile'],
+							contentClassNames
+						)}
+						ref={modalContentRef}
+					>
+						{header.type === 'image' && header.content !== '' && (
+							<img
+								className={style.headerImageInContent}
+								src={String(header.content)}
+								alt="Dragons"
+							/>
+						)}
+						{children}
+					</div>
+					{((onSubmit && showSubmitButton) || showCancelButton) && (
+						<div className={style.modalButtons}>
+							{showCancelButton && (
+								<div className={style.modalButtonsCancel}>
+									<Button
+										onClick={onCancel}
+										buttonType="default"
+										elevation={false}
+										size="medium"
+										fullWidth
+									>
+										{cancelLabel ||
+											langService.getTranslationByPath('common', 'cancel')}
+									</Button>
+								</div>
+							)}
+							{onSubmit && showSubmitButton && (
+								<Button
+									buttonType="void"
+									size="medium"
+									disabled={!isSubmitEnabled || isLoadingSubmitButton}
+									onClick={onSubmit}
+									isLoading={isLoadingSubmitButton}
+									fullWidth
+								>
+									{submitLabel ||
+										langService.getTranslationByPath('common', 'continue')}
+								</Button>
+							)}
+						</div>
+					)}
+					{footer && <div className={style.modalFooter}>{footer}</div>}
+				</div>
+			</div>
+		</>
+	);
+};

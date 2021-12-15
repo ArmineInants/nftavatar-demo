@@ -1,0 +1,155 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.whatWeDoWrapper {
+    position: relative;
+    padding: 90px 0 100px 0;
+
+    display: grid;
+    grid-template-columns: 40% 52%;
+    grid-gap: 88px;
+    align-items: center;
+
+    @include respond-to($tablet) {
+        //grid-template-rows: repeat(2, max-content);
+        //grid-template-columns: 1fr;
+        //justify-items: center;
+        padding: 110px 0 100px 0;
+        grid-gap: 16px;
+        align-items: start;
+    }
+
+    @include respond-to($mobile) {
+        grid-template-rows: repeat(2, max-content);
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 44px 0 0 0;
+    }
+
+    .titleWrapper {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+        min-width: 450px;
+        max-height: 110px;
+
+        font-weight: 500;
+        font-size: 64px;
+        line-height: 110%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        @include respond-to($tablet) {
+            font-size: 40px;
+            min-width: 346px;
+        }
+
+        @include respond-to($mobile) {
+            font-weight: 500;
+            font-size: 34px;
+            line-height: 38px;
+
+            min-width: 300px;
+            justify-self: flex-start;
+        }
+
+        .eclipse {
+            background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-dark-purple.png") no-repeat center;
+            background-size: cover;
+
+            position: absolute;
+            z-index: -1;
+            left: -200px;
+            top: -275px;
+            width: 700px;
+            height: 700px;
+
+            @include respond-to($tablet) {
+                width: 800px;
+                height: 800px;
+
+                left: -250px;
+                top: -300px;
+            }
+
+            @include respond-to($mobile) {
+                width: 600px;
+                height: 600px;
+                left: -300px;
+                top: -200px;
+            }
+        }
+
+        .starFall {
+            position: absolute;
+
+            &__1 {
+                left: -126px;
+                top: -190px;
+
+                @include respond-to($tablet) {
+                    left: -10px;
+                    top: -150px;
+                }
+            }
+
+            &__2 {
+                left: 70px;
+                top: -100px;
+
+                @include respond-to($tablet) {
+                    left: 220px;
+                    top: -85px;
+                }
+            }
+
+            &__3 {
+                left: -125px;
+                top: 83px;
+
+                @include respond-to($tablet) {
+                    left: -20px;
+                    top: 83px;
+                }
+            }
+        }
+
+        .drawnCircle {
+            position: absolute;
+            bottom: -25px;
+            left: -15px;
+            @include respond-to($tablet) {
+                width: 253px;
+                top: 45px;
+            }
+
+            @include respond-to($mobile) {
+                width: 224px;
+                left: -16px;
+                top: 30px;
+            }
+        }
+    }
+
+    .textWrapper {
+        color: #fff;
+        z-index: 2;
+
+        font-size: 24px;
+        line-height: 34px;
+        white-space: pre-line;
+
+        display: grid;
+        grid-template-rows: repeat(2, max-content);
+        grid-gap: 24px;
+        justify-content: center;
+        align-content: center;
+
+        @include respond-to($mobile) {
+            font-size: 18px;
+            line-height: 26px;
+        }
+    }
+}

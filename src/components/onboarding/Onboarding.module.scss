@@ -1,0 +1,135 @@
+@import 'src/styles/common/mixins';
+@import 'src/styles/common/variables';
+
+.blockerWall {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999992;
+    pointer-events: none;
+    touch-action: none;
+}
+
+.onboardWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    min-width: 100%;
+    z-index: 9999991;
+    overflow: hidden;
+    touch-action: none;
+
+    .contentWrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 16px;
+        max-width: 370px;
+        width: 370px;
+        word-break: break-word;
+        padding: 24px;
+        background: $rare_1;
+        border-radius: 16px;
+        color: #FFFFFF;
+        position: absolute;
+
+        &__bottomMobile {
+            @include respond-to($mobile) {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                max-width: unset;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                border-top-right-radius: 16px;
+                border-top-left-radius: 16px;
+            }
+        }
+
+        &__topMobile {
+            @include respond-to($mobile) {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: unset;
+                top: 0;
+                width: 100%;
+                max-width: unset;
+                border-bottom-left-radius: 16px;
+                border-bottom-right-radius: 16px;
+                border-top-right-radius: 0;
+                border-top-left-radius: 0;
+            }
+        }
+
+        .triangle {
+            display: block;
+            width: 0;
+            height: 0;
+            position: absolute;
+
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid $rare_1;
+
+            @include respond-to($mobile) {
+                display: none;
+            }
+        }
+
+        .headerWrapper {
+            color: rgba(255, 255, 255, 0.6);
+            display: grid;
+            grid-template-columns: repeat(2, max-content);
+            justify-content: space-between;
+            align-items: center;
+
+            .exitIcon {
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        .buttonsWrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            justify-content: space-between;
+            align-items: center;
+
+            .skipAllWrapper {
+                color: rgba(255, 255, 255, 0.6);
+                width: max-content;
+                cursor: pointer;
+                display: grid;
+                grid-template-columns: repeat(2, max-content);
+                justify-content: center;
+                align-items: center;
+                grid-gap: 9px;
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+            .nextTipButtonWrapper {
+                width: 96px;
+                justify-self: end;
+            }
+        }
+    }
+
+    .circle {
+        box-shadow: transparent 0px 0px 1px 2px, rgb(33 33 33 / 75%) 0px 0px 0px 5000px;
+        opacity: 1;
+        box-sizing: content-box;
+        position: absolute;
+    }
+}
+
+.hidden {
+    display: none;
+}

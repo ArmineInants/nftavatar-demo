@@ -1,0 +1,21 @@
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.estimationActions {
+  max-width: 368px;
+  margin-top: 48px;
+  min-height: 50px;
+}
+
+.estimationBtn {
+  min-width: 368px;
+}
+
+.preparingStatus {
+  margin-top: 24px;
+  font-weight: 500;
+}

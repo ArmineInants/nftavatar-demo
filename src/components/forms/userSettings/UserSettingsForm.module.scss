@@ -1,0 +1,18 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.settings-form {
+    &__input {
+        margin-bottom: 24px;
+    }
+
+    &__helper-text {
+        display: block;
+        margin-top: 12px;
+    }
+
+    &__error-text {
+        display: block;
+        margin-top: 4px;
+    }
+}

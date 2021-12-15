@@ -1,0 +1,55 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.nameWrapper {
+   grid-area: dragon-name;
+
+   .nameEditButtonLikeShare {
+      display: flex;
+
+      .nameContainer {
+         display: flex;
+         align-items: center;
+         width: 100%;
+         word-break: break-word;
+
+         .editIcon {
+            align-self: flex-start;
+            visibility: hidden;
+            padding: 0;
+            cursor: pointer;
+            border: none;
+            background: #fff;
+            margin-left: 4px;
+
+            @include respond-to($tablet) {
+               visibility: visible;
+            }
+
+            @include respond-to($mobile) {
+               visibility: visible;
+            }
+         }
+      }
+
+      .likeShareContainer {
+         margin-left: auto;
+
+         @include respond-to($mobile) {
+            display: none;
+         }
+      }
+
+      .nameContainer:hover {
+
+         .editIcon {
+            visibility: visible;
+         }
+      }
+   }
+
+   .dragonId {
+      margin-top: 8px;
+      color: $rain_800;
+   }
+}

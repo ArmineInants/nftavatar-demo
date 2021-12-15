@@ -1,0 +1,26 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.changeAvatar {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 48px;
+
+    @include respond-to($mobile) {
+        margin-bottom: 40px;
+    }
+
+    &Image {
+        @include respond-to($mobile) {
+            width: 120px;
+            height: 120px;
+        }
+
+        &Wrapper {
+            @include respond-to($mobile) {
+                width: auto;
+                height: auto;
+            }
+        }
+    }
+}

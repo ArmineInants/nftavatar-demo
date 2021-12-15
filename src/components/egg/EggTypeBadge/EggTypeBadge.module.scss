@@ -1,0 +1,28 @@
+@import "../../../styles/common/mixins";
+@import "../../../styles/common/variables";
+
+.eggTypeBadgeWrapper {
+    padding: 3px 12px;
+    border-radius: 12px;
+    color: white;
+    width: max-content;
+    margin-top: 4px;
+
+    &.COMMON {
+        background: $rain_800;
+    }
+
+    &.RARE {
+        background: $success_1;
+    }
+
+    &.EPIC {
+        background: $rare_1;
+    }
+    &.LEGENDARY {
+        background: $mythical_1;
+    }
+    &.RANDOM {
+        background: $random;
+    }
+}

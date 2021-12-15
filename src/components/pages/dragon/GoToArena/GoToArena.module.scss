@@ -1,0 +1,57 @@
+@import "src/styles/common/mixins";
+
+.goToArenaContainer {
+    grid-area: go-to-arena;
+    display: grid;
+    grid-template-columns: min-content 1fr min-content;
+    align-items: center;
+    border-radius: 16px;
+    background: rgba(250, 105, 0, 0.08);
+    padding: 16px;
+    width: 100%;
+    max-width: 464px;
+    max-height: 80px;
+    column-gap: 10px;
+
+    @include respond-to($tablet) {
+        justify-self: center;
+    }
+
+    @include respond-to($mobile) {
+        justify-self: auto;
+    }
+
+    @include respond-to($watch) {
+        grid-template-columns: min-content 1fr;
+        grid-template-rows: min-content 1fr;
+        column-gap: 24px;
+        row-gap: 13px;
+        padding: 14px 16px 16px 16px;
+    }
+
+    .vsIcon {
+        width: 48px;
+        height: 48px;
+
+        @include respond-to($watch) {
+            width: 48px;
+            height: 48px;
+        }
+    }
+
+    .texts {
+        .secondText {
+            color: rgba(26, 28, 35, 0.5);
+            margin-top: 4px;
+        }
+    }
+
+    .goToArenaButton {
+        width: 112px;
+
+        @include respond-to($watch) {
+            grid-column-start: 2;
+            grid-column-end: 3;
+        }
+    }
+}

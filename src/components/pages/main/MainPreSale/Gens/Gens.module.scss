@@ -1,0 +1,274 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 64px;
+    margin-bottom: 120px;
+    position: relative;
+    // overflow-x: hidden;
+    // overflow-y: visible;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        text-align: center;
+        width: 100%;
+        .content {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 174px;
+            padding-bottom: 174px;
+            picture {
+                width: 49%;
+                img {
+                    width: 100%;
+                }
+                @include respond-to($laptop) {
+                    width: 45%;
+                }
+            }
+            .genBlock {
+                position: absolute;
+                // top: 0;
+                // left: 50%;
+                width:200px;
+                height: 130px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                color: #65C7FF;
+                img {
+                    height: 100%;
+                }
+                .textBlock {
+                    text-align: left;
+                    margin: 0 6px;
+                    .boxTitle {
+                        margin-bottom: 8px;
+                        text-transform: uppercase;
+                        font-size: 13px;
+                    }
+                }
+            }
+            .block1 {
+                top: 5%;
+                left: 73%;
+                height: 130px;
+            }
+            .block2 {
+                top: 22%;
+                left: 79%;
+                height: 149px;
+            }
+            .block3 {
+                top: 42%;
+                left: 79%;
+                height: 92px;
+            }
+            .block4 {
+                top: 57%;
+                left: 79%;
+                height: 98px;
+            }
+            .block5 {
+                top: 72%;
+                left: 79%;
+                height: 146px;
+            }
+            .block6 {
+                top: 87%;
+                left: 42%;
+                height: 130px;
+                width: 186px;
+            }
+            .block7 {
+                top: 87%;
+                left: 22%;
+                height: 162px;
+                width: 189px;
+            }
+            .block8 {
+                top: 87%;
+                left: 62%;
+                height: 126px;
+                width: 189px;
+                @include respond-to($laptop) {
+                    width: 170px;
+                }
+            }
+            .block9 {
+                top: 78%;
+                left: 5%;
+                height: 114px;
+                width: 189px;
+                @include respond-to($laptop) {
+                    left: 3%;
+                }
+            }
+            .block10 {
+                top: 61%;
+                left: 5%;
+                height: 114px;
+                width: 189px;
+                @include respond-to($laptop) {
+                    left: 3%;
+                }
+            }
+            .block11 {
+                top: 44%;
+                left: 5%;
+                height: 114px;
+                width: 189px;
+                @include respond-to($laptop) {
+                    left: 3%;
+                }
+            }
+            .block12 {
+                top: 22%;
+                left: 5%;
+                height: 161px;
+                width: 189px;
+                @include respond-to($laptop) {
+                    left: 3%;
+                }
+            }
+            .block13 {
+                top: 5%;
+                left: 11%;
+                height: 95px;
+                width: 186px;
+            }
+            .block14 {
+                top: 5%;
+                left: 42%;
+                height: 79px;
+                width: 186px;
+            }
+            .line {
+                position: absolute;
+                top: 0;
+                left: 0;
+                @include respond-to($laptop) {
+                    // height: 90%;
+                }
+            }
+            .line1 {
+                top: 11%;
+                left: 53%;
+                width: 20%;
+                @include respond-to($laptop) {
+                //    width: 100px;
+                }
+            }
+            .line2 {
+                top: 28%;
+                left: 55%;
+                width: 23%;
+            }
+            .line3 {
+                top: 44%;
+                left: 56%;
+                width: 22%;
+            }
+            .line4 {
+                top: 51%;
+                left: 52%;
+                width: 26%;
+            }
+            .line5 {
+                top: 57%;
+                left: 52%;
+                width: 26%;
+            }
+            .line6 {
+                top: 62%;
+                left: 50%;
+                height: 24%;
+            }
+            .line7 {
+                top: 59%;
+                left: 30%;
+                width: 17%;
+            }
+            .line8 {
+                top: 72%;
+                left: 60%;
+                width: 10%;
+            }
+            .line9 {
+                display: none;
+                width: 20%;
+            }
+            .line10 {
+                top: 73%;
+                left: 22%;
+                width: 11%;
+            }
+            .line11 {
+                top: 58%;
+                left: 22%;
+                width: 14%;
+            }
+            .line12 {
+                top: 44%;
+                left: 22%;
+                width: 18%;
+            }
+            .line13 {
+                top: 28%;
+                left: 22%;
+                width: 22%;
+            }
+            .line14 {
+                top: 16%;
+                left: 50%;
+                // width: 20%;
+            }
+
+        }
+        // width: 1136px;
+        // height: 250px;
+        // background: #0C0E4E;
+        // border-radius: 24px;
+        // position: relative;
+        // padding: 40px 48px 30px;
+        // overflow: hidden;
+        // margin: auto;
+        // @include respond-to($laptop) {
+        //     width: 1040px;
+        //     height: 240px;
+        //     padding: 40px 48px 30px;
+        // }
+        // @include respond-to($tablet) {
+        //     width: 688px;
+        //     height: 210px;
+        //     padding: 40px 40px 30px;
+        // }
+        // @include respond-to($mobile) {
+        //     width: 328px;
+        //     height: 463px;
+        //     padding: 32px 24px 0px;
+        // }
+        // @include respond-to($watch) {
+        //     width: 288px;
+        //     height: 463px;
+        //     padding: 32px 24px 0px;
+        // }
+        .title {
+        }
+
+    }
+}
+
+.box {
+    position: relative;
+}
+

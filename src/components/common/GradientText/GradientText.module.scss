@@ -1,0 +1,12 @@
+@import "src/styles/common/variables";
+
+.gradient {
+    position: relative;
+    white-space: nowrap;
+
+    &__svg {
+        display: block;
+        position: absolute;
+        pointer-events: none;
+    }
+}

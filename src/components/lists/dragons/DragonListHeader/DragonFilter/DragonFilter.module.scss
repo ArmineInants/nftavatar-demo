@@ -1,0 +1,161 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.dragonFilterContainer {
+    display: flex;
+
+    @include respond-to($mobile) {
+        flex-direction: column;
+    }
+
+    .dragonFilterZone {
+        display: flex;
+
+        @include respond-to($mobile) {
+            box-sizing: unset;
+            margin: 0 -16px;
+            padding: 0 16px;
+            display: none;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        @include respond-to($tablet) {
+            width: 100%;
+        }
+
+        &.filterDirty {
+            @include respond-to($mobile) {
+                display: block;
+                white-space: nowrap;
+                margin-bottom: 16px;
+            }
+        }
+    }
+
+    .dragonFilterDropdownWrapper {
+        margin-right: 8px;
+
+        @include respond-to($mobile) {
+            display: none;
+            margin-right: 0;
+        }
+
+        @include respond-to($tablet) {
+            flex-grow: 1;
+        }
+
+        &.forceShow {
+            display: inline-block;
+        }
+
+        &.forceShow~.forceShow {
+            margin-left: 8px;
+        }
+    }
+
+    .dragonFilterInner {
+        padding: 20px 24px;
+        min-width: 288px;
+
+        @include respond-to($mobile) {
+            display: none;
+        }
+    }
+
+    .dragonFilterContent {
+        max-height: 520px;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .dragonFilterControls {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+
+        .bottomGradient {
+            position: absolute;
+            top: -32px;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+            ;
+        }
+
+        button {
+            max-width: 112px;
+        }
+    }
+
+    .dragonFilterContainerControls {
+        display: none;
+        width: 100%;
+        height: 48px;
+
+        @include respond-to($mobile) {
+            display: flex;
+        }
+
+        .resetControl {
+            display: none;
+            margin-left: 8px;
+
+            &.filled {
+                display: flex;
+            }
+        }
+
+        .viewFilterButtonWrapper {
+            display: flex;
+            align-items: center;
+
+            &>img {
+                margin-right: 7px;
+            }
+        }
+    }
+}
+
+.filterFilled {
+    background: $rain_300;
+    display: flex;
+
+    .crossIcon {
+        display: flex;
+        align-items: center;
+    }
+}
+
+.dropdown {
+    @include respond-to($tablet) {
+        width: unset;
+    }
+
+    .dropdownButton {
+        @include respond-to($tablet) {
+            width: 100%;
+        }
+    }
+}
+
+.eggsTypesWrapper {
+    display: flex;
+    button {
+        margin-right: 8px;
+    }
+}

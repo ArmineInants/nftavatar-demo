@@ -1,0 +1,97 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.accordion-item {
+    $self: &;
+    cursor: pointer;
+    border: 2px solid #414379;
+    border-radius: 16px;
+    padding: 25px 24px 24px;
+    margin-bottom: 8px;
+    user-select: none;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    &--opened {
+        #{$self}__header {
+            &-icon {
+                background-color: $rare_6;
+                transform: rotate(180deg);
+
+                svg path {
+                    stroke: $rare_1;
+                }
+            }
+        }
+
+        #{$self}__content {
+            max-height: 100rem;
+            transition: max-height 0.3s ease-in;
+
+            &-inner {
+                padding-top: 17px;
+                opacity: 1;
+                transform: translateY(0);
+                transition-delay: 0.15s;
+                transition-timing-function: ease-in-out;
+                transition-duration: 0.10s;
+                transition-property: opacity, transform;
+            }
+        }
+    }
+
+    &__header {
+        position: relative;
+
+        &-title {
+            padding-right: 40px;
+            color: white;
+        }
+
+        &-icon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #414379;
+            transition-timing-function: ease-in-out;
+            transition-duration: 0.3s;
+            transition-property: transform, background;
+
+            svg path {
+                transition: stroke 0.3s ease-in;
+            }
+        }
+    }
+
+    &__content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.22s ease;
+        color: #ADAEC1;
+
+        &-inner {
+            padding-top: 0;
+            opacity: 0;
+            transform: translateY(-1rem);
+            transition-timing-function: ease-in-out;
+            transition-duration: 0.1s;
+            transition-property: opacity, transform, padding;
+            transition-delay: 0.05s;
+            ul {
+                list-style: square inside !important;
+            }
+            a {
+                color: #7742EE;
+                text-decoration: underline;
+            }
+        }
+    }
+}

@@ -1,0 +1,74 @@
+@import 'src/styles/common/variables';
+@import "src/styles/common/mixins";
+
+.changeNameInputWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 16px);
+    margin-left: -6px;
+    height: 50px;
+
+    @include respond-to($mobile) {
+        width: 100%;
+    }
+
+    .textField {
+        box-sizing: border-box;
+        width: 100%;
+        border: 1px solid $rain_400;
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 12px 86px 12px 16px;
+        caret-color: $textPrimary_1000;
+        transition: 0.2s;
+
+        &::placeholder {
+            color: $rain_700;
+        }
+
+        &:focus {
+            border-color: $rare_2;
+            box-shadow: $shadowRareBorder;
+        }
+
+        &:hover:not(:disabled) {
+            background-color: $rain_100;
+        }
+
+        &:disabled {
+            background-color: $rain_100;
+            cursor: not-allowed;
+        }
+
+        &:disabled + &__icon {
+            cursor: not-allowed;
+        }
+    }
+
+    .buttonsWrapper {
+        display: grid;
+        justify-content: center;
+        align-items: center;
+        grid-template-columns: repeat(2, max-content);
+        grid-gap: 10px;
+        margin-left: -86px;
+
+        .saveButton {
+            border: $rain_100;
+            padding: 0px 6px;
+            width: 40px;
+            height: 18px;
+            background: $rain_100;
+            border-radius: 16px;
+            color: $rain_800;
+            cursor: pointer;
+        }
+
+        .cancelButton {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.beloved {
+    &__svg {
+        left: -7px;
+        bottom: -4px;
+
+        @include respond-to($tablet) {
+            width: 148px;
+            left: -1px;
+            bottom: -2px;
+        }
+
+        @include respond-to($mobile) {
+            width: 130px;
+            left: 0;
+            bottom: -2px;
+        }
+    }
+}

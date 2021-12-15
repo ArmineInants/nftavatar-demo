@@ -1,0 +1,68 @@
+@import 'src/styles/common/mixins';
+@import "src/styles/common/variables";
+
+.hoverTipWrapper {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    position: relative;
+
+    .tipIconWrapper {
+        cursor: pointer;
+
+        &:hover + .tipWrapper {
+            display: unset;
+        }
+
+        &:hover {
+            .tipIcon > path {
+                fill: $rare_2;
+            }
+        }
+    }
+
+    .tipWrapper {
+        z-index: 2;
+        display: none;
+        position: absolute;
+        width: fit-content;
+        max-width: 320px;
+        padding: 16px;
+        overflow-wrap: break-word;
+        top: -15px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: $shadow_2;
+        filter: drop-shadow(0px 0px 1px rgba(24, 39, 75, 0.35));
+
+        .tipWrapperTriangle {
+            display: block;
+            width: 0;
+            height: 0;
+            position: absolute;
+
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #fff;
+
+            top: 14px;
+
+            @include respond-to($mobile) {
+                transform: rotate(90deg);
+                top: -12px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            top: 25px;
+            width: 80vw;
+        }
+
+        .tipTitle {
+            margin-bottom: 4px;
+        }
+
+        .tipText {
+            color: $rain_800;
+        }
+    }
+}

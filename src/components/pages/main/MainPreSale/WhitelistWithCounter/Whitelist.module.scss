@@ -1,0 +1,178 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+@mixin setBackground($desktopBackgrounImg, $tabletBackgrounImg, $mobileBackgrounImg) {
+    background-image: url($desktopBackgrounImg);
+
+    @include respond-to($tablet) {
+        background-image: url($tabletBackgrounImg);
+    }
+
+    @include respond-to($mobile) {
+        background-image: url($mobileBackgrounImg);
+    }
+}
+
+.section {
+    margin-top: 134px;
+    margin-bottom: 128px;
+    overflow: visible;
+    @include respond-to($tablet) {
+        margin-bottom: 60px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 30px;
+    }
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+
+    .title {
+        font-size: 64px;
+        line-height: 70px;
+        text-align: center;
+        color: #fff;
+        position: relative;
+
+        @include respond-to($laptop) {
+            font-size: 56px;
+        }
+
+        @include respond-to($tablet) {
+            font-size: 48px;
+            line-height: 53px;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 38px;
+        }
+        .gradient__svg {
+            position: absolute;
+            width: 50%;
+            top: 87px;
+            left: -27px;
+            @include respond-to($laptop) {
+                top: 62px;
+            }
+            @include respond-to($mobile) {
+                top: 47px;
+                left: -14px;
+            }
+            @include respond-to($watch) {
+                top: 44px;
+                left: -1px;
+                width: 80%;
+            }
+        }
+        .gradient__svg__round {
+            position: absolute;
+            width: 110%;
+            left: -25px;
+            top: -15px;
+            z-index: 1;
+        }
+    }
+
+    .timerWrapper {
+        align-self: center;
+        margin-top: 50px;
+
+        width: 42%;
+        & > div {
+            width: 100%;
+            max-width: 464px;
+            margin: auto;
+        }
+        @include respond-to($mobile) {
+            width: 100%;
+            margin-top: 50px;
+        }
+    }
+
+    .content {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 16px;
+        justify-content: center;
+        align-content: center;
+
+        position: relative;
+
+        @include respond-to($tablet) {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+}
+
+.titleColored {
+    position: relative;
+    color: #7B41FF !important;
+}
+
+.subTitleWrapper {
+    justify-content: center;
+    display: flex;
+    margin-top:66px;
+    .subTitle {
+        font-size: 20px;
+        line-height: 32px;
+        color: #C1C1D2;
+        width:100%;
+        max-width: 842px;
+        text-align: center;
+        .legendaryBold {
+            font-weight: bold;
+            color: $win_1;
+        }
+        // @include respond-to($tablet) {
+        //     font-size: 24px;
+        // }
+        @include respond-to($mobile) {
+            font-size: 18px;
+        }
+    }
+}
+
+.commonType {
+    padding: 1px 12px;
+    border-radius: 36px;
+    background-color: $rain_400;
+    color: $rain_1000;
+    margin-left: 6px;
+    display: inline-block;
+}
+
+.epicType {
+    padding: 1px 12px;
+    border-radius: 36px;
+    background-color: $rare_1;
+    color: #fff;
+    margin-left: 8px;
+    margin-right: 6px;
+    display: inline-block;
+}
+
+.legendaryType {
+    padding: 1px 12px;
+    border-radius: 36px;
+    background-color: $mythical_1;
+    color: #fff;
+    margin-left: 6px;
+    margin-right: 6px;
+    display: inline-block;
+}
+.soldOut {
+    height: 79px;
+    margin-left: 16px;
+    position: relative;
+    top: 20px;
+    @include respond-to($tablet) {
+        height: 48px;
+        margin-left: 6px;
+        position: relative;
+        top: 15px;
+    }
+}

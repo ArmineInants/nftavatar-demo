@@ -1,0 +1,314 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.eclipse {
+    position: relative;
+    overflow: hidden;
+    height: 800px;
+    margin-bottom: -800px;
+    transform: translateY(-620px);
+    pointer-events: none;
+
+    @include respond-to($mobile) {
+        display: none;
+    }
+
+    &:after {
+        content: "";
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        top: 50%;
+        left: 50%;
+        transform: translate(calc(-50% + 610px), -50%);
+        border-radius: 50%;
+        background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+        background-size: cover;
+    }
+}
+
+.section {
+    //padding-top: 120px;
+    padding-bottom: 130px;
+    overflow: hidden;
+
+    @include respond-to($tablet) {
+        padding-top: 67px;
+        padding-bottom: 24px;
+    }
+    @include respond-to($tablet) {
+        padding-top: 45px;
+    }
+    &Box {
+        position: relative;
+    }
+
+    .content {
+        @include respond-to($tablet) {
+            position: relative;
+            max-width: 690px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        @include respond-to($mobile) {
+            max-width: 328px;
+        }
+        @include respond-to($watch) {
+            max-width: 300px;
+        }
+    }
+
+    .title {
+        font-weight: 500;
+        font-size: 64px;
+        line-height: 68px;
+        text-align: center;
+        margin: 0 auto 98px;
+        position: relative;
+        z-index: 2;
+
+        @include respond-to($laptop) {
+            font-size: 56px;
+            line-height: 110%;
+            margin-bottom: 58px;
+            img {
+                height: 92px;
+            }
+        }
+
+        @include respond-to($tablet) {
+            font-size: 48px;
+            line-height: 53px;
+            margin-bottom: 58px;
+            img {
+                height: 74px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 38px;
+        }
+
+        &>span {
+            white-space: unset;
+        }
+
+        &:before {
+            content: "";
+            position: absolute;
+            left: -250px;
+            top: -50px;
+            width: 800px;
+            height: 800px;
+            background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+            background-size: cover;
+            z-index: -1;
+
+            @include respond-to($tablet) {
+                left: -128px;
+                top: 470px;
+            }
+
+            @include respond-to($mobile) {
+                display: none;
+            }
+        }
+    }
+
+    .gradientSvg {
+        left: -52px;
+        bottom: -19px;
+
+        @include respond-to($tablet) {
+            left: -12px;
+            bottom: -9px;
+        }
+        @include respond-to($mobile) {
+            display: none;
+        }
+    }
+
+    .calculator {
+        &Wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            transform: translateX(-60px);
+            z-index: 3;
+
+            @include respond-to('(max-width: 1330px)') {
+                transform: translateX(0);
+            }
+
+            @include respond-to($tablet) {
+                flex-direction: column-reverse;
+            }
+        }
+
+        &Caption {
+            font-weight: 500;
+            font-size: 44px;
+            line-height: 48px;
+            margin-left: 48px;
+            max-width: 415px;
+            z-index: 1;
+
+            @include respond-to($laptop) {
+                width: 290px;
+                font-size: 30px;
+                line-height: 32px;
+            }
+
+            @include respond-to($tablet) {
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 369px;
+                width: 280px;
+                font-size: 30px;
+                line-height: 32px;
+            }
+
+            @include respond-to($mobile) {
+                width: 216px;
+                font-size: 20px;
+                line-height: 22px;
+                margin-bottom: 238px;
+            }
+
+            &>span {
+                @include respond-to($tablet) {
+                    white-space: normal;
+                }
+            }
+
+            .captionMarkerSvg {
+                left: -15px;
+                bottom: -6px;
+
+                @include respond-to($laptop) {
+                    height: 50px;
+                }
+                @include respond-to($mobile) {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    .image {
+        position: absolute;
+        right: -264px;
+        top: 145px;
+        z-index: 1;
+
+        @include respond-to($laptop) {
+            right: -265px;
+            top: 120px;
+        }
+
+        @include respond-to($tablet) {
+            width: 285px;
+            top: -30px;
+            right: 50px;
+
+            img {
+                width: 100%;
+            }
+        }
+
+        @include respond-to($mobile) {
+            width: 230px;
+            top: -20px;
+            right: -75px;
+        }
+
+        @include respond-to($watch) {
+            width: 230px;
+            top: -20px;
+            right: -75px;
+        }
+
+        .dragon {
+            img {
+                width: 660px;
+            }
+
+            @include respond-to($laptop) {
+                img {
+                    width: 588px;
+                }
+            }
+
+            @include respond-to($tablet) {
+                img {
+                    width: 462px;
+                }
+            }
+            @include respond-to($mobile) {
+                img {
+                    width: 256px;
+                }
+            }
+        }
+
+        .ethIcon {
+            position: absolute;
+            left: -194px;
+            bottom: 264px;
+            z-index: -1;
+
+            @include respond-to($laptop) {
+                left: -268px;
+                bottom: 230px;
+            }
+
+            @include respond-to($tablet) {
+                width: 128px;
+                left: -243px;
+                bottom: 219px;
+            }
+
+            @include respond-to($mobile) {
+                width: 80px;
+                height: 113px;
+                left: -116px;
+                bottom: 72px;
+            }
+
+            img {
+                width: 50%;
+
+                @include respond-to($tablet) {
+                    width: 100%;
+                }
+            }
+        }
+
+        .ethArrow {
+            position: absolute;
+            left: -201px;
+            bottom: 126px;
+            z-index: -1;
+
+            @include respond-to($laptop) {
+                left: -254px;
+                bottom: 123px;
+            }
+
+            @include respond-to($tablet) {
+                left: -252px;
+                bottom: 98px;
+            }
+
+            @include respond-to($mobile) {
+                left: -176px;
+                bottom: -39px;
+            }
+
+            @include respond-to($watch) {
+                left: -136px;
+            }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+@import 'src/styles/common/variables';
+
+@mixin slider-thumb {
+    appearance: none;
+    background-color: #fff;
+    border-radius: 50%;
+    border: $borderSecondary_2;
+    width: 24px;
+    height: 24px;
+    box-shadow: $shadow_5;
+}
+
+
+.doubleRange{
+    pointer-events: none;
+
+    &__inputs {
+        position: relative;
+        width: 100%;
+
+        &__input {
+            position: absolute;
+            z-index: 1;
+            transform: translateY(-40%);
+            width: 100%;
+            appearance: none;
+            background-color: transparent;
+
+            &::-webkit-slider-thumb {
+                @include slider-thumb();
+            }
+        
+            &::-moz-range-thumb {
+                @include slider-thumb();
+            }
+        
+            &::-ms-thumb {
+                @include slider-thumb();
+            }
+
+            &::-webkit-slider-thumb {
+                pointer-events: all;
+            }
+            &::-moz-range-thumb {
+                pointer-events: all;
+            }
+            &::-ms-thumb {
+                pointer-events: all;
+            }
+        }
+    }
+
+    &__lineWrapper {
+        margin: auto;
+        width: 96%;
+        height: 4px;
+        background-color: $rain_400;
+        border-radius: 2px;
+    }
+
+    &__line {
+        position: relative;
+        background: $accentPrimary_1;
+        height: 4px;
+    }
+}

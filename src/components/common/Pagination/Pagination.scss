@@ -1,0 +1,67 @@
+@import 'src/styles/common/variables';
+
+.pagination {
+	display: flex;
+	flex-wrap: wrap;
+
+	&__item-wrapper {
+		& + & {
+			margin-left: 4px;
+		}
+	}
+
+	&__item {
+		box-sizing: border-box;
+		min-width: 40px;
+		height: 40px;
+		cursor: pointer;
+		border: 2px solid $rain_300;
+		padding: 0 8px;
+
+		&:hover {
+			border-color: $rare_1 !important;
+		}
+	}
+
+	&__back-button {
+		padding: 8px 18px !important;
+		margin-right: 16px; 
+		border: 2px solid $rain_300;
+		max-height: 40px;
+
+		&__icon {
+			width: 16px;
+			height: 16px;
+			transform: rotate(180deg);
+
+			& > path {
+				fill: $rain_800;
+			}
+		}
+
+		&:hover {
+			border-color: $rare_1 !important;
+		}
+	}
+
+	&__next-button {
+		padding: 8px 30px !important;
+		margin-left: 16px; 
+		border: 2px solid $rain_300;
+		max-height: 40px;
+
+		&:hover {
+			border-color: $rare_1 !important;
+		}
+	}
+
+	&__dots {
+		margin: 0 4px;
+	}
+
+	.active {
+		background: rgba(119, 66, 238, 0.2);
+		border-color: $rare_1 !important;
+		color: #fff;
+	}
+}

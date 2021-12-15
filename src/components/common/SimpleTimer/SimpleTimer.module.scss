@@ -1,0 +1,9 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.simpleTimerWrapper {
+    padding: 10px;
+    border: 3px solid rgba(24, 39, 75, 0.04);
+    border-radius: 16px;
+    width: fit-content;
+}

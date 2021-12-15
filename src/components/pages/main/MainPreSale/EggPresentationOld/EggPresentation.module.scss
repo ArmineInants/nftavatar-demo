@@ -1,0 +1,201 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.section {
+    // padding: 70px 0 0px 0;
+    background-size: contain;
+
+    @include respond-to($tablet) {
+        padding: 70px 0 0px 0;
+    }
+
+    @include respond-to($mobile) {
+        padding: 64px 0 0px 0;
+    }
+    
+    .box {
+        display: flex;
+        justify-content: space-between;
+
+        @include respond-to($mobile) {
+            flex-direction: column-reverse;
+        }
+    }
+}
+
+.textWrapper {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    align-items: center;
+    @include respond-to($mobile) {
+        width: 100%;
+        margin-top: 50px;
+    }
+}
+
+.textContent {
+    //width: 40%;
+    margin-bottom: 20px;
+
+    @include respond-to($mobile) {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .stepWrapper {
+        position: relative;
+    }
+    .stepImg {
+        background-repeat: no-repeat;
+        width: 70px;
+        height: 70px;
+        background-size: contain;
+        z-index: 0;
+        margin-bottom: -40px;
+        margin-left: -40px;
+    }
+
+    .title {
+        max-width: 460px;
+        font-weight: 500;
+        font-size: 56px;
+        line-height: 60px;
+        z-index: 2;
+
+        @include respond-to($mobile) {
+            font-size: 42px;
+            line-height: 56px;
+        }
+    }
+
+    .description {
+        color: #ADAEC1;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 30px;
+        margin-top: 24px;
+
+        @include respond-to($mobile) {
+            font-size: 18px;
+            line-height: 26px;
+        }
+    }
+
+    .commonType {
+        padding: 3px 12px;
+        border-radius: 36px;
+        background-color: $rain_400;
+        color: $rain_1000;
+    }
+    
+    .epicType {
+        padding: 3px 12px;
+        border-radius: 36px;
+        background-color: $rare_1;
+        color: #fff;
+    }
+    
+    .legendaryType {
+        padding: 3px 12px;
+        border-radius: 36px;
+        background-color: $mythical_1;
+        color: #fff;
+    }
+}
+
+.imageContent {
+    position: relative;
+    width: 60%;
+    margin-top: 100px;
+
+    @include respond-to($tablet) {
+        height: 60%;
+        top: 100px;
+        margin-top: 0;
+    }
+
+    @include respond-to($mobile) {
+        width: 100%;
+        height: unset;
+        top: unset;
+    }
+
+    .egg {
+        position: relative;
+        top: 15%;
+        z-index: 3;
+        width: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+
+        animation: move-up-down 4s ease infinite;
+    }
+
+    @keyframes move-up-down {
+        0% {
+            transform: translate(-50%, 0%);
+        }
+        50% {
+            transform: translate(-50%, -10px);
+        }
+        100% {
+            transform: translate(-50%, 0%);
+        }
+    }
+
+    .planet {
+        position: absolute;
+        z-index: 1;
+        top: -100px;
+        left: 10%;
+        width: 600px;
+        height: 600px;
+        background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-planet.png") no-repeat center;
+        background-size: cover;
+
+        @include respond-to($tablet) {
+            top: -20%;
+            left: 15%;
+            width: 50vw;
+            height: 50vw;
+        }
+
+        @include respond-to($mobile) {
+            top: 40%;
+            left: 68%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    .orangeDragon {
+        position: absolute;
+        z-index: 4;
+        width: 37%;
+        top: 66%;
+        left: 27%;
+        transform: translate(-50%, -50%);
+
+        @include respond-to($mobile) {
+            top: 50%;
+        }
+    }
+
+    .lightBlueDragon {
+        position: absolute;
+        z-index: 2;
+        width: 33%;
+        top: 34%;
+        left: 68%;
+        transform: translate(-50%, -50%);
+    }
+
+    .blueDragon {
+        position: absolute;
+        z-index: 2;
+        width: 25%;
+        top: 16%;
+        left: 41%;
+        transform: translate(-50%, -50%);
+    }
+}

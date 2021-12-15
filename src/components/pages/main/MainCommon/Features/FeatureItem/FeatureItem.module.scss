@@ -1,0 +1,46 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.feature {
+    $self: &;
+    cursor: pointer;
+    padding: 16px 24px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    transition: all 0.2s ease-in;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:hover:not(.active) {
+        background-color: rgba($cloud, 0.5);
+    }
+
+    &__desc {
+        display: none;
+    }
+
+    &.active {
+        background-color: $cloud;
+        cursor: default;
+
+        #{$self}__title {
+            margin-bottom: 8px;
+        }
+
+        #{$self}__desc {
+            display: block;
+        }
+    }
+
+    @include respond-to($tablet) {
+        &__desc {
+            display: block;
+        }
+
+        &__title {
+            margin-bottom: 8px;
+        }
+    }
+}

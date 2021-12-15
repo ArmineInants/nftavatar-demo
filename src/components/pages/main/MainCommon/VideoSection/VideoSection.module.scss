@@ -1,0 +1,101 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/mixins";
+
+.video {
+    position: relative;
+    overflow: hidden;
+    padding-top: 28px;
+
+    &-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    &__content {
+        position: relative;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid $borderSecondary_1;
+        box-shadow: $shadow_2;
+        border-radius: 27px;
+        
+        @include respond-to('(max-width: 915px)') {
+            width: 100%;
+        }
+
+        @include respond-to($mobile) {
+            margin-bottom: 12px;
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 7px -2px rgba(24, 39, 75, 0.12), 0px 4.5px 16px -1.5px rgba(24, 39, 75, 0.12);
+        }
+
+        &-play {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 104px;
+            height: 104px;
+            background: #fff;
+            opacity: 0.96;
+            border: 1px solid $borderPrimary;
+            box-shadow: 0px 20px 48px rgba(162, 162, 162, 0.55);
+            border-radius: 50%;
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.2s ease-in;
+
+            &:focus {
+                outline: none;
+            }
+
+            &:active {
+                opacity: 1;
+                background: #f5f5f5;
+            }
+
+            &:hover {
+                opacity: 1;
+                box-shadow: 0px 20px 48px rgba(162, 162, 162, 0.85);
+            }
+
+            @include respond-to($mobile) {
+                width: 64px;
+                height: 64px;
+
+                svg {
+                    width: 18px;
+                }
+            }
+        }
+
+        &-image {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+
+            @include respond-to($mobile) {
+                border-radius: 4px;
+            }
+        }
+    }
+
+    &__fog {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 365px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 80%);
+
+        @include respond-to($mobile) {
+            height: 200px;
+        }
+    }
+}

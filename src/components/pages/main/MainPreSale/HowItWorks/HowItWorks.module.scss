@@ -1,0 +1,87 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 64px;
+    margin-bottom: 120px;
+    position: relative;
+    // overflow-x: hidden;
+    // overflow-y: visible;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        position: relative;
+        width: 1136px;
+        // height: 250px;
+        // background: #FFFFFF;
+        // box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+        // backdrop-filter: blur(8px);
+        position: relative;
+        padding: 74px 88px 41px;
+        overflow: hidden;
+        margin: auto;
+        @include respond-to($laptop) {
+            width: 1040px;
+            // height: 240px;
+            padding: 40px 48px 30px;
+        }
+        @include respond-to($tablet) {
+            width: 688px;
+            // height: 210px;
+            padding: 40px 40px 30px;
+        }
+        @include respond-to($mobile) {
+            width: 328px;
+            // height: 463px;
+            padding: 32px 24px 0px;
+        }
+        @include respond-to($watch) {
+            width: 288px;
+            // height: 463px;
+            padding: 32px 24px 0px;
+        }
+        .title {
+            font-weight: normal;
+            font-size: 64px;
+            line-height: 104%;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #221F5C;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            @include respond-to($laptop) {
+                font-size: 40px;
+                line-height: 110%;
+            }
+            @include respond-to($tablet) {
+                font-size: 30px;
+                line-height: 32px;
+                margin-bottom: 8px;
+            }
+            @include respond-to($mobile) {
+                font-size: 30px;
+                line-height: 32px;
+                margin-bottom: 12px;
+            }
+        }
+        p {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            line-height: 180%;
+            color: #221F5C;
+        }
+    }
+}
+
+.box {
+    position: relative;
+}
+

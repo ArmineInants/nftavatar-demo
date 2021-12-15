@@ -1,0 +1,172 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 64px;
+    margin-bottom: 120px;
+    position: relative;
+    // overflow-x: hidden;
+    // overflow-y: visible;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        width: 1136px;
+        height: 250px;
+        background: #0C0E4E;
+        border-radius: 24px;
+        position: relative;
+        padding: 40px 48px 30px;
+        overflow: hidden;
+        margin: auto;
+        @include respond-to($laptop) {
+            width: 1040px;
+            height: 240px;
+            padding: 40px 48px 30px;
+        }
+        @include respond-to($tablet) {
+            width: 688px;
+            height: 210px;
+            padding: 40px 40px 30px;
+        }
+        @include respond-to($mobile) {
+            width: 328px;
+            height: 463px;
+            padding: 32px 24px 0px;
+        }
+        @include respond-to($watch) {
+            width: 288px;
+            height: 463px;
+            padding: 32px 24px 0px;
+        }
+        .title {
+            font-weight: 500;
+            font-size: 44px;
+            line-height: 48px;
+            color: #fff;
+            margin-bottom: 12px;
+            z-index: 1;
+            position: relative;
+            @include respond-to($laptop) {
+                font-size: 40px;
+                line-height: 110%;
+            }
+            @include respond-to($tablet) {
+                font-size: 30px;
+                line-height: 32px;
+                margin-bottom: 8px;
+            }
+            @include respond-to($mobile) {
+                font-size: 30px;
+                line-height: 32px;
+                margin-bottom: 12px;
+            }
+        }
+        .subtitle {
+            color: #fff;
+            font-weight: 500;
+            font-size: 36px;
+            line-height: 40px;
+            z-index: 1;
+            position: relative;
+            display: block;
+            width: auto;
+            @include respond-to($laptop) {
+                font-size: 30px;
+                line-height: 32px;
+            }
+            @include respond-to($tablet) {
+                font-size: 24px;
+                line-height: 26px;
+            }
+            @include respond-to($mobile) {
+                font-size: 24px;
+                line-height: 26px;
+            }
+            img {
+                position: absolute;
+                width: 341px;
+                bottom: -10px;
+                left: 0;
+                @include respond-to($laptop) {
+                    width: 284px;
+                }
+                @include respond-to($tablet) {
+                    width: 227px;
+                }
+                @include respond-to($mobile) {
+                    width: 227px;
+                }
+            }
+        }
+
+        .socials {
+            display: flex;
+            padding-top: 32px;
+            z-index: 1;
+            position: relative;
+            @include respond-to($mobile) {
+                flex-direction: column;
+            }
+            .social {
+                transition: all 0.2s;
+                cursor: pointer;
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                padding: 12px 16px;
+                width: 178px;
+                height: 48px;
+                border: 2px solid rgba(255, 255, 255, 0.15);
+                border-radius: 48px;
+                margin-right: 20px;
+                background-repeat: no-repeat;
+                background-position: 150px 10px;
+                background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.5'%3E%3Cpath d='M0 1H7M7 1V8M7 1L1 7' stroke='white' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E%0A");
+                @include respond-to($mobile) {
+                    margin-bottom: 10px;
+                }
+                &:hover {
+                    transform: scale(1.015);
+                    transition: all 0.2s;
+                    background-color: #150a5c;
+                }
+                span {
+                    color: #fff;
+                    font-size: 16px;
+                    line-height: 24px;
+                    margin-left: 10px;
+                }
+            }
+        }
+        .pogba {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: auto;
+            border-radius: 24px;
+            @include respond-to($tablet) {
+                right: -65px;
+            }
+            @include respond-to($mobile) {
+                top: unset;
+                bottom: 0;
+                height: auto;
+                width: 100%;
+                right: 0;
+            }
+        }
+    }
+}
+
+.box {
+    position: relative;
+}
+

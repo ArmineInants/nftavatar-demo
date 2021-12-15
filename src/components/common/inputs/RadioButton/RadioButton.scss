@@ -1,0 +1,79 @@
+@import 'src/styles/common/variables.scss';
+
+.radio-button {
+	&__input {
+		display: none;
+	}
+
+	&__text {
+		font-size: 14px;
+		position: relative;
+		padding: 1px 0 0 32px;
+		display: inline-block;
+
+		&::before {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			border: 1px solid $rain_400;
+			transition: 0.2s;
+		}
+
+		&:hover::before {
+			border-color: $rare_1;
+		}
+
+		&::after {
+			content: '';
+			display: block;
+			position: absolute;
+			top: 11px;
+			left: 11px;
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			background-color: #fff;
+			width: 0px;
+			height: 0px;
+			opacity: 0;
+			transition: 0.2s;
+		}
+
+		// &:hover::after {
+		//     background-color: $accentPrimary_600;
+		// }
+	}
+
+	&__input:checked + &__text::before {
+		border-color: $rare_1;
+		background-color: $rare_1;
+	}
+
+	&__input:checked + &__text::after {
+		opacity: 1;
+		width: 10px;
+		height: 10px;
+	}
+
+	&__input:checked:not(:disabled) + &__text:hover::before {
+		background-color: $rare_1;
+	}
+
+	&__input:checked:not(:disabled) + &__text:hover::after {
+		width: 6px;
+		height: 6px;
+	}
+
+	&__input:disabled + &__text::before {
+		border-color: $rain_400;
+		background-color: $rain_100;
+	}
+
+	&__input:disabled + &__text::after {
+		background-color: $rain_400;
+	}
+}

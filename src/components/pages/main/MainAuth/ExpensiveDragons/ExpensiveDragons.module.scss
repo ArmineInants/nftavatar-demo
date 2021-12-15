@@ -1,0 +1,19 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.expensive {
+    &__svg {
+        left: -5px;
+        bottom: -4px;
+
+        @include respond-to($tablet) {
+            width: 196px;
+            left: -2px;
+            bottom: -5px;
+        }
+
+        @include respond-to($mobile) {
+            width: 168px;
+        }
+    }
+}

@@ -1,0 +1,12 @@
+@import 'src/styles/common/variables';
+
+.metamaskConnectionWrapper {
+
+    &__success {
+        color: $success_1
+    }
+
+    &__error {
+        color: $heart_1;
+    }
+}

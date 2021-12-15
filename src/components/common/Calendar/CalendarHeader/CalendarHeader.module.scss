@@ -1,0 +1,96 @@
+@import "src/styles/common/mixins";
+@import 'src/styles/common/variables';
+
+.calendarHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 20px;
+    align-items: center;
+    text-align: center;
+
+    color: $rain_1000;
+
+    @include respond-to($mobile){
+        span {
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+
+    &__year {
+        width: 80px;
+    }
+
+    &__month {
+        width: 110px;
+    }
+
+    &__combobox {
+        border-color: transparent;
+        padding: 4px 28px 4px 12px;
+    }
+
+    .dropdownCalendar {
+        &__buttons {
+            font-size: 14px;
+            line-height: 20px;
+            text-align: right;
+            color: $textPrimary_1000;
+            font-weight: normal;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 6px 12px;
+
+            &:hover, &--active {
+                color: $rare_1;
+                border: 2px solid $rare_1;
+                box-shadow: 0 0 0 2px rgb(119 66 238 / 15%);
+            }
+
+            &--changed {
+                background-color: $rain_300;
+            }
+        }
+
+        &__child {
+            padding: unset;
+            max-height: 380px;
+            overflow-y: auto;
+            border-radius: 8px;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+                opacity: 0;
+            }
+    
+            scrollbar-color: $rain_400 transparent;
+            scrollbar-width: thin;
+
+            @include respond-to($mobile){
+                max-height: 280px;
+            }
+
+            &__list {
+                width: 104px;
+                background: #fff;
+                box-shadow: 0 0 1px rgba(24, 39, 75, 0.35), 0 8px 18px -6px rgba(24, 39, 75, 0.12), 0px 12px 42px -4px rgba(24, 39, 75, 0.12);
+
+                &__item {
+                    padding: 12px;
+                    font-weight: normal;
+                    font-size: 14px;
+                    line-height: 20px;
+                    text-align: left;
+                    color: $textPrimary_1000;
+
+                    &--selected {
+                        color: $rare_1;
+                    }
+                }
+            }
+        }
+    }
+}

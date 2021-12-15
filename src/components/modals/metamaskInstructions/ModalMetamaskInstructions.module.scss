@@ -1,0 +1,26 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.instruction {
+    &__title {
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    &__description {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    &__button {
+        margin-bottom: 16px;
+    }
+
+    &__doneButton {
+        border: 2px solid $rain_300;
+    }
+
+    @include respond-to($mobile){
+        margin-top: 16px;
+    };
+}

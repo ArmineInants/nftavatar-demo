@@ -1,0 +1,64 @@
+@import 'src/styles/common/variables';
+
+.dateRange {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: $textPrimary_1000;
+    width: 100%;
+    height: 48px;
+    background: #fff;
+    border: 1px solid $rain_400;
+    box-sizing: border-box;
+    border-radius: 12px;
+
+    &:hover {
+        cursor: pointer;
+    }
+
+    &__control {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+
+        &__inputs {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+
+            &__delimeter {
+                padding: 0 4px;
+            }
+        }
+
+        &__icon {
+            display: flex;
+            padding-right: 17px;
+        }
+    }
+
+    &__calendar {
+        position: absolute;
+        right: 0;
+        z-index: 2;
+        margin-top: 420px;
+    }
+}
+
+.modalHeader {
+    color: $textPrimary_1000;
+}
+
+.modalFooter {
+    padding: 8px 6px;
+
+    &Button {
+        height: 48px;
+    }
+}

@@ -1,0 +1,12 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.transactions {
+    &__load-more {
+        margin-bottom: 32px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 0;
+        }
+    }
+}

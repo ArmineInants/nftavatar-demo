@@ -1,0 +1,533 @@
+@import "src/styles/common/animations";
+@import "src/styles/common/mixins";
+
+.dragonWithSlider {
+	width: 100%;
+	position: relative;
+	background: #111351;
+	background-size: cover;
+	padding: 80px 0 60px 0;
+	color: #ffffff;
+	overflow: hidden;
+	@include respond-to($mobile) {
+		padding: 48px 0 48px 0;
+	}
+	.box {
+        @include respond-to($laptop) {
+            width: 1280px;
+        }
+        @include respond-to($tablet) {
+            width: 768px;
+        }
+        @include respond-to($mobile) {
+            width: 360px;
+        }
+        @include respond-to($watch) {
+            width: 320px;
+        }
+    }
+	.title {
+		text-align: center;
+		font-weight: 500;
+		font-size: 64px;
+		line-height: 70px;
+
+		@include respond-to($tablet) {
+			font-size: 56px;
+		}
+
+		@include respond-to($mobile) {
+			font-size: 34px;
+			line-height: 38px;
+		}
+	}
+
+	.titleBlock {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		img {
+			width: 560px;
+			@include respond-to($tablet) {
+				width: 500px;
+			}
+			@include respond-to($mobile) {
+				width: 300px;
+			}
+		}
+	}
+
+  	.title1 {
+		padding: 0 30px;
+		.InfoBtn {
+			display: inline-block;
+			height: 0;
+			width: 0;
+			overflow: visible;
+			right: -20px;
+			position: relative;
+			top: -30px;
+			@include respond-to($mobile) {
+				right: -10px;
+				top: -5px;
+			}
+		}
+		svg {
+			width: 21px;
+			height: 21px;
+			path {
+				fill: rgba(26, 28, 35, 0.3);
+			}
+		}
+	}
+	.title2 {
+		white-space: nowrap;
+		@include respond-to($mobile) {
+			color: #FF0099;
+		}
+	}
+  	.contentWrapper {
+		margin-top: 45px;
+		display: flex;
+		align-items: center;
+		@include respond-to($tablet) {
+			flex-direction: column;
+		}
+		@include respond-to($mobile) {
+			flex-direction: column;
+			width: 328px;
+			margin: 0 auto;
+			margin-top: 57px;
+		}
+		@include respond-to($watch) {
+			width: 290px;
+		}
+		.leftPart {
+			display: flex;
+			align-items: center;
+			@include respond-to($tablet) {
+				width: 100%;
+			}
+		}
+    	.infoPart {
+			width: 280px;
+			height: 440px;
+			// padding-right: 6px;
+			@include respond-to($tablet) {
+				width: 248px;
+				height: 340px;
+			}
+			@include respond-to($mobile) {
+				width: 100%;
+				height: auto;
+				margin-top: 25px;
+			}
+			h5 {
+				color: rgba(255, 255, 255, 0.6);
+				font-size: 20px;
+			}
+			h2 {
+			color: #6A6B70;
+			text-transform: uppercase;
+			margin: 8px 0 24px;
+			white-space: nowrap;
+				font-size: 48px;
+				@include respond-to($tablet) {
+					font-size: 34px;
+				}
+			}
+			p {
+				color: #ffffff;
+				@include respond-to($mobile) {
+					min-height: 78px;
+				}
+			}
+			button {
+				width: 100%;
+			}
+			@include respond-to($mobile) {
+				display: none;
+			}
+    	}
+		.infoPartMob {
+			display: none;
+			@include respond-to($mobile) {
+				display: block;
+			}
+		}
+		.buttonWrapper {
+			margin-top: 32px;
+		}
+		.imgPart {
+			position: relative;
+			display: flex;
+			align-items: center;
+			width: 50%;
+			padding: 0 28px;
+			margin-right: 140px;
+			transition: all .25s linear;
+			@include respond-to($tablet) {
+				margin-right: 30px;
+			}
+			@include respond-to($mobile) {
+				width: 100%;
+				margin-right: 0px;
+				margin-bottom: 40px;
+				padding: 0;
+			}
+			& > div:first-child {
+				width: 100%;
+				text-align: right;
+			}
+			.imageWrapper {
+				text-align: center;
+				position: relative;
+				left: -80px;
+				@include respond-to($laptop) {
+					left: -34px;
+				}
+				@include respond-to($tablet) {
+					left: -92px;
+				}
+				@include respond-to($mobile) {
+					left: -35px;
+				}
+			}
+			.dragonShadow {
+				// margin-top: 33px;
+				width: 466px;
+				@include respond-to($laptop) {
+					width: 374px;
+				}
+				@include respond-to($tablet) {
+					width: 326px;
+				}
+				@include respond-to($mobile) {
+					// margin-top: 18px;
+					width: 232px;
+				}
+				@include respond-to($watch) {
+					width: 200px;
+				}
+			}
+			.legendaryMark {
+				position: absolute;
+				top: -50px;
+				left: -110px;
+				transform: scale(0);
+				@include respond-to($laptop) {
+					width: 220px;
+					top: -44px;
+				}
+				@include respond-to($tablet) {
+					width: 220px;
+					left: -55px;
+					top: -44px;
+				}
+				@include respond-to($mobile) {
+					width: 140px;
+					left: 0px;
+					top: -50px;
+				}
+			}
+			.appear {
+				animation: appearWithDebounce 0.5s ease-in-out both 0.2s; 
+			}
+			.disappear {
+				transition: 1s;
+				animation: disappearWithDebounce 0.5s ease-in-out both 0.2s; 
+			}
+			.imgDesciptionWrap {
+				position: absolute;
+				top: 40px;
+				right: 0;
+				font-size: 14px;
+				line-height: 23px;
+				padding-left: 34px;
+				color: #E4E4E4;
+				background-size: contain;
+				background-repeat: no-repeat;
+				background-position: left center;
+				background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12.3536 2.64645C12.1583 2.45118 11.8417 2.45118 11.6464 2.64645L9.64645 4.64645C9.45118 4.84171 9.45118 5.15829 9.64645 5.35355C9.84171 5.54882 10.1583 5.54882 10.3536 5.35355L11.5 4.20711V11.5H4.20711L5.35355 10.3536C5.54882 10.1583 5.54882 9.84171 5.35355 9.64645C5.15829 9.45118 4.84171 9.45118 4.64645 9.64645L2.64645 11.6464C2.45118 11.8417 2.45118 12.1583 2.64645 12.3536L4.64645 14.3536C4.84171 14.5488 5.15829 14.5488 5.35355 14.3536C5.54882 14.1583 5.54882 13.8417 5.35355 13.6464L4.20711 12.5H11.5V19.7929L10.3536 18.6464C10.1583 18.4512 9.84171 18.4512 9.64645 18.6464C9.45118 18.8417 9.45118 19.1583 9.64645 19.3536L11.6464 21.3536C11.8417 21.5488 12.1583 21.5488 12.3536 21.3536L14.3536 19.3536C14.5488 19.1583 14.5488 18.8417 14.3536 18.6464C14.1583 18.4512 13.8417 18.4512 13.6464 18.6464L12.5 19.7929V12.5H19.7929L18.6464 13.6464C18.4512 13.8417 18.4512 14.1583 18.6464 14.3536C18.8417 14.5488 19.1583 14.5488 19.3536 14.3536L21.3536 12.3536C21.5488 12.1583 21.5488 11.8417 21.3536 11.6464L19.3536 9.64645C19.1583 9.45118 18.8417 9.45118 18.6464 9.64645C18.4512 9.84171 18.4512 10.1583 18.6464 10.3536L19.7929 11.5H12.5V4.20711L13.6464 5.35355C13.8417 5.54882 14.1583 5.54882 14.3536 5.35355C14.5488 5.15829 14.5488 4.84171 14.3536 4.64645L12.3536 2.64645Z' fill='%23E4E4E4'/%3E%3C/svg%3E%0A");
+
+				@include respond-to($tablet) {
+					display: none;
+				}
+			}
+		}
+		.sliderPart {
+			height: 30px;
+			width: 30px;
+			overflow: visible;
+			align-self: flex-start;
+			transform: rotate(90deg);
+			position: relative;
+			left: -140px;
+			@include respond-to($laptop) {
+				left: -123px;
+			}
+			@include respond-to($tablet) {
+				transform: rotate(0deg);
+				width: 100%;
+				height: auto;
+				left: unset;
+			}
+     		.range {
+				height: 60px;
+				width: 648px;
+				background-size: cover;
+				background-position: center;
+				background-repeat: no-repeat;
+				overflow: visible;
+				padding-top: 4px;
+				@include respond-to($laptop) {
+					position: relative;
+					left: -100px;
+				}
+				@include respond-to($tablet) {
+					width: 100%;
+					height: 60px;
+					background-position-y: -5px;
+					padding: 0;
+					margin-top: 60px;
+					background-size: contain;
+					left: unset;
+					padding-top: 2px;
+				}
+				@include respond-to($mobile) {
+					width: 100%;
+					height: 60px;
+					background-position-y: -9px;
+					padding: 0;
+					padding-top: 30px;
+					background-size: 108%;
+					left: unset;
+				}
+				@include respond-to($watch) {
+					background-position-y: -3px;
+				}
+				.inputNoteWrap {
+					position: relative;
+				}
+				.inputNoteBox {
+					overflow: visible;
+					position: absolute;
+					height: 90px;
+					bottom: 0;
+					left: 50%;
+					@include respond-to($tablet) {
+						height: 45px;
+					}
+        		}
+				.inputNote {
+					transform: rotate(-90deg);
+					min-width: 120px;
+					height: auto;
+					position: absolute;
+					top: 0;
+					@include respond-to($tablet) {
+						transform: rotate(0deg);
+					}
+				}
+				.inputNoteContent {
+					font-weight: 500;
+					font-size: 14px;
+					line-height: 20px;
+					color: #6A6B70;
+					text-align: center;
+					white-space: nowrap;
+					border-radius: 36px;
+					padding: 4px 12px;
+					background: #E4E4E4;
+					width: fit-content;
+					height: auto;
+					min-width: auto;
+					@include respond-to($tablet) {
+						width: auto;
+					}
+				}
+				.inputNoteCount {
+					margin-left: 4px;
+					display: inline-flex;
+					flex-direction: column;
+					align-items: flex-start;
+					padding: 0px 4px;
+					line-height: 16px;
+					border-radius: 16px;
+					font-size: 12px;
+				}
+     		 }
+    	}
+ 	}
+
+	input[type=range] {
+		-webkit-appearance: none; /* Hides the slider so that custom slider can be made */
+		width: 698px;
+		height: 24px;
+		background: transparent;
+		border-radius: 20px;
+		position: relative;
+		left: -100px;
+		@include respond-to($tablet) {
+			width: 680px;
+			left: -15px;
+		}
+		@include respond-to($mobile) {
+			width: 120%;
+			left: -70px;
+		}
+		@include respond-to($watch) {
+			left: -60px;
+		}
+	}
+
+	input[type=range]::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		width: 24px;
+		height: 24px;
+		background-color: #ffffff;
+		box-shadow: 0px 0.5px 1px rgba(250, 105, 0, 0.12), 0px 4px 12px -2px rgba(250, 105, 0, 0.16);
+		border-radius: 29px;
+		border: none;
+		cursor: pointer;
+		position: relative !important;
+		@include respond-to($tablet) {
+			width: 24px;
+			height: 24px;
+		}
+		@include respond-to($mobile) {
+			width: 24px;
+			height: 24px;
+		}
+		@include respond-to($watch) {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+  /* All the same stuff for Firefox */
+	input[type=range]::-moz-range-thumb {
+		-moz-appearance: none;
+		width: 24px;
+		height: 24px;
+		background-color: #ffffff;
+		box-shadow: 0px 0.5px 1px rgba(250, 105, 0, 0.12), 0px 4px 12px -2px rgba(250, 105, 0, 0.16);
+		border: none;
+		border-radius: 29px;
+		cursor: pointer;
+		position: relative !important;
+		@include respond-to($tablet) {
+			width: 24px;
+			height: 24px;
+		}
+		@include respond-to($mobile) {
+			width: 24px;
+			height: 24px;
+		}
+		@include respond-to($watch) {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+  /* All the same stuff for IE */
+	input[type=range]::-ms-thumb {
+		-ms-appearance: none;
+		width: 24px;
+		height: 24px;
+		background-color: #ffffff;
+		box-shadow: 0px 0.5px 1px rgba(250, 105, 0, 0.12), 0px 4px 12px -2px rgba(250, 105, 0, 0.16);
+		border-radius: 29px;
+		border: none;
+		cursor: pointer;
+		position: relative !important;
+		@include respond-to($tablet) {
+			width: 24px;
+			height: 24px;
+		}
+		@include respond-to($mobile) {
+			width: 24px;
+			height: 24px;
+		}
+		@include respond-to($watch) {
+			width: 18px;
+			height: 18px;
+		}
+	}
+}
+
+.dragonImg {
+	height: 668px;
+	width: 668px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	position: relative;
+	animation: up-down-top 4s linear both 0.5s infinite;
+	margin: 0 auto;
+	@include respond-to($laptop) {
+		height: 530px;
+		width: 530px;
+	}
+	@include respond-to($tablet) {
+		height: 572px;
+		width: 572px;
+	}
+	@include respond-to($mobile) {
+		height: 382px;
+		width: 382px;
+	}
+	@include respond-to($watch) {
+		width: 360px;
+		height: 360px;
+	}
+}
+
+.imgChanged {
+  	animation: resizeDragonInSlider 0.5s cubic-bezier(.36,.07,.19,.97) both, up-down-top 4s linear both 0.5s infinite; 
+}
+
+// .countChanged {
+//   animation: resizeTooltip 0.3s cubic-bezier(.36,.07,.19,.97) both 0.2s;
+// }
+
+@keyframes up-down-top {
+	0% {
+		top: 0px;
+	}
+	25% {
+		top: 10px;
+	}
+	50% {
+		top: 0;
+	}
+	75% {
+		top: -10px;
+	}
+	100% {
+		top: 0px;
+	}
+}
+
+// @keyframes resizeTooltip {
+//   0% {
+// 		transform: rotate(-90deg) scale(1);
+//   }
+
+//   50% {
+// 		transform: rotate(-90deg) scale(0.95);
+//   }
+
+//   90% {
+// 		transform: rotate(-90deg) scale(1);
+//   }
+
+//   95% {
+// 		transform: rotate(-90deg) scale(0.99);
+//   }
+
+//   100% {
+// 		transform: rotate(-90deg) scale(1);
+//   }
+// }
