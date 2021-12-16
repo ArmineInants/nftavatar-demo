@@ -31,9 +31,12 @@
             // background-size: 100%;
             .wrapBox {
                 position: absolute;
-                top: -60px;
-                left: -60px;
-                width: calc(100% + 120px);
+                top: 0;
+                left: 0;
+                width: 100%;
+                path {
+                    fill: #191250;
+                }
             }
             .blockLeft, .blockRight {
                 width: 50%;

@@ -19,12 +19,14 @@ import line10 from './components/line-10.svg';
 import line11 from './components/line-11.svg';
 import line12 from './components/line-12.svg';
 import line14 from './components/line-14.svg';
+import numbers from './components/numbers.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { isMobileWidth } from 'utils/responsive';
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle and headdress',
@@ -95,7 +97,8 @@ export const Gens: React.FC = () => {
 					<div className={style.content}>
 						<picture>
 							<source srcSet={avatar} media="(min-width: 768px)" />
-							<img src={avatar} alt="pogba" className={style.pogba} />
+							<img src={avatar} alt="gens" />
+							{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
 						</picture>
 						{Object.keys(gensInfo).map((genId: any) => (
 							<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
@@ -109,20 +112,24 @@ export const Gens: React.FC = () => {
 								<img src={right} alt={''} />
 							</div>
 						))}
-						<img className={cx(style.line, style.line1)} src={line1} alt={''} />
-						<img className={cx(style.line, style.line2)} src={line2} alt={''} />
-						<img className={cx(style.line, style.line3)} src={line3} alt={''} />
-						<img className={cx(style.line, style.line4)} src={line4} alt={''} />
-						<img className={cx(style.line, style.line5)} src={line5} alt={''} />
-						<img className={cx(style.line, style.line6)} src={line6} alt={''} />
-						<img className={cx(style.line, style.line7)} src={line7} alt={''} />
-						<img className={cx(style.line, style.line8)} src={line8} alt={''} />
-						{/* <img className={cx(style.line, style.line9)} src={line9} alt={''} /> */}
-						<img className={cx(style.line, style.line10)} src={line9} alt={''} />
-						<img className={cx(style.line, style.line11)} src={line10} alt={''} />
-						<img className={cx(style.line, style.line12)} src={line11} alt={''} />
-						<img className={cx(style.line, style.line13)} src={line12} alt={''} />
-						<img className={cx(style.line, style.line14)} src={line14} alt={''} />
+						{!isMobileWidth() && (
+							<>
+								<img className={cx(style.line, style.line1)} src={line1} alt={''} />
+								<img className={cx(style.line, style.line2)} src={line2} alt={''} />
+								<img className={cx(style.line, style.line3)} src={line3} alt={''} />
+								<img className={cx(style.line, style.line4)} src={line4} alt={''} />
+								<img className={cx(style.line, style.line5)} src={line5} alt={''} />
+								<img className={cx(style.line, style.line6)} src={line6} alt={''} />
+								<img className={cx(style.line, style.line7)} src={line7} alt={''} />
+								<img className={cx(style.line, style.line8)} src={line8} alt={''} />
+								{/* <img className={cx(style.line, style.line9)} src={line9} alt={''} /> */}
+								<img className={cx(style.line, style.line10)} src={line9} alt={''} />
+								<img className={cx(style.line, style.line11)} src={line10} alt={''} />
+								<img className={cx(style.line, style.line12)} src={line11} alt={''} />
+								<img className={cx(style.line, style.line13)} src={line12} alt={''} />
+								<img className={cx(style.line, style.line14)} src={line14} alt={''} />
+							</>
+						)}
 					</div>
 				</div>
 			</ConstrainedBox>

@@ -12,10 +12,15 @@ import { Evolution } from './Evolution/Evolution';
 import { AvatarReservation } from './AvatarReservation/AvatarReservation';
 import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
+// import { ReactComponent as Eclipse } from 'static/backgrounds/BG-main.svg';
 
 export const MainPreSale: React.FC = () => {
 	return (
 		<div className={styles.main}>
+			{/* <div style={{height: '100%', overflow: 'hidden'}}> */}
+				{/* <Eclipse className={styles.eclipse} /> */}
+
+			{/* </div> */}
 			<MainScreen />
 			{/* <PressCarousel /> */}
 			<OurTeam />

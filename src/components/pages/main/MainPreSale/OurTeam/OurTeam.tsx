@@ -3,10 +3,11 @@ import React from 'react';
 
 import style from 'components/pages/main/MainPreSale/OurTeam/OurTeam.module.scss';
 
-import first from './components/1.png';
-import second from './components/2.png';
-import third from './components/3.png';
-import fourth from './components/4.png';
+import first from './components/Avatar-min.png';
+import second from './components/Avatar-min.png';
+import third from './components/Avatar-min.png';
+import fourth from './components/Avatar-min.png';
+import box from './components/box-small.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
@@ -51,11 +52,18 @@ export const OurTeam: React.FC = () => {
 					<div className={style.content}>
 						{TEAM_MEMBERS.map((member, i) => (
 							<div className={style.teamMember} key={i}>
-								<img
-									className={style.teamMember__photo}
-									src={member.image}
-									alt={member.name}
-								/>
+								<div className={style.imgWrap}>
+									<img
+										className={style.teamMember__photo}
+										src={member.image}
+										alt={member.name}
+									/>
+									<img
+										className={style.wrapBox}
+										src={box}
+										alt={member.name}
+									/>
+								</div>
 
 								<p className={style.teamMember__name}>{member.name}</p>
 								<p className={style.teamMember__info}>{member.info}</p>
