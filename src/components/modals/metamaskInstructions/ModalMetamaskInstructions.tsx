@@ -4,9 +4,8 @@ import cx from 'classnames';
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import { Button } from 'components/common/buttons/Button/Button';
-import ThreeDragons from 'static/images/ThreeDragons.png';
 import style from 'components/modals/metamaskInstructions/ModalMetamaskInstructions.module.scss';
-import { isMobileOrTablet } from 'utils/responsive';
+import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 import { browserType, getLinkForMathWalletInstall, getLinkForMetaMaskInstall } from 'utils/browser';
 import { EBrowser } from 'enum/browser';
 import { langService } from 'services/LangService';
@@ -19,42 +18,34 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 	const { isMetamaskInstructionsOpened, closeMetaMaskInstructions, metamaskInstalled } =
 		controller.registration;
 
+	const buttonWidth = isMobileWidth() ? 328 : 350;
+
 	return (
 		<Modal
 			header={{
-				type: 'image',
-				content: ThreeDragons,
+				type: 'text',
+				content: isMobileOrTablet()
+					? langService.getTranslationByPath('auth', 'playWithCoinbase')
+					: langService.getTranslationByPath('auth', 'wannaPlay'),
 			}}
 			isSubmitEnabled={true}
 			isOpened={isMetamaskInstructionsOpened}
 			onCancel={closeMetaMaskInstructions}
 			showSubmitButton={false}
 			showCancelButton={false}
+			description={isMobileOrTablet()
+				? langService.getTranslationByPath('auth', 'coinbaseDescription')
+				: selectedWalletName === EWalletName.MathWallet
+					? langService.getTranslationByPath('auth', 'mathwalletDescription')
+					: langService.getTranslationByPath('auth', 'metamaskDescription')}
 		>
 			<div className={style.instruction}>
-				<h4
-					className={cx(
-						'accent-font-color',
-						'headline-semi-small-font',
-						style.instruction__title
-					)}
-				>
-					{isMobileOrTablet()
-						? langService.getTranslationByPath('auth', 'playWithCoinbase')
-						: langService.getTranslationByPath('auth', 'wannaPlay')}
-				</h4>
 				<p
 					className={cx(
-						'moon-font-color',
-						'body-medium-font',
-						style.instruction__description
+						style.instruction__alert
 					)}
 				>
-					{isMobileOrTablet()
-						? langService.getTranslationByPath('auth', 'coinbaseDescription')
-						: selectedWalletName === EWalletName.MathWallet
-						? langService.getTranslationByPath('auth', 'mathwalletDescription')
-						: langService.getTranslationByPath('auth', 'metamaskDescription')}
+					Please, make sure the ethereum network is connected
 				</p>
 				{!isMobileOrTablet() && (
 					<a
@@ -68,10 +59,8 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 					>
 						<Button
 							classNames={[style.instruction__button]}
-							buttonType="void"
-							size="medium"
-							fullWidth
-							icon
+							widht={buttonWidth}
+							heightToWidth="xthin"
 						>
 							{browserType() === EBrowser.Firefox &&
 							selectedWalletName !== EWalletName.MathWallet
@@ -81,13 +70,13 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 					</a>
 				)}
 				{isMobileOrTablet() ? (
-					<a href={appSettings ? appSettings?.coinbase?.link : ''}>
+					<a
+						href={appSettings ? appSettings?.coinbase?.link : ''}
+					>
 						<Button
-							classNames={[style.instruction__doneButton]}
-							buttonType="default"
-							size="medium"
-							elevation={false}
-							fullWidth
+							widht={buttonWidth}
+							heightToWidth="xthin"
+							classNames={[style.instruction__button, style["instruction__button--last"]]}
 						>
 							{langService.getTranslationByPath('auth', 'openWithCoinbase')}
 						</Button>
@@ -95,11 +84,10 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 				) : (
 					<Button
 						onClick={metamaskInstalled}
-						classNames={[style.instruction__doneButton]}
-						buttonType="default"
-						size="medium"
-						elevation={false}
-						fullWidth
+						buttonType="transparent"
+						widht={buttonWidth}
+						heightToWidth="xthin"
+						classNames={[style.instruction__button, style["instruction__button--last"]]}
 					>
 						{langService.getTranslationByPath('auth', 'installationDone')}
 					</Button>

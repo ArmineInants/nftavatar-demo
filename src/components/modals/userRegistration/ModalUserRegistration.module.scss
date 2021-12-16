@@ -1,31 +1,12 @@
 @import 'src/styles/common/mixins';
+@import 'src/styles/common/variables';
 
-.ModalUserRegistration {
-    padding-bottom: 8px;
-
-    @include respond-to($mobile) {
-        padding-bottom: 16px;
+.modalUserRegistration {
+    &__link {
+        color: $nipple_1;
     }
 
-    &Description {
-        margin-bottom: 24px;
-
-        @include respond-to($mobile){
-            margin-top: 8px;
-        }
-    }
-
-    &.modalButtons {
-        padding-top: 0;
-    }
-
-    &Footer {
-        text-align: center;
-        margin-top: 20px;
-        margin-bottom: 16px;
-
-        @include respond-to($mobile) {
-            margin-top: 8px;
-        }
+    &__button {
+        margin-top: 16px;
     }
 }

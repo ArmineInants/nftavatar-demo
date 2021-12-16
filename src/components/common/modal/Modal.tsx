@@ -16,6 +16,7 @@ interface IModalProps {
 	submitLabel?: string;
 	cancelLabel?: string;
 	isSubmitEnabled?: boolean;
+	description?: string | React.ReactElement;
 	header: {
 		type: 'text' | 'image' | 'custom';
 		content: React.ReactElement | string;
@@ -47,6 +48,7 @@ export const Modal: React.FC<IModalProps> = ({
 	submitLabel,
 	cancelLabel,
 	isSubmitEnabled,
+    description,
 	maxWidth = isMobileWidth() ? '360px' : '430px',
 	footer,
 	showSubmitButton = true,
@@ -174,6 +176,11 @@ export const Modal: React.FC<IModalProps> = ({
 							)}
 							{header.type === 'custom' && header.content}
 						</>
+					)}
+					{description && (
+						<p className={cx('desk-body-16', style.description)}>
+							{description}
+						</p>
 					)}
 					<div
 						className={cx(

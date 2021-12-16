@@ -204,6 +204,11 @@ $headerHeight: 64px;
         background-color: transparent !important;
     }
 
+    .description {
+        margin-bottom: 24px;
+        color: $cosmos_13;
+    }
+
     .modalContent {
         overflow-y: auto;
         overflow-x: hidden;
