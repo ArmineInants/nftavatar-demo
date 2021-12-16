@@ -123,18 +123,6 @@
 	};
 }
 
-.headline-semi-micro-font {
-	font-style: normal;
-	font-weight: 500;
-	font-size: 20px;
-	line-height: 22px;
-
-    @include respond-to($mobile){
-		font-size: 18px;
-		line-height: 20px;
-	};
-}
-
 .button-large-font {
 	font-style: normal;
 	font-weight: 500;
@@ -200,4 +188,20 @@
 	font-weight: 400;
 	font-size: 12px;
 	line-height: 18px;
+}
+
+.footer-headline-font {
+	font-style: normal;
+	font-weight: normal;
+	font-size: 28px;
+	line-height: 32px;
+	letter-spacing: 0.01em;
+}
+
+.footer-font-18 {
+	font-style: normal;
+	font-weight: normal;
+	font-size: 18px;
+	line-height: 150%;
+	letter-spacing: 0.01em;
 }

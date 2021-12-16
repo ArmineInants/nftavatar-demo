@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
 							<h3
 								className={cx(
 									'sky-font-color',
-									'headline-semi-micro-font',
+									'footer-headline-font',
 									style.logoAndCopyright__logoTitle
 								)}
 							>
@@ -59,12 +59,12 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<Link className="bodyl-font-18 sky-font-color" to={ERoute.About}>
+								<Link className="footer-font-18 sky-font-color" to={ERoute.About}>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link className="bodyl-font-18 sky-font-color" to={ERoute.Faq}>
+								<Link className="footer-font-18 sky-font-color" to={ERoute.Faq}>
 									Roadmap
 								</Link>
 							</li>
@@ -82,7 +82,7 @@ export const Footer: React.FC = () => {
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
 								<a
-									className="bodyl-font-18 sky-font-color"
+									className="footer-font-18 sky-font-color"
 									target="_blank"
 									rel="noreferrer"
 									href={dragonPaperPath}
@@ -157,13 +157,13 @@ export const Footer: React.FC = () => {
 					</div>
 				</div>
 				<div className={style.footerBottom}>
-					<div className={cx('body-micro-font', 'ghost-white-font-color')}>
+					<div className={cx('body-font-12', 'moon-font-color')}>
 						{`© ${CURRENT_YEAR} Novatar. All rights reserved.`}
 					</div>
 					<div className={style.footerBottom__infoLinks}>
 						<Link
 							className={cx(
-								'body-micro-font',
+								'body-font-12',
 								'moon-font-color',
 								style.footerBottom__infoLinks__link
 							)}
@@ -173,7 +173,7 @@ export const Footer: React.FC = () => {
 						</Link>
 						<Link
 							className={cx(
-								'body-micro-font',
+								'body-font-12',
 								'moon-font-color',
 								style.footerBottom__infoLinks__link
 							)}

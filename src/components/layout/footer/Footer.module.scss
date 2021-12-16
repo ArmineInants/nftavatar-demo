@@ -57,12 +57,14 @@
       "socials links contacts";
 
     @include respond-to($tablet) {
-        grid-template-rows: 0.5fr 1fr 0.5fr;
-        grid-template-columns: 1fr 1fr 1fr;
+        //background: red;
+        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         grid-template-areas:
-          "logo logo logo"
-          "links links contacts"
-          "socials socials socials";
+          "logo logo"
+          "links links"
+          "contacts contacts"
+          "socials socials";
     }
 
     @include respond-to($mobile) {
@@ -89,7 +91,6 @@
     &__logoTitle {
         display: flex;
         align-items: center;
-        margin-left: 10px;
     }
 
     @include respond-to($mobile) {
@@ -106,7 +107,7 @@
     grid-area: links;
     &__list {
         &__item+&__item {
-            margin-top: 8px;
+            margin-top: 16px;
         }
     }
 }
@@ -115,6 +116,7 @@
     display: flex;
     justify-content: flex-start;
     flex-direction: column;
+    margin-left: auto;
     margin-right: 30px;
     grid-area: contacts;
     &__socials {
@@ -127,9 +129,6 @@
         border-top: 0;
         border-left: 0;
         border-right: 0;
-        border-bottom: 1px solid;
-        border-image: linear-gradient(90.44deg, rgba(50, 35, 255, 0.2) 0%, rgba(255, 61, 177, 0.2) 100%);
-        border-image-slice: 1;
         margin: 4px 0 20px 0;
 
         @include respond-to($mobile) {
@@ -145,6 +144,12 @@
             margin-bottom: 40px;
         }
     }
+
+    @include respond-to($tablet) {
+        &__email {
+            margin-top: 24px;
+        }
+    };
 
     @include respond-to($mobile) {
         justify-content: unset;
@@ -180,7 +185,7 @@
         }
     }
 
-    @include respond-to($mobile) {
+    @include respond-to($tablet) {
         flex-direction: column-reverse;
     }
 }
