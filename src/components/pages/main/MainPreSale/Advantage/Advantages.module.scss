@@ -53,51 +53,96 @@
                 font-size: 18px;
             }
         }
+        .scrollWrapper {
+            @include respond-to($tablet) {
+                // display: block;
+                // overflow-x: scroll;
+                // overflow-y: hidden;
+                // white-space: nowrap;
+                // padding: 26px 30px 42px;
+                // -webkit-overflow-scrolling: touch;
+                // -ms-overflow-style: none;
+                // scrollbar-width: none;
+                // &::-webkit-scrollbar {
+                //     display: none;
+                // }
+                overflow-x: scroll;
+                display: block;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+                padding: 26px 156px 42px;
+                width: 100vw;
+                text-align: center;
+                cursor: all-scroll;
+                // display: flex;
+                // justify-content: center;
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+                // .wrapper {
+                //     width: calc(100% + 500px);
+                //     width: 1700px;
+                //     grid-template-columns: repeat(8, max-content);
+                // }
+            }
+        }
 
         .content {
-            display: flex;
+            // display: flex;
             padding-top: 64px;
-            flex-wrap: wrap;
-            justify-content: space-between;
+            // flex-wrap: wrap;
+            // justify-content: space-between;
+            display: grid;
+            grid-gap: 24px;
+            width: auto;
             width: 100%;
+            // width: 1700px;
+            grid-template-columns: repeat(4, max-content);
+            // width: 1200px;
             .teamMember {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                width: 25%;
-                max-width: 272px;
+                width: 268px;
+                // max-width: 272px;
+                // min-width: 240px;
+                
                 text-align: left;
-                @include respond-to($laptop) {
-                    max-width: 248px;
-                }
+                // @include respond-to($laptop) {
+                //     max-width: 248px;
+                // }
                 @include respond-to($tablet) {
-                    width: 50%;
-                    max-width: 336px;
+                    // width: 50%;
+                    // max-width: 336px;
+                    width: 240px;
                     margin: 0;
                     margin-bottom: 32px;
                 }
-                @include respond-to($mobile) {
-                    width: 100%;
-                }
+                // @include respond-to($mobile) {
+                //     width: 100%;
+                // }
                 .imgWrap {
                     position: relative;
                     text-align: center;
                     img {
-                        width: 70%;
-                        z-index: 1;
-                        position: relative;
-                        top: 3px;
-                    }
-                    .wrapBox {
-                        position: absolute;
-                        bottom: 0;
-                        left: 0;
                         width: 100%;
-                        z-index: 0;
+                        z-index: 1;
+                        // position: relative;
+                        // top: 3px;
                     }
+                    // .wrapBox {
+                    //     position: absolute;
+                    //     bottom: 0;
+                    //     left: 0;
+                    //     width: 100%;
+                    //     z-index: 0;
+                    // }
                 }
                 p {
                     width: 100% !important;
+                    white-space: normal;
                 }
                 &__photo {
                     // width: 400px;
@@ -119,7 +164,7 @@
                 }
 
                 &__name {
-                    margin-top: 24px;
+                    margin-top: 16px;
                     font-weight: 500;
                     font-size: 24px;
                     line-height: 26px;

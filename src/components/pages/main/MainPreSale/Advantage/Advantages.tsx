@@ -3,11 +3,11 @@ import React from 'react';
 
 import style from 'components/pages/main/MainPreSale/Advantage/Advantages.module.scss';
 
-import first from './components/Avatar-min.png';
-import second from './components/Avatar-min.png';
-import third from './components/Avatar-min.png';
-import fourth from './components/Avatar-min.png';
-import box from './components/box-small.svg';
+import first from './components/Benefit1.png';
+import second from './components/Benefit2.png';
+import third from './components/Benefit3.png';
+import fourth from './components/Benefit4.png';
+// import box from './components/box-small.svg';
 import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
@@ -52,26 +52,23 @@ export const Advantages: React.FC = () => {
 			<ConstrainedBox>
 				<div className={style.wrapper}>
 					<img src={eclipse} alt={''} className={style.eclipse} />
-					<div className={style.content}>
-						{ADVANTAGES.map((member, i) => (
-							<div className={style.teamMember} key={i}>
-								<div className={style.imgWrap}>
-									<img
-										className={style.teamMember__photo}
-										src={member.image}
-										alt={member.name}
-									/>
-									<img
-										className={style.wrapBox}
-										src={box}
-										alt={member.name}
-									/>
-								</div>
+					<div className={style.scrollWrapper}>
+						<div className={style.content}>
+							{ADVANTAGES.map((member, i) => (
+								<div className={style.teamMember} key={i}>
+									<div className={style.imgWrap}>
+										<img
+											className={style.teamMember__photo}
+											src={member.image}
+											alt={member.name}
+										/>
+									</div>
 
-								<p className={style.teamMember__name}>{member.name}</p>
-								<p className={style.teamMember__info}>{member.info}</p>
-							</div>
-						))}
+									<p className={style.teamMember__name}>{member.name}</p>
+									<p className={style.teamMember__info}>{member.info}</p>
+								</div>
+							))}
+						</div>
 					</div>
 				</div>
 			</ConstrainedBox>
