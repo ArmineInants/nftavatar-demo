@@ -8,6 +8,7 @@ import adult from './components/adult.png';
 
 import { ReactComponent as Arrow } from './components/Arrow.svg';
 import { ReactComponent as ArrowMob } from './components/Arrow-mob.svg';
+import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { langService } from 'services/LangService';
 
@@ -19,6 +20,7 @@ export const Evolution: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
+					<img src={eclipse} alt={''} className={style.eclipse} />
 					<h1 className={cx(style.title, 'headline-semi-large-font')}>
 						Avatar evolution
 					</h1>

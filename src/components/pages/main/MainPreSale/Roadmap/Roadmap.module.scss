@@ -19,6 +19,14 @@
         position: relative;
         display: flex;
         justify-content: space-between;
+
+		.eclipse {
+			position: absolute;
+			position: absolute;
+			top: -600px;
+			right: -600px;
+			height: 1210px;
+		}
     }
 
     .content {

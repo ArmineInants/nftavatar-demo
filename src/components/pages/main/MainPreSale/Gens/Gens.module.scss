@@ -18,6 +18,14 @@
     .wrapper {
         text-align: center;
         width: 100%;
+        position: relative;
+        .eclipse {
+            position: absolute;
+            position: absolute;
+            top: -300px;
+            right: -600px;
+            height: 1210px;
+        }
         .content {
             position: relative;
             width: 100%;

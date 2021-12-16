@@ -17,6 +17,15 @@
     }
     .wrapper {
         text-align: center;
+        position: relative;
+
+		.eclipse {
+			position: absolute;
+			position: absolute;
+			top: -300px;
+			right: -600px;
+			height: 1210px;
+		}
         .content {
             display: flex;
             align-items: baseline;

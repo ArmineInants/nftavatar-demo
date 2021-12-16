@@ -7,6 +7,7 @@ import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapS
 import styles from 'components/pages/main/MainPreSale/Roadmap/Roadmap.module.scss';
 
 import roadmapAvatarPng from 'static/images/MainPage/roadmap/roadmap-avatar.png';
+import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 import { langService } from 'services/LangService';
 
@@ -128,6 +129,7 @@ export const Roadmap: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
+					<img src={eclipse} alt={''} className={styles.eclipse} />
 					<div className={styles.content}>
 						<div>
 							{ROADMAP.map((stage, index) => (

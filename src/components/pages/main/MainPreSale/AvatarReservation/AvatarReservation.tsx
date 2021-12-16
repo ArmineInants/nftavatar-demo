@@ -4,6 +4,7 @@ import cx from 'classnames';
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
 
 import block from './components/reservation-block.png';
+// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
@@ -16,6 +17,7 @@ export const AvatarReservation: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
+					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
 							avatar reservation

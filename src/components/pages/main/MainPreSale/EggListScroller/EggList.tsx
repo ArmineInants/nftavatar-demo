@@ -8,6 +8,7 @@ import style from 'components/pages/main/MainPreSale/EggListScroller/EggList.mod
 import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import Arrow from 'static/icons/ArrowRight.svg';
+import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 const cardCount = 13;
 const pointsCount = 5;
@@ -67,6 +68,7 @@ export const EggList: React.FC = observer(() => {
 	return (
 		<section className={style.section}>
 			<div className={style.eggList}>
+				<img src={eclipse} alt={''} className={style.eclipse} />
 				<div className={style.sliderList} ref={sliderElement}>
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>

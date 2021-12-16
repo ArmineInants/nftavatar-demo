@@ -8,6 +8,7 @@ import second from './components/Avatar-min.png';
 import third from './components/Avatar-min.png';
 import fourth from './components/Avatar-min.png';
 import box from './components/box-small.svg';
+import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
@@ -47,9 +48,10 @@ const TEAM_MEMBERS: TTeamMember[] = [
 export const OurTeam: React.FC = () => {
 	return (
 		<section className={style.section}>
-			<div className={style.eclipse} /> 
+			{/* <div className={style.eclipse} />  */}
 			<ConstrainedBox>
 				<div className={style.wrapper}>
+					<img src={eclipse} alt={''} className={style.eclipse} />
 					<div className={style.content}>
 						{TEAM_MEMBERS.map((member, i) => (
 							<div className={style.teamMember} key={i}>
