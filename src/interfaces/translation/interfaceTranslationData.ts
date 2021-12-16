@@ -22,6 +22,9 @@ export type ITranslationData = {
 				['title']: () => React.ReactNode;
 			};
 		};
+		['modal']: {
+			['remove']: () => React.ReactNode;
+		};
 	};
 	['auth']: {
 		['coinbaseDescription']: () => React.ReactNode;
@@ -81,6 +84,7 @@ export type ITranslationData = {
 		['addDragons']: () => React.ReactNode;
 		['and']: () => React.ReactNode;
 		['anonymous']: () => React.ReactNode;
+		['areYouSure']: () => React.ReactNode;
 		['arena']: () => React.ReactNode;
 		['askQuestion']: () => React.ReactNode;
 		['authorization']: () => React.ReactNode;
@@ -199,6 +203,7 @@ export type ITranslationData = {
 		['auctionIssueDescription']: () => React.ReactNode;
 		['bio']: () => React.ReactNode;
 		['birthday']: () => React.ReactNode;
+		['breakingDay']: () => React.ReactNode;
 		['breed']: {
 			['selectDragon']: () => React.ReactNode;
 			['siblingsErrorDisclaimer']: () => React.ReactNode;

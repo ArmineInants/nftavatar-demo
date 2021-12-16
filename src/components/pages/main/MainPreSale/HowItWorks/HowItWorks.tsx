@@ -17,17 +17,19 @@ export const HowItWorks: React.FC = () => {
 	return (
 		<section className={style.section} id={'how-it-works'}>
 			<ConstrainedBox boxClass={style.box}>
-				<div className={style.wrapper}>
+				<div className={style.outer}>
 					<img src={eclipse} alt={''} className={style.eclipse} />
-					<img
-						className={style.block}
-						src={isMobileWidth() ? blockMobile : isMobileOrTabletWidth() ? blockTablet : block}
-						alt={''}
-					/>
-					<h1 className={style.title}>How it works</h1>
-					<p>
-					When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 20K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, color and nationality. The mechanics on the blockchain work in a way that newborn baby Avatars start aging after NFT minting. They age during the first 30 days, after which the baby Avatar turns into an adult Avatar, keeping some of the genes which were present at the start and developing new ones as well. 
-					</p>
+					<div className={style.wrapper}>
+						<img
+							className={style.block}
+							src={isMobileWidth() ? blockMobile : isMobileOrTabletWidth() ? blockTablet : block}
+							alt={''}
+						/>
+						<h1 className={style.title}>How it works</h1>
+						<p>
+							When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 20K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, color and nationality. The mechanics on the blockchain work in a way that newborn baby Avatars start aging after NFT minting. They age during the first 30 days, after which the baby Avatar turns into an adult Avatar, keeping some of the genes which were present at the start and developing new ones as well. 
+						</p>
+					</div>
 				</div>
 			</ConstrainedBox>
 		</section>

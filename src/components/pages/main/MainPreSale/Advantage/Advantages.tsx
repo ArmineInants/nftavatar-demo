@@ -1,7 +1,7 @@
 import React from 'react';
 // import cx from 'classnames';
 
-import style from 'components/pages/main/MainPreSale/OurTeam/OurTeam.module.scss';
+import style from 'components/pages/main/MainPreSale/Advantage/Advantages.module.scss';
 
 import first from './components/Avatar-min.png';
 import second from './components/Avatar-min.png';
@@ -16,13 +16,13 @@ import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
-type TTeamMember = {
+type TAdvantages = {
 	name: string;
 	info: string;
 	image: string;
 };
 
-const TEAM_MEMBERS: TTeamMember[] = [
+const ADVANTAGES: TAdvantages[] = [
 	{
 		name: 'First aging NFT',
 		info: 'Take part in the aging process on the blockchain, see how your baby Avatar will turn into an adult.',
@@ -45,7 +45,7 @@ const TEAM_MEMBERS: TTeamMember[] = [
 	},
 ];
 
-export const OurTeam: React.FC = () => {
+export const Advantages: React.FC = () => {
 	return (
 		<section className={style.section}>
 			{/* <div className={style.eclipse} />  */}
@@ -53,7 +53,7 @@ export const OurTeam: React.FC = () => {
 				<div className={style.wrapper}>
 					<img src={eclipse} alt={''} className={style.eclipse} />
 					<div className={style.content}>
-						{TEAM_MEMBERS.map((member, i) => (
+						{ADVANTAGES.map((member, i) => (
 							<div className={style.teamMember} key={i}>
 								<div className={style.imgWrap}>
 									<img

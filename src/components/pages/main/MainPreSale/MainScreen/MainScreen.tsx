@@ -19,12 +19,6 @@ import { Button } from 'components/common/buttons/Button/Button';
 //import { DISCORD_LINK } from 'constants/socials';
 // import { ERoute } from 'enum/route';
 import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
-// import { ReactComponent as Eclipse } from 'static/images/MainPage/pre-sale-eclipse/eclipse.svg';
-// import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
-// import { ReactComponent as HackenLogo } from 'static/images/MainPage/preSaleMainScreen/HackenLogo.svg';
-// import { ReactComponent as HackenName } from 'static/images/MainPage/preSaleMainScreen/HackenName.svg';
-// import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
-// import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 // import { Button } from 'components/common/buttons/Button/Button';
 // import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
@@ -32,6 +26,9 @@ import { observer } from 'mobx-react-lite';
 // import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import { DISCORD_LINK } from 'constants/socials';
+import { viewportScrollTo } from 'utils/viewport';
+import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -73,9 +70,15 @@ export const MainScreen: React.FC = observer(() => {
 	// 		? presaleEggs.random.total + presaleEggs.epic.total + presaleEggs.legendary.total
 	// 		: 0;
 
+	const onButtonClickHandler = () => {
+		viewportScrollTo('avatar-reservation');
+	};
+
 	return (
 		<section className={style.mainScreen}>
-			<div className={style.eclipse} /> 
+			{/* <div className={style.eclipse} />  */}
+			<img src={eclipse} alt={''} className={style.eclipse1} />
+			<img src={eclipse} alt={''} className={style.eclipse2} />
 			{/* <div className={style.gatesBG} /> */}
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>
@@ -113,7 +116,7 @@ export const MainScreen: React.FC = observer(() => {
 								// buttonType="void"
 								size="small"
 								disabled={false}
-								onClick={() => ''}
+								onClick={onButtonClickHandler}
 								isLoading={false}
 								widht={264}
 								height={64}
@@ -121,10 +124,10 @@ export const MainScreen: React.FC = observer(() => {
 								Stage 1 reservation
 							</Button>
 						</div>
-						<div className={cx(style.discordWrapper, 'body-font-16')}>
+						<a href={DISCORD_LINK} target={'_blank'} className={cx(style.discordWrapper, 'body-font-16')}>
 							<DiscordIcon />
 							<span>Join the discord community</span>
-						</div>
+						</a>
 					</div>
 				</ConstrainedBox>
 			</div>

@@ -20,6 +20,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { MetamaskConnection } from '../MetaMaskConnection/MetamaskConnection';
 import { web3Controller } from 'controllers/Web3Controller';
 import { Socials } from 'components/common/Socials/Socials';
+import { viewportScrollTo } from 'utils/viewport';
 // import { Loader } from 'components/common/Loader/Loader';
 
 export const MobileBurgerMenu: React.FC<{
@@ -121,7 +122,12 @@ export const MobileBurgerMenu: React.FC<{
 							{COMMON_PATHS.map((path, index) => (
 								<li key={index}>
 									<Link
-										onClick={() => setIsOpenedMenu(false)}
+										onClick={() => {
+											setIsOpenedMenu(false);
+											if (path.blockId) {
+												viewportScrollTo(path.blockId);
+											}
+										}}
 										className={style.mobileBurgerMenu__body__nav__item}
 										to={path.isExternalUrl ? { pathname: path.url } : path.url}
 										{...(path.isTargetBlank && {

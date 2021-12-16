@@ -5,7 +5,8 @@ import { ERoute } from 'enum/route';
 import style from 'components/layout/header/Header.module.scss';
 import { observer } from 'mobx-react-lite';
 import { UserState } from 'components/layout/header/userState/UserState';
-// import Logo from 'static/icons/Header/Logo.png';
+import Logo from 'static/icons/Header/Logo.png';
+import Novatar from 'static/icons/Header/Novatar.svg';
 import { Navigation } from 'components/layout/header/Navigation/Navigation';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import cx from 'classnames';
@@ -13,7 +14,7 @@ import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { EWindowEvent } from 'enum/windowEvents';
 import { throttle } from 'lodash';
 import { MobileBurgerMenu } from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu';
-import { PROJECT_NAME } from 'constants/constants';
+// import { PROJECT_NAME } from 'constants/constants';
 import { controller } from 'controllers/RootController';
 import { Socials } from 'components/common/Socials/Socials';
 
@@ -49,21 +50,23 @@ export const Header: React.FC = observer(() => {
 						<div className={cx(style.logoOuther)}>
 							<Link to={ERoute.Main}>
 								<div className={style.logoWrapper}>
-									{/* <img
-										className={style.logo}
+									<img
+										className={cx(style.logo, 'hidden-mobile')}
 										src={Logo}
-										alt="Сryptodragons logo"
+										alt="Novatar logo"
 										width={40}
 										height={40}
-									/> */}
-									<h3
-									// className={cx(
-									// 	'sky-font-color',
-									// 	'headline-semi-micro-font hidden-tablet'
-									// )}
-									>
+									/>
+									{/* <h3>
 										{PROJECT_NAME}
-									</h3>
+									</h3> */}
+									<img
+										className={style.logoText}
+										src={Novatar}
+										alt="Novatar logo"
+										// width={173}
+										// height={19}
+									/>
 								</div>
 							</Link>
 						</div>
@@ -77,7 +80,13 @@ export const Header: React.FC = observer(() => {
 								}}
 								to={ERoute.Main}
 							>
-								<img src={Logo} alt="Сryptodragons logo" width={40} height={40} />
+								<img
+									className={style.logo}
+									src={Novatar}
+									alt="Novatar logo"
+									width={173}
+									height={19}
+								/>
 							</Link>
 						</div> */}
 						<div className={style.userStateAndSocials}>

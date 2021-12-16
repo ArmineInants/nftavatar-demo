@@ -74,6 +74,9 @@
 			transform: initial;
 		}
 	}
+	@include respond-to($watch) {
+		margin-left: 40px;
+	}
 
 	.logoWrapper {
 		display: flex;
@@ -88,6 +91,12 @@
 		.logo {
 			z-index: 4;
 			margin-right: 10px;
+		}
+		.logoText {
+			height: 19px;
+			@include respond-to($mobile) {
+				height: 12px;
+			}
 		}
 	}	
 }

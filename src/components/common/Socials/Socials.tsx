@@ -17,11 +17,11 @@ import { ReactComponent as RedditDark } from 'static/icons/Socials/dark/reddit.s
 // import { ReactComponent as YoutubeDark } from 'static/icons/Socials/dark/youtube.svg';
 //import { ReactComponent as TelegramDark } from 'static/icons/Socials/dark/telegram.svg';
 import { ReactComponent as DiscordWhite } from 'static/icons/Socials/white/discord.svg';
-import { ReactComponent as OpenSeaWhite } from 'static/icons/Socials/white/open_sea.svg';
+// import { ReactComponent as OpenSeaWhite } from 'static/icons/Socials/white/open_sea.svg';
 import { ReactComponent as TwitterWhite } from 'static/icons/Socials/white/twitter.svg';
 import { ReactComponent as TwitterWhiteBox } from 'static/icons/Socials/box/twitter.svg';
 import { ReactComponent as DiscordWhiteBox } from 'static/icons/Socials/box/discord.svg';
-import { ReactComponent as OpenSeaWhiteBox } from 'static/icons/Socials/box/open_sea.svg';
+// import { ReactComponent as OpenSeaWhiteBox } from 'static/icons/Socials/box/open_sea.svg';
 
 import {
 	FACEBOOK_LINK,
@@ -31,7 +31,7 @@ import {
 	// YOUTUBE_LINK,
 	//TELEGRAM_LINK,
 	DISCORD_LINK,
-	OPENSEA_LINK,
+	// OPENSEA_LINK,
 } from 'constants/socials';
 
 interface SocialsProps {
@@ -93,10 +93,14 @@ export const Socials: React.FC<SocialsProps> = ({ theme, listClass }) => {
 			};*/
 			break;
 		case 'short':
-			icons.openSea = {
-				icon: OpenSeaWhite,
-				link: OPENSEA_LINK,
-			};
+			// icons.openSea = {
+			// 	icon: OpenSeaWhite,
+			// 	link: OPENSEA_LINK,
+			// };
+			// icons.instagram = {
+			// 	icon: InstagramDark,
+			// 	link: INSTAGRAM_LINK,
+			// };
 			icons.twitter = {
 				icon: TwitterWhite,
 				link: TWITTER_LINK,
@@ -115,10 +119,14 @@ export const Socials: React.FC<SocialsProps> = ({ theme, listClass }) => {
 				icon: DiscordWhiteBox,
 				link: DISCORD_LINK,
 			};
-			icons.openSea = {
-				icon: OpenSeaWhiteBox,
-				link: OPENSEA_LINK,
-			};
+			// icons.openSea = {
+			// 	icon: OpenSeaWhiteBox,
+			// 	link: OPENSEA_LINK,
+			// };
+			// icons.instagram = {
+			// 	icon: InstagramDark,
+			// 	link: INSTAGRAM_LINK,
+			// };
 			break;
 	}
 

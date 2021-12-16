@@ -14,7 +14,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 export const AvatarReservation: React.FC = () => {
 	return (
-		<section className={style.section}>
+		<section className={style.section} id={'avatar-reservation'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}

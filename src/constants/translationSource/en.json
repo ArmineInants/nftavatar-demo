@@ -19,6 +19,9 @@
                 "confirmButton": "Remove Dragon",
                 "title": "Remove fighter"
             }
+        },
+        "modal": {
+            "remove": "Yes, remove"
         }
     },
     "auth": {
@@ -79,6 +82,7 @@
         "addDragons": "Add Dragon",
         "and": "and",
         "anonymous": "Anonymous",
+        "areYouSure": "Are you sure?",
         "arena": "Arena",
         "askQuestion": "Ask a Question",
         "authorization": "Authorization",
@@ -163,7 +167,7 @@
         "arena": {
             "putConfirm": "Are you sure that you want to put this dragon to the arena?",
             "putDisclaimer": "Are you sure you want to put the dragon into the arena? You will receive requests for a fight.",
-            "withdrawDisclaimer": "Are you sure you want to take the dragon out of the arena? Then no one can challenge him to battle."
+            "withdrawDisclaimer": "You definitely want to remove the dragon from the arena, otherwise you will have to pay again"
         },
         "attribute": {
             "arms": "Arms",
@@ -197,6 +201,7 @@
         "auctionIssueDescription": "Please find a new Dragon on the market.",
         "bio": "Bio",
         "birthday": "Birthday",
+        "breakingDay": "Breaking date",
         "breed": {
             "selectDragon": "Select a Dragon to breed",
             "siblingsErrorDisclaimer": "Parents and siblings can't be selected on this dating website."
@@ -1261,24 +1266,24 @@
             "errorLabel": "Not valid",
             "label": "Duration",
             "tooltip": {
-                "text": "Tooltip text",
-                "title": "Tooltip"
+                "text": "Set the Duration period for which your NFT’s price will change (from the Start Price to the End Price)",
+                "title": "Duration"
             }
         },
         "endPrice": {
             "errorLabel": "Not valid",
             "label": "Enter end price",
             "tooltip": {
-                "text": "Tooltip text",
-                "title": "Tooltip"
+                "text": "Set the End Price which will not change after the Duration period is over",
+                "title": "End Price"
             }
         },
         "startPrice": {
             "errorLabel": "Not valid",
             "label": "Enter start price",
             "tooltip": {
-                "text": "Tooltip text",
-                "title": "Tooltip"
+                "text": "Set the Start Price which you want your NFT auction to start from",
+                "title": "Start Price"
             }
         }
     },
@@ -1291,24 +1296,24 @@
             "errorLabel": "Not valid",
             "label": "Duration",
             "tooltip": {
-                "text": "Tooltip text",
-                "title": "Tooltip"
+                "text": "Set the Duration period for which your NFT’s price will change (from the Start Price to the End Price)",
+                "title": "Duration"
             }
         },
         "endPrice": {
             "errorLabel": "Not valid",
             "label": "Enter end price",
             "tooltip": {
-                "text": "Tooltip text",
-                "title": "Tooltip"
+                "text": "Set the End Price which will not change after the Duration period is over",
+                "title": "End Price"
             }
         },
         "startPrice": {
             "errorLabel": "Not valid",
             "label": "Enter start price",
             "tooltip": {
-                "text": "Tooltip text",
-                "title": "Tooltip"
+                "text": "Set the Start Price which you want your NFT auction to start from",
+                "title": "Start Price"
             }
         }
     },
