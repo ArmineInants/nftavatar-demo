@@ -110,6 +110,7 @@ export const UserState: React.FC = observer(() => {
 				onClick={controller.gameStartHandler}
 				size="small"
 				fontSize="small"
+				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
 				widht={isMobileWidth() ? 120 : undefined}
 			>
 				<div className="hidden-mobile">
