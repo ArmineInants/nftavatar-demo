@@ -4,7 +4,7 @@
 $headerHeight: 64px;
 
 .modalWrapper {
-    background-color: $alpha_700;
+    background-color: $bgOverlay;
     display: flex;
     position: fixed;
     top: 0;
@@ -23,15 +23,18 @@ $headerHeight: 64px;
 
     transition: 0.2s;
 
+    @include respond-to($mobile) {
+        background-color: $bgModalBox;
+    }
+
     .modalBox {
         display: flex;
         width: 100%;
         flex-direction: column;
         min-height: 200px;
         max-height: 82%;
-        background-color: #fff;
-        border-radius: 20px;
-        padding: 0 12px 32px 12px;
+        background-color: $bgModalBox;
+        padding: 40px;
 
         transform: translateY(-50px);
 
@@ -61,10 +64,10 @@ $headerHeight: 64px;
         }
 
         @include respond-to($mobile) {
+            padding: 16px;
             transform: translateY(0px);
-            min-width: 100%;
             height: 100%;
-            padding: 0;
+            max-width: 360px;
 
             max-height: unset;
             min-height: unset;
@@ -75,17 +78,22 @@ $headerHeight: 64px;
     .modalHeader {
         display: flex;
         align-items: center;
-        width: 100%;
-        padding: 0 20px;
         margin-bottom: 16px;
-        min-height: $headerHeight;
+
+
+        @include respond-to($mobile) {
+            height: $headerHeightMobile;
+        }
 
         &MobileText {
+            color: white;
+            font-size: 24px;
+            line-height: 30px;
+
             display: none;
             position: absolute;
             top: 16px;
             left: 16px;
-            line-height: 32px;
 
             margin-bottom: 12px;
 
@@ -95,7 +103,9 @@ $headerHeight: 64px;
         }
 
         &Text {
-            margin-top: 24px;
+            color: white;
+            font-size: 26px;
+            line-height: 32px;
 
             @include respond-to($mobile) {
                 margin-top: unset;
@@ -120,31 +130,33 @@ $headerHeight: 64px;
 
         &Exit {
             position: absolute;
-            right: 28px;
-            top: 28px;
+            right: 36px;
+            top: 39px;
             z-index: 10;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: $rain_100;
             border-radius: 8px;
             width: 32px;
             height: 32px;
             cursor: pointer;
-            border: 1px solid #ffffff57;
-
-            transition: 0.2s;
-
-            &:hover {
-                background-color: $rain_300;
-            }
 
             &Icon {
-                width: 14px;
-                height: 14px;
+                width: 24px;
+                height: 24px;
 
                 &--frameless > path {
                     fill: #fff;
+                }
+            }
+
+            svg {
+                transition: fill 0.2s;
+            }
+
+            &:hover {
+                svg {
+                    fill: $modalCross;
                 }
             }
 
@@ -180,10 +192,7 @@ $headerHeight: 64px;
             top: 0;
             z-index: 8;
             min-height: $headerHeight;
-            padding: 0 10px 0 10px;
-            background-color: #fff;
             margin-bottom: unset;
-            border-bottom: 1px solid $alpha_100;
         }
     }
     .darkHeader {
@@ -198,8 +207,6 @@ $headerHeight: 64px;
     .modalContent {
         overflow-y: auto;
         overflow-x: hidden;
-        padding-right: 20px;
-        padding-left: 20px;
 
         &--frameless {
             display: flex;
@@ -245,8 +252,6 @@ $headerHeight: 64px;
         }
 
         @include respond-to($mobile) {
-            padding-right: 10px;
-            padding-left: 10px;
             margin-top: $headerHeight;
         }
     }
