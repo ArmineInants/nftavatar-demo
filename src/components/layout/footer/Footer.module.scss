@@ -176,20 +176,18 @@
         }
 
         &__link {
-            border-bottom: 1px solid $rain_400;
+            border-bottom: 1px solid rgba($cosmos_12, 0.5);
             padding-bottom: 2px;
+            color: $cosmos_11;
 
             &+& {
                 margin-left: 16px;
             }
         }
-
-        @include respond-to($mobile) {
-            margin-bottom: 12px;
-        }
     }
 
     @include respond-to($tablet) {
         flex-direction: column-reverse;
+        gap: 15px;
     }
 }

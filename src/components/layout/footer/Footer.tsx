@@ -157,14 +157,13 @@ export const Footer: React.FC = () => {
 					</div>
 				</div>
 				<div className={style.footerBottom}>
-					<div className={cx('body-font-12', 'moon-font-color')}>
+					<div className={cx('footer-font-12', 'moon-font-color')}>
 						{`© ${CURRENT_YEAR} Novatar. All rights reserved.`}
 					</div>
 					<div className={style.footerBottom__infoLinks}>
 						<Link
 							className={cx(
-								'body-font-12',
-								'moon-font-color',
+								'footer-font-12',
 								style.footerBottom__infoLinks__link
 							)}
 							to={ERoute.TermsOfUse}
@@ -173,8 +172,7 @@ export const Footer: React.FC = () => {
 						</Link>
 						<Link
 							className={cx(
-								'body-font-12',
-								'moon-font-color',
+								'footer-font-12',
 								style.footerBottom__infoLinks__link
 							)}
 							to={ERoute.PrivacyPolicy}

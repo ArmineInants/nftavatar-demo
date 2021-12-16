@@ -15,12 +15,12 @@
 	&--scrolled {
         box-sizing: unset;
 		background: rgba(34, 27, 88, 0.8);
-		border-bottom: 1px solid $alpha_100;
 		backdrop-filter: $primaryBlur;
 	}
 
 	&--openMenu {
-		background: $cosmos_2;
+		background: $burger_bg;
+		backdrop-filter: none;
 	}
 
 	&--white {

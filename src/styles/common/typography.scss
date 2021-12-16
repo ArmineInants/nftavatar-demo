@@ -1,4 +1,5 @@
 @import './mixins';
+@import './variables';
 
 .big-title-font {
 	font-style: normal;
@@ -222,5 +223,14 @@
 	font-weight: normal;
 	font-size: 18px;
 	line-height: 150%;
+	letter-spacing: 0.01em;
+}
+
+.footer-font-12 {
+	font-family: $fontFamilySecond;
+	font-style: normal;
+	font-weight: normal;
+	font-size: 12px;
+	line-height: 18px;
 	letter-spacing: 0.01em;
 }

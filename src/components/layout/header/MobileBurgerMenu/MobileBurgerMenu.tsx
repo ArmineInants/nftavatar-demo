@@ -160,7 +160,7 @@ export const MobileBurgerMenu: React.FC<{
 							onClick={gameStartHandler}
 							size="large"
 							fontSize="large"
-							fullWidth={true}
+							widht={264}
 						>
 							{langService.getTranslationText(
 								(path) => path('common', 'connectWallet'),
