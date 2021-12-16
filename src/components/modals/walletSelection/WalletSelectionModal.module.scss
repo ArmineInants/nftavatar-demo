@@ -3,6 +3,9 @@
 
 .description {
     margin-bottom: 24px;
+    font-family: $fontFamilySecond;
+    font-size: 16px;
+    line-height: 24px;
 
     @include respond-to($mobile) {
         margin-top: 16px;
@@ -10,36 +13,32 @@
 }
 
 .button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: 12px 16px;
-    border: 2px solid $rain_300;
-    background-color: #fff;
-    border-radius: 12px;
-    cursor: pointer;
-    text-align: left;
-    transition: 0.2s;
+    justify-content: flex-start;
+    width: 100% !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0.04em;
 
-    &:hover {
-        border-color: $rain_400;
+    img {
+        width: 100% !important;
     }
 
-    &:active {
-        border-color: $rain_500;
-        background-color: $rain_50;
+    & > div {
+        margin: 0;
     }
 
     & + & {
-        margin-top: 8px;
+        margin-top: 12px;
     }
 
-    & > img {
-        margin-right: 12px;
+    &Icon {
+        margin-right: 16px;
     }
 }
 
 .coinbaseLink {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
