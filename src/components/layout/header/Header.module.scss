@@ -15,9 +15,12 @@
 	&--scrolled {
         box-sizing: unset;
 		background: rgba(34, 27, 88, 0.8);
-		backdrop-filter: blur(28px);
 		border-bottom: 1px solid $alpha_100;
 		backdrop-filter: $primaryBlur;
+	}
+
+	&--openMenu {
+		background: $cosmos_2;
 	}
 
 	&--white {
@@ -38,20 +41,7 @@
 	justify-content: space-between;
 	align-items: center;
 	width: 100%;
-	padding: 0 240px;
 	height: 100%;
-
-	@include respond-to($laptop){
-		padding: 0 140px;
-	}
-
-	@include respond-to($tablet){
-		padding: 0 60px;
-	}
-
-	@include respond-to($mobile){
-		padding: 0 19px;
-	}
 
 	.burger {
 		display: none;
@@ -76,11 +66,8 @@
 	}
 
 	@include respond-to($tablet) {
-		padding-right: 110px;
+		margin-left: 56px;
 		position: absolute;
-		width: 100%;
-		display: flex;
-		justify-content: center;
 		z-index: 1;
 
 		&:hover {
@@ -132,6 +119,10 @@
 
 .userStateAndSocials {
 	display: flex;
+	align-items: center;
+	// 181 x 48
+	// 120 x 48
+
 	// min-width: 270px;
 
 	// .headerSocials a {
@@ -159,6 +150,9 @@
 
 	@include respond-to($mobile) {
 		min-width: auto;
+		.headerSocials {
+			display: none;
+		}
 	}
 	ul {
 		@include respond-to($mobile) {

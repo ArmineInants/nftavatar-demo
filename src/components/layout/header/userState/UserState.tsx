@@ -12,6 +12,7 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
 import { EWindowEvent } from 'enum/windowEvents';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { getAvatarIconImageUrl } from 'utils/url';
+import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
 
@@ -109,6 +110,7 @@ export const UserState: React.FC = observer(() => {
 				onClick={controller.gameStartHandler}
 				size="small"
 				fontSize="small"
+				widht={isMobileWidth() ? 120 : undefined}
 			>
 				<div className="hidden-mobile">
 					{langService.getTranslationText(

@@ -17,7 +17,7 @@
         height: max-content;
 
         @include respond-to($mobile) {
-            // max-width: 90px;
+            max-width: 120px;
         }
 
         @include respond-to($watch) {

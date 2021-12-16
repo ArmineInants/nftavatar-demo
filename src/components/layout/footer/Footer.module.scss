@@ -116,7 +116,6 @@
     display: flex;
     justify-content: flex-start;
     flex-direction: column;
-    margin-left: auto;
     margin-right: 30px;
     grid-area: contacts;
     &__socials {
@@ -144,6 +143,11 @@
             margin-bottom: 40px;
         }
     }
+
+
+    @include respond-to($desktop) {
+        margin-left: auto;
+    };
 
     @include respond-to($tablet) {
         &__email {
