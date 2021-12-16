@@ -14,16 +14,11 @@
 
 .button {
     justify-content: flex-start;
-    width: 100% !important;
     text-transform: uppercase;
     font-weight: bold;
     font-size: 16px;
     line-height: 150%;
     letter-spacing: 0.04em;
-
-    img {
-        width: 100% !important;
-    }
 
     & > div {
         margin: 0;

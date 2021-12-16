@@ -7,6 +7,7 @@ import { EWindowEvent } from 'enum/windowEvents';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 import { langService } from 'services/LangService';
 import { controller } from 'controllers/RootController';
+import { isMobileWidth } from 'utils/responsive';
 
 interface IModalProps {
 	isOpened: boolean;
@@ -46,7 +47,7 @@ export const Modal: React.FC<IModalProps> = ({
 	submitLabel,
 	cancelLabel,
 	isSubmitEnabled,
-	maxWidth = '430px',
+	maxWidth = isMobileWidth() ? '360px' : '430px',
 	footer,
 	showSubmitButton = true,
 	showCancelButton = false,
