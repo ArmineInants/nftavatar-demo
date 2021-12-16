@@ -2,4 +2,13 @@
 
 .main {
     // background-color: $cosmos_2;
+    overflow: hidden;
+    background-image: url('../../../../static/backgrounds/BG-main.svg');
+    background-size: 100%;
+    .eclipse {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
 }

@@ -6,7 +6,8 @@ import style from 'components/pages/main/MainPreSale/JoinUs/JoinUs.module.scss';
 import avatar from './components/avatar.png';
 import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
 import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
-import box from 'static/images/Box.png';
+import { ReactComponent as Box } from 'static/images/Box.svg';
+// import box from 'static/images/Box.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
@@ -21,11 +22,12 @@ export const JoinUs: React.FC = () => {
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.content}>
-						<img className={style.wrapBox} src={box} alt={''} />
+						<Box className={style.wrapBox} />
+						{/* <img className={style.wrapBox} src={box} alt={''} /> */}
 						<div className={style.blockLeft}>
 							<picture>
 								<source srcSet={avatar} media="(min-width: 768px)" />
-								<img src={avatar} alt="reservation" className={style.pogba} />
+								<img src={avatar} alt="reservation" className={style.avatar} />
 							</picture>
 						</div>
 						<div className={style.blockRight}>

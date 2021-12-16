@@ -19,6 +19,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 //import { DISCORD_LINK } from 'constants/socials';
 // import { ERoute } from 'enum/route';
 import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
+// import { ReactComponent as Eclipse } from 'static/images/MainPage/pre-sale-eclipse/eclipse.svg';
 // import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
 // import { ReactComponent as HackenLogo } from 'static/images/MainPage/preSaleMainScreen/HackenLogo.svg';
 // import { ReactComponent as HackenName } from 'static/images/MainPage/preSaleMainScreen/HackenName.svg';
@@ -74,6 +75,7 @@ export const MainScreen: React.FC = observer(() => {
 
 	return (
 		<section className={style.mainScreen}>
+			{/* <div className={style.eclipse} />  */}
 			{/* <div className={style.gatesBG} /> */}
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>
@@ -87,6 +89,7 @@ export const MainScreen: React.FC = observer(() => {
 								/> */}
 								<img src={leftAvatar} alt="Dark dragon" />
 							</picture>
+							{/* <Eclipse className={style.eclipse} /> */}
 						</div>
 						<div className={cx(style.avatarWrapper, style.rightAvatar)}>
 							<picture>
@@ -100,7 +103,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 					<div className={style.center}>
-						<h1 className={cx(style.title)}>Your new meta identity</h1>
+						<h1 className={cx(style.title, 'headline-large-font')}>Your new meta identity</h1>
 						<p className={'body-font-20'}>
 							A collection of 20,000 NFT avatars ready to represent you in digital
 							world

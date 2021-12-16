@@ -7,10 +7,12 @@ import child from './components/child.png';
 import adult from './components/adult.png';
 
 import { ReactComponent as Arrow } from './components/Arrow.svg';
+import { ReactComponent as ArrowMob } from './components/Arrow-mob.svg';
 
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { isMobileWidth } from 'utils/responsive';
 
 export const Evolution: React.FC = () => {
 	return (
@@ -21,10 +23,6 @@ export const Evolution: React.FC = () => {
 						Avatar evolution
 					</h1>
 					<div className={style.content}>
-						<div className={style.arrowBlock}>
-							{/* <p>IN 30 Days</p> */}
-							<Arrow />
-						</div>
 						<picture>
 							<source srcSet={child} media="(min-width: 768px)" />
 							<img src={child} alt="pogba" className={style.pogba} />
@@ -33,6 +31,10 @@ export const Evolution: React.FC = () => {
 							<source srcSet={adult} media="(min-width: 768px)" />
 							<img src={adult} alt="pogba" className={style.pogba} />
 						</picture>
+						<div className={style.arrowBlock}>
+							{/* <p>IN 30 Days</p> */}
+							{isMobileWidth() ? <ArrowMob /> :  <Arrow />}
+						</div>
 					</div>
 				</div>
 			</ConstrainedBox>

@@ -17,6 +17,7 @@ interface ICommonPath {
 	isTargetBlank?: boolean;
 	isExternalUrl?: boolean;
 	id?: string;
+	blockId?: string;
 }
 
 interface IOnlyAuthPath {
@@ -27,8 +28,9 @@ interface IOnlyAuthPath {
 
 export const COMMON_PATHS: ICommonPath[] = [
 	{
-		url: ERoute.Marketplace,
+		url: ERoute.Main,
 		name: 'About',
+		blockId: 'how-it-works'
 		// icon: <MarketIcon />,
 	},
 	// {
@@ -36,8 +38,9 @@ export const COMMON_PATHS: ICommonPath[] = [
 	// 	name: 'How it works',
 	// },
 	{
-		url: ERoute.Arena,
+		url: ERoute.Main,
 		name: 'Roadmap',
+		blockId: 'roadmap',
 		// isTargetBlank: true,
 		// isExternalUrl: true,
 	},
