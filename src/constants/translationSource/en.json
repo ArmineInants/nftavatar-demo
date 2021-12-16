@@ -12,11 +12,11 @@
     "arena": {
         "dragon": {
             "putToArena": {
-                "confirmButton": "Add and play",
+                "confirmButton": "Add Dragon",
                 "title": "Add fighter"
             },
             "removeFromArena": {
-                "confirmButton": "Remove and pay",
+                "confirmButton": "Remove Dragon",
                 "title": "Remove fighter"
             }
         }

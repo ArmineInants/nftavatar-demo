@@ -12,9 +12,9 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
 import { EWindowEvent } from 'enum/windowEvents';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { getAvatarIconImageUrl } from 'utils/url';
+import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
-import { isMobileWidth } from 'utils/responsive';
 
 export const UserState: React.FC = observer(() => {
 	const [isOpenedMenu, setIsOpenedMenu] = useState<boolean>(false);
@@ -111,6 +111,7 @@ export const UserState: React.FC = observer(() => {
 				size="small"
 				fontSize="small"
 				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
+				widht={isMobileWidth() ? 120 : undefined}
 			>
 				<div className="hidden-mobile">
 					{langService.getTranslationText(

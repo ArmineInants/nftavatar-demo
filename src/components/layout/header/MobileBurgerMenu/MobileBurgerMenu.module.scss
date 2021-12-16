@@ -30,9 +30,9 @@
         position: fixed;
         z-index: 115;
         width: 100%;
-        top: 57px;
+        top: $headerHeight;
         left: 0px;
-        height: calc(100vh - 57px);
+        height: calc(100vh - #{$headerHeight});
         &.safariFix {
             height: calc(100% - 57px);
         }
@@ -45,6 +45,11 @@
         opacity: 0;
 
         transition: 0.2s;
+
+        @include respond-to($mobile) {
+            top: $headerHeightMobile;
+            height: calc(100vh - #{$headerHeightMobile});
+        }
     }
 
     &__body {
@@ -100,9 +105,14 @@
         &__connectButton {
             margin-left: auto;
             margin-right: auto;
-            margin-top: 64px;
+            text-transform: uppercase;
+
+            @include respond-to($tablet) {
+                margin-top: 161px;
+            }
 
             @include respond-to($mobile) {
+                margin-top: 64px;
                 padding: 17px 28px;
             }
         }
@@ -162,7 +172,7 @@
     &__footer {
         display: flex;
         justify-content: center;
-        margin: 24px 0 16px 0;
+        margin: 24px 0 10% 0;
     }
 
     .active {
