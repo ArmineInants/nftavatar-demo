@@ -163,6 +163,9 @@
                 @include respond-to($laptop) {
                     left: 3%;
                 }
+                @include respond-to($tablet) {
+                    left: 3%;
+                }
             }
             .block13 {
                 top: 5%;

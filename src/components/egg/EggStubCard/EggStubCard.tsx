@@ -24,7 +24,7 @@ export const EggStubCard: React.FC<EggStubCardProps> = ({ type }) => {
 				// type === EEggType.Epic && styles['card--glowViolet']
 			)}
 		>
-			{type === EEggType.Rare && <img src={RareEgg} alt="cryptodragons nft egg" />}
+			{type === EEggType.Rare && <img src={RareEgg} alt="novatar" />}
 		</div>
 	);
 };

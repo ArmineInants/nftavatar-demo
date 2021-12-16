@@ -47,6 +47,7 @@ const TEAM_MEMBERS: TTeamMember[] = [
 export const OurTeam: React.FC = () => {
 	return (
 		<section className={style.section}>
+			<div className={style.eclipse} /> 
 			<ConstrainedBox>
 				<div className={style.wrapper}>
 					<div className={style.content}>

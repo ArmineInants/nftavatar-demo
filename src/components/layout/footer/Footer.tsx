@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
 							{/* <img
 								className={style.logoAndCopyright__logo}
 								src={Logo}
-								alt="cryptodragons logo"
+								alt="novatar logo"
 								width={40}
 								height={40}
 							/> */}

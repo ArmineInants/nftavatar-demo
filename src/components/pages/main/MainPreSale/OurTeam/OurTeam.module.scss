@@ -4,10 +4,43 @@
 .section {
     margin-top: 60px;
     margin-bottom: 120px;
+    position: relative;
     @include respond-to($tablet) {
         margin-bottom: 48px;
         margin-top: 0;
     }
+    .eclipse {
+		position: absolute;
+		background-image: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-left.svg");
+        top: -55px;
+        width: 50%;
+        height: 149%;
+        left: -7px;
+        background-repeat: no-repeat;
+        background-size: 58% 72%;
+        background-position-y: 20px;
+		// &:after {
+		// 	content: '';
+		// 	position: absolute;
+		// 	top: 0;
+		// 	left: 0;
+		// 	right: 0;
+		// 	bottom: 0;
+		// 	background-image: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-right.svg");
+		// 	background-repeat: no-repeat;
+		// 	background-position: right top;
+		// 	background-size: 90% 100%;
+		// }
+        @include respond-to($tablet) {
+            top: -55px;
+            width: 138%;
+            height: 161%;
+            left: -7px;
+            background-repeat: no-repeat;
+            background-size: 58% 72%;
+            background-position-y: 20px;
+        }
+	}
     @include respond-to($mobile) {
         margin-bottom: 48px;
         margin-top: 0;

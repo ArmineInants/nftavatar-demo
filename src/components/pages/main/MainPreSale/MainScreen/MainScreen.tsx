@@ -75,7 +75,7 @@ export const MainScreen: React.FC = observer(() => {
 
 	return (
 		<section className={style.mainScreen}>
-			{/* <div className={style.eclipse} />  */}
+			<div className={style.eclipse} /> 
 			{/* <div className={style.gatesBG} /> */}
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>

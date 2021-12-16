@@ -6,7 +6,8 @@ import style from 'components/pages/main/MainPreSale/JoinUs/JoinUs.module.scss';
 import avatar from './components/avatar.png';
 import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
 import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
-import { ReactComponent as Box } from 'static/images/Box.svg';
+// import { ReactComponent as Box } from 'static/images/Box.svg';
+import { ReactComponent as Box } from './components/Block.svg';
 // import box from 'static/images/Box.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
@@ -15,6 +16,7 @@ import { ReactComponent as Box } from 'static/images/Box.svg';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
+import { isMobileWidth } from 'utils/responsive';
 
 export const JoinUs: React.FC = () => {
 	return (
@@ -48,7 +50,8 @@ export const JoinUs: React.FC = () => {
 										disabled={false}
 										onClick={() => ''}
 										isLoading={false}
-										widht={168}
+										heightToWidth={isMobileWidth() ? 'default' : 'high'}
+										widht={isMobileWidth() ? 248 : 168}
 										height={64}
 									>
 										<Discord />
@@ -67,7 +70,8 @@ export const JoinUs: React.FC = () => {
 										disabled={false}
 										onClick={() => ''}
 										isLoading={false}
-										widht={168}
+										heightToWidth={isMobileWidth() ? 'default' : 'high'}
+										widht={isMobileWidth() ? 248 : 168}
 										height={64}
 									>
 										<Twitter />
