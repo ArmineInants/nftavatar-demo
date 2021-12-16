@@ -133,6 +133,9 @@
 .userStateAndSocials {
 	display: flex;
 	// min-width: 270px;
+	.headerSocials {
+		margin-right: 32px;
+	}
 
 	// .headerSocials a {
 	// 	position: relative;
