@@ -188,6 +188,9 @@
 
     @include respond-to($tablet) {
         flex-direction: column-reverse;
-        gap: 15px;
+
+        &__infoLinks {
+            margin-bottom: 15px;
+        }
     }
 }

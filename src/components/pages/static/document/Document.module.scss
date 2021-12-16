@@ -7,25 +7,72 @@
     &__content {
         color:white;
         line-height: 22px;
-        h1 {
-            font-size: 34px;
-            margin-bottom: 10px;
-            line-height: 35px;
+        margin-top: 34px;
+
+        h1, h2, h3, h4 {
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-weight: normal;
         }
-        a {
-            color: #FF0099;
-        }
-        h2,h3,h4 {
+
+        h3, h4 {
             margin-top: 10px;
             margin-bottom: 10px;
             line-height: 30px;
         }
+
+        a {
+            color: $nipple_1;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 50px;
+
+            @include respond-to($tablet) {
+                font-size: 56px;
+                line-height: 60px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 44px;
+                line-height: 48px;
+            }
+        }
+
+        h2 {
+            font-size: 24px;
+            line-height: 26px;
+            margin-top: 72px;
+
+            @include respond-to($tablet) {
+                font-size: 40px;
+                line-height: 42px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 34px;
+                line-height: 36px;
+            }
+        }
+
         em {
             color: #bdbdbd;
         }
 
+        p, li {
+            font-size: 16px;
+            line-height: 24px;
+            font-family: $fontFamilySecond;
+            font-weight: normal;
+        }
+
         p {
-            padding: 10px 0px;
+            margin-top: 32px;
+        }
+
+        li {
+            margin-top: 24px;
         }
 
         ol {
@@ -37,9 +84,40 @@
         }
 
         ul {
-            list-style: circle inside;
+            // option 1
+            //margin-left: 35px;
+
+            // option 2
+            //list-style: none;
+
+            //list-style: circle inside;
             li {
-                padding-top: 7px;
+                // option 1
+                //&::marker {
+                //    content: "◆   ";
+                //    font-size: 24px;
+                //    color: $nipple_1;
+                //}
+
+                // option 2
+                //&::before {
+                //    content: "◆";
+                //    font-size: 24px;
+                //    color: $nipple_1;
+                //}
+
+
+                // option 3
+                //display: grid;
+                //grid-template-columns: 0 1fr;
+                //grid-gap: 18px;
+                //align-items: start;
+                //&::before {
+                //    content: "◆";
+                //    font-size: 24px;
+                //    color: $nipple_1;
+                //}
+
                 ul {
                     list-style: none;
                     li {
