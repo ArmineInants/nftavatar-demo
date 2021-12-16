@@ -1,26 +1,20 @@
 import React from 'react';
 import { observer } from 'mobx-react-lite';
-import cx from 'classnames';
+import { Link } from 'react-router-dom';
+
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
-import { UserAuthForm } from 'components/forms/userAuth/UserAuthForm';
 import style from 'components/modals/userRegistration/ModalUserRegistration.module.scss';
 import { langService } from 'services/LangService';
-import { EAsyncState } from 'enum/async';
-import { Link } from 'react-router-dom';
-import { ERoute } from 'enum/route';
+import { isMobileWidth } from 'utils/responsive';
 import { Button } from 'components/common/buttons/Button/Button';
-import { Checkbox } from 'components/common/inputs/Checkbox/Checkbox';
+import { ERoute } from 'enum/route';
 
 export const ModalUserRegistration: React.FC = observer(() => {
-	const { isRegistrationOpened, registrationState, isAgreed, toggleAgree } =
+	const { isRegistrationOpened } =
 		controller.registration;
-	const {
-		draftNickname,
-		changeNickname,
-		/*changeEmail,draftEmail,*/ isValid,
-		formValidationState,
-	} = controller.registration.form;
+
+	const buttonWidth = isMobileWidth() ? 328 : 350;
 
 	return (
 		<Modal
@@ -29,91 +23,35 @@ export const ModalUserRegistration: React.FC = observer(() => {
 				content: langService.getTranslationByPath('auth', 'createAccount'),
 			}}
 			isOpened={isRegistrationOpened}
-			// onSubmit={controller.registration.register}
 			onCancel={controller.registration.closeRegistration}
-			isSubmitEnabled={isValid}
-			isLoadingSubmitButton={registrationState === EAsyncState.PENDING}
-			footer={
+			description={(
 				<>
-					<div className={style.acceptWrap}>
-						<h6
-							className={cx(
-								'body-micro-font',
-								'moon-font-color',
-								style.ModalUserRegistrationFooter
-							)}
-						>
-							<Checkbox
-								onChange={(e) => toggleAgree(e.target.checked)}
-								checked={isAgreed}
-								disabled={false}
-							>
-								{langService.getTranslationReactNode(
-									(path) => path('auth', 'createAccountDisclaimer'),
-									(t) =>
-										t(
-											<Link
-												target="_blank"
-												rel="noreferrer"
-												to={ERoute.TermsOfUse}
-												className="accent-font-color"
-											>
-												{langService.getTranslationByPath(
-													'pages',
-													'terms',
-													'title'
-												)}{' '}
-											</Link>,
-											<Link
-												target="_blank"
-												rel="noreferrer"
-												to={ERoute.PrivacyPolicy}
-												className="accent-font-color"
-											>
-												{langService.getTranslationByPath(
-													'pages',
-													'privacy',
-													'title'
-												)}{' '}
-											</Link>
-										)
-								)}
-							</Checkbox>
-						</h6>
-					</div>
-					<Button
-						buttonType="void"
-						size="medium"
-						disabled={
-							!isValid || registrationState === EAsyncState.PENDING || !isAgreed
-						}
-						onClick={controller.registration.register}
-						isLoading={registrationState === EAsyncState.PENDING}
-						fullWidth
+					{'Confirm that you have read and agree to the '}
+					<Link
+						className={style.modalUserRegistration__link}
+						to={ERoute.TermsOfUse}
 					>
-						{langService.getTranslationByPath('common', 'continue')}
-					</Button>
+						{langService.getTranslationByPath('pages', 'terms', 'title')}
+					</Link>
+					{' and '}
+					<Link
+						className={style.modalUserRegistration__link}
+						to={ERoute.PrivacyPolicy}
+					>
+						{langService.getTranslationByPath('pages', 'privacy', 'title')}
+					</Link>
 				</>
-			}
+			)}
 		>
-			<div className={style.ModalUserRegistration}>
-				<p
-					className={cx(
-						'body-medium-font',
-						'moon-font-color',
-						style.ModalUserRegistrationDescription
-					)}
-				>
-					{langService.getTranslationByPath('auth', 'createAccountDescription')}
-				</p>
-				<UserAuthForm
-					/*email={draftEmail}*/
-					nickname={draftNickname}
-					formValidationState={formValidationState}
-					/*onChangeEmail={changeEmail}*/
-					onChangeNickname={changeNickname}
-				/>
-			</div>
+			<Button
+				classNames={[style.modalUserRegistration__button]}
+				heightToWidth="xthin"
+				height={48}
+				widht={buttonWidth}
+				onClick={controller.registration.register}
+			>
+				Confirm
+			</Button>
 		</Modal>
 	);
 });

@@ -1,5 +1,4 @@
 import React from 'react';
-import cx from 'classnames';
 import { Modal } from 'components/common/modal/Modal';
 import { Button } from 'components/common/buttons/Button/Button';
 import { controller } from 'controllers/RootController';
@@ -78,6 +77,8 @@ export const WalletSelectionModal: React.FC = observer(() => {
 		];
 	}
 
+	const buttonWidth = isMobileWidth() ? 328 : 350;
+
 	return (
 		<Modal
 			header={{
@@ -86,10 +87,8 @@ export const WalletSelectionModal: React.FC = observer(() => {
 			}}
 			isOpened={isOpenedWalletSelectionModal}
 			onCancel={closeWalletSelectionModal}
+			description={langService.getTranslationByPath('authorization', 'chooseMethod')}
 		>
-			<p className={cx('body-medium-font', 'moon-font-color', style.description)}>
-				{langService.getTranslationByPath('authorization', 'chooseMethod')}
-			</p>
 			<div>
 				{isMobileOrTablet() && (
 					<a
@@ -101,7 +100,7 @@ export const WalletSelectionModal: React.FC = observer(() => {
 							classNames={[style.button]}
 							heightToWidth="xthin"
 							height={48}
-							widht={isMobileWidth() ? 328 : 350}
+							widht={buttonWidth}
 						>
 							<img className={style.buttonIcon} src={Coinbase} alt="Coinbase icon" />
 							{EWalletName.Coinbase}
@@ -116,7 +115,7 @@ export const WalletSelectionModal: React.FC = observer(() => {
 							onClick={wallet.onClick}
 							heightToWidth="xthin"
 							height={48}
-							widht={isMobileWidth() ? 328 : 350}
+							widht={buttonWidth}
 						>
 							<img className={style.buttonIcon} src={wallet.icon} alt={wallet.iconAlt} />
 							{wallet.text}
