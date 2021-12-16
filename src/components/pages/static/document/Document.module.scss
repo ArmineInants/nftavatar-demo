@@ -84,45 +84,21 @@
         }
 
         ul {
-            // option 1
-            //margin-left: 35px;
+            list-style: none;
 
-            // option 2
-            //list-style: none;
-
-            //list-style: circle inside;
             li {
-                // option 1
-                //&::marker {
-                //    content: "◆   ";
-                //    font-size: 24px;
-                //    color: $nipple_1;
-                //}
+                padding-left: 30px;
+                position: relative;
 
-                // option 2
-                //&::before {
-                //    content: "◆";
-                //    font-size: 24px;
-                //    color: $nipple_1;
-                //}
-
-
-                // option 3
-                //display: grid;
-                //grid-template-columns: 0 1fr;
-                //grid-gap: 18px;
-                //align-items: start;
-                //&::before {
-                //    content: "◆";
-                //    font-size: 24px;
-                //    color: $nipple_1;
-                //}
-
-                ul {
-                    list-style: none;
-                    li {
-                        padding-left: 22px;
-                    }
+                &:before {
+                    position: absolute;
+                    top: 6px;
+                    left: 0;
+                    content: "";
+                    width: 12px;
+                    height: 12px;
+                    transform: rotate(45deg);
+                    background-color: $nipple_1;
                 }
             }
             margin-bottom: 15px;
