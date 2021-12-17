@@ -1,4 +1,3 @@
-
 # PRIVACY POLICY
 
 Last updated: December 17, 2021

@@ -1,5 +1,3 @@
-
-
 # Terms and Conditions
 
 Last updated: December 17, 2021
