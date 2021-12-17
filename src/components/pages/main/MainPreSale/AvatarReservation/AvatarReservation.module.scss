@@ -50,6 +50,9 @@
                 justify-content: center;
                 align-items: center;
                 height: 100%;
+                h1 {
+                    height: 64px;
+                }
                 @include respond-to($tablet) {
                    width: 100%;
                    top: unset;

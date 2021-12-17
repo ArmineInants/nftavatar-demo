@@ -163,21 +163,57 @@
 
 		.sliderConstraintInner {
 			display: block;
+			width: 392px !important;
+			height: 392px !important;
 			@include respond-to($mobile) {
 				padding: 0;
 			}
 
 			& > * {
-				width: calc(34% - 16px) !important;
-				max-width: 368px;
+				//width: calc(34% - 16px) !important;
+				//max-width: 368px;
 				display: inline-block;
-				margin-bottom: 0 !important;
-				margin-right: 16px;
+				//margin-bottom: 0 !important;
+				margin-right: 24px;
 
-				@include respond-to($mobile) {
-					width: 244px !important;
-					height: 305px !important;
+				width: 392px !important;
+				height: 392px !important;
+
+				svg {
+					height: 392px !important;
+					width: 71px;
+				}
+			}
+
+			@include respond-to($tablet) {
+				width: 504px !important;
+				height: 504px !important;
+
+				& > * {
+					width: 504px !important;
+					height: 504px !important;
 					margin: 0 6px;
+
+					svg {
+						height: 504px !important;
+						width: 91px;
+					}
+				}
+			}
+
+			@include respond-to($mobile) {
+				width: 288px !important;
+				height: 288px !important;
+
+				& > * {
+					width: 288px !important;
+					height: 288px !important;
+					margin: 0 6px;
+
+					svg {
+						height: 288px !important;
+						width: 52px;
+					}
 				}
 			}
 		}

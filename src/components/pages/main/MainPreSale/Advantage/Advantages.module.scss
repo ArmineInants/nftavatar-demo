@@ -11,7 +11,6 @@
     }
     .eclipse {
 		position: absolute;
-        position: absolute;
         top: -300px;
         left: -600px;
         height: 1210px;
@@ -66,6 +65,7 @@
                 // &::-webkit-scrollbar {
                 //     display: none;
                 // }
+                z-index: 2;
                 overflow-x: scroll;
                 display: block;
                 overflow-y: hidden;
@@ -86,6 +86,10 @@
                 //     width: 1700px;
                 //     grid-template-columns: repeat(8, max-content);
                 // }
+                @include respond-to($mobile) {
+                    padding: 26px 56px 42px;
+                    // margin-right: 20px;
+                }
             }
         }
 
@@ -99,7 +103,7 @@
             width: auto;
             width: 100%;
             // width: 1700px;
-            grid-template-columns: repeat(4, max-content);
+            grid-template-columns: repeat(5, max-content);
             // width: 1200px;
             .teamMember {
                 display: flex;
@@ -120,9 +124,6 @@
                     margin: 0;
                     margin-bottom: 32px;
                 }
-                // @include respond-to($mobile) {
-                //     width: 100%;
-                // }
                 .imgWrap {
                     position: relative;
                     text-align: center;
@@ -132,35 +133,13 @@
                         // position: relative;
                         // top: 3px;
                     }
-                    // .wrapBox {
-                    //     position: absolute;
-                    //     bottom: 0;
-                    //     left: 0;
-                    //     width: 100%;
-                    //     z-index: 0;
-                    // }
                 }
                 p {
-                    width: 100% !important;
+                    width: 95% !important;
                     white-space: normal;
                 }
                 &__photo {
-                    // width: 400px;
-                    // height: 152px;
-
-                    // background: #FFFFFF;
-
-                    // border-radius: 32px;
                     width: 100%;
-
-                    // @include respond-to($laptop) {
-                    //     width: 144px;
-                    //     height: 144px;
-                    // }
-                    // @include respond-to($laptop) {
-                    //     width: 112px;
-                    //     height: 112px;
-                    // }
                 }
 
                 &__name {
@@ -172,10 +151,6 @@
                     z-index: 1;
                     text-transform: uppercase;
                     text-shadow: -0.5px -0.5px 0px rgba(255, 0, 0, 0.65), 0.5px 0.5px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
-
-                    // display: flex;
-                    // align-items: center;
-                    // justify-content: center;
 
                     @include respond-to($mobile) {
                         font-size: 24px;
