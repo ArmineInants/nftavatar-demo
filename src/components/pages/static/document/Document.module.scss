@@ -10,13 +10,14 @@
         margin-top: 34px;
 
         h1, h2, h3, h4 {
+            margin-top: 72px;
             letter-spacing: 0.02em;
             text-transform: uppercase;
             font-weight: normal;
         }
 
         h3, h4 {
-            margin-top: 10px;
+            //margin-top: 10px;
             margin-bottom: 10px;
             line-height: 30px;
         }
@@ -28,6 +29,7 @@
         h1 {
             font-size: 48px;
             line-height: 50px;
+            //margin-top: 72px;
 
             @include respond-to($tablet) {
                 font-size: 56px;
@@ -43,7 +45,7 @@
         h2 {
             font-size: 24px;
             line-height: 26px;
-            margin-top: 72px;
+            //margin-top: 72px;
 
             @include respond-to($tablet) {
                 font-size: 40px;
@@ -76,10 +78,21 @@
         }
 
         ol {
-            list-style: decimal inside;
+            list-style: none;
+
             li {
-                padding-top: 10px;
+                counter-increment: myCounter;
+                padding-left: 30px;
+                position: relative;
+
+                &:before {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    content: counter(myCounter) '.';
+                }
             }
+
             margin-bottom: 15px;
         }
 
@@ -101,6 +114,7 @@
                     background-color: $nipple_1;
                 }
             }
+
             margin-bottom: 15px;
         }
     }
