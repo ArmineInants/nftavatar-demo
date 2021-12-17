@@ -1,6 +1,5 @@
 import { configure, makeAutoObservable } from 'mobx';
 // import { getAccessToken } from 'axios-jwt';
-// import { web3Controller } from 'controllers/Web3Controller';
 import { apiController } from 'controllers/ApiController';
 import { RouterController } from 'controllers/RouterController';
 
@@ -8,46 +7,28 @@ import { UserRegistrationController } from 'controllers/user/UserRegistrationCon
 import { UserSettingsController } from 'controllers/user/settings/UserSettingsController';
 import { CurrentUserController } from 'controllers/user/CurrentUserController';
 import { UserWithdrawalController } from 'controllers/user/UserWithdrawalController';
-import { UserTransactionsController } from 'controllers/user/UserTransactionsController';
+// import { UserTransactionsController } from 'controllers/user/UserTransactionsController';
 import { UserSettingsWalletController } from 'controllers/user/settings/UserSettingsWalletController';
 import { UserSettingsAvatarsController } from 'controllers/user/settings/UserSettingsAvatarsController';
 import { UserProfileController } from 'controllers/user/userProfile/UserProfileController';
 
 import { ShareController } from 'controllers/util/ShareController';
 import { ToastController } from 'controllers/util/ToastController';
-import { OnboardingController } from 'controllers/util/OnboardingController';
 import { LayoutController } from 'controllers/util/LayoutController';
 import { ModalController } from 'controllers/util/ModalController';
-import { DragonInventoryController } from 'controllers/util/DragonInventoryController';
 import { WebSocketsController } from 'controllers/util/WebSocketsController';
 
 import { EAsyncState } from 'enum/async';
 
-import { DragonPageController } from 'controllers/dragon/DragonPageController';
 //import { ChatController } from 'controllers/chat/ChatController';
-import { ArenaController } from 'controllers/arena/ArenaController';
 import { HomeController } from 'controllers/home/HomeController';
 import { LatestUpdatesController } from 'controllers/latestUpdates/LatestUpdatesController';
-import { SellDragonController } from 'controllers/sellDragon/SellDragonController';
-import { BreedDragonController } from 'controllers/breedDragon/BreedDragonController';
-import { GiftDragonController } from 'controllers/giftDragon/GiftDragonController';
-import { PutForSiringController } from 'controllers/putForSiring/PutForSiringController';
-import { BattleRequestsController } from 'controllers/battleRequests/BattleRequestsController';
-import { ArenaCatalogController } from 'controllers/arenaCatalog/ArenaCatalogController';
-import { MarketplaceCatalogController } from 'controllers/marketplace/MarketplaceCatalogController';
 
 import { IAppSettings } from 'interfaces/AppSettings';
 
 import { langService } from 'services/LangService';
 
 import { gweiCostInEth } from 'constants/eth';
-
-import { DragonArenaController } from 'controllers/dragonArena/DragonArenaController';
-import { FightController } from 'controllers/arena/fight/FightController';
-
-import { Dragon } from 'models/dragon/Dragon';
-import { Egg } from 'models/egg/Egg';
-import { DragonEggPageController } from 'controllers/dragonEgg/DragonEggPageController';
 import { EReload } from 'enum/reload';
 import { web3Controller } from 'controllers/Web3Controller';
 import { EProviders, EWalletName } from 'enum/web3';
@@ -69,32 +50,6 @@ export class RootController {
 	ethCost: number | null = null;
 	getGasCostState: EAsyncState = EAsyncState.IDLE;
 
-	dragonStore: { [id: string]: Dragon };
-	eggStore: { [id: string]: Egg };
-
-	eggsBreakTime: number | null = null;
-
-	eggsCounts = {
-		epic_egg_count_left: 0,
-		epic_egg_count_sold: 0,
-		epic_egg_count_total: 0,
-		legendary_egg_count_left: 0,
-		legendary_egg_count_sold: 0,
-		legendary_egg_count_total: 0,
-		random_egg_count_left: 0,
-		random_egg_count_sold: 0,
-		random_egg_count_total: 0,
-	};
-
-	dragonPage: DragonPageController | null;
-	eggPage: DragonEggPageController | null;
-
-	marketplaceCatalog: MarketplaceCatalogController;
-	arenaCatalog: ArenaCatalogController;
-	putForSiring: PutForSiringController;
-	sellDragon: SellDragonController;
-	breedDragon: BreedDragonController;
-	giftDragon: GiftDragonController;
 	currentUser: CurrentUserController;
 	userProfile: UserProfileController;
 	registration: UserRegistrationController;
@@ -102,22 +57,16 @@ export class RootController {
 	withdrawal: UserWithdrawalController;
 	share: ShareController;
 	toast: ToastController;
-	transactions: UserTransactionsController;
+	// transactions: UserTransactionsController;
 	wallet: UserSettingsWalletController;
 	avatars: UserSettingsAvatarsController;
 	//chat: ChatController;
 	router: RouterController;
 	analytics: AnalyticsController;
 	websockets: WebSocketsController;
-	dragonInventory: DragonInventoryController;
-	arena: ArenaController;
-	battleRequests: BattleRequestsController;
 	home: HomeController;
 	latestUpdates: LatestUpdatesController;
 	documents: DocumentsController;
-	dragonArena: DragonArenaController;
-	dragonsBattle: FightController;
-	onboarding: OnboardingController;
 	layout: LayoutController;
 	modal: ModalController;
 	storage: StorageController;
@@ -134,38 +83,21 @@ export class RootController {
 		/* Util */
 		this.share = new ShareController(this);
 		this.toast = new ToastController();
-		this.dragonInventory = new DragonInventoryController(this);
 		this.websockets = new WebSocketsController(this);
-		this.onboarding = new OnboardingController(this);
 		this.modal = new ModalController();
 
-		this.dragonStore = {};
-		this.eggStore = {};
-
 		/* Pages */
-		this.dragonPage = null;
-		this.eggPage = null;
-		this.putForSiring = new PutForSiringController(this);
-		this.sellDragon = new SellDragonController(this);
-		this.breedDragon = new BreedDragonController(this);
-		this.giftDragon = new GiftDragonController(this);
 		this.currentUser = new CurrentUserController(this);
 		this.userProfile = new UserProfileController(this);
 		this.settings = new UserSettingsController(this);
 		this.withdrawal = new UserWithdrawalController(this);
-		this.transactions = new UserTransactionsController(this);
+		// this.transactions = new UserTransactionsController(this);
 		this.wallet = new UserSettingsWalletController(this);
 		//this.chat = new ChatController(this);
-		this.arena = new ArenaController(this);
-		this.battleRequests = new BattleRequestsController(this);
 		this.home = new HomeController(this);
 		this.latestUpdates = new LatestUpdatesController(this);
 		this.documents = new DocumentsController(this);
-		this.marketplaceCatalog = new MarketplaceCatalogController(this);
-		this.arenaCatalog = new ArenaCatalogController(this);
 		this.avatars = new UserSettingsAvatarsController(this);
-		this.dragonsBattle = new FightController(this);
-		this.dragonArena = new DragonArenaController(this);
 		this.layout = new LayoutController(this);
 
 		this.router = new RouterController(this);
@@ -174,50 +106,6 @@ export class RootController {
 		makeAutoObservable(this);
 		document.getElementById('warmupScreen')?.remove();
 	}
-
-	getDragon = async (dragonId: string, forceLoad = false): Promise<Dragon | undefined> => {
-		if (!this.getDragonFromStore(dragonId) || forceLoad) {
-			const dragon = new Dragon(dragonId);
-
-			await dragon.load();
-
-			this.setDragonToStore(dragon);
-		}
-
-		return this.getDragonFromStore(dragonId);
-	};
-
-	getDragonFromStore = (dragonId: string): Dragon | undefined => {
-		return this.dragonStore[dragonId];
-	};
-	setDragonToStore = (dragon: Dragon): void => {
-		this.dragonStore[dragon.id] = dragon;
-	};
-	setBulkDragonsToStore = (dragons: Dragon[]): void => {
-		dragons.forEach(this.setDragonToStore);
-	};
-
-	getEgg = async (eggId: string, forceLoad = false): Promise<Egg | undefined> => {
-		if (!this.getEggFromStore(eggId) || forceLoad) {
-			const egg = new Egg(eggId);
-
-			await egg.load();
-
-			this.setEggToStore(egg);
-		}
-
-		return this.getEggFromStore(eggId);
-	};
-
-	getEggFromStore = (eggId: string): Egg | undefined => {
-		return this.eggStore[eggId];
-	};
-	setEggToStore = (egg: Egg): void => {
-		this.eggStore[egg.id] = egg;
-	};
-	setBulkEggsToStore = (eggs: Egg[]): void => {
-		eggs.forEach(this.setEggToStore);
-	};
 
 	triggerGameStartIfNeeded = async (): Promise<void> => {
 		const search = window.location.search;
@@ -279,7 +167,7 @@ export class RootController {
 		if (web3Controller.isProviderSet) {
 			await web3Controller.resetControllerAndProvider();
 		}
-
+		
 		if (isCoinbaseBrowser()) {
 			await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
 		} else {

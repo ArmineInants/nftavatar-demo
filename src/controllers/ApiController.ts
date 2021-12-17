@@ -7,9 +7,9 @@ import {
 	setAuthTokens,
 	TokenRefreshRequest,
 } from 'utils/axiosjwt';
-import { IDragonListParams } from 'interfaces/Dragon';
-import { ArenaMessageTypes } from 'enum/arena';
-import { dragonListParamsToUrlParams, getApiHost } from 'utils/url';
+// import { IDragonListParams } from 'interfaces/Dragon';
+// import { ArenaMessageTypes } from 'enum/arena';
+import { getApiHost } from 'utils/url';
 import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
 
@@ -133,18 +133,33 @@ class ApiController {
 		return resp.data;
 	}
 
+	async removeAccountInformation() {
+		return await axiosInstance.post('/user/wallet/remove-account');
+	}
+
+	async getUserInfoByWalletId(walletId: string) {
+		return await axiosInstance.get(`/user/${walletId}`);
+	}
+
+	async changeAvatar(file: File) {
+		const formData = new FormData();
+		formData.set('avatar', file);
+
+		return await axiosInstance.post('/user/upload-avatar', formData);
+	}
+
 	async getUserBalance() {
-		return await axiosInstance.get('/user/balance');
+		// return await axiosInstance.get('/user/balance');
 	}
 
 	async getCosts() {
 		return await axiosInstance.get('/costs');
 	}
 	async clearUnreadTransactions() {
-		return await axiosInstance.post('/user/clearUnreadTransactions');
+		// return await axiosInstance.post('/user/clearUnreadTransactions');
 	}
 	async withdrawalBalance() {
-		return await axiosInstance.post('/user/withdraw');
+		// return await axiosInstance.post('/user/withdraw');
 	}
 
 	async getTransactionsByPaginate(
@@ -158,11 +173,11 @@ class ApiController {
 		);
 	}
 
-	async getDragonsByPage(params: IDragonListParams) {
-		return await axiosInstance.get(
-			`/dragons?${dragonListParamsToUrlParams(params).toString()}`
-		);
-	}
+	// async getDragonsByPage(params: IDragonListParams) {
+	// 	return await axiosInstance.get(
+	// 		`/dragons?${dragonListParamsToUrlParams(params).toString()}`
+	// 	);
+	// }
 
 	async getLatestUpdates() {
 		return await axios.get(`${process.env.PUBLIC_URL}/latest-updates.json`);
@@ -272,25 +287,10 @@ class ApiController {
 
 	// Дракон ---
 
-	async removeAccountInformation() {
-		return await axiosInstance.post('/user/wallet/remove-account');
-	}
-
-	async getUserInfoByWalletId(walletId: string) {
-		return await axiosInstance.get(`/user/${walletId}`);
-	}
-
 	async reportUser(walletId: string, text: string) {
 		return await axiosInstance.post(`/user/${walletId}/claim`, {
 			description: text,
 		});
-	}
-
-	async changeAvatar(file: File) {
-		const formData = new FormData();
-		formData.set('avatar', file);
-
-		return await axiosInstance.post('/user/upload-avatar', formData);
 	}
 
 	// бои ---
@@ -309,17 +309,6 @@ class ApiController {
 
 	async getCurrentBattles(limit = 10) {
 		return await axiosInstance.get(`/arena/fights/?limit=${limit}`);
-	}
-
-	async initBattleRequest(userDragonId: string, opponentDragonId: string) {
-		return await axiosInstance.post('/fight/init', {
-			type: 'arena',
-			data: {
-				messageType: ArenaMessageTypes.BattleInit,
-				userDragonId: userDragonId,
-				opponentDragonId: opponentDragonId,
-			},
-		});
 	}
 
 	async initTestBattleRequest(userDragonId: string, opponentDragonId: string) {
@@ -359,9 +348,9 @@ class ApiController {
 		});
 	}
 
-	async getEggsByPage(params: IDragonListParams) {
-		return await axiosInstance.get(`/eggs?${dragonListParamsToUrlParams(params).toString()}`);
-	}
+	// async getEggsByPage(params: IDragonListParams) {
+	// 	return await axiosInstance.get(`/eggs?${dragonListParamsToUrlParams(params).toString()}`);
+	// }
 
 	async getEggsExpDate() {
 		return await axiosInstance.get('/eggs/exp/date');

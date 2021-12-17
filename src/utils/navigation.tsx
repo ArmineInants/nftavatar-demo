@@ -1,11 +1,10 @@
 import { ERoute } from 'enum/route';
-import DragonIcon from 'static/icons/Header/DragonIcon.svg';
 // import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
 import SettingsIcon from 'static/icons/Header/SettingsIcon.svg';
 import { langService } from 'services/LangService';
 
-import { dragonPaperPath } from 'constants/static';
-import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
+import { avatarPaperPath } from 'constants/static';
+// import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
 // import { getGitBookUrl } from './url';
 // import { dragonLanguage } from 'constants/static';
 // import { legendPath } from 'constants/static';
@@ -51,7 +50,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 	// 	// isExternalUrl: true,
 	// },
 	{
-		url: dragonPaperPath as ERoute,
+		url: avatarPaperPath as ERoute,
 		name: 'Novatar Paper',
 		isTargetBlank: true,
 		isExternalUrl: true,
@@ -67,16 +66,16 @@ export const COMMON_PATHS: ICommonPath[] = [
 ];
 
 export const ONLY_AUTH_PATHS: IOnlyAuthPath[] = [
-	{
-		url: ERoute.User,
-		name: langService.getTranslationByPath('pages', 'profile', 'title'),
-		icon: DragonIcon,
-	},
-	{
-		url: ERoute.CabinetTransactions,
-		name: langService.getTranslationByPath('pages', 'transactions', 'title'),
-		icon: TransactionsIcon,
-	},
+	// {
+	// 	url: ERoute.User,
+	// 	name: langService.getTranslationByPath('pages', 'profile', 'title'),
+	// 	icon: DragonIcon,
+	// },
+	// {
+	// 	url: ERoute.CabinetTransactions,
+	// 	name: langService.getTranslationByPath('pages', 'transactions', 'title'),
+	// 	icon: TransactionsIcon,
+	// },
 	{
 		url: ERoute.CabinetSettings,
 		name: langService.getTranslationByPath('pages', 'settings', 'title'),

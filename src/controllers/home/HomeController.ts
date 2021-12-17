@@ -1,13 +1,10 @@
-import { makeAutoObservable, reaction } from 'mobx';
+import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
-import { DragonListController } from 'controllers/dragon/DragonListController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
 import { PresaleParallaxController } from 'controllers/presale/PresaleParallaxController';
 import { TimerController } from 'controllers/home/TimerController';
-import { PresalePresentationController } from 'controllers/presale/PresalePresentationController';
 import { langService } from 'services/LangService';
 import { isMobileWidth } from 'utils/responsive';
-import { ReserveEggsController } from '../presale/ReserveEggsController';
 import { PRESALE_DATE } from 'constants/constants';
 
 // const HOME_DRAGON_LIST_PARAMS = {
@@ -24,18 +21,8 @@ export class HomeController {
 
 	// parallax: HomeParallaxController;
 	parallax: PresaleParallaxController;
-	presentation: PresalePresentationController;
 	video: HomeVideoController;
 	timer: TimerController;
-	reserveEggsController: ReserveEggsController;
-
-	buyDragonListController?: DragonListController;
-	expensiveDragonListController?: DragonListController;
-	rarestDragonListController?: DragonListController;
-	belovedDragonListController?: DragonListController;
-
-	eggListController?: DragonListController;
-
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 
@@ -44,11 +31,9 @@ export class HomeController {
 
 		// this.parallax = new HomeParallaxController();
 		this.parallax = new PresaleParallaxController();
-		this.presentation = new PresalePresentationController();
 
 		this.video = new HomeVideoController();
 		this.timer = new TimerController();
-		this.reserveEggsController = new ReserveEggsController(root);
 
 		(window as any).setPresaleDate = (timestamp: number) => this.setPresaleDate(timestamp);
 		(window as any).resetPresaleTimer = () => this.setPresaleDate(new Date().valueOf() + 5000);
@@ -58,67 +43,21 @@ export class HomeController {
 	}
 
 	onArrive(): void {
-		this.eggListController = new DragonListController({
-			root: this.root,
-			params: {
-				page: 1,
-				limit: 4,
-				status: [],
-			},
-		});
-		// this.buyDragonListController = new DragonListController({
-		// 	root: this.root,
-		// 	params: {
-		// 		...HOME_DRAGON_LIST_PARAMS,
-		// 		sortBy: EDragonSort.PRICE,
-		// 		status: [EDragonStatus.Selling],
-		// 	},
-		// });
-		// this.expensiveDragonListController = new DragonListController({
-		// 	root: this.root,
-		// 	params: {
-		// 		...HOME_DRAGON_LIST_PARAMS,
-		// 		sortBy: EDragonSort.PRICE,
-		// 		status: [EDragonStatus.Selling],
-		// 	},
-		// });
-		// this.rarestDragonListController = new DragonListController({
-		// 	root: this.root,
-		// 	params: {
-		// 		...HOME_DRAGON_LIST_PARAMS,
-		// 		sortBy: EDragonSort.TYPE,
-		// 		typeFilter: [EDragonType.Legendary],
-		// 	},
-		// });
-		// this.belovedDragonListController = new DragonListController({
-		// 	root: this.root,
-		// 	params: {
-		// 		...HOME_DRAGON_LIST_PARAMS,
-		// 		sortBy: EDragonSort.LIKES,
-		// 	},
-		// });
-
-		// this.buyDragonListController?.load();
-		// this.expensiveDragonListController?.load();
-		// this.rarestDragonListController?.load();
-		// this.belovedDragonListController?.load();
-		this.eggListController?.load();
 		// this.parallax.init();
-		this.presentation.init();
 
-		const checkPresaleDateInterval = setInterval(() => {
-			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
-		}, 1000);
+		// const checkPresaleDateInterval = setInterval(() => {
+		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+		// }, 1000);
 
-		reaction(
-			() => this.isPresaleDateNotExpired,
-			async () => {
-				if (!this.isPresaleDateNotExpired) {
-					clearInterval(checkPresaleDateInterval);
-					await this.root.home.reserveEggsController.onArrive();
-				}
-			}
-		);
+		// reaction(
+		// 	() => this.isPresaleDateNotExpired,
+		// 	async () => {
+		// 		if (!this.isPresaleDateNotExpired) {
+		// 			clearInterval(checkPresaleDateInterval);
+		// 			await this.root.home.reserveEggsController.onArrive();
+		// 		}
+		// 	}
+		// );
 	}
 
 	openCongratsBuyEgg = (transactionHash: string): void => {

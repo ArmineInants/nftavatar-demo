@@ -8,9 +8,9 @@ export const PROJECT_NAME = 'Novatar';
 
 export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 
-export const GITBOOK_URL = 'https://docs.cryptodragons.com/';
+export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
-export const PROD_HOSTNAME = 'cryptodragons.com';
+export const PROD_HOSTNAME = 'thenovatar.com';
 
 export const PRESALE_DATE = 1638118800000;
 

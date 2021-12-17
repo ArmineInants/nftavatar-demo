@@ -45,30 +45,8 @@ export const EggStubCard: React.FC<EggStubCardProps> = ({ skin }) => {
 		<div
 			className={cx(
 				styles.card
-				// type === EEggType.Legendary && styles['card--glowOrange'],
-				// type === EEggType.Rare && styles['card--glowBlue'],
-				// type === EEggType.Epic && styles['card--glowViolet']
 			)}
 		>
-			{/* <div className={styles.soon}>
-				<img src={soonImg} alt="Soon" />
-			</div> */}
-			{/*<div className={styles.badgeWrapper}>*/}
-			{/*	<div*/}
-			{/*		className={cx(styles.badge, type ? styles[`badge${type}`] : styles.badgeCommon)}*/}
-			{/*	>*/}
-			{/*		<p*/}
-			{/*			className={cx(*/}
-			{/*				'body-micro-font',*/}
-			{/*				type ? 'sky-font-color' : 'mist-font-color'*/}
-			{/*			)}*/}
-			{/*		>*/}
-			{/*			{type || 'Common'}*/}
-			{/*			{type === EEggType.Rare && <span>15</span>}*/}
-			{/*		</p>*/}
-			{/*	</div>*/}
-			{/*	<div className={styles.eggNumber}>#9999</div>*/}
-			{/*</div>*/}
 			<img src={getSkinImage(skin)} alt="novatar" />
 		</div>
 	);

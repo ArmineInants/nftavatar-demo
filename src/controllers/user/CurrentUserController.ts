@@ -4,7 +4,6 @@ import { apiController, requestRefresh } from 'controllers/ApiController';
 import { web3Controller } from 'controllers/Web3Controller';
 import { RootController } from 'controllers/RootController';
 import { UserSettingsController } from 'controllers/user/settings/UserSettingsController';
-import { DragonListController } from 'controllers/dragon/DragonListController';
 
 import { MESSAGE_TO_SIGN } from 'constants/constants';
 
@@ -37,8 +36,6 @@ export class CurrentUserController {
 		withdrawGasFee: null,
 	};
 
-	dragonListController?: DragonListController;
-
 	constructor(root: RootController) {
 		this.root = root;
 		makeAutoObservable(this);
@@ -61,7 +58,6 @@ export class CurrentUserController {
 		const nonce: any = await apiController.getNonce(this.walletId);
 		const sign: any = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
 		await apiController.signUser(this.walletId, sign);
-		await this.root.home.reserveEggsController.refresh();
 		if (web3Controller.selectedWeb3Provider === null) {
 			throw new Error('provider is not selected');
 		}
@@ -99,7 +95,6 @@ export class CurrentUserController {
 		this.root.registration.resetForm();
 		this.root.settings.resetForm();
 		this.root.router.changePage(ERoute.Main);
-		this.root.home.reserveEggsController.reset();
 	};
 
 	checkIsUserRegistered = async (): Promise<boolean> => {
@@ -136,7 +131,6 @@ export class CurrentUserController {
 			await Promise.all([
 				this.root.getCosts(),
 				this.root.withdrawal.getUserBalance(),
-				this.root.home.reserveEggsController.refresh(),
 				// TODO: Uncomment when arena is ready
 				// this.root.chat.logoutAndAuth(chatLogin, chatPassword),
 			]);

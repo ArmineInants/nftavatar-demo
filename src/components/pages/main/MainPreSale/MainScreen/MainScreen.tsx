@@ -91,7 +91,7 @@ export const MainScreen: React.FC = observer(() => {
 									type="image/png"
 									media="(max-width: 767px)"
 								/> */}
-								<img src={leftAvatar} alt="Dark dragon" />
+								<img src={leftAvatar} alt="baby" />
 							</picture>
 							{/* <Eclipse className={style.eclipse} /> */}
 						</div>
@@ -102,7 +102,7 @@ export const MainScreen: React.FC = observer(() => {
 									type="image/png"
 									media="(max-width: 767px)"
 								/> */}
-								<img src={rightAvatar} alt="White dragon" />
+								<img src={rightAvatar} alt="child" />
 							</picture>
 						</div>
 					</div>

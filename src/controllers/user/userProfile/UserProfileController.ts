@@ -3,7 +3,6 @@ import { action, computed, makeObservable, observable } from 'mobx';
 import { apiController } from 'controllers/ApiController';
 import { RootController } from 'controllers/RootController';
 import { UserProfileReportFormController } from 'controllers/user/userProfile/UserProfileReportFormController';
-import { DragonListController } from 'controllers/dragon/DragonListController';
 import { PageController } from 'controllers/PageController';
 
 import { EAsyncState } from 'enum/async';
@@ -18,7 +17,6 @@ export class UserProfileController extends PageController {
 	walletId: string | null = null;
 	nickname: string | null = null;
 	avatarId: number | null = null;
-	dragonListController?: DragonListController;
 
 	isBlocked = false;
 
@@ -44,7 +42,6 @@ export class UserProfileController extends PageController {
 			nickname: observable,
 			avatarId: observable,
 			isBlocked: observable,
-			dragonListController: observable,
 			getUserInfoStatus: observable,
 			getDragonsStatus: observable,
 			isOpenedReportModal: observable,
@@ -156,7 +153,6 @@ export class UserProfileController extends PageController {
 		this.walletId = null;
 		this.nickname = null;
 		this.avatarId = null;
-		this.dragonListController = undefined;
 		this.totalDragons = null;
 		this.isBlocked = false;
 	};
