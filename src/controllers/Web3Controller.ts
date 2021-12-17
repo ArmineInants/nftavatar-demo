@@ -3,18 +3,8 @@ import { get } from 'lodash';
 
 import getWeb3 from 'web3/getWeb3';
 
-import DragonCreatorAbi from 'abi/DragonCreator.json';
-import DragonArenaAbi from 'abi/DragonArena.json';
-import DragonTokenAbi from 'abi/DragonToken.json';
-import DragonCrossbreedAbi from 'abi/DragonCrossbreed.json';
-import DragonMarketAbi from 'abi/DragonMarket.json';
-import EggMarketAbi from 'abi/EggMarket.json';
-import EggTokenAbi from 'abi/EggToken.json';
-
 import { apiController } from 'controllers/ApiController';
 import { controller } from 'controllers/RootController';
-
-import { EFightAwardTypes } from 'interfaces/arena/types';
 
 import { langService } from 'services/LangService';
 
@@ -28,7 +18,7 @@ import { isMobileOrTablet } from 'utils/responsive';
 
 import { EDragonType } from 'enum/web3';
 
-import { convertWeiToEth } from 'utils/web3';
+// import { convertWeiToEth } from 'utils/web3';
 
 class Web3Controller {
 	public web3Inited = false;
@@ -46,7 +36,6 @@ class Web3Controller {
 	private dragonCreatorContract: any = null;
 	private dragonArenaContract: any = null;
 	private dragonTokenContract: any = null;
-	private dragonCrossbreedContract: any = null;
 	private dragonMarketContract: any = null;
 	private eggTokenContract: any = null;
 	private eggMarketContract: any = null;
@@ -82,42 +71,11 @@ class Web3Controller {
 			return;
 		}
 		this.contractInfo = contractInfo;
-		// Get the contract instance.
-		this.dragonCreatorContract = new this.web3.eth.Contract(
-			DragonCreatorAbi,
-			this.getContractAddress('DragonCreator')
-		);
-		this.dragonArenaContract = new this.web3.eth.Contract(
-			DragonArenaAbi,
-			this.getContractAddress('DragonArena')
-		);
-		this.dragonTokenContract = new this.web3.eth.Contract(
-			DragonTokenAbi,
-			this.getContractAddress('DragonToken')
-		);
-		this.dragonCrossbreedContract = new this.web3.eth.Contract(
-			DragonCrossbreedAbi,
-			this.getContractAddress('DragonCrossbreed')
-		);
-		this.dragonMarketContract = new this.web3.eth.Contract(
-			DragonMarketAbi,
-			this.getContractAddress('DragonMarket')
-		);
-
-		this.eggMarketContract = new this.web3.eth.Contract(
-			EggMarketAbi,
-			this.getContractAddress('EggMarket')
-		);
-		this.eggTokenContract = new this.web3.eth.Contract(
-			EggTokenAbi,
-			this.getContractAddress('EggToken')
-		);
 	};
 
 	initProvider = async () => {
 		const providerFromLocalStorage = selectedProviderStorage.getProvider();
 		const provider: EProviders | null = providerFromLocalStorage || this.selectedWeb3Provider;
-
 		if (
 			providerFromLocalStorage === EProviders.MEWConnect &&
 			this.selectedWeb3Provider === null
@@ -127,10 +85,10 @@ class Web3Controller {
 			await controller.currentUser.logout();
 			return;
 		}
-
+			
 		if (!this.web3 && !!provider && !this.web3InitInProgress) {
 			this.web3InitInProgress = true;
-
+			
 			this.web3 = await getWeb3(this.isWindowLoaded ? 'execute' : 'addListener', provider);
 			if (this.web3) {
 				await this.initWeb3Instance();
@@ -268,7 +226,6 @@ class Web3Controller {
 		this.dragonCreatorContract = null;
 		this.dragonArenaContract = null;
 		this.dragonTokenContract = null;
-		this.dragonCrossbreedContract = null;
 		this.dragonMarketContract = null;
 		this.contractInfo = {};
 	};
@@ -508,69 +465,7 @@ class Web3Controller {
 			]);
 		});
 
-	getBackFromArena = (dragonId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.dragonArenaContract, 'withdraw', [dragonId]);
-		});
-
-	acceptBattle = (
-		dragonAttack: string,
-		dragonDefense: string,
-		userDragonId: string,
-		salt: number,
-		awardType: EFightAwardTypes,
-		betValue: string,
-		price: string
-	) =>
-		this.needInit(async () => {
-			const saltArr = this.web3.utils.bytesToHex(zeroPad(arrayify(salt), 32));
-			const fightTypeHex = this.web3.utils.bytesToHex(zeroPad(arrayify(awardType), 1));
-			const dragon1IdArr = this.web3.utils.bytesToHex(
-				zeroPad(arrayify(parseInt(dragonAttack)), 4)
-			);
-			const dragon2IdArr = this.web3.utils.bytesToHex(
-				zeroPad(arrayify(parseInt(dragonDefense)), 4)
-			);
-
-			let betInWeiHex;
-
-			if (awardType === EFightAwardTypes.Money) {
-				const betInWei = this.convertEthToWei(betValue);
-
-				betInWeiHex = this.web3.utils.bytesToHex(zeroPad(arrayify(parseInt(betInWei)), 23));
-			} else {
-				betInWeiHex = this.web3.utils.bytesToHex(zeroPad(arrayify(0), 23));
-			}
-
-			const data = hexConcat([
-				betInWeiHex,
-				fightTypeHex,
-				dragon2IdArr,
-				dragon1IdArr,
-				saltArr,
-			]);
-
-			return await this.executeMethod(
-				this.dragonArenaContract,
-				'joinFight',
-				[userDragonId, data],
-				{
-					value: this.convertEthToWei(
-						awardType === EFightAwardTypes.Money
-							? parseFloat(price) + parseFloat(betValue)
-							: price
-					),
-				}
-			);
-		});
-
 	salePriceOf = (dragonId: string) => this.dragonMarketContract.methods.priceOf(dragonId).call();
-
-	breedPriceOf = (dragonId: string) =>
-		this.dragonCrossbreedContract.methods.priceOf(dragonId).call();
-
-	breedPlatformPrice = (dragonId1: string, dragonId2: string) =>
-		this.dragonCrossbreedContract.methods.crossbreedPlatformPrice(dragonId1, dragonId2).call();
 
 	putForSale = (
 		dragonId: string,
@@ -595,101 +490,10 @@ class Web3Controller {
 			return await this.executeMethod(this.dragonMarketContract, 'withdraw', [dragonId]);
 		});
 
-	getBreedEstimatedTransactionFee = (fatherId: string, motherId: string) =>
-		this.needInit(async () => {
-			const salt: string = this.web3.utils.randomHex(32);
-			const platformPrice = Number(await this.breedPlatformPrice(fatherId, motherId));
-			const breedingPrice = Number(await this.breedPriceOf(motherId));
-			const gasAmount: number = await this.dragonCrossbreedContract.methods
-				.breed(fatherId, motherId, salt)
-				.estimateGas({
-					from: this.getCurrentWalletId(),
-					value: platformPrice + breedingPrice,
-				});
-			const gasCost = await this.getGasCost();
-			const gas = gasAmount * Number(gasCost) + '';
-			return convertWeiToEth(gas);
-		});
-
-	getPushDragonToArenaTransactionFee = (dragonId: string) =>
-		this.needInit(async () => {
-			const gasAmount: number = await this.dragonTokenContract.methods
-				.safeTransferFrom(
-					this.getCurrentWalletId()?.toLowerCase(),
-					this.getContractAddress('DragonArena'),
-					dragonId
-				)
-				.estimateGas({ from: this.getCurrentWalletId() });
-			const gasCost = await this.getGasCost();
-			const gas = gasAmount * Number(gasCost) + '';
-			return convertWeiToEth(gas);
-		});
-
-	getBackFromArenaTransactionFee = (dragonId: string) =>
-		this.needInit(async () => {
-			const gasAmount: number = await this.dragonArenaContract.methods.withdraw(dragonId);
-			const gasCost = await this.getGasCost();
-			const gas = gasAmount * Number(gasCost) + '';
-			return convertWeiToEth(gas);
-		});
-
-	breed = async (fatherId: string, motherId: string) =>
-		this.needInit(async () => {
-			const salt = this.web3.utils.randomHex(32);
-			const platformPrice = Number(await this.breedPlatformPrice(fatherId, motherId));
-			const breedingPrice = Number(await this.breedPriceOf(motherId));
-			return await this.executeMethod(
-				this.dragonCrossbreedContract,
-				'breed',
-				[fatherId, motherId, salt],
-				{ value: platformPrice + breedingPrice }
-			);
-		});
-
-	putForSiring = (
-		dragonId: string,
-		priceData: {
-			startPrice: string;
-			endPrice: string;
-			period: number;
-		}
-	) =>
-		this.needInit(async () => {
-			const data = this.convertPriceData(priceData);
-			return await this.executeMethod(this.dragonTokenContract, 'safeTransferFrom', [
-				this.getCurrentWalletId()?.toLowerCase(),
-				this.getContractAddress('DragonCrossbreed'),
-				dragonId,
-				data,
-			]);
-		});
-
 	convertEthToWei = (eth: string | number): string => {
 		const ethValue = typeof eth === 'string' ? parseFloat(eth) : eth;
 		return this.web3.utils.toWei(ethValue + '');
 	};
-
-	withdrawFromSiring = (dragonId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.dragonCrossbreedContract, 'withdraw', [dragonId]);
-		});
-
-	buyDragon = (dragonId: string) =>
-		this.needInit(async () => {
-			const currentDragonPriceWei = await web3Controller.salePriceOf(dragonId);
-			return await this.executeMethod(this.dragonMarketContract, 'buy', [dragonId], {
-				value: currentDragonPriceWei,
-			});
-		});
-
-	giftDragon = (dragonId: string, receiverWalletId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.dragonTokenContract, 'safeTransferFrom', [
-				this.getCurrentWalletId()?.toLowerCase(),
-				receiverWalletId,
-				dragonId,
-			]);
-		});
 
 	putEggForSale = (eggId: string) =>
 		this.needInit(async () => {

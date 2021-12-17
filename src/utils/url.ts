@@ -1,10 +1,7 @@
-import { dragonsLimit } from 'constants/layout';
 import { etherscanSubdomains } from 'constants/web3';
 import { controller } from 'controllers/RootController';
 import { EEntityType } from 'enum/entity';
 import { ERoute } from 'enum/route';
-import { IDragonListParams } from 'interfaces/Dragon';
-import { get, isArray } from 'lodash';
 import { GITBOOK_URL, PROD_HOSTNAME } from 'constants/constants';
 
 import { eggAvatarsArray } from 'static/images/Avatars';
@@ -38,12 +35,10 @@ export const isProd = (): boolean => {
 
 export const getEntityUrl = (entityType: EEntityType, id: string): string => {
 	switch (entityType) {
-		case EEntityType.DRAGON:
-			return `/dragon/${id}`;
 		case EEntityType.USER:
 			return `/user/${id}`;
-		case EEntityType.EGG:
-			return `/egg/${id}`;
+		default:
+			return '';
 	}
 };
 
@@ -63,20 +58,6 @@ export const objectToGetParams = (object: {
 		.map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`);
 
 	return params.length > 0 ? `?${params.join('&')}` : '';
-};
-
-export const dragonListParamsToUrlParams = (listParams: IDragonListParams): URLSearchParams => {
-	const searchParams = new window.URLSearchParams();
-	for (const [key, value] of Object.entries(listParams)) {
-		if ((value || value === 0) && (!isArray(value) || value.length > 0)) {
-			searchParams.set(key, value);
-		}
-	}
-	// TODO: сделать универсальнее
-	searchParams.set('page', get(listParams, ['page'], '1') + '');
-	searchParams.set('from', get(listParams, ['from'], '0') + '');
-	searchParams.set('limit', get(listParams, ['limit'], dragonsLimit) + '');
-	return searchParams;
 };
 
 export const getReplacedUrlById = (route: ERoute, entityId: string): string => {

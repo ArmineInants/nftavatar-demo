@@ -26,7 +26,7 @@ export const HowItWorks: React.FC = () => {
 						</picture>
 						<h1 className={style.title}>How it works</h1>
 						<p>
-							When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 20K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, color and nationality. The mechanics on the blockchain work in a way that newborn baby Avatars start aging after NFT minting. They age during the first 30 days, after which the baby Avatar turns into an adult Avatar, keeping some of the genes which were present at the start and developing new ones as well. 
+						When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 25K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, and color. The mechanics on the blockchain work in a way that newborn baby Avatars start aging after NFT minting. They age during the first 30 days, after which the baby Avatar turns into an adult Avatar, keeping some of the genes, which were present at the start and developing new ones as well. 
 						</p>
 					</div>
 				</div>

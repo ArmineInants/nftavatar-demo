@@ -21,9 +21,6 @@ export const WindowHead: React.FC = observer(() => {
 		[ERoute.Main]: () => {
 			return langService.getTranslationByPath('pages', 'promo', 'title');
 		},
-		[ERoute.Marketplace]: () => {
-			return formatTitle(langService.getTranslationByPath('pages', 'marketplace', 'title'));
-		},
 
 		[ERoute.User]: () => {
 			const isLoaded = controller.userProfile.loadingStatus === EPageStatuses.SUCCESS;
@@ -32,61 +29,11 @@ export const WindowHead: React.FC = observer(() => {
 
 			return isLoaded ? formatTitle(userName || 'Anonymous') : document.title;
 		},
-		[ERoute.CabinetTransactions]: () => {
-			return formatTitle(langService.getTranslationByPath('pages', 'transactions', 'title'));
-		},
+		// [ERoute.CabinetTransactions]: () => {
+		// 	return formatTitle(langService.getTranslationByPath('pages', 'transactions', 'title'));
+		// },
 		[ERoute.CabinetSettings]: () => {
 			return formatTitle(langService.getTranslationByPath('pages', 'settings', 'title'));
-		},
-
-		[ERoute.Dragon]: () => {
-			const { dragonPage } = controller;
-
-			if (!dragonPage) {
-				return '';
-			}
-
-			const { dragonId } = dragonPage;
-
-			const dragon = controller.getDragonFromStore(dragonId);
-
-			if (!dragon) {
-				return '';
-			}
-
-			const dragonName = dragon.name;
-			const dragonType = dragon.type;
-
-			return formatTitle(`${dragonName} - ${dragonType}`);
-		},
-		[ERoute.SellDragon]: () => {
-			return formatTitle(langService.getTranslationByPath('common', 'sell'));
-		},
-		[ERoute.PutOnSiring]: () => {
-			return formatTitle(langService.getTranslationByPath('dragon', 'sireHeader'));
-		},
-		[ERoute.BreedDragon]: () => {
-			return formatTitle(langService.getTranslationByPath('breed', 'title'));
-		},
-
-		[ERoute.Arena]: () => {
-			return formatTitle(langService.getTranslationByPath('pages', 'arena', 'title'));
-		},
-		[ERoute.ArenaWaitingFighters]: () => {
-			return formatTitle(langService.getTranslationByPath('pages', 'fighters', 'title'));
-		},
-		[ERoute.ArenaFightPreparing]: () => {
-			return formatTitle(
-				langService.getTranslationByPath('pages', 'fightPreparing', 'title')
-			);
-		},
-		[ERoute.ArenaBattle]: () => {
-			return formatTitle('Arena Battle');
-		},
-		[ERoute.ArenaDragonControl]: () => {
-			return formatTitle(
-				langService.getTranslationByPath('arena', 'dragon', 'putToArena', 'title')
-			);
 		},
 
 		[ERoute.About]: () => {

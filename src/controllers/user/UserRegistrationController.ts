@@ -27,7 +27,7 @@ export class UserRegistrationController {
 	}
 
 	register = async (): Promise<void> => {
-		if (!this.form.isValid || !this.root.currentUser.walletId) {
+		if (!this.root.currentUser.walletId) {
 			return;
 		}
 		this.registrationState = EAsyncState.PENDING;

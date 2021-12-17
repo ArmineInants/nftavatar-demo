@@ -96,7 +96,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
 						</picture>
 						<div className={style.rightBlock}>
-							<h1 className={cx(style.title, 'headline-large-font')}>0.1 ETH</h1>
+							{/* <h1 className={cx(style.title, 'headline-large-font')}>0.1 ETH</h1> */}
 							<div className={style.description}>
 								for an avatar
 							</div>
