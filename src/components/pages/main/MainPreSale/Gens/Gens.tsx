@@ -87,6 +87,16 @@ const gensInfo: any = {
 	},
 };
 
+// const settings = {
+// 	infinite: true,
+// 	speed: 3000,
+// 	slidesToShow: 2,
+// 	autoplay: false,
+// 	arrows: false,
+// 	// centerMode: true,
+// 	centerPadding: '0px',
+// };
+
 export const Gens: React.FC = () => {
 	return (
 		<section className={style.section}>
@@ -102,18 +112,25 @@ export const Gens: React.FC = () => {
 							<img src={avatar} alt="gens"  loading={'lazy'} />
 							{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
 						</picture>
-						{Object.keys(gensInfo).map((genId: any) => (
-							<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
-								<img src={left} alt={''} />
-								<div className={style.textBlock}>
-									<p className={cx(style.boxTitle, 'body-font-14')}>
-										{gensInfo[genId].title}
-									</p>
-									<p className={'body-font-12'}>{gensInfo[genId].text}</p>
+						<div className={style.scrollWrapper}>
+							<div className={style.scrollContent}>
+								<div className={style.genBlocks}>
+									{Object.keys(gensInfo).map((genId: any) => (
+										<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
+											<img src={left} alt={''} />
+											<div className={style.textBlock}>
+												<p className={cx(style.boxTitle, 'body-font-16')}>
+													{gensInfo[genId].title}
+												</p>
+												<p className={'body-font-14'}>{gensInfo[genId].text}</p>
+											</div>
+											<img src={right} alt={''} />
+										</div>
+									))}
 								</div>
-								<img src={right} alt={''} />
+
 							</div>
-						))}
+						</div>
 						{!isMobileWidth() && (
 							<>
 								<img className={cx(style.line, style.line1)} src={line1} alt={''} />

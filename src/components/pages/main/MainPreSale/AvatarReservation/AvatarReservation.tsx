@@ -84,9 +84,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							avatar reservation
 						</h1>
 						<p className={'body-font-20'}>
-							Reserve your Avatar today and get your baby Avatar after minting the
-							NFT. In 30 days your baby will grow into an adult with unique traits and
-							personality.
+							Reserve your Novatar today and get your baby Avatar after minting. Have the option to impact the aging process of your baby avatar on the blockchain. Either leave it as a baby forever or mature into an adult with unique traits and personality.
 						</p>
 					</div>
 					<div className={style.content}>
@@ -96,7 +94,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
 						</picture>
 						<div className={style.rightBlock}>
-							{/* <h1 className={cx(style.title, 'headline-large-font')}>0.1 ETH</h1> */}
+							<h1 className={cx(style.title, 'headline-large-font')}> </h1>
 							<div className={style.description}>
 								for an avatar
 							</div>

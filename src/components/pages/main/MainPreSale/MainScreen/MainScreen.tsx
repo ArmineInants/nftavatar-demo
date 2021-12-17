@@ -3,13 +3,13 @@ import cx from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
 // import playVideoSvg from 'static/icons/MainPage/preSaleMainScreen/play-video.svg';
-import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
+import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
 // import leftAvatarMobile from 'static/images/MainPage/preSaleMainScreen/left-dragon-mobile.png';
 // import soldOut5sec from 'static/images/MainPage/preSaleMainScreen/sold_out_in5sec.png';
 // import soldOut from 'static/images/MainPage/preSaleMainScreen/sold_out.png';
 // import stageEgg from 'static/images/MainPage/preSaleMainScreen/stage_egg.png';
 // import leftAvatarWebp from 'static/images/MainPage/preSaleMainScreen/left-dragon.webp';
-import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
+import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 // import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
 // import rightAvatarWebp from 'static/images/MainPage/preSaleMainScreen/right-dragon.webp';
 // import outlineSvg from 'static/icons/MainPage/preSaleMainScreen/outline.svg';
@@ -29,6 +29,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
 import { viewportScrollTo } from 'utils/viewport';
 import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+import bracket from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -90,7 +91,7 @@ export const MainScreen: React.FC = observer(() => {
 									type="image/png"
 									media="(max-width: 767px)"
 								/> */}
-								<img src={leftAvatar} alt="Dark dragon" />
+								<img src={leftAvatar} alt="baby" />
 							</picture>
 							{/* <Eclipse className={style.eclipse} /> */}
 						</div>
@@ -101,15 +102,14 @@ export const MainScreen: React.FC = observer(() => {
 									type="image/png"
 									media="(max-width: 767px)"
 								/> */}
-								<img src={rightAvatar} alt="White dragon" />
+								<img src={rightAvatar} alt="child" />
 							</picture>
 						</div>
 					</div>
 					<div className={style.center}>
 						<h1 className={cx(style.title, 'headline-large-font')}>Your new meta identity</h1>
 						<p className={'body-font-20'}>
-							A collection of 20,000 NFT avatars ready to represent you in digital
-							world
+							A collection of 25,000 Novatars ready to represent you in the virtual life
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button
@@ -120,13 +120,16 @@ export const MainScreen: React.FC = observer(() => {
 								isLoading={false}
 								widht={264}
 								height={64}
+								brackets
 							>
 								Stage 1 reservation
 							</Button>
 						</div>
 						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
+							<img src={bracket} alt={''} className={style['discordWrapper__bracket-left']} />
 							<DiscordIcon />
 							<span>Join the discord community</span>
+							<img src={bracket} alt={''} className={style['discordWrapper__bracket-right']} />
 						</a>
 					</div>
 				</ConstrainedBox>

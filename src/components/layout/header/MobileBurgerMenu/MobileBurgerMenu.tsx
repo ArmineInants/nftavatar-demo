@@ -75,7 +75,7 @@ export const MobileBurgerMenu: React.FC<{
 					isSafari && style.safariFix
 				)}
 			>
-				<ConstrainedBox>
+				<ConstrainedBox wrapperClass={style.constrainedBoxWrapper} boxClass={style.constrainedBox}>
 					<div className={style.mobileBurgerMenu__body}>
 						{isRegistered() && (
 							<>
@@ -169,6 +169,8 @@ export const MobileBurgerMenu: React.FC<{
 								size="large"
 								fontSize="large"
 								widht={264}
+								height={64}
+								brackets
 							>
 								{langService.getTranslationText(
 									(path) => path('common', 'connectWallet'),

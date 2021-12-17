@@ -8,6 +8,11 @@
     min-width: 40px;
     display: flex;
 
+    .constrainedBoxWrapper,
+    .constrainedBox {
+        height: 100%;
+    }
+
     .notifications {
         left: 14px;
     }
@@ -172,7 +177,7 @@
     &__footer {
         display: flex;
         justify-content: center;
-        margin: 24px 0 10% 0;
+        margin-top: 50%;
     }
 
     .active {

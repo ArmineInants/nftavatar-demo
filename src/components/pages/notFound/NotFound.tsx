@@ -1,33 +1,39 @@
 import React from 'react';
 import cx from 'classnames';
-import { langService } from 'services/LangService';
+
 import { Button } from 'components/common/buttons/Button/Button';
-import { ERoute } from 'enum/route';
 import styles from 'components/pages/notFound/NotFound.module.scss';
-import Logo404 from 'static/images/Page404.svg';
+import illustrationMob from './illustrationMobile.png';
+import illustrationTablet from './illustrationTablet.png';
+import illustration from './illustration.png';
 
 export const NotFound: React.FC = () => {
 	return (
 		<div className={styles.pageNotFound}>
-			<div className={styles.content}>
-				<img className={styles.logo} src={Logo404} alt="404" />
-
-				<h1 className={cx(styles.title, 'headline-semi-small-font', 'primary-font-color')}>
-					{langService.getTranslationByPath('notFoundPage', 'title')}
+			<picture className={styles.pageNotFound__illustration}>
+				<source srcSet={illustrationMob} media="(max-width: 767px)" />
+				<source srcSet={illustrationTablet} media="(max-width: 1279px)" />
+				<img src={illustration} alt="reservation" className={styles.pageNotFound__illustration__image} loading={'lazy'} />
+			</picture>
+			<div className={styles.pageNotFound__content}>
+				<h1 className="headline-large-font-clean">
+					404
 				</h1>
-				<p className={cx(styles.message, 'body-medium-font', 'moon-font-color')}>
-					{langService.getTranslationByPath('notFoundPage', 'message')}
-				</p>
-
+				<span className={cx('body-font-20', styles.pageNotFound__content__description)}>
+					The page you’re looking for isn’t found.
+					{'\n'}
+					We suggest you back to home.
+				</span>
 				<Button
-					to={ERoute.Main}
-					classNames={[styles.goToMainPageBtn]}
-					buttonType="void"
-					size="medium"
-					icon
-					fullWidth
+					size="small"
+					disabled={false}
+					isLoading={false}
+					widht={199}
+					height={64}
+					heightToWidth="high"
+					to="/"
 				>
-					{langService.getTranslationByPath('notFoundPage', 'goToMainPageBtnLabel')}
+					back to home
 				</Button>
 			</div>
 		</div>

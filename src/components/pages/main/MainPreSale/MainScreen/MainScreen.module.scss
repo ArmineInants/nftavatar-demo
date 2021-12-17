@@ -284,7 +284,7 @@
 			z-index: 4;
 			position: relative;
 			& * {
-				position: relative;
+				//position: relative;
 				z-index: 4;
 			}
 			h1 {
@@ -314,7 +314,8 @@
 			}
 			.discordWrapper {
 				display: flex;
-				padding: 13px 10px;
+				align-items: center;
+				margin-top: 10px;
 				font-size: 16px;
 				line-height: 150%;
 				text-transform: uppercase;
@@ -325,13 +326,23 @@
 						fill: #56CCF2;
 					}
 				}
+
+				&__bracket-left,
+				&__bracket-right {
+					margin: 0 10px;
+					height: 100%;
+				}
+
+				&__bracket-left {
+					transform: rotate(180deg);
+				}
 			}
 			@include respond-to($tablet) {
-				margin-top: 360px;
+				margin-top: 400px;
 				width: 50%;
 			}
 			@include respond-to($mobile) {
-				margin-top: 130px;
+				margin-top: 180px;
 				width: 100%;
 			}
 		}
@@ -345,6 +356,7 @@
 
 			.title {
 				font-weight: normal;
+				position: relative;
 				// font-size: 96px;
 				// line-height: 104%;
 				text-align: center;
@@ -354,10 +366,39 @@
 				text-shadow: -1px -1px 0px rgba(255, 0, 0, 0.65), 1px 1px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
 				margin: 24px 0px;
 
+
+				&::after,
+				&::before {
+					content: '';
+					position: absolute;
+					background-image: url('../../../../../static/icons/Brackets.svg');
+					width: 62px;
+					height: 65px;
+				}
+
+				&::after {
+					bottom: -15px;
+					right: -5px;
+				}
+
+				&::before {
+					left: -5px;
+					top: -35px;
+					transform: rotate(180deg);
+				}
+
 				@include respond-to($tablet) {
 					// width: 700px;
 					font-size: 64px;
 					line-height: 70px;
+
+					&::after {
+						right: -10px;
+					}
+
+					&::before {
+						top: -50px;
+					}
 				}
 
 				@include respond-to($mobile) {
@@ -366,7 +407,25 @@
 					line-height: 46px;
 					max-width: 274px;
 					margin-top: 54px !important;
-					margin-bottom: 0px !important;
+					margin-bottom: 0 !important;
+
+
+					&::after,
+					&::before {
+						background-image: url('../../../../../static/icons/BracketsMobile.svg');
+						width: 42px;
+						height: 44px;
+					}
+
+					&::after {
+						right: 20px;
+						bottom: -12px;
+					}
+
+					&::before {
+						top: -12px;
+						left: 20px;
+					}
 				}
 
 			}

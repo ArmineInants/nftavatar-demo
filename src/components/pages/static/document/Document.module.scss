@@ -7,46 +7,114 @@
     &__content {
         color:white;
         line-height: 22px;
-        h1 {
-            font-size: 34px;
-            margin-bottom: 10px;
-            line-height: 35px;
+        margin-top: 34px;
+
+        h1, h2, h3, h4 {
+            margin-top: 72px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-weight: normal;
         }
-        a {
-            color: #FF0099;
-        }
-        h2,h3,h4 {
-            margin-top: 10px;
+
+        h3, h4 {
+            //margin-top: 10px;
             margin-bottom: 10px;
             line-height: 30px;
         }
+
+        a {
+            color: $nipple_1;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 50px;
+            //margin-top: 72px;
+
+            @include respond-to($tablet) {
+                font-size: 56px;
+                line-height: 60px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 44px;
+                line-height: 48px;
+            }
+        }
+
+        h2 {
+            font-size: 24px;
+            line-height: 26px;
+            //margin-top: 72px;
+
+            @include respond-to($tablet) {
+                font-size: 40px;
+                line-height: 42px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 34px;
+                line-height: 36px;
+            }
+        }
+
         em {
             color: #bdbdbd;
         }
 
+        p, li {
+            font-size: 16px;
+            line-height: 24px;
+            font-family: $fontFamilySecond;
+            font-weight: normal;
+        }
+
         p {
-            padding: 10px 0px;
+            margin-top: 32px;
+        }
+
+        li {
+            margin-top: 24px;
         }
 
         ol {
-            list-style: decimal inside;
+            list-style: none;
+
             li {
-                padding-top: 10px;
+                counter-increment: myCounter;
+                padding-left: 30px;
+                position: relative;
+
+                &:before {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    content: counter(myCounter) '.';
+                }
             }
+
             margin-bottom: 15px;
         }
 
         ul {
-            list-style: circle inside;
+            list-style: none;
+
             li {
-                padding-top: 7px;
-                ul {
-                    list-style: none;
-                    li {
-                        padding-left: 22px;
-                    }
+                padding-left: 30px;
+                position: relative;
+
+                &:before {
+                    position: absolute;
+                    top: 6px;
+                    left: 0;
+                    content: "";
+                    width: 12px;
+                    height: 12px;
+                    transform: rotate(45deg);
+                    background-color: $nipple_1;
                 }
             }
+
             margin-bottom: 15px;
         }
     }

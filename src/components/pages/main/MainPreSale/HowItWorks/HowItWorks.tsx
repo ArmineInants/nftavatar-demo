@@ -3,9 +3,9 @@ import React from 'react';
 
 import style from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.module.scss';
 
-import block from './components/white-block.svg';
-import blockTablet from './components/white-block-tablet.svg';
-import blockMobile from './components/white-block-mobile.svg';
+import block from './components/white-block.png';
+import blockTablet from './components/white-block-tablet.png';
+import blockMobile from './components/white-block-mobile.png';
 import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { langService } from 'services/LangService';
@@ -26,7 +26,7 @@ export const HowItWorks: React.FC = () => {
 						</picture>
 						<h1 className={style.title}>How it works</h1>
 						<p>
-						When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 25K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, and color. The mechanics on the blockchain work in a way that newborn baby Avatars start aging after NFT minting. They age during the first 30 days, after which the baby Avatar turns into an adult Avatar, keeping some of the genes, which were present at the start and developing new ones as well. 
+							When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 25K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, and color. The mechanics on the blockchain work in a way that the owner has a choice to either age its avatar into an adult or leave it as a newborn baby. In case of choosing the baby avatar to mature, it transforms into an adult avatar, keeping some of the genes, which were present at the start and developing new ones as well.
 						</p>
 					</div>
 				</div>

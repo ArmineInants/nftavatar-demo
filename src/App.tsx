@@ -31,7 +31,7 @@ import { ModalNest } from 'components/layout/modalNest/ModalNest';
 // import { Overlay } from 'components/common/Overlay/Overlay';
 // import { Faq } from 'components/pages/static/faq/Faq';
 // import { LatestUpdates } from 'components/pages/static/latestUpdates/LatestUpdates';
-// import { Document } from 'components/pages/static/document/Document';
+import { Document } from 'components/pages/static/document/Document';
 
 const App: React.FC = observer(() => {
 	const { currentPage } = controller.router;
@@ -82,10 +82,9 @@ const App: React.FC = observer(() => {
 						{/* <Route path={ERoute.About} component={About} /> */}
 						{/* <Route path={ERoute.LatestUpdates} component={LatestUpdates} /> */}
 
-						{/* <Route path={ERoute.TermsOfUse} component={Document} />
-						<Route path={ERoute.PrivacyPolicy} component={Document} /> */}
+						<Route path={ERoute.TermsOfUse} component={Document} />
+						<Route path={ERoute.PrivacyPolicy} component={Document} />
 
-						<Route path={ERoute.NotFound} component={NotFound} />
 						<Route render={() => <Redirect to={ERoute.NotFound} />} />
 					</Switch>
 				)}
@@ -98,6 +97,7 @@ const App: React.FC = observer(() => {
 		<Router history={customHistory}>
 			<HelmetProvider>
 				<Switch>
+					<Route path={ERoute.NotFound} component={NotFound} />
 					<Route component={DefaultContainer} />
 				</Switch>
 				<ModalNest />
