@@ -3,9 +3,9 @@ import React from 'react';
 
 import style from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.module.scss';
 
-import block from './components/white-block.svg';
-import blockTablet from './components/white-block-tablet.svg';
-import blockMobile from './components/white-block-mobile.svg';
+import block from './components/white-block.png';
+import blockTablet from './components/white-block-tablet.png';
+import blockMobile from './components/white-block-mobile.png';
 import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { langService } from 'services/LangService';
