@@ -1,6 +1,6 @@
 import React from 'react';
 
-import styles from 'components/egg/EggStubCardScroller/NovatarStubCard.module.scss';
+import styles from 'components/egg/EggStubCardScroller/AvatarCard.module.scss';
 
 import Type1 from 'components/egg/EggStubCardScroller/eggsImages/Avatar1.png';
 import Type2 from 'components/egg/EggStubCardScroller/eggsImages/Avatar2.png';
@@ -31,7 +31,7 @@ const imageUrls = {
 	12: Type12,
 };
 
-interface EggStubCardProps {
+interface AvatarCardProps {
 	skin: number;
 }
 
@@ -40,15 +40,15 @@ const getSkinImage = (skin: number): string => {
 	return (imageUrls as any)[skin] as string;
 };
 
-export const NovatarStubCard: React.FC<EggStubCardProps> = ({ skin }) => {
+export const AvatarCard: React.FC<AvatarCardProps> = ({ skin }) => {
 	return (
 		<div
-			className={styles.novatarStubCard}
+			className={styles.avatarCard}
 		>
-			<BracketIcon className={styles.novatarStubCard__bracketLeft} />
-			<img src={getSkinImage(skin)} alt="novatar" className={styles.novatarStubCard__image} />
-			<div className={styles.novatarStubCard__background} />
-			<BracketIcon className={styles.novatarStubCard__bracketRight} />
+			<BracketIcon className={styles.avatarCard__bracketLeft} />
+			<img src={getSkinImage(skin)} alt="novatar" className={styles.avatarCard__image} />
+			<div className={styles.avatarCard__background} />
+			<BracketIcon className={styles.avatarCard__bracketRight} />
 		</div>
 	);
 };

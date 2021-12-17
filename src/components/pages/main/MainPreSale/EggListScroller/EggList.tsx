@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
-import { NovatarStubCard } from 'components/egg/EggStubCardScroller/NovatarStubCard';
+import { AvatarCard } from 'components/egg/EggStubCardScroller/AvatarCard';
 import style from 'components/pages/main/MainPreSale/EggListScroller/EggList.module.scss';
 // import { langService } from 'services/LangService';
 import { clamp, map, range, throttle } from 'lodash';
@@ -74,7 +74,7 @@ export const EggList: React.FC = observer(() => {
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount).map((i) => {
-								return <NovatarStubCard skin={i} key={i} />;
+								return <AvatarCard skin={i} key={i} />;
 							})}
 						</div>
 					</ConstrainedBox>
