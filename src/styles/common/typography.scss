@@ -48,6 +48,24 @@
     }
 }
 
+.headline-large-font-clean {
+	font-weight: normal;
+	font-size: 96px;
+	line-height: 100px;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+
+	@include respond-to($tablet) {
+		font-size: 80px;
+		line-height: 82px;
+	}
+
+	@include respond-to($mobile) {
+		font-size: 56px;
+		line-height: 58px;
+	}
+}
+
 .headline-semi-large-font {
 	font-weight: normal;
 	font-size: 64px;
@@ -149,16 +167,16 @@
 }
 
 .body-font-20 {
-	// font-family: Inter;
+    font-family: $fontFamilySecond;
 	font-weight: normal;
 	font-size: 20px;
 	line-height: 30px;
 	color: #ACDBFD;
 
-	// @include respond-to($mobile){
-	// 	font-size: 20px;
-	// 	line-height: 28px;
-	// };
+	 @include respond-to($mobile){
+	 	font-size: 18px;
+		line-height: 28px;
+	 };
 }
 
 .body-font-18 {
