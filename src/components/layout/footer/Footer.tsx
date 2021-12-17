@@ -164,8 +164,7 @@ export const Footer: React.FC = () => {
 								'footer-font-12',
 								style.footerBottom__infoLinks__link,
 							)}
-							to={''}
-							// to={ERoute.TermsOfUse}
+							to={ERoute.TermsOfUse}
 						>
 							{langService.getTranslationByPath('pages', 'terms', 'title')}
 						</Link>
@@ -174,8 +173,7 @@ export const Footer: React.FC = () => {
 								'footer-font-12',
 								style.footerBottom__infoLinks__link,
 							)}
-							// to={ERoute.PrivacyPolicy}
-							to={''}
+							to={ERoute.PrivacyPolicy}
 						>
 							{langService.getTranslationByPath('pages', 'privacy', 'title')}
 						</Link>
