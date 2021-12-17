@@ -21,6 +21,7 @@ export const NotFound: React.FC = () => {
 				</h1>
 				<span className={cx('body-font-20', styles.pageNotFound__content__description)}>
 					The page you’re looking for isn’t found.
+					{'\n'}
 					We suggest you back to home.
 				</span>
 				<Button
