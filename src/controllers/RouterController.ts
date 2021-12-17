@@ -46,6 +46,7 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.User]: {
 		onPageArrive: async (match: IMatchResult) => {
+			root.router.changePage(ERoute.Main);
 			if (match?.params.id) {
 				await root.userProfile.getUserInfoByWalletId(match.params.id);
 

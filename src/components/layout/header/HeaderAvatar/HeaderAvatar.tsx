@@ -1,6 +1,7 @@
 import React from 'react';
 
 import style from 'components/layout/header/HeaderAvatar/HeaderAvatar.module.scss';
+import defaultAvatar from './images/Avatar.png';
 
 interface HeaderAvatarProps {
 	url: string;
@@ -13,7 +14,8 @@ export const HeaderAvatar: React.FC<HeaderAvatarProps> = ({ url, size }) => {
 			<img
 				style={{ width: size, height: size }}
 				className={style.avatar__image}
-				src={url}
+				// src={url}
+				src={defaultAvatar}
 				alt="Avatar"
 			/>
 		</div>

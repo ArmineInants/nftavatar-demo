@@ -135,10 +135,7 @@ export const Footer: React.FC = () => {
 							<a
 								href={
 									!isCoinbaseBrowser()
-										? `mailto:${langService.getTranslationByPath(
-												'variable',
-												'contactUsEmail'
-										  )}`
+										? `mailto:support@novatar.com`
 										: undefined
 								}
 								onClick={controller.share.copyContactUsMail}
@@ -164,18 +161,20 @@ export const Footer: React.FC = () => {
 						<Link
 							className={cx(
 								'footer-font-12',
-								style.footerBottom__infoLinks__link
+								style.footerBottom__infoLinks__link,
 							)}
-							to={ERoute.TermsOfUse}
+							to={''}
+							// to={ERoute.TermsOfUse}
 						>
 							{langService.getTranslationByPath('pages', 'terms', 'title')}
 						</Link>
 						<Link
 							className={cx(
 								'footer-font-12',
-								style.footerBottom__infoLinks__link
+								style.footerBottom__infoLinks__link,
 							)}
-							to={ERoute.PrivacyPolicy}
+							// to={ERoute.PrivacyPolicy}
+							to={''}
 						>
 							{langService.getTranslationByPath('pages', 'privacy', 'title')}
 						</Link>

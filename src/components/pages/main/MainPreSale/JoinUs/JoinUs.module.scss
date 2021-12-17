@@ -29,19 +29,16 @@
             // background-image: url('../../../../../static/images/Box.png');
             // background-repeat: no-repeat;
             // background-size: 100%;
-            .wrapBox {
-                position: absolute;
-                top: 0;
-                left: 0;
+            picture {
                 width: 100%;
-                path {
-                    fill: #191250;
-                }
             }
-            .blockLeft, .blockRight {
+            .blockRight {
                 width: 50%;
                 z-index: 1;
-                position: relative;
+                // position: relative;
+                position: absolute;
+                top: 0;
+                right: 0;
             }
             .blockLeft {
                 padding-right: 30px;
@@ -82,23 +79,21 @@
                 flex-direction: column;
                 justify-content: flex-start;
                 align-items: center;
-                .blockLeft, .blockRight {
+                .blockRight {
                     padding: 0;
                     width: 100%;
                     text-align: center;
+                    bottom: 0;
+                    top: unset;
+                    height: 40%;
+                    display: flex;
+                    justify-content: center;
                     & * {
                         text-align: center !important;
                     }
-                }
-                .blockLeft {
-                    padding-bottom: 40px;
-                }
-                .blockRight {
-                    width: 83%;
-                }
-                .wrapBox {
-                    path {
-                        fill: #191250;
+                    & > div {
+                        width: 83%;
+                        // padding-bottom: 40px;
                     }
                 }
                 .socials {
@@ -107,13 +102,8 @@
             }
             @include respond-to($mobile) {
                 text-align: center;
-                .blockLeft {
-                    padding-bottom: 20px;
-                }
-                .wrapBox {
-                    path {
-                        fill: #191250;
-                    }
+                .blockRight {
+                    height: 65%;
                 }
                 .socials {
                     flex-direction: column;
@@ -124,6 +114,12 @@
                         margin-right: 0;
                         margin-bottom: 35px;
                     }
+                }
+            }
+            @include respond-to($watch) {
+                text-align: center;
+                .blockRight {
+                    height: 60%;
                 }
             }
 

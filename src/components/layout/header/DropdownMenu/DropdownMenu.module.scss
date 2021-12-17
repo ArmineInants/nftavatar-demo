@@ -6,8 +6,7 @@
     bottom: -8px;
     right: -28px;
     transform: translate(0%, 100%);
-
-    background-color: #fff;
+    background-color: #130E41;
     padding: 12px 0;
     border-radius: 8px;
     box-shadow: $shadow_2;
@@ -29,7 +28,7 @@
         position: absolute;
         top: -9px;
         right: 20px;
-        background-color: #fff;
+        background-color: #130E41;
         border-left: 1px solid $borderSecondary_2;
         border-top: 1px solid $borderSecondary_2;
         width: 16px;
@@ -40,6 +39,8 @@
 
     &__list {
         &__item {
+            color: white !important;
+
             position: relative;
             display: flex;
             align-items: center;
@@ -49,9 +50,12 @@
             transition: 0.2s;
 
             $itemContext: &;
+            path {
+                fill: white;
+            }
 
             &:hover {
-                background-color: $rain_100;
+                background-color: #2D2470;
 
                 #{$itemContext}__icon {
                     opacity: 1;
@@ -63,6 +67,8 @@
                 opacity: 0.5;
 
                 transition: 0.2s;
+                color: white !important;
+
             }
             &__text {
                 position: relative;

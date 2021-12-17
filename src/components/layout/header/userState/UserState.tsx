@@ -33,7 +33,7 @@ export const UserState: React.FC = observer(() => {
 	};
 
 	const nickname =
-		controller.currentUser.nickname || langService.getTranslationByPath('common', 'anonymous');
+		controller.currentUser.walletId || langService.getTranslationByPath('common', 'anonymous');
 	const {
 		// TODO: раскомменть после продажи яиц
 		// balance,

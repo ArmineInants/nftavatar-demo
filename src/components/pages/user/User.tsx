@@ -29,12 +29,12 @@ export const User: React.FC = observer(() => {
 		avatarId,
 		walletId,
 		openReportModal,
-		isProfileWalletEqualCurrentUserWallet,
+		// isProfileWalletEqualCurrentUserWallet,
 		// totalDragons,
 		copyWalletToClipboard,
 		isBlocked,
 	} = controller.userProfile;
-	const { isRegistered } = controller.currentUser;
+	// const { isRegistered } = controller.currentUser;
 	const { openShare } = controller.share;
 	const { userReservedEggs, reservationPending } = controller.home.reserveEggsController;
 
@@ -49,7 +49,8 @@ export const User: React.FC = observer(() => {
 		userReservedEggs.epic.isLocked ||
 		userReservedEggs.legendary.isLocked;*/
 
-	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
+	// const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
+	const isCurrentUserPage = false;
 
 	if (controller.userProfile.isPageNotFound()) {
 		return <NotFound />;

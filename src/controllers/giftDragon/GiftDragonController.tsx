@@ -52,11 +52,11 @@ export class GiftDragonController {
 			this.giftDragonState = EAsyncState.SUCCESS;
 			this.closeGiftModal();
 
-			if (this.root.router.currentPage === currentDragonUrl) {
-				this.root.router.changePage(
-					getReplacedUrlById(ERoute.User, this.root.currentUser.walletId || '')
-				);
-			}
+			// if (this.root.router.currentPage === currentDragonUrl) {
+			// 	this.root.router.changePage(
+			// 		getReplacedUrlById(ERoute.User, this.root.currentUser.walletId || '')
+			// 	);
+			// }
 		} catch (e: any) {
 			if (e.code === 4001 || e.code === -32000) {
 				this.giftDragonState = EAsyncState.IDLE;

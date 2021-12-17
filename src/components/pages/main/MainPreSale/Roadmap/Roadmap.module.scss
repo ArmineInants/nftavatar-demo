@@ -42,8 +42,8 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 457px;
-        height: 457px;
+        width: 552px;
+        height: 552px;
 
         @supports (position:sticky) {
             position: sticky;
@@ -53,8 +53,8 @@
 
         img {
             position: absolute;
-            min-width: 457px;
-            max-width: 457px;
+            min-width: 552px;
+            max-width: 552px;
         }
 
         //.light {
