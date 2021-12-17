@@ -106,10 +106,10 @@ export const Gens: React.FC = () => {
 							<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
 								<img src={left} alt={''} />
 								<div className={style.textBlock}>
-									<p className={cx(style.boxTitle, 'body-font-14')}>
+									<p className={cx(style.boxTitle, 'body-font-16')}>
 										{gensInfo[genId].title}
 									</p>
-									<p className={'body-font-12'}>{gensInfo[genId].text}</p>
+									<p className={'body-font-14'}>{gensInfo[genId].text}</p>
 								</div>
 								<img src={right} alt={''} />
 							</div>

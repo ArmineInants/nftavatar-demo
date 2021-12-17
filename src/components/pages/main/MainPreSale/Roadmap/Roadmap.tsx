@@ -85,25 +85,25 @@ const ROADMAP_STEPS_STATUSES = [
 const steps = {
 	1: {
 		description:
-			'NFTs have become our new reality. So let your identity express yourself in the digital world. Novatar is here to become a bridge between metas.',
-		subtitle: 'novatar launch',
+			'NFTs have become our new reality. So let your identity express yourself in the virtual world. Novatar is here to become a bridge between Metas. ',
+		subtitle: 'novatar project launch',
 		title: '',
 	},
 	2: {
 		description:
-			'In the Meta reality a day counts as a year. Our Novatars now can transform from a baby to an adult in just 30 days. The technology is on the blockchain.',
+			'In the Meta reality your avatar can mature in seconds. Our Novatars now can transform from a baby to an adult by just one click. The technology is on the blockchain.',
 		subtitle: 'aging technology on the blockchain',
 		title: '',
 	},
 	3: {
 		description:
-			'25K Novatars are available for sale. Anyone can now find a digital identity for social life.',
-		subtitle: 'pre sale and public sale',
+			'25K Novatars - available for sale. Anyone can now find a digital identity for social and virtual life.',
+		subtitle: 'private sale and public sale',
 		title: '',
 	},
 	4: {
 		description:
-			'These Avatars will represent you not only in digital life but in our reality as well. There will be 4 events in 2022, in 4 big cities of the world, where your Novatar will act as an entrance ticket.',
+			'These Novatars will represent you not only in virtual life but in our reality as well. There will be 4 events in 2022, in 4 big cities of the world, where your Novatar will act as an entrance ticket.',
 		subtitle: 'novatar utility and further expansion',
 		title: '',
 	},
