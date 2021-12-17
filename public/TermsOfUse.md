@@ -1,9 +1,10 @@
 
+
 # Terms and Conditions
 
 Last updated: December 17, 2021
 
-Presented by Novatar Technologies Ltd (referred to as either "We", "Us" or "Our").
+Presented by **Novatar Technologies Ltd** (referred to as either "We", "Us" or "Our").
 
 Please read these Terms and Conditions carefully before using Our Service.
 
@@ -83,9 +84,9 @@ Novatars have a variety of basic, as well as, appearing genes. The collection of
 
 You can:
 
--   buy & sell Novatars;
+- buy & sell Novatars;
 
--   give away your Novatar as a gift.
+- give away your Novatar as a gift.
 
 
 
@@ -154,29 +155,29 @@ You agree that You are chargeable for your own conduct while accessing or using 
 
 You may **not**, and may not allow any third party, including but not limited to:
 
--   Use the Website or the Services for any unlawful purpose or in any way that is illegal in the territory from which you are accessing the Website;
+- Use the Website or the Services for any unlawful purpose or in any way that is illegal in the territory from which you are accessing the Website;
 
--   Use the Website, Services or Smart Contract (s) from a territory in which the use of the Website, Services, or Smart Contract (s) are illegal or if your use of the Website, Services, or Smart Contract (s) would violate any applicable law or regulation;
+- Use the Website, Services or Smart Contract (s) from a territory in which the use of the Website, Services, or Smart Contract (s) are illegal or if your use of the Website, Services, or Smart Contract (s) would violate any applicable law or regulation;
 
--   upload, post, transmit or otherwise make available through the Service any content that violates the copyright or other intellectual property rights of any parties;
+- upload, post, transmit or otherwise make available through the Service any content that violates the copyright or other intellectual property rights of any parties;
 
--   distribute viruses, worms, defects, Trojan horses, corrupted files, hoaxes or any other items of a destructive or deceptive nature;
+- distribute viruses, worms, defects, Trojan horses, corrupted files, hoaxes or any other items of a destructive or deceptive nature;
 
--   impersonate another person (through the use of an email address or otherwise);
+- impersonate another person (through the use of an email address or otherwise);
 
--   create user accounts by automated means or under false or fraudulent pretences;
+- create user accounts by automated means or under false or fraudulent pretences;
 
--   use the Service to infringe the legal rights (such as rights of privacy and publicity) of others;
+- use the Service to infringe the legal rights (such as rights of privacy and publicity) of others;
 
--   engage in, promote or encourage illegal activities (including, without limitation, money laundering or financial terrorism activities);
+- engage in, promote or encourage illegal activities (including, without limitation, money laundering or financial terrorism activities);
 
--   interfere with other users' possibility to use the Service;
+- interfere with other users' possibility to use the Service;
 
--   modify, adapt, translate or reverse engineer any part of the Service;
+- modify, adapt, translate or reverse engineer any part of the Service;
 
--   post any content on the Service containing hate or violent material or containing any other material, products or services which violate or encourage conduct in breach of any criminal law, any other applicable law or any third party rights;
+- post any content on the Service containing hate or violent material or containing any other material, products or services which violate or encourage conduct in breach of any criminal law, any other applicable law or any third party rights;
 
--   send, upload, distribute or disseminate any illegal, defamatory, harassing, abusive, fraudulent, obscene or otherwise objectionable content.
+- send, upload, distribute or disseminate any illegal, defamatory, harassing, abusive, fraudulent, obscene or otherwise objectionable content.
 
 
 If You engage in any of the activities prohibited by this Section, We may, at our sole and absolute discretion, without notice to You, and without limiting any of Our other rights or remedies at law or in equity, immediately suspend or terminate your user account and/or delete your Novatars’ images and descriptions from the Service and the Website. If We delete your Novatars’ images and descriptions from the Service and/or the Website, such deletion will not affect your ownership rights in any NFTs that You already Own.
@@ -201,22 +202,21 @@ You acknowledge and agree that We own all legal right, title and interest in and
 
 Subject to your continued compliance with these Terms, We grants You a worldwide, non-exclusive, non-transferable, royalty-free license to use, copy, and display the Art for your Purchased Novatars for the following purposes:
 
-1.  for Your own personal and/or commercial use;
+1. for Your own personal and/or commercial use;
 
-2.  as part of any marketplace(s) that permits the purchase and sale of your Own Novatar provided that the marketplace cryptographically verifies each Novatar owner’s rights to display the Art to ensure that only the actual owner can display the Art; or
+2. as part of any marketplace(s) that permits the purchase and sale of your Own Novatar provided that the marketplace cryptographically verifies each Novatar owner’s rights to display the Art to ensure that only the actual owner can display the Art; or
 
-3.  as part of a third party website or application that permits the inclusion, involvement, or participation of your purchased Novatar, provided that the website/application cryptographically verifies each Novatar owner’s rights to display the Art to ensure that only the actual owner can display the Art.
+3. as part of a third party website or application that permits the inclusion, involvement, or participation of your purchased Novatar, provided that the website/application cryptographically verifies each Novatar owner’s rights to display the Art to ensure that only the actual owner can display the Art.
 
 
-    You agree that You may not, nor permit any third party to do or attempt to do any of the foregoing without Our express prior written consent in each case:
+You agree that You may not, nor permit any third party to do or attempt to do any of the foregoing without Our express prior written consent in each case:
+1. to change the Art for the Novatar you have purchased in any way, including, without limitation, forms, designs, pictures, features or colour schemes;
 
-1.  to change the Art for the Novatar you have purchased in any way, including, without limitation, forms, designs, pictures, features or colour schemes;
+2. to use the Art for the Novatar You have purchased to promote, marketing or selling any third party product or service;
 
-2.  to use the Art for the Novatar You have purchased to promote, marketing or selling any third party product or service;
+3. to use the Art for the Novatar you have purchased in relation to pictures, videos or other media displays which depict hatred, intolerance, abuse, violence or anything else which can be justifiably regarded as inciting hatred or otherwise injurious to the rights of others;
 
-3.  to use the Art for the Novatar you have purchased in relation to pictures, videos or other media displays which depict hatred, intolerance, abuse, violence or anything else which can be justifiably regarded as inciting hatred or otherwise injurious to the rights of others;
-
-4.  to attempt to use a trademark, copyright or otherwise acquire/obtain further intellectual property rights in the Art for or on the Novatar you have purchased;
+4. to attempt to use a trademark, copyright or otherwise acquire/obtain further intellectual property rights in the Art for or on the Novatar you have purchased;
 
 
 In all cases, according to the license granted You shall not: (a) decompile, reverse engineer, disassemble, attempt to derive the source code of, or decrypt the Service; (b) make any modification, adaptation, improvement, enhancement, translation, or derivative work from the Service; (c) violate any applicable laws, rules, or regulations in connection with your access or use of the Service; (d) remove, alter, or obscure any proprietary notice (including any notice of copyright or trademark) posted by Us or the licensors of the Service; (e) use the Service for any other purpose for which it is not designed or intended; (f) use the Service for creating a product, service, or software that is, directly or indirectly, competitive with or in any way a substitute for the Service; (g) use the Service to send automated queries to any website or to send any unsolicited commercial e-mail; or (h) use any proprietary information or any of Our interfaces or Our other intellectual property in the design, development, manufacture, licensing, or distribution of any applications, accessories, or devices for use with the Service.
@@ -317,4 +317,4 @@ By continuing to access or use Our Service after those revisions become effectiv
 
 If you have any questions about these Terms and Conditions, You can contact us:
 
--   By email: [suport@thenovatar.com](mailto:suport@thenovatar.com)
+- By email: [suport@thenovatar.com](mailto:suport@thenovatar.com)
