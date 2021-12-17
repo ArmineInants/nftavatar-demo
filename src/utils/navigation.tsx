@@ -51,7 +51,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 	// },
 	{
 		url: avatarPaperPath as ERoute,
-		name: 'Novatar Paper',
+		name: 'Concept Paper',
 		isTargetBlank: true,
 		isExternalUrl: true,
 	},
