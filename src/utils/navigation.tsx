@@ -3,7 +3,7 @@ import { ERoute } from 'enum/route';
 import SettingsIcon from 'static/icons/Header/SettingsIcon.svg';
 import { langService } from 'services/LangService';
 
-import { dragonPaperPath } from 'constants/static';
+import { avatarPaperPath } from 'constants/static';
 // import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
 // import { getGitBookUrl } from './url';
 // import { dragonLanguage } from 'constants/static';
@@ -50,7 +50,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 	// 	// isExternalUrl: true,
 	// },
 	{
-		url: dragonPaperPath as ERoute,
+		url: avatarPaperPath as ERoute,
 		name: 'Novatar Paper',
 		isTargetBlank: true,
 		isExternalUrl: true,

@@ -19,7 +19,7 @@ export const WindowHead: React.FC = observer(() => {
 
 	const titles: TTitles = {
 		[ERoute.Main]: () => {
-			return langService.getTranslationByPath('pages', 'promo', 'title');
+			return 'Novatar: 25k avatars ready to become your new Meta Identity';
 		},
 
 		[ERoute.User]: () => {
