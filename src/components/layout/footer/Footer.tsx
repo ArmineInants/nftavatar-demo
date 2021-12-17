@@ -11,6 +11,7 @@ import { langService } from 'services/LangService';
 import { dragonPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
+import { viewportScrollTo } from 'utils/viewport';
 
 export const Footer: React.FC = () => {
 	return (
@@ -29,14 +30,14 @@ export const Footer: React.FC = () => {
 							{/* <img
 								className={style.logoAndCopyright__logo}
 								src={Logo}
-								alt="cryptodragons logo"
+								alt="novatar logo"
 								width={40}
 								height={40}
 							/> */}
 							<h3
 								className={cx(
 									'sky-font-color',
-									'headline-semi-micro-font',
+									'footer-headline-font',
 									style.logoAndCopyright__logoTitle
 								)}
 							>
@@ -59,12 +60,12 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<Link className="bodyl-font-18 sky-font-color" to={ERoute.About}>
+								<Link className="footer-font-18 sky-font-color"  to={ERoute.Main} onClick={() => viewportScrollTo('how-it-works')}>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link className="bodyl-font-18 sky-font-color" to={ERoute.Faq}>
+								<Link className="footer-font-18 sky-font-color" to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
 									Roadmap
 								</Link>
 							</li>
@@ -82,7 +83,7 @@ export const Footer: React.FC = () => {
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
 								<a
-									className="bodyl-font-18 sky-font-color"
+									className="footer-font-18 sky-font-color"
 									target="_blank"
 									rel="noreferrer"
 									href={dragonPaperPath}
@@ -135,10 +136,7 @@ export const Footer: React.FC = () => {
 							<a
 								href={
 									!isCoinbaseBrowser()
-										? `mailto:${langService.getTranslationByPath(
-												'variable',
-												'contactUsEmail'
-										  )}`
+										? `mailto:support@novatar.com`
 										: undefined
 								}
 								onClick={controller.share.copyContactUsMail}
@@ -157,27 +155,27 @@ export const Footer: React.FC = () => {
 					</div>
 				</div>
 				<div className={style.footerBottom}>
-					<div className={cx('body-micro-font', 'ghost-white-font-color')}>
+					<div className={cx('footer-font-12', 'moon-font-color')}>
 						{`© ${CURRENT_YEAR} Novatar. All rights reserved.`}
 					</div>
 					<div className={style.footerBottom__infoLinks}>
 						<Link
 							className={cx(
-								'body-micro-font',
-								'moon-font-color',
-								style.footerBottom__infoLinks__link
+								'footer-font-12',
+								style.footerBottom__infoLinks__link,
 							)}
-							to={ERoute.TermsOfUse}
+							to={''}
+							// to={ERoute.TermsOfUse}
 						>
 							{langService.getTranslationByPath('pages', 'terms', 'title')}
 						</Link>
 						<Link
 							className={cx(
-								'body-micro-font',
-								'moon-font-color',
-								style.footerBottom__infoLinks__link
+								'footer-font-12',
+								style.footerBottom__infoLinks__link,
 							)}
-							to={ERoute.PrivacyPolicy}
+							// to={ERoute.PrivacyPolicy}
+							to={''}
 						>
 							{langService.getTranslationByPath('pages', 'privacy', 'title')}
 						</Link>

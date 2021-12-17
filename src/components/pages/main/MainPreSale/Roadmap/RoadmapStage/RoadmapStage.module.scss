@@ -8,7 +8,10 @@
     margin-bottom: 8px;
 
     @include respond-to($tablet) {
-        min-height: 210px;
+        min-height: 150px;
+    }
+    @include respond-to($tablet) {
+        min-height: 180px;
     }
 
     .status {

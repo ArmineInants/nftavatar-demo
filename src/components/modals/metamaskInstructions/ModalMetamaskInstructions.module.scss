@@ -2,22 +2,26 @@
 @import 'src/styles/common/mixins';
 
 .instruction {
-    &__title {
+    &__alert {
+        padding: 12px 16px;
+        margin: 24px 0;
+        font-size: 16px;
+        line-height: 24px;
+        font-family: $fontFamilySecond;
+        font-weight: normal;
         text-align: center;
-        margin-bottom: 16px;
-    }
 
-    &__description {
-        text-align: center;
-        margin-bottom: 32px;
+        color: $nipple_1;
+        background-color: rgba(86, 204, 242, 0.1);
     }
 
     &__button {
-        margin-bottom: 16px;
-    }
+        text-transform: uppercase;
+        font-weight: bold;
 
-    &__doneButton {
-        border: 2px solid $rain_300;
+        &--last {
+            margin-top: 12px;
+        }
     }
 
     @include respond-to($mobile){

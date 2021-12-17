@@ -6,7 +6,19 @@ import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
 import style from 'components/common/buttons/Button/Button.module.scss';
 import { Loader } from 'components/common/Loader/Loader';
 import transparent from './images/transparent.svg';
-import white from './images/default.svg';
+import transparentThin from './images/transparent-xthin.svg'; //replace when will have in design
+import transparentXThin from './images/transparent-xthin.svg';
+import transparentHigh from './images/transparent-high.svg';
+import transparentXHigh from './images/transparent-xhigh.svg';
+
+
+
+
+import white from './images/white-thin.svg'; //replace when will have in design
+import whiteThin from './images/white-thin.svg';
+import whiteXThin from './images/white-xthin.svg';
+import whiteHigh from './images/white-thin.svg'; //replace when will have in design
+import whiteXHigh from './images/white-thin.svg'; //replace when will have in design
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	buttonType?: 'default' | 'transparent' | 'void' | 'mars' | 'dark' | 'sea';
@@ -22,6 +34,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	fullWidth?: boolean;
 	fullHeight?: boolean;
 	size?: 'large' | 'medium' | 'small';
+	heightToWidth?: 'default' | 'thin' | 'xthin' | 'high' | 'xhigh';
 	fontSize?: 'large' | 'small';
 	to?: string;
 	classNames?: string[];
@@ -53,6 +66,7 @@ export const Button: React.FC<ButtonProps> = ({
 	animatedArrow = false,
 	height = 48,
 	widht = 181,
+	heightToWidth = 'default',
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -70,6 +84,27 @@ export const Button: React.FC<ButtonProps> = ({
 
 		return button;
 	};
+
+	const getBoxSrc = () => {
+		switch (heightToWidth) {
+			case 'xthin': {
+				return buttonType === 'transparent' ? transparentXThin : whiteXThin;
+			}
+			case 'thin': {
+				return buttonType === 'transparent' ? transparentThin : whiteThin;
+			}
+			case 'high': {
+				return buttonType === 'transparent' ? transparentHigh : whiteHigh;
+			}
+			case 'xhigh': {
+				return buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
+			}
+			default: {
+				return buttonType === 'transparent' ? transparent : white;
+			}
+		}
+
+	}
 
 	return wrapper(
 		<button
@@ -99,7 +134,7 @@ export const Button: React.FC<ButtonProps> = ({
 					height: `${height}px`,
 					zIndex: -1,
 				}}
-				src={buttonType === 'transparent' ? transparent : white}
+				src={getBoxSrc()}
 				alt={''}
 			/>
 			{isLoading && (

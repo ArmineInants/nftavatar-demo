@@ -3,7 +3,7 @@ import React from 'react';
 import { MainScreen } from 'components/pages/main/MainPreSale/MainScreen/MainScreen';
 import { Roadmap } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
 import { EggList } from 'components/pages/main/MainPreSale/EggListScroller/EggList';
-import { OurTeam } from 'components/pages/main/MainPreSale/OurTeam/OurTeam';
+import { Advantages } from 'components/pages/main/MainPreSale/Advantage/Advantages';
 
 import styles from 'components/pages/main/MainPreSale/MainPreSale.module.scss';
 // import { PressCarousel } from 'components/pages/main/MainPreSale/PressCarousel/PressCarousel';
@@ -23,7 +23,7 @@ export const MainPreSale: React.FC = () => {
 			{/* </div> */}
 			<MainScreen />
 			{/* <PressCarousel /> */}
-			<OurTeam />
+			<Advantages />
 			<HowItWorks />
 			<Evolution />
 			<Gens />

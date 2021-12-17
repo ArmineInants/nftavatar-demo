@@ -7,6 +7,7 @@ import { EWindowEvent } from 'enum/windowEvents';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 import { langService } from 'services/LangService';
 import { controller } from 'controllers/RootController';
+import { isMobileWidth } from 'utils/responsive';
 
 interface IModalProps {
 	isOpened: boolean;
@@ -15,6 +16,7 @@ interface IModalProps {
 	submitLabel?: string;
 	cancelLabel?: string;
 	isSubmitEnabled?: boolean;
+	description?: string | React.ReactElement;
 	header: {
 		type: 'text' | 'image' | 'custom';
 		content: React.ReactElement | string;
@@ -46,7 +48,8 @@ export const Modal: React.FC<IModalProps> = ({
 	submitLabel,
 	cancelLabel,
 	isSubmitEnabled,
-	maxWidth = '370px',
+    description,
+	maxWidth = isMobileWidth() ? '360px' : '430px',
 	footer,
 	showSubmitButton = true,
 	showCancelButton = false,
@@ -146,8 +149,6 @@ export const Modal: React.FC<IModalProps> = ({
 										<div
 											className={cx(
 												style.modalHeaderText,
-												'accent-font-color',
-												'headline-micro-font',
 												header.classNames
 											)}
 										>
@@ -158,8 +159,6 @@ export const Modal: React.FC<IModalProps> = ({
 										<div
 											className={cx(
 												style.modalHeaderMobileText,
-												'accent-font-color',
-												'headline-micro-font'
 											)}
 										>
 											{header.mobileTitle}
@@ -177,6 +176,11 @@ export const Modal: React.FC<IModalProps> = ({
 							)}
 							{header.type === 'custom' && header.content}
 						</>
+					)}
+					{description && (
+						<p className={cx('desk-body-16', style.description)}>
+							{description}
+						</p>
 					)}
 					<div
 						className={cx(

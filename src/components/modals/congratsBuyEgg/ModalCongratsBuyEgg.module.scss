@@ -71,7 +71,7 @@
 
 .darkModal {
 	background-color: #0B114F !important;
-	background-image: url('../../../static/backgrounds/gates-bg.jpg');
+	// background-image: url('../../../static/backgrounds/gates-bg.jpg');
 	background-size: 100%;
 	background-position: center top;
 	background-repeat: no-repeat;
@@ -102,7 +102,7 @@
 	}
 	@include respond-to($mobile) {
 		max-width: 640px !important;
-		background-image: url('../../../static/backgrounds/gates-bg-mobile.jpg');
+		// background-image: url('../../../static/backgrounds/gates-bg-mobile.jpg');
 		//background-position-y: 40px;
 		&:after {
 			bottom: 0%;

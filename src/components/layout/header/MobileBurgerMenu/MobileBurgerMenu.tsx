@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { HeaderAvatar } from 'components/layout/header/HeaderAvatar/HeaderAvatar';
 import { getAvatarIconImageUrl } from 'utils/url';
 import { controller } from 'controllers/RootController';
+import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import ThreeLines from 'static/icons/Header/ThreeLines.svg';
 import { observer } from 'mobx-react-lite';
 // import { ERoute } from 'enum/route';
@@ -19,6 +20,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { MetamaskConnection } from '../MetaMaskConnection/MetamaskConnection';
 import { web3Controller } from 'controllers/Web3Controller';
 import { Socials } from 'components/common/Socials/Socials';
+import { viewportScrollTo } from 'utils/viewport';
 // import { Loader } from 'components/common/Loader/Loader';
 
 export const MobileBurgerMenu: React.FC<{
@@ -73,105 +75,112 @@ export const MobileBurgerMenu: React.FC<{
 					isSafari && style.safariFix
 				)}
 			>
-				<div className={style.mobileBurgerMenu__body}>
-					{isRegistered() && (
-						<>
-							<div className={style.userBar}>
-								<HeaderAvatar size={64} url={getAvatarIconImageUrl(avatarId)} />
+				<ConstrainedBox>
+					<div className={style.mobileBurgerMenu__body}>
+						{isRegistered() && (
+							<>
+								<div className={style.userBar}>
+									<HeaderAvatar size={64} url={getAvatarIconImageUrl(avatarId)} />
 
-								<div className={cx(style.userBar__info)}>
-									<div className={style.userBar__nicknameWrapper}>
-										<span
+									<div className={cx(style.userBar__info)}>
+										<div className={style.userBar__nicknameWrapper}>
+											<span
+												className={cx(
+													style.userBar__nickname,
+													'body-semi-large-font',
+													'overflow-ellipsis'
+												)}
+											>
+												{nickname}
+											</span>
+										</div>
+										<MetamaskConnection walletStatus={walletStatus} />
+									</div>
+								</div>
+
+								{/*<div className={cx(style.totalEarned)}>
+									<span className="moon-font-color body-medium-font">
+										{langService.getTranslationByPath('common', 'totalEarned')}
+									</span>
+									<div className={style.totalEarned__amount}>
+										<img
+											className={style.totalEarned__amount__icon}
+											src={ThreeLines}
+										/>
+										{balance.totalEarned !== null ? (
+											<span className="primary-font-color body-large-font">
+												{balance.totalEarned.toFixed(6)} ETH
+											</span>
+										) : (
+											<Loader size={20} />
+										)}
+									</div>
+								</div>*/}
+							</>
+						)}
+						<ul className={style.mobileBurgerMenu__body__nav}>
+							{COMMON_PATHS.map((path, index) => (
+								<li key={index}>
+									<Link
+										onClick={() => {
+											setIsOpenedMenu(false);
+											if (path.blockId) {
+												viewportScrollTo(path.blockId);
+											}
+										}}
+										className={style.mobileBurgerMenu__body__nav__item}
+										to={path.isExternalUrl ? { pathname: path.url } : path.url}
+										{...(path.isTargetBlank && {
+											target: '_blank',
+											rel: 'noreferrer',
+										})}
+									>
+										<div
 											className={cx(
-												style.userBar__nickname,
-												'body-semi-large-font',
-												'overflow-ellipsis'
+												style.mobileBurgerMenu__body__nav__item__icon
 											)}
 										>
-											{nickname}
+											{path.icon}
+										</div>
+										<span
+											className={cx(
+												'body-large-font',
+												style.mobileBurgerMenu__body__nav__item__text
+											)}
+											{...(path.id && { id: path.id })}
+										>
+											{path.name}
+											{/*<div
+												className={cx(style.notification, {
+													[style['notification--showed']]:
+														path.url === ERoute.Arena &&
+														!!getCountOfMessages,
+												})}
+											/>*/}
 										</span>
-									</div>
-									<MetamaskConnection walletStatus={walletStatus} />
-								</div>
-							</div>
-
-							{/*<div className={cx(style.totalEarned)}>
-								<span className="moon-font-color body-medium-font">
-									{langService.getTranslationByPath('common', 'totalEarned')}
-								</span>
-								<div className={style.totalEarned__amount}>
-									<img
-										className={style.totalEarned__amount__icon}
-										src={ThreeLines}
-									/>
-									{balance.totalEarned !== null ? (
-										<span className="primary-font-color body-large-font">
-											{balance.totalEarned.toFixed(6)} ETH
-										</span>
-									) : (
-										<Loader size={20} />
-									)}
-								</div>
-							</div>*/}
-						</>
-					)}
-					<ul className={style.mobileBurgerMenu__body__nav}>
-						{COMMON_PATHS.map((path, index) => (
-							<li key={index}>
-								<Link
-									onClick={() => setIsOpenedMenu(false)}
-									className={style.mobileBurgerMenu__body__nav__item}
-									to={path.isExternalUrl ? { pathname: path.url } : path.url}
-									{...(path.isTargetBlank && {
-										target: '_blank',
-										rel: 'noreferrer',
-									})}
-								>
-									<div
-										className={cx(
-											style.mobileBurgerMenu__body__nav__item__icon
-										)}
-									>
-										{path.icon}
-									</div>
-									<span
-										className={cx(
-											'body-large-font',
-											style.mobileBurgerMenu__body__nav__item__text
-										)}
-										{...(path.id && { id: path.id })}
-									>
-										{path.name}
-										{/*<div
-											className={cx(style.notification, {
-												[style['notification--showed']]:
-													path.url === ERoute.Arena &&
-													!!getCountOfMessages,
-											})}
-										/>*/}
-									</span>
-								</Link>
-							</li>
-						))}
-					</ul>
-					{!isRegistered() && (
-						<Button
-							classNames={[style.mobileBurgerMenu__body__connectButton]}
-							onClick={gameStartHandler}
-							size="large"
-							fontSize="large"
-							fullWidth={true}
-						>
-							{langService.getTranslationText(
-								(path) => path('common', 'connectWallet'),
-								(t) => t('wallet')
-							)}
-						</Button>
-					)}
-				</div>
-				<div className={style.mobileBurgerMenu__footer}>
-					<Socials />
-				</div>
+									</Link>
+								</li>
+							))}
+						</ul>
+						{!isRegistered() && (
+							<Button
+								classNames={[style.mobileBurgerMenu__body__connectButton]}
+								onClick={gameStartHandler}
+								size="large"
+								fontSize="large"
+								widht={264}
+							>
+								{langService.getTranslationText(
+									(path) => path('common', 'connectWallet'),
+									(t) => t('wallet')
+								)}
+							</Button>
+						)}
+					</div>
+					<div className={style.mobileBurgerMenu__footer}>
+						<Socials />
+					</div>
+				</ConstrainedBox>
 			</div>
 		</div>
 	);

@@ -73,6 +73,7 @@ export const ModalCongratsBuyEgg: React.FC = observer(() => {
 						icon
 						onClick={closeCongratsBuyEgg}
 						to={getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId)}
+						// to={getReplacedUrlById(ERoute.Main, walletId === null ? '' : walletId)}
 					>
 						Check profile
 					</Button>

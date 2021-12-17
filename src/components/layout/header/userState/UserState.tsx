@@ -12,6 +12,7 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
 import { EWindowEvent } from 'enum/windowEvents';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { getAvatarIconImageUrl } from 'utils/url';
+import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
 
@@ -32,7 +33,7 @@ export const UserState: React.FC = observer(() => {
 	};
 
 	const nickname =
-		controller.currentUser.nickname || langService.getTranslationByPath('common', 'anonymous');
+		controller.currentUser.walletId || langService.getTranslationByPath('common', 'anonymous');
 	const {
 		// TODO: раскомменть после продажи яиц
 		// balance,
@@ -109,6 +110,8 @@ export const UserState: React.FC = observer(() => {
 				onClick={controller.gameStartHandler}
 				size="small"
 				fontSize="small"
+				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
+				widht={isMobileWidth() ? 120 : undefined}
 			>
 				<div className="hidden-mobile">
 					{langService.getTranslationText(

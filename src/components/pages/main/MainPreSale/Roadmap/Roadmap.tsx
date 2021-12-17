@@ -7,6 +7,7 @@ import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapS
 import styles from 'components/pages/main/MainPreSale/Roadmap/Roadmap.module.scss';
 
 import roadmapAvatarPng from 'static/images/MainPage/roadmap/roadmap-avatar.png';
+import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 import { langService } from 'services/LangService';
 
@@ -84,7 +85,7 @@ const ROADMAP_STEPS_STATUSES = [
 const steps = {
 	1: {
 		description:
-			'NFTs have become our new reality. So let your identity express yourself in the digital world. Novatar is here to necome a bridge between metas. ',
+			'NFTs have become our new reality. So let your identity express yourself in the digital world. Novatar is here to become a bridge between metas.',
 		subtitle: 'novatar launch',
 		title: '',
 	},
@@ -96,7 +97,7 @@ const steps = {
 	},
 	3: {
 		description:
-			'20K Novatars are available for sale. Anyone can now find a digital identity for social life. ',
+			'25K Novatars are available for sale. Anyone can now find a digital identity for social life.',
 		subtitle: 'pre sale and public sale',
 		title: '',
 	},
@@ -128,6 +129,7 @@ export const Roadmap: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
+					<img src={eclipse} alt={''} className={styles.eclipse} />
 					<div className={styles.content}>
 						<div>
 							{ROADMAP.map((stage, index) => (

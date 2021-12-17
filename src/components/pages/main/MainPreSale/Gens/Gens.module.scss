@@ -18,6 +18,14 @@
     .wrapper {
         text-align: center;
         width: 100%;
+        position: relative;
+        .eclipse {
+            position: absolute;
+            position: absolute;
+            top: -300px;
+            right: -600px;
+            height: 1210px;
+        }
         .content {
             position: relative;
             width: 100%;
@@ -29,6 +37,7 @@
             padding-bottom: 174px;
             @include respond-to($mobile) {
                 padding-bottom: 0;
+                padding-top: 20px;
             }
             picture {
                 width: 49%;
@@ -37,6 +46,9 @@
                 }
                 @include respond-to($laptop) {
                     width: 45%;
+                }
+                @include respond-to($tablet) {
+                    width: 55%;
                 }
                 @include respond-to($mobile) {
                     margin-bottom: 32px;
@@ -56,12 +68,15 @@
                 position: absolute;
                 // top: 0;
                 // left: 50%;
-                width:200px;
-                height: 130px;
+                width: 160px;
+                height: 70px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 color: #65C7FF;
+                @include respond-to($tablet) {
+                    width: 130px;
+                }
                 @include respond-to($mobile) {
                     position: unset;
                     width: 100% !important;
@@ -80,101 +95,132 @@
                         text-transform: uppercase;
                         font-size: 13px;
                     }
+                    @include respond-to($mobile) {
+                        margin: 0 20px;
+                    }
                 }
             }
             .block1 {
                 top: 5%;
                 left: 73%;
-                height: 130px;
+                // height: 130px;
             }
             .block2 {
                 top: 22%;
                 left: 79%;
-                height: 149px;
+                // height: 149px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block3 {
                 top: 42%;
                 left: 79%;
-                height: 92px;
+                // height: 92px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block4 {
                 top: 57%;
                 left: 79%;
-                height: 98px;
+                // height: 98px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block5 {
                 top: 72%;
                 left: 79%;
-                height: 146px;
+                // height: 146px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block6 {
                 top: 87%;
                 left: 42%;
-                height: 130px;
-                width: 186px;
+                // height: 130px;
+                // width: 186px;
             }
             .block7 {
                 top: 87%;
                 left: 22%;
-                height: 162px;
-                width: 189px;
+                // height: 162px;
+                // width: 189px;
             }
             .block8 {
                 top: 87%;
                 left: 62%;
-                height: 126px;
-                width: 189px;
+                // height: 126px;
+                // width: 189px;
                 @include respond-to($laptop) {
                     width: 170px;
                 }
             }
             .block9 {
-                top: 78%;
+                top: 73%;
                 left: 5%;
-                height: 114px;
-                width: 189px;
+                // height: 114px;
+                // width: 189px;
                 @include respond-to($laptop) {
                     left: 3%;
+                }
+                @include respond-to($tablet) {
+                    left: 0;
                 }
             }
             .block10 {
-                top: 61%;
+                top: 57%;
                 left: 5%;
-                height: 114px;
-                width: 189px;
+                // height: 114px;
+                // width: 189px;
                 @include respond-to($laptop) {
                     left: 3%;
                 }
+                @include respond-to($tablet) {
+                    left: 0;
+                }
             }
             .block11 {
-                top: 44%;
+                top: 41%;
                 left: 5%;
-                height: 114px;
-                width: 189px;
+                // height: 114px;
+                // width: 189px;
                 @include respond-to($laptop) {
                     left: 3%;
+                }
+                @include respond-to($tablet) {
+                    left: 0;
                 }
             }
             .block12 {
                 top: 22%;
                 left: 5%;
-                height: 161px;
-                width: 189px;
+                // height: 161px;
+                // width: 189px;
                 @include respond-to($laptop) {
                     left: 3%;
+                }
+                @include respond-to($tablet) {
+                    left: 0;
                 }
             }
             .block13 {
                 top: 5%;
                 left: 11%;
-                height: 95px;
-                width: 186px;
+                // height: 95px;
+                // width: 186px;
             }
             .block14 {
                 top: 5%;
                 left: 42%;
-                height: 79px;
-                width: 186px;
+                // height: 79px;
+                // width: 186px;
             }
             .line {
                 position: absolute;
@@ -289,8 +335,6 @@
         //     height: 463px;
         //     padding: 32px 24px 0px;
         // }
-        .title {
-        }
 
     }
 }
