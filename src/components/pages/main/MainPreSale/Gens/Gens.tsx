@@ -31,59 +31,59 @@ import { isMobileWidth } from 'utils/responsive';
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle and headdress',
-		text: 'This gene defines the hairstyle and headdress design your Novatar possesses. ',
+		text: 'Long hair without head unit',
 	},
 	2: {
 		title: 'Gene 2: Eyes and eyebrows',
-		text: 'Тhe gene responsible for the eyes and eyebrows determines the shape of the eyes, and eyebrows of your Novator.',
+		text: 'Large cut of the eyes',
 	},
 	3: {
 		title: 'Gene 3: Color of Eyes',
-		text: 'The gene determines the color shade of your Novatar’s eyes.',
+		text: 'Brown eyes',
 	},
 	4: {
 		title: 'Gene 4: nose',
-		text: 'Which sort of nose does your Novatar have? This is determined by this gene. ',
+		text: 'Pontic nose',
 	},
 	5: {
 		title: 'Gene 5: Mouth',
-		text: 'If eyes are a window to the soul, lips may be a framework to our character. This gene defines the shape of your Novatar’s mouth.',
+		text: 'Full lips',
 	},
 	6: {
 		title: 'Gene 6: Head shape',
-		text: 'Head shapes can be different, depending on the forehead, cheekbone width, jawline, and face length.',
+		text: 'Oval head shape',
 	},
 	7: {
 		title: 'Gene 7: Stubble and beard',
-		text: 'Does your Novatar have stubble or beard? What color, shape, or length do these attributes have decides the gene responsible for them. ',
+		text: 'No beard or stubble',
 	},
 	8: {
 		title: 'Gene 8: Color of the skin',
-		text: 'All skin colors are beautiful. Find out your Novatar’s skin color by this gene.',
+		text: 'Bronze skin',
 	},
 	9: {
 		title: 'Gene 9: Profession',
-		text: 'Novatars have professions. Whether it’s a doctor or a developer, the profession is determined by this gene.',
+		text: 'Developer',
 	},
 	10: {
 		title: 'Gene 10: Clothing',
-		text: 'Novatars are stylish! What’s your Novatar’s style, how does it cloth determines this gene.',
+		text: 'Quantum suit',
 	},
 	11: {
 		title: 'Gene 11: Attribute',
-		text: 'If there are additional attributes your Novatar possesses, they are determined by this gene.',
+		text: 'Augmented Reality',
 	},
 	12: {
 		title: 'Gene 12: Eyebrow and hair color',
-		text: 'I could be green or pink or black or white. I could be every color you like :) The gene is responsible for the eyebrow and hair color of the Novatar.',
+		text: 'Gray hair and black eyebrows',
 	},
 	13: {
 		title: 'Gene 13: Mutation',
-		text: 'Sexual orientation is described by this gene.',
+		text: 'Heterosexual',
 	},
 	14: {
 		title: 'Gene 14: gender',
-		text: 'This gene determines the Novatar’s gender.',
+		text: 'Female',
 	},
 };
 

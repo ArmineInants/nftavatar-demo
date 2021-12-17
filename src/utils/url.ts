@@ -11,7 +11,7 @@ export const getApiHost = (protocol: 'wss' | 'https'): string => {
 		let currentProtocol: string = protocol;
 		if (
 			process.env.REACT_APP_API_HOSTNAME &&
-			!process.env.REACT_APP_API_HOSTNAME.includes('drago')
+			!process.env.REACT_APP_API_HOSTNAME.includes('nftbaby')
 		) {
 			if (protocol === 'wss') currentProtocol = 'ws';
 			if (protocol === 'https') currentProtocol = 'http';
