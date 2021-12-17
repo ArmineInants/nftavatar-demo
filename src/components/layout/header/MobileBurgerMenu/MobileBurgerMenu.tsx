@@ -75,7 +75,7 @@ export const MobileBurgerMenu: React.FC<{
 					isSafari && style.safariFix
 				)}
 			>
-				<ConstrainedBox>
+				<ConstrainedBox wrapperClass={style.constrainedBoxWrapper} boxClass={style.constrainedBox}>
 					<div className={style.mobileBurgerMenu__body}>
 						{isRegistered() && (
 							<>

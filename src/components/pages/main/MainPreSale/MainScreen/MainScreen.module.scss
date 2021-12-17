@@ -314,7 +314,8 @@
 			}
 			.discordWrapper {
 				display: flex;
-				padding: 13px 10px;
+				align-items: center;
+				margin-top: 10px;
 				font-size: 16px;
 				line-height: 150%;
 				text-transform: uppercase;
@@ -324,6 +325,16 @@
 					path {
 						fill: #56CCF2;
 					}
+				}
+
+				&__bracket-left,
+				&__bracket-right {
+					margin: 0 10px;
+					height: 100%;
+				}
+
+				&__bracket-left {
+					transform: rotate(180deg);
 				}
 			}
 			@include respond-to($tablet) {
