@@ -11,6 +11,7 @@ import { langService } from 'services/LangService';
 import { dragonPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
+import { viewportScrollTo } from 'utils/viewport';
 
 export const Footer: React.FC = () => {
 	return (
@@ -59,12 +60,12 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<Link className="footer-font-18 sky-font-color" to={ERoute.About}>
+								<Link className="footer-font-18 sky-font-color"  to={ERoute.Main} onClick={() => viewportScrollTo('how-it-works')}>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link className="footer-font-18 sky-font-color" to={ERoute.Faq}>
+								<Link className="footer-font-18 sky-font-color" to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
 									Roadmap
 								</Link>
 							</li>

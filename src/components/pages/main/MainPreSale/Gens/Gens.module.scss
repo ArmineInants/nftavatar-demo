@@ -46,6 +46,9 @@
                 @include respond-to($laptop) {
                     width: 45%;
                 }
+                @include respond-to($tablet) {
+                    width: 33%;
+                }
                 @include respond-to($mobile) {
                     margin-bottom: 32px;
                     width: 100%;
@@ -99,21 +102,37 @@
                 top: 22%;
                 left: 79%;
                 height: 149px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block3 {
                 top: 42%;
                 left: 79%;
                 height: 92px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block4 {
                 top: 57%;
                 left: 79%;
                 height: 98px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block5 {
                 top: 72%;
                 left: 79%;
                 height: 146px;
+                @include respond-to($tablet) {
+                    left: unset;
+                    right: 0;
+                }
             }
             .block6 {
                 top: 87%;
@@ -144,6 +163,9 @@
                 @include respond-to($laptop) {
                     left: 3%;
                 }
+                @include respond-to($tablet) {
+                    left: 0;
+                }
             }
             .block10 {
                 top: 61%;
@@ -153,6 +175,9 @@
                 @include respond-to($laptop) {
                     left: 3%;
                 }
+                @include respond-to($tablet) {
+                    left: 0;
+                }
             }
             .block11 {
                 top: 44%;
@@ -161,6 +186,9 @@
                 width: 189px;
                 @include respond-to($laptop) {
                     left: 3%;
+                }
+                @include respond-to($tablet) {
+                    left: 0;
                 }
             }
             .block12 {
@@ -172,7 +200,7 @@
                     left: 3%;
                 }
                 @include respond-to($tablet) {
-                    left: 3%;
+                    left: 0;
                 }
             }
             .block13 {

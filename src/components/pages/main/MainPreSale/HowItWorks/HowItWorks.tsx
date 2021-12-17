@@ -11,7 +11,6 @@ import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 
 export const HowItWorks: React.FC = () => {
 	return (
@@ -20,11 +19,11 @@ export const HowItWorks: React.FC = () => {
 				<div className={style.outer}>
 					<img src={eclipse} alt={''} className={style.eclipse} />
 					<div className={style.wrapper}>
-						<img
-							className={style.block}
-							src={isMobileWidth() ? blockMobile : isMobileOrTabletWidth() ? blockTablet : block}
-							alt={''}
-						/>
+						<picture className={style.block}>
+							<source srcSet={blockMobile} media="(max-width: 767px)" />
+							<source srcSet={blockTablet} media="(max-width: 1279px)" />
+							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
+						</picture>
 						<h1 className={style.title}>How it works</h1>
 						<p>
 							When you choose a digital identity for yourself, it’s quite logical, that you need to start from the beginning - find a baby avatar which you think resembles yourself. All the 20K Novatars are newborn babies. All of them are unique, with different facial features and expressions, race, color and nationality. The mechanics on the blockchain work in a way that newborn baby Avatars start aging after NFT minting. They age during the first 30 days, after which the baby Avatar turns into an adult Avatar, keeping some of the genes which were present at the start and developing new ones as well. 

@@ -99,7 +99,7 @@ export const Gens: React.FC = () => {
 					<div className={style.content}>
 						<picture>
 							<source srcSet={avatar} media="(min-width: 768px)" />
-							<img src={avatar} alt="gens" />
+							<img src={avatar} alt="gens"  loading={'lazy'} />
 							{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
 						</picture>
 						{Object.keys(gensInfo).map((genId: any) => (

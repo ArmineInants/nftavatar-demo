@@ -6,11 +6,11 @@ import cx from 'classnames';
 
 import { Header } from 'components/layout/header/Header';
 import { Main } from 'components/pages/main/Main';
-import { Cabinet } from 'components/pages/cabinet/Cabinet';
+// import { Cabinet } from 'components/pages/cabinet/Cabinet';
 // import { Catalog } from 'components/pages/catalog/Catalog';
 import { Footer } from 'components/layout/footer/Footer';
 // import { Dragon } from 'components/pages/dragon/Dragon';
-import { User } from 'components/pages/user/User';
+// import { User } from 'components/pages/user/User';
 // import { Arena } from 'components/pages/arena/Arena';
 import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { NotFound } from 'components/pages/notFound/NotFound';
@@ -19,7 +19,7 @@ import { NotFound } from 'components/pages/notFound/NotFound';
 // import { BreedDragon } from 'components/pages/breedDragon/BreedDragon';
 // import { PutForSiring } from 'components/pages/putForSiring/PutForSiring';
 import { WindowHead } from 'components/utils/WindowHead/WindowHead';
-import { About } from 'components/pages/static/about/About';
+// import { About } from 'components/pages/static/about/About';
 // import { LatestUpdates } from 'components/pages/static/latestUpdates/LatestUpdates';
 // import { WaitingFighters } from 'components/pages/waitingFighters/WaitingFighters';
 //import { FightPreparing } from 'components/pages/fightPreparing/FightPreparing';
@@ -36,10 +36,10 @@ import { customHistory } from 'utils/history';
 // import { DragonArena } from 'components/pages/dragonArena/DragonArena';
 //import { DragonBattle } from 'components/pages/dragonBattle/DragonBattle';
 //import { DragonEgg } from 'components/pages/dragonEgg/DragonEgg';
-import { Overlay } from 'components/common/Overlay/Overlay';
-import { Faq } from 'components/pages/static/faq/Faq';
-import { LatestUpdates } from 'components/pages/static/latestUpdates/LatestUpdates';
-import { Document } from 'components/pages/static/document/Document';
+// import { Overlay } from 'components/common/Overlay/Overlay';
+// import { Faq } from 'components/pages/static/faq/Faq';
+// import { LatestUpdates } from 'components/pages/static/latestUpdates/LatestUpdates';
+// import { Document } from 'components/pages/static/document/Document';
 
 const App: React.FC = observer(() => {
 	const { currentPage } = controller.router;
@@ -82,13 +82,13 @@ const App: React.FC = observer(() => {
 					<WrongNetworkBanner />
 				) : (
 					<Switch>
-						<Route
+						{/* <Route
 							exact
 							path={ERoute.Marketplace}
 							component={() => <Overlay type="marketplace" />}
-						/>
+						/> */}
 						{/* <Route path={ERoute.Marketplace} component={Catalog} /> */}
-						<Route path={ERoute.Cabinet} component={Cabinet} />
+						{/* <Route path={ERoute.Cabinet} component={Cabinet} /> */}
 						{/*<Route path={ERoute.Dragon} component={Dragon} />*/}
 						{/*<Route path={ERoute.SellDragon} component={SellDragon} />*/}
 
@@ -105,15 +105,15 @@ const App: React.FC = observer(() => {
 						{/* <Route path={ERoute.PutOnSiring} component={PutForSiring} /> */}
 
 						{/*<Route path={ERoute.ArenaDragonControl} component={DragonArena} />*/}
-						<Route path={ERoute.User} component={User} />
-						<Route path={ERoute.Faq} component={Faq} />
+						{/* <Route path={ERoute.User} component={User} /> */}
+						{/* <Route path={ERoute.Faq} component={Faq} /> */}
 						{/*<Route path={ERoute.DragonEgg} component={DragonEgg} />*/}
 
-						<Route
+						{/* <Route
 							exact
 							path={ERoute.Arena}
 							component={() => <Overlay type="arena" />}
-						/>
+						/> */}
 						{/* <Route exact path={ERoute.Arena} component={Arena} /> */}
 
 						{/*<Route
@@ -142,11 +142,11 @@ const App: React.FC = observer(() => {
 						/>*/}
 
 						<Route exact path={ERoute.Main} component={Main} />
-						<Route path={ERoute.About} component={About} />
-						<Route path={ERoute.LatestUpdates} component={LatestUpdates} />
+						{/* <Route path={ERoute.About} component={About} /> */}
+						{/* <Route path={ERoute.LatestUpdates} component={LatestUpdates} /> */}
 
-						<Route path={ERoute.TermsOfUse} component={Document} />
-						<Route path={ERoute.PrivacyPolicy} component={Document} />
+						{/* <Route path={ERoute.TermsOfUse} component={Document} />
+						<Route path={ERoute.PrivacyPolicy} component={Document} /> */}
 
 						<Route path={ERoute.NotFound} component={NotFound} />
 						<Route render={() => <Redirect to={ERoute.NotFound} />} />

@@ -124,7 +124,7 @@ export const MainScreen: React.FC = observer(() => {
 								Stage 1 reservation
 							</Button>
 						</div>
-						<a href={DISCORD_LINK} target={'_blank'} className={cx(style.discordWrapper, 'body-font-16')}>
+						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
 							<DiscordIcon />
 							<span>Join the discord community</span>
 						</a>
