@@ -26,30 +26,30 @@ export class UserWithdrawalController {
 		this.getBalanceState = EAsyncState.PENDING;
 		this.withdrawBalanceState = EAsyncState.PENDING;
 
-		try {
-			const data = await apiController.getUserBalance();
+		// try {
+		// 	const data = await apiController.getUserBalance();
 
-			const currentEth = parseFloat(data.data.balance.currentEth);
-			if (currentEth < 0) {
-				this.root.currentUser.balance.currentEth = 0;
-			} else {
-				this.root.currentUser.balance.currentEth = currentEth;
-			}
-			this.root.currentUser.balance.totalEarned = parseFloat(data.data.balance.totalEarned);
+		// 	const currentEth = parseFloat(data.data.balance.currentEth);
+		// 	if (currentEth < 0) {
+		// 		this.root.currentUser.balance.currentEth = 0;
+		// 	} else {
+		// 		this.root.currentUser.balance.currentEth = currentEth;
+		// 	}
+		// 	this.root.currentUser.balance.totalEarned = parseFloat(data.data.balance.totalEarned);
 
-			this.root.currentUser.balance.withdrawGasFee = parseFloat(data.data.withdrawGasFee);
+		// 	this.root.currentUser.balance.withdrawGasFee = parseFloat(data.data.withdrawGasFee);
 
-			this.withdrawBalanceState = !data.data.status ? EAsyncState.IDLE : data.data.status;
+		// 	this.withdrawBalanceState = !data.data.status ? EAsyncState.IDLE : data.data.status;
 
-			this.getBalanceState = EAsyncState.IDLE;
-		} catch (e) {
-			this.withdrawBalanceState = EAsyncState.IDLE;
-			this.root.currentUser.balance = {
-				currentEth: null,
-				totalEarned: null,
-				withdrawGasFee: null,
-			};
-		}
+		// 	this.getBalanceState = EAsyncState.IDLE;
+		// } catch (e) {
+		// 	this.withdrawBalanceState = EAsyncState.IDLE;
+		// 	this.root.currentUser.balance = {
+		// 		currentEth: null,
+		// 		totalEarned: null,
+		// 		withdrawGasFee: null,
+		// 	};
+		// }
 	};
 
 	withdrawalBalance = async (): Promise<void> => {

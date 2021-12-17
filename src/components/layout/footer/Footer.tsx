@@ -8,7 +8,7 @@ import cx from 'classnames';
 import { Socials } from 'components/common/Socials/Socials';
 import { CURRENT_YEAR, PROJECT_NAME } from 'constants/constants';
 import { langService } from 'services/LangService';
-import { dragonPaperPath } from 'constants/static';
+import { avatarPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
 import { viewportScrollTo } from 'utils/viewport';
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
 									className="footer-font-18 sky-font-color"
 									target="_blank"
 									rel="noreferrer"
-									href={dragonPaperPath}
+									href={avatarPaperPath}
 								>
 									Novatar Pater
 								</a>

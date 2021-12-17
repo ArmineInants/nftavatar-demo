@@ -2,7 +2,7 @@
 
 _Last updated: November 10, 2021_
 
-Presented by **CRYPTODRAGONS LP**, a limited partnership incorporated under the laws of Canada, registration number 311220131, with the registered office at 439 University Ave #504, Toronto, ON M5G 2H6, Canada (referred to as either **"We"**, **"Us"** or **"Our"**).
+Presented by **NOVATAR LP**, a limited partnership incorporated under the laws of Canada, registration number 311220131, with the registered office at 439 University Ave #504, Toronto, ON M5G 2H6, Canada (referred to as either **"We"**, **"Us"** or **"Our"**).
 
 Please read these Terms and Conditions carefully before using Our Service.
 
@@ -18,22 +18,22 @@ For the purposes of these Terms and Conditions:
 
 - **Affiliate** means an entity that controls, is controlled by or is under common control with a party, where "control" means ownership of 50% (fifty percent) or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.
 - **Account** means a unique account created for You to access our Service or parts of our Service.
-- **Art** means any art, design, and drawings that will be related to CryptoDragon that You Own.
-- **CryptoDragon** means genetically unique digital dragon, which might then be visualized on the Website that You can interact with the Service.
+- **Art** means any art, design, and drawings that will be related to Novatar that You Own.
+- **Novatar** means genetically unique digital dragon, which might then be visualized on the Website that You can interact with the Service.
 - **Device** means any device that may access the Service like a computer, a cellphone, or a digital tablet.
-- **Dragon Paper** means  the  concept paper that describes general terms and conditions of the ecosystem of CryptoDragons.
+- **Dragon Paper** means  the  concept paper that describes general terms and conditions of the ecosystem of NOVATAR.
 - **Feedback** means feedback, innovations or suggestions sent by You regarding the attributes, performance or features of our Service.
 - **Goods** refer to any items and/or services offered available for sale on the Service.
 - **Internet Browser** means an application software for accessing the World Wide Web (Internet) that You may use to access the Service.
 - **Orders** mean a request by You to purchase Goods from Us.
-- **Own** means, with reference to a CryptoDragon, that You have purchased or otherwise rightfully acquired from a legitimate source, where proof of such purchase is recorded on the relevant blockchain.
+- **Own** means, with reference to a Novatar, that You have purchased or otherwise rightfully acquired from a legitimate source, where proof of such purchase is recorded on the relevant blockchain.
 - **Service** refers to the Website.
-- **Smart Contracts** refers to specially-developed blockchain smart contracts on Ethereum network which support the Service enabling users to own, transfer, breeding, renting for breeding purposes, gifting to other users, fighting and perform other available actions with CryptoDragons.
+- **Smart Contracts** refers to specially-developed blockchain smart contracts on Ethereum network which support the Service enabling users to own, transfer, breeding, renting for breeding purposes, gifting to other users, fighting and perform other available actions with NOVATAR.
 - **Terms and Conditions** (also referred as "Terms") mean these Terms and Conditions that form the entire agreement between You and Us regarding the use of the Service.
 - **Third-party Social Media Service** means any services or content (including data, information, products or services) provided by a third-party that may be displayed, included or made available by the Service.
 - **Third Party IP** means any third party patent rights (including, without limitation, patent applications and disclosures), copyrights, trade secrets, trademarks, know-how or any other intellectual property rights recognized in any country or jurisdiction in the world.
 - **Wallet** (also referred as **“Ethereum Wallet”**) means  a software cryptocurrency wallet used to interact with the Ethereum blockchain. It allows You to access and interact with decentralized platforms like Our Service. Wallets that can be used to access the Services are MEWWallet, Portis, Fortmatic, Torus, MathWallet, Metamask. Such a list of the supported Wallets can be updated at any time as per Our decision.
-- **Website** refers to CryptoDragons as our online platform, accessible from [https://cryptodragons.com](https://cryptodragons.com)
+- **Website** refers to NOVATAR as our online platform, accessible from [https://NOVATAR.com](https://NOVATAR.com)
 - **You** mean the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.
 
 ## Acknowledgment
@@ -54,11 +54,11 @@ Your access to and use of the Service is also conditioned on Your acceptance of 
 
 ## The Dragons and Our Service (Platform)
 
-The whole CryptoDragons Universe starts from Dragon Eggs. The game will offer 10,000 unique eggs, each of them will have Common, Epic or Legendary dragons. The distribution of the Dragons is done randomly, so no one, even Us, will not know which eggs contain the most unique dragons. At some moment, each egg owner will have a chance to “hatch” their Dragon from the egg or keep the egg as it is. After the “hatching” transaction is complete, the egg’s NFT changes to eggshell NFT, while a new dragon NFT appears in the user’s inventory.
+The whole NOVATAR Universe starts from Dragon Eggs. The game will offer 10,000 unique eggs, each of them will have Common, Epic or Legendary dragons. The distribution of the Dragons is done randomly, so no one, even Us, will not know which eggs contain the most unique dragons. At some moment, each egg owner will have a chance to “hatch” their Dragon from the egg or keep the egg as it is. After the “hatching” transaction is complete, the egg’s NFT changes to eggshell NFT, while a new dragon NFT appears in the user’s inventory.
 
-Dragons are developed and represent the ancient symbol that we find in almost all mythologies. Each nation attached a unique, sometimes opposite meaning to this powerful creature. In the East, the dragon personifies good forces, happiness, prosperity, wisdom, while in the West, the dragon appears as a rival, the battling with whom it is the best honour. However, what unites all these characters is that the Dragons are wise, powerful, they are always considered treasure hunters and keepers. As the oldest creatures CryptoDragons. As the oldest creatures inhabiting this world, dragons are the owners and keepers of sacred knowledge and untold treasures. Taking the dragon’s image of “a powerful guardian of the new rich world”, we have created NFT within the variety of dragons.
+Dragons are developed and represent the ancient symbol that we find in almost all mythologies. Each nation attached a unique, sometimes opposite meaning to this powerful creature. In the East, the dragon personifies good forces, happiness, prosperity, wisdom, while in the West, the dragon appears as a rival, the battling with whom it is the best honour. However, what unites all these characters is that the Dragons are wise, powerful, they are always considered treasure hunters and keepers. As the oldest creatures NOVATAR. As the oldest creatures inhabiting this world, dragons are the owners and keepers of sacred knowledge and untold treasures. Taking the dragon’s image of “a powerful guardian of the new rich world”, we have created NFT within the variety of dragons.
 
-We aim at creating a strong community of dragon lovers, who can engage on the platform as well as be entitled to stable passive income from the unique dragon NFTs they own. CryptoDragons will become a self-sufficient and sustainable platform for a close-knit community of enthusiasts where you can buy, sell, breed ‎dragons, participate in dragon battles and earn a stable income ‎from owning a unique dragon. ‎
+We aim at creating a strong community of dragon lovers, who can engage on the platform as well as be entitled to stable passive income from the unique dragon NFTs they own. NOVATAR will become a self-sufficient and sustainable platform for a close-knit community of enthusiasts where you can buy, sell, breed ‎dragons, participate in dragon battles and earn a stable income ‎from owning a unique dragon. ‎
 
 You can:
 
@@ -72,17 +72,17 @@ You can:
 
 You accept and acknowledge each of the following:
 
-The prices of blockchain assets are extremely volatile. Fluctuations in the price of other digital assets could materially and adversely affect the value of your CryptoDragons, which can even be subject to significant price volatility.
+The prices of blockchain assets are extremely volatile. Fluctuations in the price of other digital assets could materially and adversely affect the value of your NOVATAR, which can even be subject to significant price volatility.
 
-You are solely to blame for determining what, if any, taxes apply to your CryptoDragons-related transactions. We don't seem to be to blame for determining the taxes that apply to your transactions on the Website, or the Smart Contracts.
+You are solely to blame for determining what, if any, taxes apply to your NOVATAR-related transactions. We don't seem to be to blame for determining the taxes that apply to your transactions on the Website, or the Smart Contracts.
 
-The regulatory regime governing blockchain technologies, cryptocurrencies, and tokens is uncertain, and new regulations or policies may materially adversely affect the development of the potential utility or value of CryptoDragons.
+The regulatory regime governing blockchain technologies, cryptocurrencies, and tokens is uncertain, and new regulations or policies may materially adversely affect the development of the potential utility or value of NOVATAR.
 
-The platform does not store, send, or receive CryptoDragons. This is because CryptoDragons exist only by virtue of the ownership record maintained on the platform’s supporting blockchain in the Ethereum network. Any transfer of CryptoDragons occurs within the supporting blockchain in the Ethereum network, and not on the platform.
+The platform does not store, send, or receive NOVATAR. This is because NOVATAR exist only by virtue of the ownership record maintained on the platform’s supporting blockchain in the Ethereum network. Any transfer of NOVATAR occurs within the supporting blockchain in the Ethereum network, and not on the platform.
 
-A lack of use or public interest in the creation and development of distributed ecosystems could negatively impact the development of the CryptoDragons ecosystem, and therefore the potential utility or value of CryptoDragons.
+A lack of use or public interest in the creation and development of distributed ecosystems could negatively impact the development of the NOVATAR ecosystem, and therefore the potential utility or value of NOVATAR.
 
-Upgrades by Ethereum to the Ethereum platform, a hard fork in the Ethereum platform, or a change in how transactions are confirmed on the Ethereum platform may have unintended, adverse effects on all blockchains using the ERC-721 standard, including the CryptoDragons ecosystem.
+Upgrades by Ethereum to the Ethereum platform, a hard fork in the Ethereum platform, or a change in how transactions are confirmed on the Ethereum platform may have unintended, adverse effects on all blockchains using the ERC-721 standard, including the NOVATAR ecosystem.
 
   
 
@@ -110,7 +110,7 @@ We reserve the right to revise its prices at any time prior to accepting an Orde
 
 ### Fees and Payments
 
-If You elect to purchase, trade, or breed CryptoDragons on the Service, or with or from other users via the Service, any financial transactions that You engage in will be conducted solely through the Ethereum network. We will have no insight into or control over these payments or transactions, nor do we have the ability to reverse any transactions. In consideration of the above mentioned, We will have no liability to You or to any third party for any claims or damages that may arise as a result of any transactions that you engage in through the Service, or using the Smart Contracts, or any other transactions that You conduct via the Ethereum network.
+If You elect to purchase, trade, or breed NOVATAR on the Service, or with or from other users via the Service, any financial transactions that You engage in will be conducted solely through the Ethereum network. We will have no insight into or control over these payments or transactions, nor do we have the ability to reverse any transactions. In consideration of the above mentioned, We will have no liability to You or to any third party for any claims or damages that may arise as a result of any transactions that you engage in through the Service, or using the Smart Contracts, or any other transactions that You conduct via the Ethereum network.
 
 Ethereum requires the payment of a transaction fee (a “Gas Fee”) for every transaction that occurs on the Ethereum network. The Gas Fee funds the network of computers that run the decentralized Ethereum network. This means that You will need to pay a Gas Fee for each transaction that occurs through the Service.
 
@@ -126,7 +126,7 @@ The Commissions of the Service shall be as follows:
 
 You acknowledge and agree that the Commission will be transferred directly to Us through the Ethereum network as part of your payment. We will not collect a Commission for interactions that do not involve our Service.
 
-You are solely responsible to pay any and all sales, use, goods and services (GST), value-added (VAT) and other taxes, duties, and assessments (except taxes on our net income) now or hereafter claimed or imposed by any governmental authority (collectively referred as the “Taxes”) related to Your use of the Website (including, without limitation, any Taxes that may become payable as the result of your ownership, transfer, or breeding of any of your CryptoDragons). Subject to the above, You: will pay or reimburse Us for all national, federal, state, local or other taxes and assessments of any jurisdiction, including value added taxes and taxes as required by international tax treaties, customs or other import or export taxes, and amounts levied in lieu thereof based on charges set, services performed or payments made hereunder, as are now or hereafter may be imposed under the authority of any national, state, local or any other taxing jurisdiction. And We shall be entitled to deduct the amount of any such taxes, duties or assessments from payments made to Us pursuant to the Terms.
+You are solely responsible to pay any and all sales, use, goods and services (GST), value-added (VAT) and other taxes, duties, and assessments (except taxes on our net income) now or hereafter claimed or imposed by any governmental authority (collectively referred as the “Taxes”) related to Your use of the Website (including, without limitation, any Taxes that may become payable as the result of your ownership, transfer, or breeding of any of your NOVATAR). Subject to the above, You: will pay or reimburse Us for all national, federal, state, local or other taxes and assessments of any jurisdiction, including value added taxes and taxes as required by international tax treaties, customs or other import or export taxes, and amounts levied in lieu thereof based on charges set, services performed or payments made hereunder, as are now or hereafter may be imposed under the authority of any national, state, local or any other taxing jurisdiction. And We shall be entitled to deduct the amount of any such taxes, duties or assessments from payments made to Us pursuant to the Terms.
 
 You confirm that You are not a resident in Canada nor are You registered for Goods and Services Tax / Harmonized Sales Tax (GST / HST) or Provincial Sales Taxes (PST) in Canada, and will inform Us if your status changes in the future.
 
@@ -161,7 +161,7 @@ You may **not**, and may not allow any third party, including but not limited to
 -   send, upload, distribute or disseminate any illegal, defamatory, harassing, abusive, fraudulent, obscene or otherwise objectionable content.
     
 
-If You engage in any of the activities prohibited by this Section, We may, at our sole and absolute discretion, without notice to You, and without limiting any of Our other rights or remedies at law or in equity, immediately suspend or terminate your user account and/or delete your CryptoDragons’ images and descriptions from the Service and the Website. If We delete your CryptoDragons’ images and descriptions from the Service and/or the Website, such deletion will not affect your ownership rights in any NFTs that You already Own.
+If You engage in any of the activities prohibited by this Section, We may, at our sole and absolute discretion, without notice to You, and without limiting any of Our other rights or remedies at law or in equity, immediately suspend or terminate your user account and/or delete your NOVATAR’ images and descriptions from the Service and the Website. If We delete your NOVATAR’ images and descriptions from the Service and/or the Website, such deletion will not affect your ownership rights in any NFTs that You already Own.
 
   
 
@@ -173,7 +173,7 @@ The Service is protected by our copyright and trademarks.
 
 Our trademarks and trade dress may not be used in connection with any product or service without Our prior written consent.
 
-You Own the NFT. Each CryptoDragon is a non-fungible token (an “NFT”) on the Ethereum blockchain. When You purchase a CryptoDragon, You own the underlying NFT completely. This means that You have the right to trade your NFT, sell it, or give it away as a gift etc. Ownership of the NFT is mediated entirely by the Smart Contract(s) and the Ethereum Network: at no point We may seize, freeze, or otherwise modify the ownership of any CryptoDragon.
+You Own the NFT. Each Novatar is a non-fungible token (an “NFT”) on the Ethereum blockchain. When You purchase a Novatar, You own the underlying NFT completely. This means that You have the right to trade your NFT, sell it, or give it away as a gift etc. Ownership of the NFT is mediated entirely by the Smart Contract(s) and the Ethereum Network: at no point We may seize, freeze, or otherwise modify the ownership of any Novatar.
 
 You acknowledge and agree that We own all legal right, title and interest in and to all other elements of the Service, and all intellectual property rights therein, including but not limited to all Art, designs, systems, methods, information, computer code, software, services, organization, compilation of the content, code, data, and all other elements of the Service (further collectively referred as the ”Our Contributions”. You acknowledge that the Our Contributions are protected by copyright, patent, and trademark laws, international conventions, other relevant intellectual property and proprietary rights, and applicable laws. Except as expressly set forth herein, your use of the Service does not grant You ownership of or any other rights with respect to any content, code, data, or other Our Contributions that You may access on or through the Service. We reserve all rights in and to the Our Contributions that are not expressly granted to You in these Terms. For clarification purposes, You herein agree that You will not apply for, register, or otherwise use or attempt to use any Our trademarks or any confusingly similar marks, anywhere in the world without Our prior written consent in each case, which consent We may withhold at Our sole and absolute discretion.
 
@@ -181,19 +181,19 @@ You acknowledge and agree that We own all legal right, title and interest in and
 
 ### License to Art
 
-Subject to your continued compliance with these Terms, We grants You a worldwide, non-exclusive, non-transferable, royalty-free license to use, copy, and display the Art for your Purchased CryptoDragons for the following purposes:
+Subject to your continued compliance with these Terms, We grants You a worldwide, non-exclusive, non-transferable, royalty-free license to use, copy, and display the Art for your Purchased NOVATAR for the following purposes:
 
 1.  for Your own personal and/or commercial use;
-2.  as part of a marketplace via the Service that permits the purchase and sale of your Own CryptoDragon(s), provided that the marketplace cryptographically verifies each CryptoDragon owner’s rights to display the Art to ensure that only the actual owner can display the Art; or
-3.  as part of a third party website or application that permits the inclusion, involvement, or participation of your purchased CryptoDragon, provided that the website/application cryptographically verifies each CryptoDragon owner’s rights to display the Art to ensure that only the actual owner can display the Art.
+2.  as part of a marketplace via the Service that permits the purchase and sale of your Own Novatar(s), provided that the marketplace cryptographically verifies each Novatar owner’s rights to display the Art to ensure that only the actual owner can display the Art; or
+3.  as part of a third party website or application that permits the inclusion, involvement, or participation of your purchased Novatar, provided that the website/application cryptographically verifies each Novatar owner’s rights to display the Art to ensure that only the actual owner can display the Art.
     
 
 You agree that You may not, nor permit any third party to do or attempt to do any of the foregoing without Our express prior written consent in each case:
 
-1.  to change the Art for the CryptoDragon you have purchased in any way, including, without limitation, forms, designs, pictures, features or colour schemes;
-2.  to use the Art for the CryptoDragon You have purchased to promote, marketing or selling any third party product or service;
-3.  to use the Art for the CryptoDragon you have purchased in relation to pictures, videos or other media displays which depict hatred, intolerance, abuse, violence or anything else which can be justifiably regarded as inciting hatred or otherwise injurious to the rights of others;
-4.  to attempt to use a trademark, copyright or otherwise acquire/obtain further intellectual property rights in the Art for or on the CryptoDragon you have purchased;
+1.  to change the Art for the Novatar you have purchased in any way, including, without limitation, forms, designs, pictures, features or colour schemes;
+2.  to use the Art for the Novatar You have purchased to promote, marketing or selling any third party product or service;
+3.  to use the Art for the Novatar you have purchased in relation to pictures, videos or other media displays which depict hatred, intolerance, abuse, violence or anything else which can be justifiably regarded as inciting hatred or otherwise injurious to the rights of others;
+4.  to attempt to use a trademark, copyright or otherwise acquire/obtain further intellectual property rights in the Art for or on the Novatar you have purchased;
     
 
 In all cases, according to the license granted You shall not: (a) decompile, reverse engineer, disassemble, attempt to derive the source code of, or decrypt the Service; (b) make any modification, adaptation, improvement, enhancement, translation, or derivative work from the Service; (c) violate any applicable laws, rules, or regulations in connection with your access or use of the Service; (d) remove, alter, or obscure any proprietary notice (including any notice of copyright or trademark) posted by Us or the licensors of the Service; (e) use the Service for any other purpose for which it is not designed or intended; (f) use the Service for creating a product, service, or software that is, directly or indirectly, competitive with or in any way a substitute for the Service; (g) use the Service to send automated queries to any website or to send any unsolicited commercial e-mail; or (h) use any proprietary information or any of Our interfaces or Our other intellectual property in the design, development, manufacture, licensing, or distribution of any applications, accessories, or devices for use with the Service.
@@ -226,7 +226,7 @@ In some cases, law does not allow the exclusion of implied warranties or limitat
 
 You comply with to hold harmless and indemnify Us and Our Affiliates, subsidiaries, officers, agents, employees, advertisers, licensors, suppliers or partners from and against any claim, liability, loss, damage (actual and consequential) of any kind or nature, suit, judgment, litigation cost, and attorneys' fees arising out of or in any way associated with (i) your breach of the Terms, (ii) your misuse of the Service, or (iii) your violation of applicable laws, rules or regulations in connection with your access to or use of the Service. You agree that We will have control of the defence or settlement of any such claims.
 
-CryptoDragons are NOT investment vehicles. CryptoDragons are collectible digital art pieces that also function as fun, non-fungible tokens (NFT) for You to collect. CryptoDragons were created as art pieces intended for people to enjoy by collecting, not as a financial instrument of any kind. Acquisition of CryptoDragons (as a NFT) does not present an exchange for any form of shares, debentures or other securities, and You as an owner of the NFTs are not entitled to any form of dividend or profit. We make absolutely no promises, expectations or guarantees regarding the value of our NFTs aside from the one that we will strive to do the best for the project and the Dragon Universe’s community.
+NOVATAR are NOT investment vehicles. NOVATAR are collectible digital art pieces that also function as fun, non-fungible tokens (NFT) for You to collect. NOVATAR were created as art pieces intended for people to enjoy by collecting, not as a financial instrument of any kind. Acquisition of NOVATAR (as a NFT) does not present an exchange for any form of shares, debentures or other securities, and You as an owner of the NFTs are not entitled to any form of dividend or profit. We make absolutely no promises, expectations or guarantees regarding the value of our NFTs aside from the one that we will strive to do the best for the project and the Dragon Universe’s community.
 
   
 
@@ -250,7 +250,7 @@ Any disputes or differences arising out of or in connection with these Terms sha
 
 This section applies to all consumers and people who accepted the Terms. By accepting the Terms, You and Us expressly waive the right to a trial by jury and the right to participate in a class action. You and Us agree that each of you may bring claims against the other only in your or its individual capacity, and not as a plaintiff or class member in any purported class or representative proceeding as to all disputes. The arbitrator shall not consolidate another person's claims with your claims, and shall not preside over any type of representative or class proceeding. The arbitrator’s decision or award in one person’s case can only impact the person who brought the claim, not other individuals, and cannot be used to decide other disputes with other users.
 
-Opt-Out Procedure: You have the right to opt out and not be bound by the arbitration and class action waiver provisions set forth above by sending written notice of your decision to opt out to [support@cryptodragons.com](mailto:support@cryptodragons.com).  The notice must be sent within thirty (30) days of your first download of, access to, or use of the Service, otherwise You shall be bound to arbitrate disputes in accordance with the terms of those paragraphs. If you opt out of these arbitration provisions, We also will not be bound by them.
+Opt-Out Procedure: You have the right to opt out and not be bound by the arbitration and class action waiver provisions set forth above by sending written notice of your decision to opt out to [support@NOVATAR.com](mailto:support@NOVATAR.com).  The notice must be sent within thirty (30) days of your first download of, access to, or use of the Service, otherwise You shall be bound to arbitrate disputes in accordance with the terms of those paragraphs. If you opt out of these arbitration provisions, We also will not be bound by them.
 
 ## Severability and Waiver
 
@@ -276,4 +276,4 @@ By continuing to access or use Our Service after those revisions become effectiv
 
 If you have any questions about these Terms and Conditions, You can contact us:
 
--   By email: [support@cryptodragons.com](mailto:support@cryptodragons.com)
+-   By email: [support@NOVATAR.com](mailto:support@NOVATAR.com)

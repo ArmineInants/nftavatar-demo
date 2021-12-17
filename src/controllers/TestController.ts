@@ -1,15 +1,11 @@
 import { EAsyncState } from 'enum/async';
 import { makeAutoObservable } from 'mobx';
-import { DragonInventoryController } from 'controllers/util/DragonInventoryController';
-import { controller } from 'controllers/RootController';
 
 export class TestController {
 	transactionResult: any = null;
 	exampleTransactionState: EAsyncState = EAsyncState.IDLE;
-	dragonInventory: DragonInventoryController;
 
 	constructor() {
-		this.dragonInventory = new DragonInventoryController(controller);
 		makeAutoObservable(this);
 	}
 

@@ -6,8 +6,8 @@ import { ITransaction } from 'interfaces/Transaction';
 import { action, makeObservable, observable } from 'mobx';
 
 const TRANSACTIONS_LIMIT = 10;
-const SORT_BY = 'date';
-const SORT_DIRECTION = 'DESC';
+// const SORT_BY = 'date';
+// const SORT_DIRECTION = 'DESC';
 
 export class UserTransactionsController extends PaginateController {
 	root: RootController;
@@ -55,23 +55,23 @@ export class UserTransactionsController extends PaginateController {
 		this.getTransactionsState = EAsyncState.PENDING;
 
 		try {
-			const from = TRANSACTIONS_LIMIT * ((this.page || 1) - 1);
-			const result = await apiController.getTransactionsByPaginate(
-				from,
-				TRANSACTIONS_LIMIT,
-				SORT_BY,
-				SORT_DIRECTION
-			);
+			// const from = TRANSACTIONS_LIMIT * ((this.page || 1) - 1);
+			// const result: any = await apiController.getTransactionsByPaginate(
+			// 	from,
+			// 	TRANSACTIONS_LIMIT,
+			// 	SORT_BY,
+			// 	SORT_DIRECTION
+			// );
 
 			if (append) {
-				this.transactions = this.transactions.concat(result.data.result);
+				// this.transactions = this.transactions.concat(result.data.result);
 			} else {
-				this.transactions = result.data.result;
+				// this.transactions = result.data.result;
 			}
 
-			this.totalItems = result.data.totalItems;
+			// this.totalItems = result.data.totalItems;
 
-			this.setTotalPages(result.data.totalItems);
+			// this.setTotalPages(result.data.totalItems);
 
 			this.getTransactionsState = EAsyncState.IDLE;
 		} catch (e) {
