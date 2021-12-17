@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
-import { EggStubCard } from 'components/egg/EggStubCardScroller/EggStubCard';
+import { NovatarStubCard } from 'components/egg/EggStubCardScroller/NovatarStubCard';
 import style from 'components/pages/main/MainPreSale/EggListScroller/EggList.module.scss';
 // import { langService } from 'services/LangService';
 import { clamp, map, range, throttle } from 'lodash';
@@ -12,7 +12,7 @@ import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 const cardCount = 13;
 const pointsCount = 5;
-const cardPercentWidth = 0.34;
+const cardPercentWidth = 1;
 
 export const EggList: React.FC = observer(() => {
 	// const { eggListController } = controller.home;
@@ -46,6 +46,7 @@ export const EggList: React.FC = observer(() => {
 	useEffect(() => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
+		console.log('wrapperWidth', wrapperWidth);
 		// 34 is the card persent width
 		const cardWidth = wrapperWidth * cardPercentWidth;
 		const cardContentWidth = cardWidth * cardCount;
@@ -73,7 +74,7 @@ export const EggList: React.FC = observer(() => {
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount).map((i) => {
-								return <EggStubCard skin={i} key={i} />;
+								return <NovatarStubCard skin={i} key={i} />;
 							})}
 						</div>
 					</ConstrainedBox>
