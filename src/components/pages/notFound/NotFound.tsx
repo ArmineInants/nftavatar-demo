@@ -30,6 +30,7 @@ export const NotFound: React.FC = () => {
 					widht={199}
 					height={64}
 					heightToWidth="high"
+					to="/"
 				>
 					back to home
 				</Button>
