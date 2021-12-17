@@ -17,8 +17,9 @@ import transparentXHigh from './images/transparent-xhigh.svg';
 import white from './images/white-thin.svg'; //replace when will have in design
 import whiteThin from './images/white-thin.svg';
 import whiteXThin from './images/white-xthin.svg';
-import whiteHigh from './images/white-thin.svg'; //replace when will have in design
+import whiteHigh from './images/white-high.svg'; //replace when will have in design
 import whiteXHigh from './images/white-thin.svg'; //replace when will have in design
+import { ReactComponent as BracketsIcon } from './images/brackets.svg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	buttonType?: 'default' | 'transparent' | 'void' | 'mars' | 'dark' | 'sea';
@@ -46,6 +47,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	};
 	height?: number;
 	widht?: number;
+	brackets?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -67,6 +69,7 @@ export const Button: React.FC<ButtonProps> = ({
 	height = 48,
 	widht = 181,
 	heightToWidth = 'default',
+    brackets = false,
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -176,6 +179,14 @@ export const Button: React.FC<ButtonProps> = ({
 						</>
 					))}
 			</div>
+			{
+				brackets && (
+					<>
+						<BracketsIcon className={style['button__brackets-left-top']} />
+						<BracketsIcon className={style['button__brackets-right-bottom']} />
+					</>
+				)
+			}
 		</button>
 	);
 };

@@ -29,6 +29,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
 import { viewportScrollTo } from 'utils/viewport';
 import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+import bracket from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -119,13 +120,16 @@ export const MainScreen: React.FC = observer(() => {
 								isLoading={false}
 								widht={264}
 								height={64}
+								brackets
 							>
 								Stage 1 reservation
 							</Button>
 						</div>
 						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
+							<img src={bracket} alt={''} className={style['discordWrapper__bracket-left']} />
 							<DiscordIcon />
 							<span>Join the discord community</span>
+							<img src={bracket} alt={''} className={style['discordWrapper__bracket-right']} />
 						</a>
 					</div>
 				</ConstrainedBox>
