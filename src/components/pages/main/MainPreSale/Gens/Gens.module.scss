@@ -26,6 +26,46 @@
             right: -600px;
             height: 1210px;
         }
+
+        .scrollWrapper {
+            @include respond-to($mobile) {
+                overflow-x: scroll;
+                display: block;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+                padding: 0px 50px 42px;
+                width: 100vw;
+                text-align: center;
+                z-index: 2;
+                cursor: all-scroll;
+                // display: flex;
+                // justify-content: center;
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+                // .wrapper {
+                //     width: calc(100% + 500px);
+                //     width: 1700px;
+                //     grid-template-columns: repeat(8, max-content);
+                // }
+                .scrollContent {
+                    height: 100%;
+                }
+                .genBlocks {
+                    padding-top: 64px;
+                    // flex-wrap: wrap;
+                    // justify-content: space-between;
+                    display: grid;
+                    grid-gap: 24px;
+                    width: auto;
+                    width: 100%;
+                    // width: 1700px;
+                    grid-template-columns: repeat(14, max-content);
+                }
+            }
+        }
         .content {
             position: relative;
             width: 100%;
@@ -35,6 +75,10 @@
             justify-content: center;
             padding-top: 174px;
             padding-bottom: 174px;
+            @include respond-to($tablet) {
+                padding-top: 238px;
+                padding-bottom: 238px;
+            }
             @include respond-to($mobile) {
                 padding-bottom: 0;
                 padding-top: 20px;
@@ -80,6 +124,7 @@
                 }
                 @include respond-to($mobile) {
                     position: unset;
+                    display: flex;
                     width: 100% !important;
                     height: 68px !important;
                     margin-bottom: 20px;
@@ -238,14 +283,20 @@
                 top: 11%;
                 left: 53%;
                 width: 20%;
-                @include respond-to($laptop) {
-                //    width: 100px;
+                @include respond-to($tablet) {
+                    top: 19%;
                 }
             }
             .line2 {
                 top: 28%;
                 left: 55%;
                 width: 23%;
+                @include respond-to($tablet) {
+                    top: 34%;
+                    left: 57%;
+                    width: 23%;
+                }
+
             }
             .line3 {
                 top: 44%;
@@ -285,11 +336,17 @@
                 top: 73%;
                 left: 22%;
                 width: 11%;
+                @include respond-to($tablet) {
+                   display: none;
+                }
             }
             .line11 {
                 top: 58%;
                 left: 22%;
                 width: 14%;
+                @include respond-to($tablet) {
+                    // display: none;
+                 }
             }
             .line12 {
                 top: 44%;
@@ -305,6 +362,9 @@
                 top: 16%;
                 left: 50%;
                 // width: 20%;
+                @include respond-to($tablet) {
+                    top: 20%;
+                }
             }
 
         }
