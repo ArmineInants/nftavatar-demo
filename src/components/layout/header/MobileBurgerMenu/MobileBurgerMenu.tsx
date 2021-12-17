@@ -169,6 +169,8 @@ export const MobileBurgerMenu: React.FC<{
 								size="large"
 								fontSize="large"
 								widht={264}
+								height={64}
+								brackets
 							>
 								{langService.getTranslationText(
 									(path) => path('common', 'connectWallet'),

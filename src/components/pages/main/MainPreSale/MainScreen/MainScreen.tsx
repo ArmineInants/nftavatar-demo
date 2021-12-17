@@ -120,6 +120,7 @@ export const MainScreen: React.FC = observer(() => {
 								isLoading={false}
 								widht={264}
 								height={64}
+								brackets
 							>
 								Stage 1 reservation
 							</Button>
