@@ -17,7 +17,7 @@ import transparentXHigh from './images/transparent-xhigh.svg';
 import white from './images/white-thin.svg'; //replace when will have in design
 import whiteThin from './images/white-thin.svg';
 import whiteXThin from './images/white-xthin.svg';
-import whiteHigh from './images/white-thin.svg'; //replace when will have in design
+import whiteHigh from './images/white-high.svg'; //replace when will have in design
 import whiteXHigh from './images/white-thin.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
 

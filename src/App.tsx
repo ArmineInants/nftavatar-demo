@@ -148,7 +148,6 @@ const App: React.FC = observer(() => {
 						{/* <Route path={ERoute.TermsOfUse} component={Document} />
 						<Route path={ERoute.PrivacyPolicy} component={Document} /> */}
 
-						<Route path={ERoute.NotFound} component={NotFound} />
 						<Route render={() => <Redirect to={ERoute.NotFound} />} />
 					</Switch>
 				)}
@@ -173,6 +172,7 @@ const App: React.FC = observer(() => {
 						)}
 					/>
 					<Route path={ERoute.ArenaBattle} component={DragonsBattleContainer} />*/}
+					<Route path={ERoute.NotFound} component={NotFound} />
 					<Route component={DefaultContainer} />
 				</Switch>
 				<ModalNest />
