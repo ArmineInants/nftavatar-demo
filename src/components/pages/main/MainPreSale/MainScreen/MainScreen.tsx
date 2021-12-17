@@ -108,8 +108,7 @@ export const MainScreen: React.FC = observer(() => {
 					<div className={style.center}>
 						<h1 className={cx(style.title, 'headline-large-font')}>Your new meta identity</h1>
 						<p className={'body-font-20'}>
-							A collection of 20,000 NFT avatars ready to represent you in digital
-							world
+							A collection of 25,000 Novatars ready to represent you in the virtual life
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button

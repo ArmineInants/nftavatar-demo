@@ -69,12 +69,13 @@
                 // top: 0;
                 // left: 50%;
                 width: 160px;
-                height: 70px;
+                height: 100px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 color: #65C7FF;
                 @include respond-to($tablet) {
+                    height: 120px;
                     width: 130px;
                 }
                 @include respond-to($mobile) {
@@ -93,7 +94,7 @@
                     .boxTitle {
                         margin-bottom: 8px;
                         text-transform: uppercase;
-                        font-size: 13px;
+                        // font-size: 13px;
                     }
                     @include respond-to($mobile) {
                         margin: 0 20px;
