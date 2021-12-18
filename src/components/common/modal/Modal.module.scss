@@ -80,11 +80,6 @@ $headerHeight: 64px;
         align-items: center;
         margin-bottom: 16px;
 
-
-        @include respond-to($mobile) {
-            height: $headerHeightMobile;
-        }
-
         &MobileText {
             color: white;
             font-size: 24px;
@@ -191,8 +186,8 @@ $headerHeight: 64px;
             position: absolute;
             top: 0;
             z-index: 8;
-            min-height: $headerHeight;
             margin-bottom: unset;
+            height: $headerHeightMobile;
         }
     }
     .darkHeader {
@@ -205,6 +200,10 @@ $headerHeight: 64px;
     }
 
     .description {
+        @include respond-to($mobile) {
+            margin-top: $headerHeight;
+        }
+
         margin-bottom: 24px;
         color: $cosmos_13;
     }
@@ -254,10 +253,6 @@ $headerHeight: 64px;
                 margin: auto;
                 max-width: 80%;
             }
-        }
-
-        @include respond-to($mobile) {
-            margin-top: $headerHeight;
         }
     }
 

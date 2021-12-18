@@ -10,12 +10,17 @@
 	background-color: transparent;
 	z-index: 100;
 
-	// transition: background 0.2s;
-
 	&--scrolled {
-        box-sizing: unset;
-		background: rgba(34, 27, 88, 0.8);
-		backdrop-filter: $primaryBlur;
+		background-color: rgba(34, 27, 88, 0.99);
+	}
+
+	/* if backdrop support: very transparent and blurred */
+	@supports ((-webkit-backdrop-filter: none) or (backdrop-filter: none)) {
+		&--scrolled {
+			background-color: rgba(34, 27, 88, 0.8);
+			-webkit-backdrop-filter: $primaryBlur;
+			backdrop-filter: $primaryBlur;
+		}
 	}
 
 	&--openMenu {
