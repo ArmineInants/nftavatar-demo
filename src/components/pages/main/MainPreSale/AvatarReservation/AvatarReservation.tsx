@@ -16,6 +16,7 @@ import MinusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/co
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
+import { isMobileWidth } from 'utils/responsive';
 // import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
 import {ReactComponent as Box} from './components/mini-box.svg';
@@ -27,6 +28,9 @@ export const AvatarReservation: React.FC = observer(() => {
 	const isRegistered = controller.currentUser.isRegistered();
 	const eggsLeft = 5;
 	const maxCount = 5;
+
+	const buttonWidth = isMobileWidth() ? undefined : 264 ;
+	const buttonHeight = isMobileWidth() ? undefined : 64;
 
 	const increaseAmount = () => {
 		if (eggsLeft && reservedEggsCount + 1 > eggsLeft) {
@@ -81,7 +85,7 @@ export const AvatarReservation: React.FC = observer(() => {
 					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							avatar reservation
+							avatar Private Sale
 						</h1>
 						<p className={cx('body-font-20', style.description)}>
 							Reserve your Novatar today and get your baby Avatar after minting.
@@ -137,27 +141,25 @@ export const AvatarReservation: React.FC = observer(() => {
 								</button>
 							</div>
 							<p className={cx('body-font-12', style.warning)}>
-								Maximum 5 avatars can be reserved per wallet
+								Maximum 5 Novatars can be reserved per wallet
 							</p>
 							{isRegistered ? (
 								<Button
 									classNames={[style.reserveButton]}
-									buttonType={'transparent'}
-									size="large"
-									fontSize="large"
-									fullWidth={true}
+									buttonType="transparent"
 									onClick={onEggReserve}
+									widht={buttonWidth}
+									height={buttonHeight}
 								>
 									Reserve avatar
 								</Button>
 							) : (
 								<Button
 									classNames={[style.reserveButton]}
-									buttonType="default"
-									size="large"
-									fontSize="large"
-									fullWidth={true}
 									onClick={controller.gameStartHandler}
+									widht={buttonWidth}
+									height={buttonHeight}
+									brackets
 									// isLoading={isBuying || isLocked}
 									// id={'Reserve ' + rarity}
 								>
