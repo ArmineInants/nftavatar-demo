@@ -6,50 +6,43 @@
 	padding-top: $headerHeight;
 	overflow: visible;
 	position: relative;
-	// overflow-x: hidden;
-	.eclipse {
+
+	.blurred {
+		display: flex;
 		position: absolute;
-		top: 0;
+		top: 248px;
 		left: 0;
 		right: 0;
-		bottom: 0;
-		// z-index: -2;
-		background-image: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-left.svg");
-		background-repeat: no-repeat;
-		background-size: 90% 100%;
-		&:after {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background-image: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-right.svg");
-			background-repeat: no-repeat;
-			background-position: right top;
-			background-size: 90% 100%;
+		margin-left: auto;
+		margin-right: auto;
+		justify-content: center;
+
+		.blurredEllipse1 {
+			margin-right: 15%;
 		}
-	}
-	.eclipse1 {
-		position: absolute;
-		top: -300px;
-		left: -100px;
-		height: 910px;
-		@include respond-to($tablet) {
-			z-index: 2;
-			height: 510px;
-			top: 150px;
+
+		.blurredEllipse2 {
+			margin-left: 15%;
 		}
-	}
-	.eclipse2 {
-		position: absolute;
-		top: -300px;
-		right: -100px;
-		height: 910px;
+
 		@include respond-to($tablet) {
-			z-index: 2;
-			height: 510px;
-			top: 150px;
+			z-index: 3;
+			top: 520px;
+
+			.blurredEllipse1,
+			.blurredEllipse2 {
+				box-shadow: 0 0 150px 180px rgba(33, 199, 255, 0.3);
+			}
+		}
+
+
+		@include respond-to($mobile) {
+			top: 300px;
+
+			.blurredEllipse1,
+			.blurredEllipse2 {
+				box-shadow: 0 0 150px 100px rgba(33, 199, 255, 0.3);
+			}
 		}
 	}
 
@@ -308,7 +301,7 @@
 			margin-top: 27px;
 			width: 45%;
 			min-height: 100%;
-			z-index: 4;
+			z-index: 5;
 			position: relative;
 			& * {
 				//position: relative;

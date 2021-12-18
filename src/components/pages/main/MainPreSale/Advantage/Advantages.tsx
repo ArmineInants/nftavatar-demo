@@ -8,7 +8,7 @@ import second from './components/Benefit2.png';
 import third from './components/Benefit3.png';
 import fourth from './components/Benefit4.png';
 // import box from './components/box-small.svg';
-import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
@@ -51,7 +51,7 @@ export const Advantages: React.FC = () => {
 			{/* <div className={style.eclipse} />  */}
 			<ConstrainedBox>
 				<div className={style.wrapper}>
-					<img src={eclipse} alt={''} className={style.eclipse} />
+					{/*<img src={eclipse} alt={''} className={style.eclipse} />*/}
 					<div className={style.scrollWrapper}>
 						<div className={style.content}>
 							{ADVANTAGES.map((member, i) => (
