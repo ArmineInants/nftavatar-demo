@@ -29,45 +29,30 @@
         overflow: hidden;
         position: relative;
         width: 100%;
-        // height: 250px;
-        // background: #FFFFFF;
-        // box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-        // backdrop-filter: blur(8px);
-        // background-image: url('./components/white_block.png');
-        // background-size: 100%;
-        padding: 74px 88px 41px;
+        padding: 69px 88px;
         margin: auto;
-        
-        @include respond-to($laptop) {
-            // width: 1040px;
-            // height: 240px;
-            padding: 40px 48px 30px;
-        }
+
         @include respond-to($tablet) {
-            // width: 688px;
-            // height: 210px;
-            padding: 40px 40px 30px;
+            padding: 56px;
         }
+
         @include respond-to($mobile) {
-            // width: 328px;
-            // height: 463px;
-            padding: 40px 24px;
+            padding: 40px 32px;
         }
-        @include respond-to($watch) {
-            // width: 288px;
-            // height: 463px;
-            padding: 32px 24px;
-        }
+
         .block {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            // height: 100%;
-            svg {
-                fill: white;
+            height: 100%;
+
+            .avatarBox {
+                width: 100%;
+                height: 100%;
             }
         }
+
         .title {
             font-weight: normal;
             font-size: 64px;
@@ -78,27 +63,27 @@
             margin-bottom: 24px;
             position: relative;
             z-index: 1;
-            @include respond-to($laptop) {
-                font-size: 40px;
-                line-height: 110%;
-            }
+
             @include respond-to($tablet) {
                 font-size: 56px;
                 line-height: 60px;
-                margin-bottom: 8px;
             }
+
             @include respond-to($mobile) {
                 font-size: 44px;
                 line-height: 48px;
-                margin-bottom: 12px;
+                margin-bottom: 16px;
             }
         }
+
         p {
             position: relative;
             z-index: 1;
             font-size: 18px;
             line-height: 28px;
             color: #221F5C;
+            font-family: $fontFamilySecond;
+
             @include respond-to($mobile) {
                 font-size: 16px;
                 line-height: 24px;
