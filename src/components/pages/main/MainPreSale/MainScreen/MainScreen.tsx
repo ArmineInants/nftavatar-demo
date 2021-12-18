@@ -132,7 +132,7 @@ export const MainScreen: React.FC = observer(() => {
 								height={64}
 								brackets
 							>
-								Stage 1 reservation
+								Private sale
 							</Button>
 						</div>
 						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
