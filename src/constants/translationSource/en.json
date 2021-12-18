@@ -201,7 +201,7 @@
         "auctionIssueDescription": "Please find a new Dragon on the market.",
         "bio": "Bio",
         "birthday": "Birthday",
-        "breakingDay": "Breaking date",
+        "breakingDay": "Breaking day",
         "breed": {
             "selectDragon": "Select a Dragon to breed",
             "siblingsErrorDisclaimer": "Parents and siblings can't be selected on this dating website."
@@ -271,7 +271,7 @@
         }
     },
     "eggPage": {
-        "breakEggButton": "Break an Egg",
+        "breakEggButton": "Hatch",
         "eggName": "Dragon Egg"
     },
     "error": {
