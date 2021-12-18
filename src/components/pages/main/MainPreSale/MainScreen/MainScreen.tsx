@@ -79,7 +79,7 @@ export const MainScreen: React.FC = observer(() => {
 		<section className={style.mainScreen}>
 			{/* <div className={style.eclipse} />  */}
 			<img src={eclipse} alt={''} className={style.eclipse1} />
-			<img src={eclipse} alt={''} className={style.eclipse2} />
+			{/*<img src={eclipse} alt={''} className={style.eclipse2} />*/}
 			{/* <div className={style.gatesBG} /> */}
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>
@@ -122,7 +122,7 @@ export const MainScreen: React.FC = observer(() => {
 								height={64}
 								brackets
 							>
-								Stage 1 reservation
+								private sale stage 1
 							</Button>
 						</div>
 						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
