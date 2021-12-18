@@ -2,19 +2,22 @@
 @import "src/styles/common/variables";
 
 .section {
-    margin-top: 64px;
-    margin-bottom: 120px;
+    margin-top: 88px;
+    margin-bottom: 96px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
+
     @include respond-to($tablet) {
-        margin-bottom: 48px;
-        margin-top: 40px;
+        margin-top: 90px;
+        margin-bottom: 72px;
     }
+
     @include respond-to($mobile) {
-        margin-bottom: 48px;
-        margin-top: 32px;
+        margin-bottom: 72px;
+        margin-top: 77px;
     }
+
     .wrapper {
         text-align: center;
         .content {

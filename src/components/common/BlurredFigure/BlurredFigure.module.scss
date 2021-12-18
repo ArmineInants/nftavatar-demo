@@ -1,0 +1,19 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.blurred-figure {
+    width: 1px;
+    height: 1px;
+    background-color: rgba(33, 199, 255, 0.3);
+    box-shadow: 0 0 200px 250px rgba(33, 199, 255, 0.3);
+
+    &--circle {
+        border-radius: 100%;
+    }
+
+    &--ellipse {
+        border-radius: 100%;
+        transform: scaleX(2);
+    }
+}
+

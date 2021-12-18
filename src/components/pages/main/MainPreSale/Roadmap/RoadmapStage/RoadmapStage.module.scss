@@ -45,6 +45,11 @@
     .content {
         padding-top: 3px;
         padding-bottom: 30px;
+
+        .description {
+            font-family: $fontFamilySecond;
+        }
+
         .statusWrapper {
             display: flex;
             margin-bottom: 12px;

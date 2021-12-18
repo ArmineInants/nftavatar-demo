@@ -6,50 +6,43 @@
 	padding-top: $headerHeight;
 	overflow: visible;
 	position: relative;
-	// overflow-x: hidden;
-	.eclipse {
+
+	.blurred {
+		display: flex;
 		position: absolute;
-		top: 0;
+		top: 248px;
 		left: 0;
 		right: 0;
-		bottom: 0;
-		// z-index: -2;
-		background-image: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-left.svg");
-		background-repeat: no-repeat;
-		background-size: 90% 100%;
-		&:after {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background-image: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-right.svg");
-			background-repeat: no-repeat;
-			background-position: right top;
-			background-size: 90% 100%;
+		margin-left: auto;
+		margin-right: auto;
+		justify-content: center;
+
+		.blurredEllipse1 {
+			margin-right: 15%;
 		}
-	}
-	.eclipse1 {
-		position: absolute;
-		top: -300px;
-		left: -100px;
-		height: 910px;
-		@include respond-to($tablet) {
-			z-index: 2;
-			height: 510px;
-			top: 150px;
+
+		.blurredEllipse2 {
+			margin-left: 15%;
 		}
-	}
-	.eclipse2 {
-		position: absolute;
-		top: -300px;
-		right: -100px;
-		height: 910px;
+
 		@include respond-to($tablet) {
-			z-index: 2;
-			height: 510px;
-			top: 150px;
+			z-index: 3;
+			top: 520px;
+
+			.blurredEllipse1,
+			.blurredEllipse2 {
+				box-shadow: 0 0 150px 180px rgba(33, 199, 255, 0.3);
+			}
+		}
+
+
+		@include respond-to($mobile) {
+			top: 300px;
+
+			.blurredEllipse1,
+			.blurredEllipse2 {
+				box-shadow: 0 0 150px 100px rgba(33, 199, 255, 0.3);
+			}
 		}
 	}
 
@@ -190,6 +183,33 @@
 			width: 100px;
 			height: 1px;
 
+			@include respond-to($tablet) {
+				display: flex;
+				justify-content: center;
+				width: 100%;
+				// 115 / 83
+			}
+
+			.avatarWrapper {
+				//position: absolute;
+				//bottom: -30px;
+				top: 0;
+				//height: 100%;
+
+				@include respond-to($tablet) {
+					margin-top: -115px;
+					//bottom: -10px;
+					height: 501px;
+					//left: -270px;
+				}
+
+				@include respond-to($mobile) {
+					margin-top: -83px;
+					height: 351px;
+					//left: -120px;
+				}
+			}
+
 			.leftAvatar, .rightAvatar {
 				position: absolute;
 				z-index: 2;
@@ -281,7 +301,7 @@
 			margin-top: 27px;
 			width: 45%;
 			min-height: 100%;
-			z-index: 4;
+			z-index: 5;
 			position: relative;
 			& * {
 				//position: relative;
@@ -338,11 +358,11 @@
 				}
 			}
 			@include respond-to($tablet) {
-				margin-top: 400px;
+				margin-top: 275px;
 				width: 50%;
 			}
 			@include respond-to($mobile) {
-				margin-top: 180px;
+				margin-top: 150px;
 				width: 100%;
 			}
 		}
@@ -389,22 +409,24 @@
 
 				@include respond-to($tablet) {
 					// width: 700px;
-					font-size: 64px;
-					line-height: 70px;
+					//font-size: 64px;
+					//line-height: 70px;
 
 					&::after {
-						right: -10px;
+						right: -40px;
+						bottom: -40px;
 					}
 
 					&::before {
-						top: -50px;
+						top: -40px;
+						left: -40px;
 					}
 				}
 
 				@include respond-to($mobile) {
 					width: unset;
-					font-size: 42px;
-					line-height: 46px;
+					//font-size: 42px;
+					//line-height: 46px;
 					max-width: 274px;
 					margin-top: 54px !important;
 					margin-bottom: 0 !important;
@@ -418,13 +440,13 @@
 					}
 
 					&::after {
-						right: 20px;
-						bottom: -12px;
+						right: -20px;
+						bottom: -20px;
 					}
 
 					&::before {
-						top: -12px;
-						left: 20px;
+						top: -20px;
+						left: -20px;
 					}
 				}
 
