@@ -190,6 +190,33 @@
 			width: 100px;
 			height: 1px;
 
+			@include respond-to($tablet) {
+				display: flex;
+				justify-content: center;
+				width: 100%;
+				// 115 / 83
+			}
+
+			.avatarWrapper {
+				//position: absolute;
+				//bottom: -30px;
+				top: 0;
+				//height: 100%;
+
+				@include respond-to($tablet) {
+					margin-top: -115px;
+					//bottom: -10px;
+					height: 501px;
+					//left: -270px;
+				}
+
+				@include respond-to($mobile) {
+					margin-top: -83px;
+					height: 351px;
+					//left: -120px;
+				}
+			}
+
 			.leftAvatar, .rightAvatar {
 				position: absolute;
 				z-index: 2;
@@ -338,11 +365,11 @@
 				}
 			}
 			@include respond-to($tablet) {
-				margin-top: 400px;
+				margin-top: 275px;
 				width: 50%;
 			}
 			@include respond-to($mobile) {
-				margin-top: 180px;
+				margin-top: 150px;
 				width: 100%;
 			}
 		}
@@ -389,22 +416,24 @@
 
 				@include respond-to($tablet) {
 					// width: 700px;
-					font-size: 64px;
-					line-height: 70px;
+					//font-size: 64px;
+					//line-height: 70px;
 
 					&::after {
-						right: -10px;
+						right: -40px;
+						bottom: -40px;
 					}
 
 					&::before {
-						top: -50px;
+						top: -40px;
+						left: -40px;
 					}
 				}
 
 				@include respond-to($mobile) {
 					width: unset;
-					font-size: 42px;
-					line-height: 46px;
+					//font-size: 42px;
+					//line-height: 46px;
 					max-width: 274px;
 					margin-top: 54px !important;
 					margin-bottom: 0 !important;
@@ -418,13 +447,13 @@
 					}
 
 					&::after {
-						right: 20px;
-						bottom: -12px;
+						right: -20px;
+						bottom: -20px;
 					}
 
 					&::before {
-						top: -12px;
-						left: 20px;
+						top: -20px;
+						left: -20px;
 					}
 				}
 

@@ -10,6 +10,7 @@ import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.p
 // import stageEgg from 'static/images/MainPage/preSaleMainScreen/stage_egg.png';
 // import leftAvatarWebp from 'static/images/MainPage/preSaleMainScreen/left-dragon.webp';
 import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
+import avatars from 'static/images/MainPage/preSaleMainScreen/avatars.png';
 // import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
 // import rightAvatarWebp from 'static/images/MainPage/preSaleMainScreen/right-dragon.webp';
 // import outlineSvg from 'static/icons/MainPage/preSaleMainScreen/outline.svg';
@@ -29,6 +30,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
 import { viewportScrollTo } from 'utils/viewport';
 import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+import { isMobileOrTabletWidth } from 'utils/responsive';
 import bracket from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
@@ -84,27 +86,35 @@ export const MainScreen: React.FC = observer(() => {
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.avatarsContainer}>
-						<div className={cx(style.avatarWrapper, style.leftAvatar)}>
-							<picture>
-								{/* <source
+						{
+							isMobileOrTabletWidth() ? (
+								<img src={avatars} className={style.avatarWrapper} alt="babyAndMen" />
+							) : (
+								<>
+									<div className={cx(style.avatarWrapper, style.leftAvatar)}>
+										<picture>
+											{/* <source
 									srcSet={`${leftAvatarMobile} 1x`}
 									type="image/png"
 									media="(max-width: 767px)"
 								/> */}
-								<img src={leftAvatar} alt="baby" />
-							</picture>
-							{/* <Eclipse className={style.eclipse} /> */}
-						</div>
-						<div className={cx(style.avatarWrapper, style.rightAvatar)}>
-							<picture>
-								{/* <source
+											<img src={leftAvatar} alt="baby" />
+										</picture>
+										{/* <Eclipse className={style.eclipse} /> */}
+									</div>
+									<div className={cx(style.avatarWrapper, style.rightAvatar)}>
+										<picture>
+											{/* <source
 									srcSet={`${rightAvatarMobile} 1x`}
 									type="image/png"
 									media="(max-width: 767px)"
 								/> */}
-								<img src={rightAvatar} alt="child" />
-							</picture>
-						</div>
+											<img src={rightAvatar} alt="child" />
+										</picture>
+									</div>
+								</>
+							)
+						}
 					</div>
 					<div className={style.center}>
 						<h1 className={cx(style.title, 'headline-large-font')}>Your new meta identity</h1>

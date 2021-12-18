@@ -214,7 +214,7 @@
         "challengeOpponent": "Challenge your opponent to battle",
         "children": "Children",
         "dragonChange": {
-            "description": "Change Dragon description",
+            "description": "This Dragon will be preggers",
             "title": "Change your Dragons"
         },
         "dragonOpponentChange": {
