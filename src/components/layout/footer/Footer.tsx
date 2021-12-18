@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
 									rel="noreferrer"
 									href={avatarPaperPath}
 								>
-									Novatar Pater
+									Novatar Paper
 								</a>
 							</li>
 							{/* <li className={style.usefulLinks__list__item}>
