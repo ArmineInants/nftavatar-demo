@@ -1,5 +1,5 @@
 export const FACEBOOK_LINK = '';
-export const INSTAGRAM_LINK = '';
+export const INSTAGRAM_LINK = 'https://instagram.com/novatar.official';
 export const TWITTER_LINK = 'https://twitter.com/thenovatar';
 export const REDDIT_lINK = '';
 // export const YOUTUBE_LINK = 'https://www.youtube.com/';

@@ -21,6 +21,7 @@ import { ReactComponent as DiscordWhite } from 'static/icons/Socials/white/disco
 import { ReactComponent as TwitterWhite } from 'static/icons/Socials/white/twitter.svg';
 import { ReactComponent as TwitterWhiteBox } from 'static/icons/Socials/box/twitter.svg';
 import { ReactComponent as DiscordWhiteBox } from 'static/icons/Socials/box/discord.svg';
+import { ReactComponent as InstagramWhiteBox } from 'static/icons/Socials/box/instagram.svg';
 // import { ReactComponent as OpenSeaWhiteBox } from 'static/icons/Socials/box/open_sea.svg';
 
 import {
@@ -97,10 +98,10 @@ export const Socials: React.FC<SocialsProps> = ({ theme, listClass }) => {
 			// 	icon: OpenSeaWhite,
 			// 	link: OPENSEA_LINK,
 			// };
-			// icons.instagram = {
-			// 	icon: InstagramDark,
-			// 	link: INSTAGRAM_LINK,
-			// };
+			icons.instagram = {
+				icon: InstagramDark,
+				link: INSTAGRAM_LINK,
+			};
 			icons.twitter = {
 				icon: TwitterWhite,
 				link: TWITTER_LINK,
@@ -123,10 +124,10 @@ export const Socials: React.FC<SocialsProps> = ({ theme, listClass }) => {
 			// 	icon: OpenSeaWhiteBox,
 			// 	link: OPENSEA_LINK,
 			// };
-			// icons.instagram = {
-			// 	icon: InstagramDark,
-			// 	link: INSTAGRAM_LINK,
-			// };
+			icons.instagram = {
+				icon: InstagramWhiteBox,
+				link: INSTAGRAM_LINK,
+			};
 			break;
 	}
 
