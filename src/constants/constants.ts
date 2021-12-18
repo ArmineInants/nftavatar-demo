@@ -1,6 +1,6 @@
 // import { langService } from 'services/LangService';
 
-export const MESSAGE_TO_SIGN = 'Prove your novatar identity by signing the code below: ';
+export const MESSAGE_TO_SIGN = 'Prove your identity by signing the code below: ';
 
 export const PLACEHOLDER_JWT = 'PLACEHOLDER_JWT';
 
