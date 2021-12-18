@@ -100,7 +100,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							</div>
 							<div className={style.stageText}>
 								<div />
-								<span>Private Sale Stage 1</span>
+								<span>Coming soon</span>
 								<div />
 							</div>
 							<div className={style.counter}>
