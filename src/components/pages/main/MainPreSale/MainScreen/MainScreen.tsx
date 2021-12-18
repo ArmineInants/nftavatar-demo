@@ -4,17 +4,15 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
 // import playVideoSvg from 'static/icons/MainPage/preSaleMainScreen/play-video.svg';
 import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
-// import leftAvatarMobile from 'static/images/MainPage/preSaleMainScreen/left-dragon-mobile.png';
-// import soldOut5sec from 'static/images/MainPage/preSaleMainScreen/sold_out_in5sec.png';
-// import soldOut from 'static/images/MainPage/preSaleMainScreen/sold_out.png';
-// import stageEgg from 'static/images/MainPage/preSaleMainScreen/stage_egg.png';
-// import leftAvatarWebp from 'static/images/MainPage/preSaleMainScreen/left-dragon.webp';
+// import rightAvatarTablet from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
 import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
+// import leftAvatarTablet from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 // import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
 // import rightAvatarWebp from 'static/images/MainPage/preSaleMainScreen/right-dragon.webp';
 // import outlineSvg from 'static/icons/MainPage/preSaleMainScreen/outline.svg';
 // import { GradientText } from 'components/common/GradientText/GradientText';
 import { Button } from 'components/common/buttons/Button/Button';
+import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 // import { langService } from 'services/LangService';
 //import { DISCORD_LINK } from 'constants/socials';
 // import { ERoute } from 'enum/route';
@@ -28,7 +26,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
 import { viewportScrollTo } from 'utils/viewport';
-import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 import bracket from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
@@ -78,7 +76,7 @@ export const MainScreen: React.FC = observer(() => {
 	return (
 		<section className={style.mainScreen}>
 			{/* <div className={style.eclipse} />  */}
-			<img src={eclipse} alt={''} className={style.eclipse1} />
+			<div className={style.eclipse1} />
 			{/*<img src={eclipse} alt={''} className={style.eclipse2} />*/}
 			{/* <div className={style.gatesBG} /> */}
 			<div className={style.sectionInner}>
@@ -86,25 +84,21 @@ export const MainScreen: React.FC = observer(() => {
 					<div className={style.avatarsContainer}>
 						<div className={cx(style.avatarWrapper, style.leftAvatar)}>
 							<picture>
-								{/* <source
-									srcSet={`${leftAvatarMobile} 1x`}
-									type="image/png"
-									media="(max-width: 767px)"
-								/> */}
+								{/*<source srcSet={leftAvatarTablet} media="(max-width: 1279px)" />*/}
 								<img src={leftAvatar} alt="baby" />
 							</picture>
 							{/* <Eclipse className={style.eclipse} /> */}
 						</div>
 						<div className={cx(style.avatarWrapper, style.rightAvatar)}>
 							<picture>
-								{/* <source
-									srcSet={`${rightAvatarMobile} 1x`}
-									type="image/png"
-									media="(max-width: 767px)"
-								/> */}
+								{/*<source srcSet={rightAvatarTablet} media="(max-width: 1279px)" />*/}
 								<img src={rightAvatar} alt="child" />
 							</picture>
 						</div>
+					</div>
+					<div className={style.blurred}>
+						<BlurredFigure className={style.blurredEllipse1} figure="ellipse" />
+						<BlurredFigure className={style.blurredEllipse2} figure="ellipse" />
 					</div>
 					<div className={style.center}>
 						<h1 className={cx(style.title, 'headline-large-font')}>Your new meta identity</h1>
