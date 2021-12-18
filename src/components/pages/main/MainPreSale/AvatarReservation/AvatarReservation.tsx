@@ -83,8 +83,10 @@ export const AvatarReservation: React.FC = observer(() => {
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
 							avatar reservation
 						</h1>
-						<p className={'body-font-20'}>
-							Reserve your Novatar today and get your baby Avatar after minting. Have the option to impact the aging process of your baby avatar on the blockchain. Either leave it as a baby forever or mature into an adult with unique traits and personality.
+						<p className={cx('body-font-20', style.description)}>
+							Reserve your Novatar today and get your baby Avatar after minting.
+							Have the option to impact the aging process of your baby avatar on the blockchain.
+							Either leave it as a baby forever or mature into an adult with unique traits and personality.
 						</p>
 					</div>
 					<div className={style.content}>
@@ -134,7 +136,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<img src={PlusIcon} alt={'+'} />
 								</button>
 							</div>
-							<p className={'body-font-12'}>
+							<p className={cx('body-font-12', style.warning)}>
 								Maximum 5 avatars can be reserved per wallet
 							</p>
 							{isRegistered ? (
