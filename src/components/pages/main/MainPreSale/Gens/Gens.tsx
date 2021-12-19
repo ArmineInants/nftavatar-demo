@@ -132,7 +132,7 @@ export const Gens: React.FC = () => {
 								</div>
 								<div className={style.genBlockBottom}>
 									{
-										Object.keys(gensInfo).slice(7, 8).map((genId: any) => (
+										Object.keys(gensInfo).slice(6, 8).map((genId: any) => (
 											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
 												<img src={left} alt={''} />
 												<div className={style.textBlock}>
