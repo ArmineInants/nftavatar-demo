@@ -5,20 +5,20 @@ import cx from 'classnames';
 import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
 import style from 'components/common/buttons/Button/Button.module.scss';
 import { Loader } from 'components/common/Loader/Loader';
-import transparent from './images/transparent.svg';
-import transparentThin from './images/transparent-xthin.svg'; //replace when will have in design
-import transparentXThin from './images/transparent-xthin.svg';
-import transparentHigh from './images/transparent-high.svg';
-import transparentXHigh from './images/transparent-xhigh.svg';
+import { ReactComponent as transparent } from './images/transparent.svg';
+import { ReactComponent as transparentThin } from './images/transparent-xthin.svg'; //replace when will have in design
+import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
+import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
+import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
 
 
 
 
-import white from './images/white-thin.svg'; //replace when will have in design
-import whiteThin from './images/white-thin.svg';
-import whiteXThin from './images/white-xthin.svg';
-import whiteHigh from './images/white-high.svg'; //replace when will have in design
-import whiteXHigh from './images/white-thin.svg'; //replace when will have in design
+import { ReactComponent as white } from './images/white-thin.svg'; //replace when will have in design
+import { ReactComponent as whiteThin } from './images/white-thin.svg';
+import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
+import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
+import { ReactComponent as whiteXHigh } from './images/white-thin.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -88,26 +88,31 @@ export const Button: React.FC<ButtonProps> = ({
 		return button;
 	};
 
-	const getBoxSrc = () => {
+	let Background;
+	// const getBoxSrc = () => {
 		switch (heightToWidth) {
 			case 'xthin': {
-				return buttonType === 'transparent' ? transparentXThin : whiteXThin;
+				Background = buttonType === 'transparent' ? transparentXThin : whiteXThin;
+				break;
 			}
 			case 'thin': {
-				return buttonType === 'transparent' ? transparentThin : whiteThin;
+				Background = buttonType === 'transparent' ? transparentThin : whiteThin;
+				break;
 			}
 			case 'high': {
-				return buttonType === 'transparent' ? transparentHigh : whiteHigh;
+				Background = buttonType === 'transparent' ? transparentHigh : whiteHigh;
+				break;
 			}
 			case 'xhigh': {
-				return buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
+				Background = buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
+				break;
 			}
 			default: {
-				return buttonType === 'transparent' ? transparent : white;
+				Background = buttonType === 'transparent' ? transparent : white;
 			}
 		}
 
-	}
+	// }
 
 	return wrapper(
 		<button
@@ -128,17 +133,12 @@ export const Button: React.FC<ButtonProps> = ({
 			{...(!isLoading && { onClick })}
 			{...props}
 		>
-			<img
+			<Background
+				className={style.button__background}
 				style={{
-					position: 'absolute',
-					top: '0px',
-					left: '0px',
 					width: `${widht}px`,
 					height: `${height}px`,
-					zIndex: -1,
 				}}
-				src={getBoxSrc()}
-				alt={''}
 			/>
 			{isLoading && (
 				<>
