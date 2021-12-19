@@ -9,116 +9,86 @@
     }
 
     li:last-child>&__link {
-        margin-right: 0px;
-    }
-
-    .link {
-        &__facebook {
-            :hover {
-                box-shadow: 0px 8px 32px rgba(23, 120, 242, 0.4);
-            }
-        }
-
-        &__instagram {
-            :hover {
-                box-shadow: 0px 8px 32px rgba(215, 50, 92, 0.4);
-            }
-        }
-
-        &__twitter {
-            :hover {
-                box-shadow: 0px 8px 32px rgba(29, 161, 242, 0.4);
-            }
-        }
-
-        &__reddit {
-            :hover {
-                box-shadow: 0px 8px 32px rgba(255, 69, 0, 0.4);
-            }
-        }
-
-        &__youtube {
-            :hover {
-                box-shadow: 0px 8px 32px rgba(255, 0, 0, 0.4);
-            }
-        }
-
-        &__telegram {
-            :hover {
-                box-shadow: 0px 8px 32px rgba(0, 136, 204, 0.4);
-            }
-        }
+        margin-right: 0;
     }
 
     &__link {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 40px;
-        height: 40px;
-        // border: 1.5px solid rgb(255 255 255 / 20%);
-        // border-radius: 50%;
-        margin-right: 8px;
         box-sizing: border-box;
+        position: relative;
+        margin-right: 20px;
+        width: 24px;
+        height: 24px;
 
-        & * {
-            pointer-events: none;
-        }
-    }
-
-    &--colored {
-        li {
-            margin: 12px;
+        path {
+            transition: fill 0.3s ease-in;
         }
 
-        .socials__link {
-            width: 72px;
-            height: 72px;
-
-            img {
-                width: inherit;
-            }
-        }
-    }
-
-    &--dark {
-        .socials__link {
+        &:hover {
             path {
-                fill: #ADAEC1;
+                fill: $nipple_1;
             }
+        }
 
-            &:hover {
-                path {
-                    fill: #fff;
-                }
+        svg {
+            &:not([id="social-box"]) {
+                z-index: 2;
+                width: 24px;
+                height: 24px;
             }
+        }
+
+        &__border {
+            position: absolute;
+            z-index: 1;
         }
     }
 
-    &--short {
-        align-items: center;
-
-        .socials__link {
-            // border-radius: 12px;
-            // border-color: rgba(255, 255, 255, 0.8); //Change by Gegham, don't touch
-            border: none;
-            path {
-                fill: #fff;
-                fill-opacity: 1;
-            }
-        }
-    }
     &--bordered {
-        align-items: center;
-
         .socials__link {
-            // border-radius: 12px;
-            // border-color: rgba(255, 255, 255, 0.8); //Change by Gegham, don't touch
-            border: none;
-            path {
-                fill: #fff;
-                fill-opacity: 1;
-            }
+            width: 48px;
+            height: 48px;
+            margin-right: 15px;
         }
     }
+
+    //.link {
+    //    &__facebook {
+    //        :hover {
+    //            box-shadow: 0 8px 32px rgba(23, 120, 242, 0.4);
+    //        }
+    //    }
+    //
+    //    &__instagram {
+    //        :hover {
+    //            box-shadow: 0 8px 32px rgba(215, 50, 92, 0.4);
+    //        }
+    //    }
+    //
+    //    &__twitter {
+    //        :hover {
+    //            box-shadow: 0 8px 32px rgba(29, 161, 242, 0.4);
+    //        }
+    //    }
+    //
+    //    &__reddit {
+    //        :hover {
+    //            box-shadow: 0px 8px 32px rgba(255, 69, 0, 0.4);
+    //        }
+    //    }
+    //
+    //    &__youtube {
+    //        :hover {
+    //            box-shadow: 0px 8px 32px rgba(255, 0, 0, 0.4);
+    //        }
+    //    }
+    //
+    //    &__telegram {
+    //        :hover {
+    //            box-shadow: 0px 8px 32px rgba(0, 136, 204, 0.4);
+    //        }
+    //    }
+    //}
 }

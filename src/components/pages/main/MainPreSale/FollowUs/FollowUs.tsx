@@ -41,7 +41,7 @@ export const FollowUs: React.FC = () => {
 					)}
 				</h2>
 				<div className={styles.socials}>
-					<Socials theme="colored" listClass={styles.socialsList} />
+					<Socials listClass={styles.socialsList} />
 				</div>
 				<div className={styles.joinUsSection}>
 					<ConstrainedBox>

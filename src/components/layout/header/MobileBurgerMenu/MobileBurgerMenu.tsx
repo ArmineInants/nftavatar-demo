@@ -180,7 +180,7 @@ export const MobileBurgerMenu: React.FC<{
 						)}
 					</div>
 					<div className={style.mobileBurgerMenu__footer}>
-						<Socials />
+						<Socials theme="bordered" />
 					</div>
 				</ConstrainedBox>
 			</div>

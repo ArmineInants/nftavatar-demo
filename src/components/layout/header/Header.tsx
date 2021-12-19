@@ -66,7 +66,7 @@ export const Header: React.FC = observer(() => {
 						</div> */}
 						<div className={style.userStateAndSocials}>
 							<div className={cx(style.headerSocials, 'hidden-mobile')}>
-								<Socials theme="short" />
+								<Socials />
 							</div>
 							<UserState />
 						</div>

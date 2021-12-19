@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/layout/footer/Footer.module.scss';
 import { ERoute } from 'enum/route';
@@ -7,6 +6,7 @@ import cx from 'classnames';
 // import Logo from 'static/icons/Header/Logo.png';
 import { Socials } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
+import { Link } from 'components/common/Link/Link';
 import { CURRENT_YEAR } from 'constants/constants';
 import { langService } from 'services/LangService';
 import { avatarPaperPath } from 'constants/static';
@@ -38,12 +38,12 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<Link className="footer-font-18 sky-font-color"  to={ERoute.Main} onClick={() => viewportScrollTo('how-it-works')}>
+								<Link to={ERoute.Main} onClick={() => viewportScrollTo('how-it-works')}>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link className="footer-font-18 sky-font-color" to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
+								<Link to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
 									Roadmap
 								</Link>
 							</li>
@@ -60,14 +60,9 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<a
-									className="footer-font-18 sky-font-color"
-									target="_blank"
-									rel="noreferrer"
-									href={avatarPaperPath}
-								>
+								<Link href={avatarPaperPath}>
 									Novatar Paper
-								</a>
+								</Link>
 							</li>
 							{/* <li className={style.usefulLinks__list__item}>
 								<Link
@@ -119,7 +114,6 @@ export const Footer: React.FC = () => {
 								}
 								onClick={controller.share.copyContactUsMail}
 								className={cx(
-									'body-semi-large-font',
 									'nipple-font-color',
 									style.contactUs__email
 								)}
@@ -128,7 +122,7 @@ export const Footer: React.FC = () => {
 							</a>
 						</div>
 						<div className={style.contactUsSocials}>
-							<Socials listClass={style.contactUs__socialLinks} />
+							<Socials listClass={style.contactUs__socialLinks} theme="bordered"/>
 						</div>
 					</div>
 				</div>
@@ -138,20 +132,16 @@ export const Footer: React.FC = () => {
 					</div>
 					<div className={style.footerBottom__infoLinks}>
 						<Link
-							className={cx(
-								'footer-font-12',
-								style.footerBottom__infoLinks__link,
-							)}
+							className={style.footerBottom__infoLinks__link}
 							to={ERoute.TermsOfUse}
+							linkType="underline"
 						>
 							{langService.getTranslationByPath('pages', 'terms', 'title')}
 						</Link>
 						<Link
-							className={cx(
-								'footer-font-12',
-								style.footerBottom__infoLinks__link,
-							)}
+							className={style.footerBottom__infoLinks__link}
 							to={ERoute.PrivacyPolicy}
+							linkType="underline"
 						>
 							{langService.getTranslationByPath('pages', 'privacy', 'title')}
 						</Link>

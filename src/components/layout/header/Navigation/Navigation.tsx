@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+// import { Link } from 'components/common/Link/Link';
 import cx from 'classnames';
 import styles from 'components/layout/header/Navigation/Navigation.module.scss';
 import { COMMON_PATHS } from 'utils/navigation';
@@ -30,7 +31,6 @@ export const Navigation: React.FC = observer(() => {
 							{
 								[styles[`linkWrapper--active`]]: currentRoute === path.url,
 							},
-							'hover-transformation'
 						)}
 						{...(path.id && { id: path.id })}
 					>
