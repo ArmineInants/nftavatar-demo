@@ -6,7 +6,8 @@ import { ERoute } from 'enum/route';
 import cx from 'classnames';
 // import Logo from 'static/icons/Header/Logo.png';
 import { Socials } from 'components/common/Socials/Socials';
-import { CURRENT_YEAR, PROJECT_NAME } from 'constants/constants';
+import { Logo } from 'components/common/Logo/Logo';
+import { CURRENT_YEAR } from 'constants/constants';
 import { langService } from 'services/LangService';
 import { avatarPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
@@ -18,33 +19,10 @@ export const Footer: React.FC = () => {
 		<footer className={cx(style.footerWrapper, style.footerWrapperDark)}>
 			<ConstrainedBox>
 				<div className={style.footer}>
-					<div className={style.logoAndCopyright}>
-						<Link
-							to={ERoute.Main}
-							onClick={() => window.scrollTo({ top: 0 })}
-							className={cx(
-								style.logoAndCopyright__logoWrapper,
-								'hover-transformation'
-							)}
-						>
-							{/* <img
-								className={style.logoAndCopyright__logo}
-								src={Logo}
-								alt="novatar logo"
-								width={40}
-								height={40}
-							/> */}
-							<h3
-								className={cx(
-									'sky-font-color',
-									'footer-headline-font',
-									style.logoAndCopyright__logoTitle
-								)}
-							>
-								{PROJECT_NAME}
-							</h3>
-						</Link>
-					</div>
+					<Logo
+						className={style.logoAndCopyright}
+						onClick={() => window.scrollTo({ top: 0 })}
+					/>
 					<div className={style.usefulLinks}>
 						<ul className={style.usefulLinks__list}>
 							{/*
