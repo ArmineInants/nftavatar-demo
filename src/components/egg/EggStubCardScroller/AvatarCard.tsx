@@ -45,17 +45,17 @@ const imageUrls = {
 };
 
 const backgrooundUrls = {
-	1: Background1,
+	1: Background11,
 	2: Background2,
-	3: Background3,
+	3: Background5,
 	4: Background4,
-	5: Background5,
+	5: Background3,
 	6: Background6,
 	7: Background7,
 	8: Background8,
 	9: Background9,
 	10: Background10,
-	11: Background11,
+	11: Background1,
 	12: Background12,
 };
 
