@@ -14,21 +14,49 @@ import Type9 from 'components/egg/EggStubCardScroller/eggsImages/Avatar9.png';
 import Type10 from 'components/egg/EggStubCardScroller/eggsImages/Avatar10.png';
 import Type11 from 'components/egg/EggStubCardScroller/eggsImages/Avatar11.png';
 import Type12 from 'components/egg/EggStubCardScroller/eggsImages/Avatar12.png';
+
+import Background1 from 'components/egg/EggStubCardScroller/eggsImages/Type=1.png';
+import Background2 from 'components/egg/EggStubCardScroller/eggsImages/Type=2.png';
+import Background3 from 'components/egg/EggStubCardScroller/eggsImages/Type=3.png';
+import Background4 from 'components/egg/EggStubCardScroller/eggsImages/Type=4.png';
+import Background5 from 'components/egg/EggStubCardScroller/eggsImages/Type=5.png';
+import Background6 from 'components/egg/EggStubCardScroller/eggsImages/Type=6.png';
+import Background7 from 'components/egg/EggStubCardScroller/eggsImages/Type=7.png';
+import Background8 from 'components/egg/EggStubCardScroller/eggsImages/Type=8.png';
+import Background9 from 'components/egg/EggStubCardScroller/eggsImages/Type=9.png';
+import Background10 from 'components/egg/EggStubCardScroller/eggsImages/Type=10.png';
+import Background11 from 'components/egg/EggStubCardScroller/eggsImages/Type=11.png';
+import Background12 from 'components/egg/EggStubCardScroller/eggsImages/Type=12.png';
 import { ReactComponent as BracketIcon } from 'static/icons/Bracket.svg';
 
 const imageUrls = {
 	1: Type1,
-	2: Type2,
-	3: Type3,
+	2: Type3,
+	3: Type2,
 	4: Type4,
 	5: Type5,
-	6: Type6,
+	6: Type10,
 	7: Type7,
 	8: Type8,
 	9: Type9,
-	10: Type10,
+	10: Type6,
 	11: Type11,
 	12: Type12,
+};
+
+const backgrooundUrls = {
+	1: Background1,
+	2: Background2,
+	3: Background3,
+	4: Background4,
+	5: Background5,
+	6: Background6,
+	7: Background7,
+	8: Background8,
+	9: Background9,
+	10: Background10,
+	11: Background11,
+	12: Background12,
 };
 
 interface AvatarCardProps {
@@ -40,14 +68,20 @@ const getSkinImage = (skin: number): string => {
 	return (imageUrls as any)[skin] as string;
 };
 
+const getSkinBackground = (skin: number): string => {
+	// TODO: Разобраться с типизацией
+	return (backgrooundUrls as any)[skin] as string;
+};
+
 export const AvatarCard: React.FC<AvatarCardProps> = ({ skin }) => {
 	return (
 		<div
 			className={styles.avatarCard}
 		>
 			<BracketIcon className={styles.avatarCard__bracketLeft} />
+			<img src={getSkinBackground(skin)} alt="background" className={styles.avatarCard__background} />
 			<img src={getSkinImage(skin)} alt="novatar" className={styles.avatarCard__image} />
-			<div className={styles.avatarCard__background} />
+			<div className={styles.avatarCard__border} />
 			<BracketIcon className={styles.avatarCard__bracketRight} />
 		</div>
 	);
