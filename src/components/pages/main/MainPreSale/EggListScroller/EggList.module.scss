@@ -35,10 +35,9 @@
 
 		.eclipse {
 			position: absolute;
-			position: absolute;
-			top: -300px;
-			left: -600px;
-			height: 1210px;
+			top: 50%;
+			left: 10%;
+			box-shadow: 0 0 200px 400px rgba(33, 199, 255, 0.2);
 		}
 
 		@include respond-to($mobile) {

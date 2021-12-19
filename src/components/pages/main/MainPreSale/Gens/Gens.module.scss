@@ -19,10 +19,12 @@
         text-align: center;
         width: 100%;
         position: relative;
+
         .eclipse {
             position: absolute;
             top: 55%;
             right: 15%;
+            transform: scaleX(1.5);
         }
 
         .scrollWrapper {
