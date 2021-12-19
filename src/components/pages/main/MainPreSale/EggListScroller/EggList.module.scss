@@ -81,21 +81,32 @@
 	.navigationWrapper {
 		display: flex;
 		justify-content: center;
+
 		.navigationButton {
+			display: flex;
 			position: relative;
 			width: 48px;
 			height: 48px;
-			background-color: rgba(255, 255, 255, 0.1);
-			border-radius: 12px;
-			//margin-left: 12px;
-			background-repeat: no-repeat;
-			background-position: center;
-			opacity: 0.5;
+			align-items: center;
+			justify-content: center;
+			opacity: 0.3;
 			cursor: not-allowed;
+
+			svg {
+				transition: fill 0.2s ease-in;
+			}
+
+			&:hover {
+				svg {
+					fill: #56CCF2 !important;
+				}
+			}
+
 			&.navActive {
 				opacity: 1;
 				cursor: pointer;
 			}
+
 
 			&.navLeft {
 				transform: rotate(180deg);
@@ -103,9 +114,6 @@
 
 		}
 
-		@include respond-to($tablet) {
-			display: none;
-		}
 		.progressBar {
 			padding: 0 24px;
 			display: flex;
@@ -113,16 +121,22 @@
 			align-items: center;
 
 			.progressPoint {
-				width: 8px;
-				height: 8px;
-				margin: 0 4px;
-				background: white;
-				border-radius: 50%;
-				opacity: 0.1;
+				width: 12px;
+				height: 12px;
+				transform: rotate(45deg);
+				background-color: rgba(69, 142, 201, 0.5);
+				margin: 0 10px;
+
 				&.activeProgressPoint {
-					opacity: 1;
+					width: 18px;
+					height: 18px;
+					background: #56CCF2;
 				}
 			}
+		}
+
+		@include respond-to($tablet) {
+			display: none;
 		}
 	}
 }
