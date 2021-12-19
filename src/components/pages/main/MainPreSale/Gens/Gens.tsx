@@ -20,13 +20,13 @@ import line11 from './components/line-11.svg';
 import line12 from './components/line-12.svg';
 import line14 from './components/line-14.svg';
 import numbers from './components/numbers.svg';
-import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { isMobileWidth } from 'utils/responsive';
 const gensInfo: any = {
 	1: {
@@ -102,7 +102,7 @@ export const Gens: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					<img src={eclipse} alt={''} className={style.eclipse} />
+					<BlurredFigure className={style.eclipse} figure="ellipse" />
 					<h1 className={cx(style.title, 'headline-semi-large-font')}>
 						Large number of gens
 					</h1>

@@ -214,13 +214,13 @@
         "challengeOpponent": "Challenge your opponent to battle",
         "children": "Children",
         "dragonChange": {
-            "description": "This Dragon will be preggers",
-            "title": "Change your Dragons"
+            "description": "This Dragon will fight",
+            "title": "Change your Dragon"
         },
         "dragonOpponentChange": {
             "title": "Change opponent Dragons"
         },
-        "dragonPick": "Select your Dragons",
+        "dragonPick": "Select your Dragon",
         "fight": {
             "selectDragon": "Select a Dragon to Fight",
             "selectMyDragon": "My fighters",

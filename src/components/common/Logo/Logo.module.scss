@@ -1,0 +1,31 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+
+  .logo {
+    z-index: 4;
+    margin-right: 16px;
+    height: 40px;
+    width: 40px;
+  }
+
+  .logoText {
+    height: 19px;
+  }
+
+  &--hiddenOnMobile {
+    @include respond-to($mobile) {
+      .logo {
+        display: none;
+      }
+
+      .logoText {
+        height: 12px;
+      }
+    }
+  }
+}
+

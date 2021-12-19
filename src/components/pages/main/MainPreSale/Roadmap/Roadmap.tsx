@@ -4,10 +4,11 @@ import { map } from 'lodash';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapStage/RoadmapStage';
+import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import styles from 'components/pages/main/MainPreSale/Roadmap/Roadmap.module.scss';
 
 import roadmapAvatarPng from 'static/images/MainPage/roadmap/roadmap-avatar.png';
-import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 import { langService } from 'services/LangService';
 
@@ -129,7 +130,7 @@ export const Roadmap: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
-					<img src={eclipse} alt={''} className={styles.eclipse} />
+					<BlurredFigure className={styles.eclipse} figure="circle" />
 					<div className={styles.content}>
 						<div>
 							{ROADMAP.map((stage, index) => (

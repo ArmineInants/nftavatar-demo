@@ -1,0 +1,27 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/typography';
+@import 'src/styles/common/font-colors';
+
+.link {
+  cursor: pointer;
+  transition: color 0.3s ease-in;
+  @extend .footer-font-18;
+  @extend .sky-font-color;
+
+  &:hover {
+    color: $nipple_1;
+  }
+
+  &--underline {
+    @extend .footer-font-12;
+
+    border-bottom: 1px solid rgba($rain_800, 0.5);
+    padding-bottom: 2px;
+    color: $rain_800;
+
+    &:hover {
+      border-color: rgba($cosmos_13, 0.5);
+      color: $cosmos_13;
+    }
+  }
+}

@@ -27,11 +27,11 @@
 
 		@include respond-to($tablet) {
 			z-index: 3;
-			top: 520px;
+			top: 450px;
 
 			.blurredEllipse1,
 			.blurredEllipse2 {
-				box-shadow: 0 0 150px 180px rgba(33, 199, 255, 0.3);
+				box-shadow: 0 0 200px 200px rgba(33, 199, 255, 0.2);
 			}
 		}
 

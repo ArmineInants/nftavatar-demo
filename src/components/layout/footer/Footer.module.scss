@@ -12,33 +12,11 @@
     &Dark {
         // background-color: $cosmos_7;
 
-        .usefulLinks {
-            :hover {
-                color: #FFFFFF;
-            }
-
-            &__list {
-                &__item {
-                    &>a {
-                        color: white;
-                    }
-                }
-            }
-        }
-
         .contactUs {
             &__socials {
                 &>a {
                     border-bottom-color: rgba(255, 0, 153, 0.2);
                     border-image: none;
-                }
-            }
-        }
-
-        .footerBottom {
-            &__infoLinks {
-                &__link {
-                    border-bottom-color: rgba(#fff, 0.1);
                 }
             }
         }
@@ -78,19 +56,7 @@
 }
 
 .logoAndCopyright {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     grid-area: logo;
-    &__logoWrapper {
-        display: flex;
-        max-width: max-content;
-    }
-
-    &__logoTitle {
-        display: flex;
-        align-items: center;
-    }
 
     @include respond-to($mobile) {
         margin-bottom: 35px;
@@ -117,6 +83,7 @@
     flex-direction: column;
     margin-right: 30px;
     grid-area: contacts;
+
     &__socials {
         max-width: max-content;
     }
@@ -127,12 +94,9 @@
         border-top: 0;
         border-left: 0;
         border-right: 0;
-        margin: 4px 0 20px 0;
-
-        @include respond-to($mobile) {
-            font-size: 20px;
-            line-height: 30px;
-        }
+        margin-bottom: 20px;
+        font-size: 24px;
+        line-height: 150%;
     }
 
     &__socialLinks {
@@ -149,15 +113,12 @@
     };
 
     @include respond-to($tablet) {
-        &__email {
-            margin-top: 24px;
-        }
-    };
+        margin-top: 24px;
+    }
 
     @include respond-to($mobile) {
         justify-content: unset;
         margin-right: unset;
-        margin-top: 32px;
     }
 }
 
@@ -170,16 +131,8 @@
     justify-content: space-between;
 
     &__infoLinks {
-        // :hover {
-        //     color: #FFFFFF;
-        // }
-
         &__link {
-            border-bottom: 1px solid rgba($cosmos_12, 0.5);
-            padding-bottom: 2px;
-            color: $cosmos_11;
-
-            &+& {
+            & + & {
                 margin-left: 16px;
             }
         }

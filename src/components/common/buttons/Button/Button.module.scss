@@ -126,9 +126,17 @@
 		align-items: center;
         margin: 0 auto;
 		pointer-events: none;
+		z-index: 2;
 		&--hidden {
 			opacity: 0;
 		}
+	}
+
+	&__background {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
 	}
 
 	&__loader {
@@ -152,9 +160,22 @@
 		right: -16px;
 	}
 
+	&__background {
+		path[id="button-background"],
+		path[id="button-border"] {
+			transition: 0.2s fill;
+		}
+	}
+
 	&-default {
-		// background-color: #fff;
-		// border: 1px solid $borderPrimary;
+		&:hover {
+			#{$buttonContext}__background {
+				path[id="button-background"] {
+					fill: #DDF5FC;
+				}
+			}
+		}
+
 		color:black;
 		#{$buttonContext}__icon{
 			margin-left: 8px;
@@ -225,7 +246,27 @@
 	}
 
 	&-transparent {
-		background-color: transparent;
+		#{$buttonContext}__background {
+			path[id="button-background"] {
+				fill: rgba(72, 99, 219, 0.3);
+			}
+
+			path[id="button-border"] {
+				fill: #4863DB;
+			}
+		}
+
+		&:hover {
+			#{$buttonContext}__background {
+				path[id="button-background"] {
+					fill: rgba(152, 171, 255, 0.3);
+				}
+
+				path[id="button-border"] {
+					fill: #98ABFF;
+				}
+			}
+		}
 		
 		color:white;
 		#{$buttonContext}__icon{
