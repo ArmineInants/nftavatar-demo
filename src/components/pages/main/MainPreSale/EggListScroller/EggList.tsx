@@ -74,7 +74,7 @@ export const EggList: React.FC = observer(() => {
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount).map((i) => {
-								return <AvatarCard skin={i} key={i} />;
+								return <AvatarCard skin={i} key={i} className={style.sliderItem} />;
 							})}
 						</div>
 					</ConstrainedBox>

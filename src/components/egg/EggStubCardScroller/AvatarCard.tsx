@@ -1,4 +1,5 @@
 import React from 'react';
+import cx from 'classnames';
 
 import styles from 'components/egg/EggStubCardScroller/AvatarCard.module.scss';
 
@@ -61,6 +62,7 @@ const backgrooundUrls = {
 
 interface AvatarCardProps {
 	skin: number;
+	className?: string;
 }
 
 const getSkinImage = (skin: number): string => {
@@ -73,10 +75,10 @@ const getSkinBackground = (skin: number): string => {
 	return (backgrooundUrls as any)[skin] as string;
 };
 
-export const AvatarCard: React.FC<AvatarCardProps> = ({ skin }) => {
+export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className }) => {
 	return (
 		<div
-			className={styles.avatarCard}
+			className={cx(styles.avatarCard, className)}
 		>
 			<BracketIcon className={styles.avatarCard__bracketLeft} />
 			<img src={getSkinBackground(skin)} alt="background" className={styles.avatarCard__background} />
