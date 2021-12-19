@@ -178,6 +178,19 @@
 			display: block;
 			width: 392px !important;
 			height: 392px !important;
+
+			.sliderItem {
+				transition: transform 0.2s ease-in;
+
+				&:hover {
+					transform: scale(1.09);
+
+					@include respond-to($mobile) {
+						transform: none;
+					}
+				}
+			}
+
 			@include respond-to($mobile) {
 				padding: 0;
 			}
