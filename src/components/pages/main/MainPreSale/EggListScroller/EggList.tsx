@@ -7,8 +7,8 @@ import style from 'components/pages/main/MainPreSale/EggListScroller/EggList.mod
 // import { langService } from 'services/LangService';
 import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import Arrow from 'static/icons/ArrowRight.svg';
-import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
+import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
 const cardCount = 13;
 const pointsCount = 5;
@@ -69,7 +69,7 @@ export const EggList: React.FC = observer(() => {
 	return (
 		<section className={style.section}>
 			<div className={style.eggList}>
-				<img src={eclipse} alt={''} className={style.eclipse} />
+				<BlurredFigure className={style.eclipse} />
 				<div className={style.sliderList} ref={sliderElement}>
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
@@ -88,9 +88,10 @@ export const EggList: React.FC = observer(() => {
 							style.navLeft,
 							currentScrollLeft > 0 && style.navActive
 						)}
-						style={{ backgroundImage: `url("${Arrow}")` }}
 						onClick={() => slide('left')}
-					/>
+					>
+						<ArrowIcon />
+					</div>
 					<div className={style.progressBar}>
 						{map(range(pointsCount), (i) => {
 							return (
@@ -110,9 +111,10 @@ export const EggList: React.FC = observer(() => {
 							style.navRight,
 							currentActivePoint < pointsCount - 1 && style.navActive
 						)}
-						style={{ backgroundImage: `url("${Arrow}")` }}
 						onClick={() => slide('right')}
-					/>
+					>
+						<ArrowIcon />
+					</div>
 				</div>
 			</ConstrainedBox>
 		</section>
