@@ -114,20 +114,68 @@ export const Gens: React.FC = () => {
 						</picture>
 						<div className={style.scrollWrapper}>
 							<div className={style.scrollContent}>
-								<div className={style.genBlocks}>
-									{Object.keys(gensInfo).map((genId: any) => (
-										<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
-											<img src={left} alt={''} />
-											<div className={style.textBlock}>
-												<p className={cx(style.boxTitle, 'body-font-16')}>
-													{gensInfo[genId].title}
-												</p>
-												<p className={'body-font-14'}>{gensInfo[genId].text}</p>
+								<div className={style.genBlockRight}>
+									{
+										Object.keys(gensInfo).slice(0, 6).map((genId: any) => (
+											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
+												<img src={left} alt={''} />
+												<div className={style.textBlock}>
+													<p className={style.boxTitle}>
+														{gensInfo[genId].title}
+													</p>
+													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+												</div>
+												<img src={right} alt={''} />
 											</div>
-											<img src={right} alt={''} />
-										</div>
-									))}
+										))
+									}
 								</div>
+								<div className={style.genBlockBottom}>
+									{
+										Object.keys(gensInfo).slice(7, 8).map((genId: any) => (
+											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
+												<img src={left} alt={''} />
+												<div className={style.textBlock}>
+													<p className={style.boxTitle}>
+														{gensInfo[genId].title}
+													</p>
+													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+												</div>
+												<img src={right} alt={''} />
+											</div>
+										))
+									}
+								</div>
+								<div className={style.genBlockLeft}>
+									{
+										Object.keys(gensInfo).slice(8).map((genId: any) => (
+											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
+												<img src={left} alt={''} />
+												<div className={style.textBlock}>
+													<p className={style.boxTitle}>
+														{gensInfo[genId].title}
+													</p>
+													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+												</div>
+												<img src={right} alt={''} />
+											</div>
+										))
+									}
+								</div>
+								{/*<div className={style.genBlocks}>*/}
+								{/*	{Object.keys(gensInfo).map((genId: any) => (*/}
+								{/*		<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>*/}
+								{/*			<img src={left} alt={''} />*/}
+								{/*			<div className={style.textBlock}>*/}
+								{/*				<p className={style.boxTitle}>*/}
+								{/*					{gensInfo[genId].title}*/}
+								{/*				</p>*/}
+								{/*				<p className={style.boxDescription}>{gensInfo[genId].text}</p>*/}
+								{/*			</div>*/}
+								{/*			<img src={right} alt={''} />*/}
+								{/*		</div>*/}
+								{/*	))}*/}
+								{/*</div>*/}
 
 							</div>
 						</div>

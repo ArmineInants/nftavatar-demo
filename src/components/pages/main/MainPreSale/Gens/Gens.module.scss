@@ -112,7 +112,7 @@
                 position: absolute;
                 // top: 0;
                 // left: 50%;
-                width: 160px;
+                width: 165px;
                 height: 100px;
                 display: flex;
                 justify-content: space-between;
@@ -130,7 +130,7 @@
                     margin-bottom: 20px;
                 }
                 img {
-                    height: 100%;
+                    height: 74px;
                 }
                 .textBlock {
                     text-align: left;
@@ -139,20 +139,61 @@
                     .boxTitle {
                         margin-bottom: 8px;
                         text-transform: uppercase;
-                        // font-size: 13px;
+                        font-size: 14px;
+                        line-height: 16px;
+                    }
+                    .boxDescription {
+                        font-family: $fontFamilySecond;
+                        font-size: 12px;
+                        line-height: 18px;
                     }
                     @include respond-to($mobile) {
                         margin: 0 20px;
                     }
                 }
             }
+
+            @include respond-to($mobile) {
+                .genBlockRight,
+                .genBlockBottom,
+                .genBlockLeft {
+                    display: none;
+                }
+            }
+
+
+            .genBlockRight,
+            .genBlockLeft
+
+            .genBlockRight {
+                position: absolute;
+                top: 170px;
+                left: 79%;
+                height: 100%;
+            }
+
+            .genBlockBottom {
+                position: absolute;
+                left: 79%;
+            }
+
+            .genBlockLeft {
+                top: 170px;
+                height: 100%;
+                position: absolute;
+                left: 5%;
+            }
+
             .block1 {
-                top: 5%;
-                left: 73%;
+                top: 20%;
+                left: 79%;
+                img {
+                    height: 92px;
+                }
                 // height: 130px;
             }
             .block2 {
-                top: 22%;
+                top: 29%;
                 left: 79%;
                 // height: 149px;
                 @include respond-to($tablet) {
@@ -161,7 +202,7 @@
                 }
             }
             .block3 {
-                top: 42%;
+                top: 38%;
                 left: 79%;
                 // height: 92px;
                 @include respond-to($tablet) {
@@ -170,7 +211,7 @@
                 }
             }
             .block4 {
-                top: 57%;
+                top: 47%;
                 left: 79%;
                 // height: 98px;
                 @include respond-to($tablet) {
@@ -179,7 +220,7 @@
                 }
             }
             .block5 {
-                top: 72%;
+                top: 56%;
                 left: 79%;
                 // height: 146px;
                 @include respond-to($tablet) {
@@ -188,8 +229,8 @@
                 }
             }
             .block6 {
-                top: 87%;
-                left: 42%;
+                top: 65%;
+                left: 79%;
                 // height: 130px;
                 // width: 186px;
             }
