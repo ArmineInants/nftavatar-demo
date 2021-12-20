@@ -18,7 +18,23 @@ import line9 from './components/line-9.svg';
 import line10 from './components/line-10.svg';
 import line11 from './components/line-11.svg';
 import line12 from './components/line-12.svg';
+import line13 from './components/line-13.svg';
 import line14 from './components/line-14.svg';
+
+import lineTablet1 from './components/tablet/line-1.svg';
+import lineTablet2 from './components/tablet/line-2.svg';
+import lineTablet3 from './components/tablet/line-3.svg';
+import lineTablet4 from './components/tablet/line-4.svg';
+import lineTablet5 from './components/tablet/line-5.svg';
+import lineTablet6 from './components/tablet/line-6.svg';
+import lineTablet7 from './components/tablet/line-7.svg';
+import lineTablet8 from './components/tablet/line-8.svg';
+import lineTablet9 from './components/tablet/line-9.svg';
+import lineTablet10 from './components/tablet/line-10.svg';
+import lineTablet11 from './components/tablet/line-11.svg';
+import lineTablet12 from './components/tablet/line-9.svg';
+import lineTablet13 from './components/tablet/line-13.svg';
+import lineTablet14 from './components/tablet/line-14.svg';
 import numbers from './components/numbers.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
@@ -27,63 +43,91 @@ import numbers from './components/numbers.svg';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
-import { isMobileWidth } from 'utils/responsive';
+import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle and headdress',
 		text: 'Long hair without head unit',
+		line: line1,
+		lineTablet: lineTablet1,
 	},
 	2: {
 		title: 'Gene 2: Eyes and eyebrows',
 		text: 'Large cut of the eyes',
+		line: line2,
+		lineTablet: lineTablet2,
 	},
 	3: {
 		title: 'Gene 3: Color of Eyes',
 		text: 'Brown eyes',
+		line: line3,
+		lineTablet: lineTablet3,
 	},
 	4: {
 		title: 'Gene 4: nose',
 		text: 'Pontic nose',
+		line: line4,
+		lineTablet: lineTablet4,
 	},
 	5: {
 		title: 'Gene 5: Mouth',
 		text: 'Full lips',
+		line: line5,
+		lineTablet: lineTablet5,
 	},
 	6: {
 		title: 'Gene 6: Head shape',
 		text: 'Oval head shape',
+		line: line6,
+		lineTablet: lineTablet6,
 	},
 	7: {
 		title: 'Gene 7: Stubble and beard',
 		text: 'No beard or stubble',
+		line: line7,
+		lineTablet: lineTablet7,
 	},
 	8: {
 		title: 'Gene 8: Color of the skin',
 		text: 'Bronze skin',
+		line: line8,
+		lineTablet: lineTablet8,
 	},
 	9: {
 		title: 'Gene 9: Profession',
 		text: 'Developer',
+		line: line9,
+		lineTablet: lineTablet9,
 	},
 	10: {
 		title: 'Gene 10: Clothing',
 		text: 'Quantum suit',
+		line: line10,
+		lineTablet: lineTablet10,
 	},
 	11: {
 		title: 'Gene 11: Attribute',
 		text: 'Augmented Reality',
+		line: line11,
+		lineTablet: lineTablet11,
 	},
 	12: {
 		title: 'Gene 12: Eyebrow and hair color',
 		text: 'Gray hair and black eyebrows',
+		line: line12,
+		lineTablet: lineTablet12,
 	},
 	13: {
 		title: 'Gene 13: Mutation',
 		text: 'Heterosexual',
+		line: line13,
+		lineTablet: lineTablet13,
 	},
 	14: {
 		title: 'Gene 14: gender',
 		text: 'Female',
+		line: line14,
+		lineTablet: lineTablet14,
 	},
 };
 
@@ -107,94 +151,99 @@ export const Gens: React.FC = () => {
 						Large number of gens
 					</h1>
 					<div className={style.content}>
-						<picture>
-							<source srcSet={avatar} media="(min-width: 768px)" />
-							<img src={avatar} alt="gens"  loading={'lazy'} />
-							{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
-						</picture>
-						<div className={style.scrollWrapper}>
-							<div className={style.scrollContent}>
-								<div className={style.genBlockRight}>
-									{
-										Object.keys(gensInfo).slice(0, 6).map((genId: any) => (
-											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
-												<img src={left} alt={''} />
-												<div className={style.textBlock}>
-													<p className={style.boxTitle}>
-														{gensInfo[genId].title}
-													</p>
-													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+						
+						{!isMobileWidth() ? (
+							<>
+								<div className={style.genBlockTop}>
+
+									
+									<div className={style.genBlockLeft}>
+										{
+											Object.keys(gensInfo).slice(8).map((genId: any) => (
+												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
+													<div className={cx(style.genBlock, style[`block${genId}`])}>
+														<img src={left} alt={''} />
+														<div className={style.textBlock}>
+															<p className={style.boxTitle}>
+																{gensInfo[genId].title}
+															</p>
+															<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+														</div>
+														<img src={right} alt={''} />
+													</div>
+													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
 												</div>
-												<img src={right} alt={''} />
-											</div>
-										))
-									}
+											))
+										}
+									</div>
+									<picture>
+										<source srcSet={avatar} media="(min-width: 768px)" />
+										<img src={avatar} alt="gens"  loading={'lazy'} />
+										{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
+									</picture>
+									<div className={style.genBlockRight}>
+										{
+											Object.keys(gensInfo).slice(0, 6).map((genId: any) => (
+												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
+													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
+													<div className={cx(style.genBlock, style[`block${genId}`])}>
+														<img src={left} alt={''} />
+														<div className={style.textBlock}>
+															<p className={style.boxTitle}>
+																{gensInfo[genId].title}
+															</p>
+															<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+														</div>
+														<img src={right} alt={''} />
+													</div>
+												</div>
+											))
+										}
+									</div>
 								</div>
 								<div className={style.genBlockBottom}>
 									{
 										Object.keys(gensInfo).slice(6, 8).map((genId: any) => (
-											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
-												<img src={left} alt={''} />
-												<div className={style.textBlock}>
-													<p className={style.boxTitle}>
-														{gensInfo[genId].title}
-													</p>
-													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+											<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
+												<div className={cx(style.genBlock, style[`block${genId}`])}>
+													<img src={left} alt={''} />
+													<div className={style.textBlock}>
+														<p className={style.boxTitle}>
+															{gensInfo[genId].title}
+														</p>
+														<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+													</div>
+													<img src={right} alt={''} />
 												</div>
-												<img src={right} alt={''} />
+												<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
 											</div>
 										))
 									}
 								</div>
-								<div className={style.genBlockLeft}>
-									{
-										Object.keys(gensInfo).slice(8).map((genId: any) => (
-											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
-												<img src={left} alt={''} />
-												<div className={style.textBlock}>
-													<p className={style.boxTitle}>
-														{gensInfo[genId].title}
-													</p>
-													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
-												</div>
-												<img src={right} alt={''} />
-											</div>
-										))
-									}
-								</div>
-								{/*<div className={style.genBlocks}>*/}
-								{/*	{Object.keys(gensInfo).map((genId: any) => (*/}
-								{/*		<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>*/}
-								{/*			<img src={left} alt={''} />*/}
-								{/*			<div className={style.textBlock}>*/}
-								{/*				<p className={style.boxTitle}>*/}
-								{/*					{gensInfo[genId].title}*/}
-								{/*				</p>*/}
-								{/*				<p className={style.boxDescription}>{gensInfo[genId].text}</p>*/}
-								{/*			</div>*/}
-								{/*			<img src={right} alt={''} />*/}
-								{/*		</div>*/}
-								{/*	))}*/}
-								{/*</div>*/}
-
-							</div>
-						</div>
-						{!isMobileWidth() && (
+							</>
+						) : (
 							<>
-								<img className={cx(style.line, style.line1)} src={line1} alt={''} />
-								<img className={cx(style.line, style.line2)} src={line2} alt={''} />
-								<img className={cx(style.line, style.line3)} src={line3} alt={''} />
-								<img className={cx(style.line, style.line4)} src={line4} alt={''} />
-								<img className={cx(style.line, style.line5)} src={line5} alt={''} />
-								<img className={cx(style.line, style.line6)} src={line6} alt={''} />
-								<img className={cx(style.line, style.line7)} src={line7} alt={''} />
-								<img className={cx(style.line, style.line8)} src={line8} alt={''} />
-								{/* <img className={cx(style.line, style.line9)} src={line9} alt={''} /> */}
-								<img className={cx(style.line, style.line10)} src={line9} alt={''} />
-								<img className={cx(style.line, style.line11)} src={line10} alt={''} />
-								<img className={cx(style.line, style.line12)} src={line11} alt={''} />
-								<img className={cx(style.line, style.line13)} src={line12} alt={''} />
-								<img className={cx(style.line, style.line14)} src={line14} alt={''} />
+								<picture>
+									<source srcSet={avatar} media="(min-width: 768px)" />
+									<img src={avatar} alt="gens"  loading={'lazy'} />
+									{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
+								</picture>
+								<div className={style.scrollWrapper}>
+									<div className={style.genBlocks}>
+										{Object.keys(gensInfo).map((genId: any) => (
+											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
+												<img src={left} alt={''} />
+												<div className={style.textBlock}>
+													<p className={style.boxTitle}>
+														{gensInfo[genId].title}
+													</p>
+													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+												</div>
+												<img src={right} alt={''} />
+											</div>
+										))}
+									</div>
+								</div>
 							</>
 						)}
 					</div>
