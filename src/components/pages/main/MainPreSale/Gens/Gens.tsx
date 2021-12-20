@@ -4,6 +4,7 @@ import cx from 'classnames';
 import style from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 
 import avatar from './components/Avatar.png';
+import avatarMob from './components/Avatar-mob.png';
 import left from './components/bracket-left.svg';
 import right from './components/bracket-right.svg';
 import line1 from './components/line-1.svg';
@@ -35,7 +36,7 @@ import lineTablet11 from './components/tablet/line-11.svg';
 import lineTablet12 from './components/tablet/line-9.svg';
 import lineTablet13 from './components/tablet/line-13.svg';
 import lineTablet14 from './components/tablet/line-14.svg';
-import numbers from './components/numbers.svg';
+// import numbers from './components/numbers.svg';
 
 // import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
 
@@ -148,7 +149,7 @@ export const Gens: React.FC = () => {
 				<div className={style.wrapper}>
 					<BlurredFigure className={style.eclipse} figure="ellipse" />
 					<h1 className={cx(style.title, 'headline-semi-large-font')}>
-						Large number of gens
+						Large number of genes
 					</h1>
 					<div className={style.content}>
 						
@@ -179,7 +180,7 @@ export const Gens: React.FC = () => {
 									<picture>
 										<source srcSet={avatar} media="(min-width: 768px)" />
 										<img src={avatar} alt="gens"  loading={'lazy'} />
-										{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
+										{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 									</picture>
 									<div className={style.genBlockRight}>
 										{
@@ -224,22 +225,24 @@ export const Gens: React.FC = () => {
 						) : (
 							<>
 								<picture>
-									<source srcSet={avatar} media="(min-width: 768px)" />
-									<img src={avatar} alt="gens"  loading={'lazy'} />
-									{isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />}
+									<source srcSet={avatarMob} media="(max-width: 767px)" />
+									<img src={avatarMob} alt="gens"  loading={'lazy'} />
+									{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 								</picture>
 								<div className={style.scrollWrapper}>
 									<div className={style.genBlocks}>
 										{Object.keys(gensInfo).map((genId: any) => (
-											<div key={genId} className={cx(style.genBlock, style[`block${genId}`])}>
-												<img src={left} alt={''} />
-												<div className={style.textBlock}>
-													<p className={style.boxTitle}>
-														{gensInfo[genId].title}
-													</p>
-													<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+											<div key={genId} className={cx(style['genBlockOuter-mob'])}>
+												<div className={cx(style.genBlock, style[`block${genId}`])}>
+													<img src={left} alt={''} />
+													<div className={style.textBlock}>
+														<p className={style.boxTitle}>
+															{gensInfo[genId].title}
+														</p>
+														<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+													</div>
+													<img src={right} alt={''} />
 												</div>
-												<img src={right} alt={''} />
 											</div>
 										))}
 									</div>
