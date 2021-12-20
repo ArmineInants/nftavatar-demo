@@ -63,6 +63,9 @@
                     width: 100%;
                     // width: 1700px;
                     grid-template-columns: repeat(14, max-content);
+                    .genBlockOuter-mob:last-child {
+                        padding-right: 50px;
+                    }
                 }
             }
         }
@@ -149,6 +152,7 @@
                         text-transform: uppercase;
                         font-size: 14px;
                         line-height: 16px;
+                        color: #ACDBFD;
                     }
                     .boxDescription {
                         font-family: $fontFamilySecond;
