@@ -9,7 +9,7 @@ import { Main } from 'components/pages/main/Main';
 // import { Cabinet } from 'components/pages/cabinet/Cabinet';
 // import { Catalog } from 'components/pages/catalog/Catalog';
 import { Footer } from 'components/layout/footer/Footer';
-// import { User } from 'components/pages/user/User';
+import { User } from 'components/pages/user/User';
 import { NotFound } from 'components/pages/notFound/NotFound';
 // import { TestPage } from 'components/pages/_testArea/TestPage';
 import { WindowHead } from 'components/utils/WindowHead/WindowHead';
@@ -75,7 +75,7 @@ const App: React.FC = observer(() => {
 				) : (
 					<Switch>
 						{/* <Route path={ERoute.Cabinet} component={Cabinet} /> */}
-						{/* <Route path={ERoute.User} component={User} /> */}
+						<Route path={ERoute.User} component={User} />
 						{/* <Route path={ERoute.Faq} component={Faq} /> */}
 
 						<Route exact path={ERoute.Main} component={Main} />
