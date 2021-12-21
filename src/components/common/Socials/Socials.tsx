@@ -51,15 +51,15 @@ export const Socials: React.FC<SocialsProps> = ({ theme, listClass, withBorder= 
 			{Object.entries(icons).map(([name, item]) => (
 				<li key={name}>
 					<a
-						className={styles['socials__link']}
+						className={cx(styles['socials__link'], theme === 'bordered' && styles.bordered)}
 						target="_blank"
 						rel="noreferrer"
 						id={`${name}_${theme}`}
 						href={item.link}
 					>
-						{
+						{/* {
 							theme === 'bordered' && <Bordered className={styles.socials__link__border} />
-						}
+						} */}
 						<item.icon />
 					</a>
 				</li>
