@@ -4,7 +4,7 @@ import cx from 'classnames';
 import style from 'components/pages/main/MainPreSale/Evolution/Evolution.module.scss';
 
 // import child from './components/child.png';
-import evolution from './components/evolution.png';
+import evolution from 'static/images/MainPage/evolution.png';
 
 // import { ReactComponent as Arrow } from './components/Arrow.svg';
 // import { ReactComponent as ArrowMob } from './components/Arrow-mob.svg';
