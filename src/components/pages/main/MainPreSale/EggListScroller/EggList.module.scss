@@ -181,9 +181,13 @@
 
 			.sliderItem {
 				transition: transform 0.2s ease-in;
+				cursor: pointer;
 
 				&:hover {
 					transform: scale(1.09);
+					@include respond-to($tablet) {
+						transform: scale(1.02);
+					}
 
 					@include respond-to($mobile) {
 						transform: none;

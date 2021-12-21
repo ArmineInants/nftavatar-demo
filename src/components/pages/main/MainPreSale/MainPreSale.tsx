@@ -8,7 +8,7 @@ import { Advantages } from 'components/pages/main/MainPreSale/Advantage/Advantag
 import styles from 'components/pages/main/MainPreSale/MainPreSale.module.scss';
 // import { PressCarousel } from 'components/pages/main/MainPreSale/PressCarousel/PressCarousel';
 import { HowItWorks } from './HowItWorks/HowItWorks';
-import { Evolution } from './Evolution/Evolution';
+// import { Evolution } from './Evolution/Evolution';
 import { AvatarReservation } from './AvatarReservation/AvatarReservation';
 import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
@@ -25,7 +25,7 @@ export const MainPreSale: React.FC = () => {
 			{/* <PressCarousel /> */}
 			<Advantages />
 			<HowItWorks />
-			<Evolution />
+			{/* <Evolution /> */}
 			<Gens />
 			<EggList />
 			<AvatarReservation />

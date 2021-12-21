@@ -6,7 +6,7 @@ import style from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.modul
 import block from './components/white-block.png';
 import blockTablet from './components/white-block-tablet.png';
 import blockMobile from './components/white-block-mobile.png';
-import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
+// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
 // import { langService } from 'services/LangService';
 
@@ -17,7 +17,7 @@ export const HowItWorks: React.FC = () => {
 		<section className={style.section} id={'how-it-works'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.outer}>
-					<img src={eclipse} alt={''} className={style.eclipse} />
+					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.wrapper}>
 						<picture className={style.block}>
 							<source srcSet={blockMobile} media="(max-width: 767px)" />
