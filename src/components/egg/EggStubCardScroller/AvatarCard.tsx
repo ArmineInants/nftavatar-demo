@@ -29,6 +29,7 @@ import Background10 from 'components/egg/EggStubCardScroller/eggsImages/Type=10.
 import Background11 from 'components/egg/EggStubCardScroller/eggsImages/Type=11.png';
 import Background12 from 'components/egg/EggStubCardScroller/eggsImages/Type=12.png';
 // import { ReactComponent as Border } from 'static/icons/Border.svg';
+import { ReactComponent as Border } from './eggsImages/Border-white.svg';
 
 const imageUrls = {
 	1: Type1,
@@ -90,7 +91,8 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className }) => {
 				<div className={styles.triangle3}></div>
 				<div className={styles.triangle4}></div>
 			</div> */}
-			<div className={styles.avatarCard__border} />
+			<Border className={styles.avatarCard__border} />
+			{/* <div className={styles.avatarCard__border} /> */}
 			{/* <BracketIcon className={styles.avatarCard__bracketRight} /> */}
 		</div>
 	);

@@ -92,13 +92,32 @@
                 img {
                     width: 100%;
                     background: rgba(255, 255, 255, 0.02);
-                    border-radius: 43px;
+                    // border-radius: 43px;
+                    // @include respond-to($tablet) {
+                    //     border-radius: 26px;
+                    // }
+                    // @include respond-to($mobile) {
+                    //     border-radius: 30px;
+                    // }
+                    --notchSize: 30px;
                     @include respond-to($tablet) {
-                        border-radius: 26px;
+                        --notchSize: 16px;
                     }
                     @include respond-to($mobile) {
-                        border-radius: 30px;
+                        --notchSize: 16px;
                     }
+              
+                    clip-path: 
+                        polygon(
+                        0% var(--notchSize), 
+                        var(--notchSize) 0%, 
+                        calc(100% - var(--notchSize)) 0%, 
+                        100% var(--notchSize), 
+                        100% calc(100% - var(--notchSize)), 
+                        calc(100% - var(--notchSize)) 100%, 
+                        var(--notchSize) 100%, 
+                        0% calc(100% - var(--notchSize))
+                    );
                     // border: 3px solid transparent;
                 }
                 // @include respond-to($laptop) {
@@ -109,7 +128,7 @@
                 // }
                 .border {
                     position: absolute;
-                    top: 0;
+                    top: -2px;
                     left: 0;
                     width: 100%;
                     height: 100%;
