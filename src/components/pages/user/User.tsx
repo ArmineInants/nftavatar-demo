@@ -8,8 +8,8 @@ import { controller } from 'controllers/RootController';
 import { getAvatarIconImageUrl } from 'utils/url';
 // import { LinkIcon } from 'components/common/icons/LinkIcon';
 import { ERoute } from 'enum/route';
-import { ReactComponent as BorderLeft } from 'static/icons/Border-left.svg';
-import { ReactComponent as BorderRight } from 'static/icons/Border-right.svg';
+// import { ReactComponent as BorderLeft } from 'static/icons/Border-left.svg';
+// import { ReactComponent as BorderRight } from 'static/icons/Border-right.svg';
 import { Balance } from 'components/pages/user/Balance/Balance';
 import { Avatar } from 'components/common/Avatar/Avatar';
 import { langService } from 'services/LangService';
@@ -21,6 +21,10 @@ import { ContentLayout } from 'components/layout/contentLayout/ContentLayout';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import style from 'components/pages/user/User.module.scss';
 import { Link } from 'react-router-dom';
+import avatarLeft from './components/Avatar-left.png';
+import avatarRight from './components/Avatar-right.png';
+import { viewportScrollTo } from 'utils/viewport';
+
 // import { ReactComponent as CrackedEggIcon } from 'static/icons/CrackedEggIcon.svg';
 // import { ReserveEggBlock } from 'components/pages/user/ReserveEggBlock/ReserveEggBlock';
 // import { MintEggBlock } from 'components/pages/user/MintEggBlock/MintEggBlock';
@@ -153,11 +157,13 @@ export const User: React.FC = observer(() => {
 						</h2>
 							{!userReservedNovatars && (
 								<div className={style.buyBlock}>
-									<BorderLeft />
-										<div className={style.buyTopBlock}>
-											<div className={style.center}>
-												<h1>GET YOUR AVATAR</h1>
-												<p className={'body-font-18'}>Buy your unique avatar and get your new meta identity to represent you in virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
+									{/* <BorderLeft /> */}
+									<img src={avatarLeft} className={style.left} />
+									<div className={style.buyTopBlock}>
+										<div className={style.center}>
+											<h1>GET YOUR AVATAR</h1>
+											<p className={'body-font-18'}>Buy your unique avatar and get your new meta identity to represent you in virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
+											<Link to={ERoute.Main} onClick={() => viewportScrollTo('avatar-reservation')}>
 												<Button
 													onClick={() => ''}
 													classNames={[style.userPage__userButton]}
@@ -166,9 +172,11 @@ export const User: React.FC = observer(() => {
 												>
 													Buy avatar
 												</Button>
-											</div>
+											</Link>
 										</div>
-									<BorderRight />
+									</div>
+									<img src={avatarRight} className={style.right} />
+									{/* <BorderRight /> */}
 
 								</div>
 							)}
