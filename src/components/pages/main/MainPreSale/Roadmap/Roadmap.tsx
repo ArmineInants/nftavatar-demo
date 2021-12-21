@@ -4,7 +4,7 @@ import { map } from 'lodash';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapStage/RoadmapStage';
-import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
+// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import styles from 'components/pages/main/MainPreSale/Roadmap/Roadmap.module.scss';
 
 import roadmapAvatarPng from 'static/images/MainPage/roadmap/roadmap-avatar.png';
@@ -130,7 +130,7 @@ export const Roadmap: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
-					<BlurredFigure className={styles.eclipse} figure="circle" />
+					{/* <BlurredFigure className={styles.eclipse} figure="circle" /> */}
 					<div className={styles.content}>
 						<div>
 							{ROADMAP.map((stage, index) => (

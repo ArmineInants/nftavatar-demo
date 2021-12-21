@@ -43,7 +43,7 @@ import lineTablet14 from './components/tablet/line-14.svg';
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
+// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 const gensInfo: any = {
 	1: {
@@ -147,7 +147,7 @@ export const Gens: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					<BlurredFigure className={style.eclipse} figure="ellipse" />
+					{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
 					<h1 className={cx(style.title, 'headline-semi-large-font')}>
 						Large number of genes
 					</h1>

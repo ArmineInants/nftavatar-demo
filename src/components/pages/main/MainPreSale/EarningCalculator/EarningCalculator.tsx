@@ -106,7 +106,7 @@ export const EarningCalculator: React.FC = () => {
 					</div>
 				</ConstrainedBox>
 			</section>
-			<div className={styles.eclipse} />
+			{/* <div className={styles.eclipse} /> */}
 		</React.Fragment>
 	);
 };

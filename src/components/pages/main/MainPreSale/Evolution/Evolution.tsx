@@ -13,7 +13,7 @@ import evolution from 'static/images/MainPage/evolution.png';
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
+// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 
 // import { isMobileWidth } from 'utils/responsive';
 
@@ -22,7 +22,7 @@ export const Evolution: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					<BlurredFigure className={style.eclipse} figure="ellipse" />
+					{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
 					{/*<img src={eclipse} alt={''} className={style.eclipse} />*/}
 					<h1 className={cx(style.title, 'headline-semi-large-font')}>
 						Avatar evolution
