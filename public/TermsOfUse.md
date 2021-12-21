@@ -26,7 +26,7 @@ For the purposes of these Terms and Conditions:
 
 **Device** means any device that may access the Service like a computer, a cellphone, or a digital tablet.
 
-**Concept Paper** means  the  concept paper that describes general terms and conditions of the ecosystem of Novatars.
+**Novatar Paper** means  the  novatar paper that describes general terms and conditions of the ecosystem of Novatars.
 
 **Feedback** means feedback, innovations or suggestions sent by You regarding the attributes, performance or features of our Service.
 
@@ -58,9 +58,9 @@ For the purposes of these Terms and Conditions:
 
 # Acknowledgment
 
-Please read these Terms along with **Concept Paper** carefully before using the Service, the Smart Contract(s), or the Website. The Terms govern Your use of the Service, the Smart Contract(s), and therefore the Website, unless we have executed a separate written agreement (official document) with You for such purposes. We are only willing to make the Service, the Smart Contract(s), and the Website available to You if you accept all of these Terms.
+Please read these Terms along with **Novatar Paper** carefully before using the Service, the Smart Contract(s), or the Website. The Terms govern Your use of the Service, the Smart Contract(s), and therefore the Website, unless we have executed a separate written agreement (official document) with You for such purposes. We are only willing to make the Service, the Smart Contract(s), and the Website available to You if you accept all of these Terms.
 
-These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and Us. These Terms along with Concept Paper (which may be updated from time to time by Us) set out the rights and obligations of all users regarding the use of the Service.
+These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and Us. These Terms along with Novatar Paper (which may be updated from time to time by Us) set out the rights and obligations of all users regarding the use of the Service.
 
 Your access to and use of the Service is conditioned on Your acceptance of and compliance with the Terms. These Terms apply to all visitors, users and others who access or use the Service.
 

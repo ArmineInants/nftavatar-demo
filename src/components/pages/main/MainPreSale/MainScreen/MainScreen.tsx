@@ -7,6 +7,7 @@ import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.modul
 // import rightAvatarTablet from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
 // import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 import avatars from 'static/images/MainPage/evolution.png';
+// import avatarsMob from 'static/images/MainPage/evolution-mob.png';
 // import leftAvatarTablet from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 // import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
 // import rightAvatarWebp from 'static/images/MainPage/preSaleMainScreen/right-dragon.webp';
@@ -95,7 +96,7 @@ export const MainScreen: React.FC = observer(() => {
 							<span>EVOLUTION</span>
 						</h1>
 						<p className={'body-font-20'}>
-							A limited collection of 25k NFT avatars which can age from a baby to an adult
+							A limited collection of 25k NFT avatars which can age from a baby to an adult.
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button
@@ -114,11 +115,15 @@ export const MainScreen: React.FC = observer(() => {
 						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
 							<img src={bracket} alt={''} className={style['discordWrapper__bracket-left']} />
 							<DiscordIcon />
-							<span>Join the discord community</span>
+							<span>Join OUR discord community</span>
 							<img src={bracket} alt={''} className={style['discordWrapper__bracket-right']} />
 						</a>
 					</div>
 					<div className={style.avatarsContainer}>
+						{/* <picture>
+							<source srcSet={avatarsMob} media="(min-width: 767px)" />
+							<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
+						</picture> */}
 						<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
 					</div>
 				</ConstrainedBox>
