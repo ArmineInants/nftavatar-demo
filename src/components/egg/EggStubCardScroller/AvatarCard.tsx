@@ -28,7 +28,7 @@ import Background9 from 'components/egg/EggStubCardScroller/eggsImages/Type=9.pn
 import Background10 from 'components/egg/EggStubCardScroller/eggsImages/Type=10.png';
 import Background11 from 'components/egg/EggStubCardScroller/eggsImages/Type=11.png';
 import Background12 from 'components/egg/EggStubCardScroller/eggsImages/Type=12.png';
-import { ReactComponent as BracketIcon } from 'static/icons/Bracket.svg';
+// import { ReactComponent as Border } from 'static/icons/Border.svg';
 
 const imageUrls = {
 	1: Type1,
@@ -80,11 +80,18 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className }) => {
 		<div
 			className={cx(styles.avatarCard, className)}
 		>
-			<BracketIcon className={styles.avatarCard__bracketLeft} />
+			{/* <BracketIcon className={styles.avatarCard__bracketLeft} /> */}
 			<img src={getSkinBackground(skin)} alt="background" className={styles.avatarCard__background} />
 			<img src={getSkinImage(skin)} alt="novatar" className={styles.avatarCard__image} />
+			{/* <div className={styles.avatarCard__border} >
+				<Border className={styles.avatarCard__border} />
+				<div className={styles.triangle1}></div>
+				<div className={styles.triangle2}></div>
+				<div className={styles.triangle3}></div>
+				<div className={styles.triangle4}></div>
+			</div> */}
 			<div className={styles.avatarCard__border} />
-			<BracketIcon className={styles.avatarCard__bracketRight} />
+			{/* <BracketIcon className={styles.avatarCard__bracketRight} /> */}
 		</div>
 	);
 };

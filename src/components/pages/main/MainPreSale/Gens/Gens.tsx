@@ -38,7 +38,7 @@ import lineTablet13 from './components/tablet/line-13.svg';
 import lineTablet14 from './components/tablet/line-14.svg';
 // import numbers from './components/numbers.svg';
 
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
+import { ReactComponent as Border } from './components/Border.svg';
 
 // import { langService } from 'services/LangService';
 
@@ -178,8 +178,9 @@ export const Gens: React.FC = () => {
 										}
 									</div>
 									<picture>
-										<source srcSet={avatar} media="(min-width: 768px)" />
+										{/* <source srcSet={avatar} media="(min-width: 768px)" /> */}
 										<img src={avatar} alt="gens"  loading={'lazy'} />
+										<Border className={style.border} />
 										{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 									</picture>
 									<div className={style.genBlockRight}>
@@ -227,6 +228,7 @@ export const Gens: React.FC = () => {
 								<picture>
 									<source srcSet={avatarMob} media="(max-width: 767px)" />
 									<img src={avatarMob} alt="gens"  loading={'lazy'} />
+									<Border className={style.border} />
 									{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 								</picture>
 								<div className={style.scrollWrapper}>
