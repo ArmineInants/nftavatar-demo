@@ -363,21 +363,31 @@
 			.discordWrapper {
 				display: flex;
 				align-items: center;
+				justify-content: space-between;
 				margin-top: 10px;
 				font-size: 16px;
 				line-height: 150%;
 				text-transform: uppercase;
+				width: 264px;
 				color: #56CCF2;
+				margin-left: 10px;
+				@include respond-to($tablet) {
+					margin-left: 0px;
+				}
 				svg {
 					margin-right: 9px;
 					path {
 						fill: #56CCF2;
 					}
 				}
+				span {
+					display: flex;
+					align-items: center;
+				}
 
 				.bracket-left,
 				.bracket-right {
-					margin: 0 10px;
+					margin: 0;
 					height: 100%;
 					path {
 						stroke: white;
