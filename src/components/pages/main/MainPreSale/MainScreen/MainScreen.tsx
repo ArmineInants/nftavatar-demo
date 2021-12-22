@@ -96,7 +96,7 @@ export const MainScreen: React.FC = observer(() => {
 							<span>EVOLUTION</span>
 						</h1>
 						<p className={'body-font-20'}>
-							A limited collection of 25k NFT avatars which can age from a baby to an adult.
+							A limited collection of 25k NFT avatars which can age from a baby to an adult
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button

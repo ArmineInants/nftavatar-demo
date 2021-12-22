@@ -68,11 +68,15 @@
                    width: 100%;
                    top: unset;
                    bottom: 0;
-                   height: 45%;
+                   justify-content: flex-end;
+                   height: auto;
+                   padding-bottom: 110px;
+                //    height: 45%;
                    padding-top: 0;
                 }
                 @include respond-to($mobile) {
-                    height: 60%;
+                    // height: 60%;
+                    padding-bottom: 95px;
                 }
                 .title {
                     // font-style: italic;
