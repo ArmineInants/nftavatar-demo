@@ -150,6 +150,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									onClick={onEggReserve}
 									widht={buttonWidth}
 									height={buttonHeight}
+									id={'reserve_avatar'}
 								>
 									Reserve avatar
 								</Button>

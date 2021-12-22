@@ -108,11 +108,12 @@ export const MainScreen: React.FC = observer(() => {
 								widht={264}
 								height={64}
 								brackets
+								id={'private sale'}
 							>
 								Private sale
 							</Button>
 						</div>
-						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
+						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')} id={'join discord'}>
 							<DiscorBracket className={style['bracket-left']} />
 							<DiscordIcon />
 							<span>Join OUR discord community</span>

@@ -2,91 +2,166 @@
 @import "src/styles/common/variables";
 
 .section {
-    margin-top: 64px;
-    margin-bottom: 120px;
+    padding-top: 64px;
+    padding-bottom: 120px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($tablet) {
-        margin-bottom: 48px;
-        margin-top: 40px;
+        padding-bottom: 90px;
+        padding-top: 39px;
     }
     @include respond-to($mobile) {
-        margin-bottom: 48px;
-        margin-top: 32px;
+        padding-bottom: 44px;
+        padding-top: 33px;
     }
-    .outer {
-        position: relative;
-        width: 100%;
-        .eclipse {
-            position: absolute;
-            top: -300px;
-            right: -600px;
-            height: 1210px;
-        }
-    }
+    // .outer {
+    //     position: relative;
+    //     width: 100%;
+    //     .eclipse {
+    //         position: absolute;
+    //         top: -300px;
+    //         right: -600px;
+    //         height: 1210px;
+    //     }
+    // }
     .wrapper {
-        overflow: hidden;
+        // overflow: hidden;
         position: relative;
         width: 100%;
-        padding: 69px 88px;
-        margin: auto;
-
-        @include respond-to($tablet) {
-            padding: 56px;
-        }
-
-        @include respond-to($mobile) {
-            padding: 40px 32px;
-        }
-
-        .block {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-
-            .avatarBox {
-                width: 100%;
-                height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .leftBlock, .rightBlock {
+            width: 48%;
+            @include respond-to($laptop) {
+                width: 50%;
             }
         }
+        @include respond-to($tablet) {
+            flex-direction: column-reverse;
+            justify-content: flex-start;
+            .leftBlock, .rightBlock {
+                width: 100%;
+            }
+        }
+        .rightBlock {
+            picture {
+                // height: 100%;
+                img {
+                    width: 1000px;
+                    @include respond-to($tablet) {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
 
         .title {
+            text-align: left;
+            margin-bottom: 16px;
+            @include respond-to($tablet) {
+                text-align: center;
+                margin-top: 12px;
+            }
+            @include respond-to($mobile) {
+                padding-top: 8px;
+            }
+            // font-weight: normal;
+            // font-size: 64px;
+            // line-height: 104%;
+            // letter-spacing: 0.02em;
+            // text-transform: uppercase;
+            // color: #221F5C;
+            // margin-bottom: 24px;
+            // position: relative;
+            // z-index: 1;
+
+            // @include respond-to($tablet) {
+            //     font-size: 56px;
+            //     line-height: 60px;
+            // }
+
+            // @include respond-to($mobile) {
+            //     font-size: 44px;
+            //     line-height: 48px;
+            //     margin-bottom: 16px;
+            // }
+        }
+        .block {
+            padding-top: 40px;
+            display: flex;
+            @include respond-to($mobile) {
+                padding-top: 32px;
+            }
+        }
+        .number {
+            width: 56px;
+            height: 56px;
+            padding: 15px 22px;
+            background: #56CCF2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-weight: normal;
-            font-size: 64px;
-            line-height: 104%;
+            font-size: 24px;
+            // line-height: 26px;
+            text-align: center;
             letter-spacing: 0.02em;
             text-transform: uppercase;
-            color: #221F5C;
-            margin-bottom: 24px;
-            position: relative;
-            z-index: 1;
-
-            @include respond-to($tablet) {
-                font-size: 56px;
-                line-height: 60px;
-            }
-
+            color: #FFFFFF;
+            // margin-right: 24px;
+            border-radius: 50%;
             @include respond-to($mobile) {
-                font-size: 44px;
-                line-height: 48px;
-                margin-bottom: 16px;
+                width: 48px;
+                height: 48px;
+                padding: 11px 18px;
+            }
+        }
+        .textBlock {
+            margin-left: 24px;
+        }
+        h4 {
+            margin-bottom: 4px;
+            font-weight: normal;
+            font-size: 24px;
+            line-height: 26px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-shadow: -0.5px -0.5px 0px rgba(255, 0, 0, 0.65), 0.5px 0.5px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
+            @include respond-to($mobile) {
+                font-size: 20px;
+                line-height: 22px;
             }
         }
 
         p {
-            position: relative;
-            z-index: 1;
-            font-size: 18px;
-            line-height: 28px;
-            color: #221F5C;
-            font-family: $fontFamilySecond;
-
+            margin-top: 12px;
             @include respond-to($mobile) {
                 font-size: 16px;
                 line-height: 24px;
+            }
+            span {
+                color: #56CCF2;
+                border-bottom: 1px solid #56CCF2;
+            }
+            // position: relative;
+            // z-index: 1;
+            // font-size: 18px;
+            // line-height: 28px;
+            // color: #221F5C;
+            // font-family: $fontFamilySecond;
+
+            // @include respond-to($mobile) {
+            //     font-size: 16px;
+            //     line-height: 24px;
+            // }
+        }
+        .secondP {
+            @include respond-to($mobile) {
+                margin-top: 8px;
             }
         }
     }
