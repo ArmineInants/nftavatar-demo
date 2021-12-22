@@ -353,6 +353,12 @@
 					text-transform: uppercase;
 					color: #221F5C;
 				}
+				.btnIcon {
+					margin-right: 13px;
+					path {
+						fill: #221F5C;
+					}
+				}
 			}
 			.discordWrapper {
 				display: flex;
@@ -369,14 +375,33 @@
 					}
 				}
 
-				&__bracket-left,
-				&__bracket-right {
+				.bracket-left,
+				.bracket-right {
 					margin: 0 10px;
 					height: 100%;
+					path {
+						stroke: white;
+					}
 				}
 
-				&__bracket-left {
+				.bracket-left {
 					transform: rotate(180deg);
+				}
+				&:hover {
+					color: #B1ECFF;
+					svg {
+						path {
+							fill: #B1ECFF;
+						}
+					}
+					.bracket-left,
+					.bracket-right {
+						fill: #56CCF2;
+						path {
+							stroke: #56CCF2 !important;
+							fill: #56CCF2;
+						}
+					}
 				}
 			}
 		}

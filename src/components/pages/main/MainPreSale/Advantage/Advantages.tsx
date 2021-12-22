@@ -25,22 +25,22 @@ type TAdvantages = {
 const ADVANTAGES: TAdvantages[] = [
 	{
 		name: '25K Unique ai generated Novatars',
-		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession.',
-		image: second,
-	},
-	{
-		name: 'aging technology for Avatars',
-		info: 'Take part in the aging process on the blockchain, see how your baby avatar will turn into an adult.',
+		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession',
 		image: first,
 	},
 	{
-		name: 'Your own Avatar for social life ',
-		info: 'Use your unique Novatar as your new identity on Social Networks and Metaverses.',
+		name: 'aging technology for Avatars',
+		info: 'Take part in the aging process on the blockchain, see how your baby avatar will turn into an adult',
+		image: second,
+	},
+	{
+		name: 'Your own Avatar for social life',
+		info: 'Use your unique Novatar as your new identity on Social Networks and Metaverses',
 		image: third,
 	},
 	{
 		name: 'Find your Meta identity',
-		info: 'Find a Novatar that looks like you and has similar character, develop your meta-human that resembles yourself.',
+		info: 'Find a Novatar that looks like you and has similar character, develop your meta-human that resembles yourself',
 		image: fourth,
 	},
 ];

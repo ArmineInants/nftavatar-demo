@@ -12,6 +12,7 @@ import { HowItWorks } from './HowItWorks/HowItWorks';
 import { AvatarReservation } from './AvatarReservation/AvatarReservation';
 import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
+// import { ChooseAge } from './ChooseAge/ChooseAge';
 // import { ReactComponent as Eclipse } from 'static/backgrounds/BG-main.svg';
 
 export const MainPreSale: React.FC = () => {
@@ -24,6 +25,7 @@ export const MainPreSale: React.FC = () => {
 			<MainScreen />
 			{/* <PressCarousel /> */}
 			<Advantages />
+			{/* <ChooseAge /> */}
 			<HowItWorks />
 			{/* <Evolution /> */}
 			<Gens />

@@ -61,9 +61,8 @@ export const JoinUs: React.FC = () => {
 											heightToWidth={isMobileWidth() ? 'default' : 'high'}
 											widht={isMobileWidth() ? 248 : 168}
 											height={64}
-											brackets
 										>
-											<Discord className={style.social__icon} />
+											<Discord />
 											<span>Discord</span>
 										</Button>
 									</a>
@@ -82,9 +81,8 @@ export const JoinUs: React.FC = () => {
 											heightToWidth={isMobileWidth() ? 'default' : 'high'}
 											widht={isMobileWidth() ? 248 : 168}
 											height={64}
-											brackets
 										>
-											<Twitter className={style.social__icon} />
+											<Twitter />
 											<span>Twitter</span>
 										</Button>
 									</a>

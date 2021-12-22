@@ -36,14 +36,14 @@ const imageUrls = {
 	2: Type3,
 	3: Type2,
 	4: Type4,
-	5: Type5,
-	6: Type10,
+	5: Type6,
+	6: Type5,
 	7: Type7,
-	8: Type8,
-	9: Type9,
-	10: Type6,
-	11: Type11,
-	12: Type12,
+	8: Type9,
+	9: Type8,
+	10: Type10,
+	11: Type12,
+	12: Type11,
 };
 
 const backgrooundUrls = {

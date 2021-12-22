@@ -19,6 +19,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 //import { DISCORD_LINK } from 'constants/socials';
 // import { ERoute } from 'enum/route';
 import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
+import { ReactComponent as TwitterIcon } from 'static/icons/Socials/white/twitter.svg';
 import { observer } from 'mobx-react-lite';
 // import { Button } from 'components/common/buttons/Button/Button';
 // import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
@@ -27,10 +28,11 @@ import { observer } from 'mobx-react-lite';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
-import { viewportScrollTo } from 'utils/viewport';
+import { TWITTER_LINK } from 'constants/socials';
+// import { viewportScrollTo } from 'utils/viewport';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // import { isMobileOrTabletWidth } from 'utils/responsive';
-import bracket from './bracket.svg';
+import { ReactComponent as DiscorBracket } from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -72,9 +74,9 @@ export const MainScreen: React.FC = observer(() => {
 	// 		? presaleEggs.random.total + presaleEggs.epic.total + presaleEggs.legendary.total
 	// 		: 0;
 
-	const onButtonClickHandler = () => {
-		viewportScrollTo('avatar-reservation');
-	};
+	// const onButtonClickHandler = () => {
+	// 	viewportScrollTo('avatar-reservation');
+	// };
 
 	return (
 		<section className={style.mainScreen}>
@@ -96,27 +98,32 @@ export const MainScreen: React.FC = observer(() => {
 							<span>EVOLUTION</span>
 						</h1>
 						<p className={'body-font-20'}>
-							A limited collection of 25k NFT avatars which can age from a baby to an adult.
+							A limited collection of 25k avatars which can age from a baby to an adult
 						</p>
 						<div className={style.buttonWrapper}>
-							<Button
-								// buttonType="void"
-								size="small"
-								disabled={false}
-								onClick={onButtonClickHandler}
-								isLoading={false}
-								widht={264}
-								height={64}
-								brackets
-							>
-								Private sale
-							</Button>
+							<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" id={'join discord'}>
+								<Button
+									// buttonType="void"
+									size="small"
+									disabled={false}
+									onClick={() => ''}
+									isLoading={false}
+									widht={264}
+									height={64}
+									brackets
+								>
+									<>
+										<DiscordIcon className={style.btnIcon} />
+										<span>Join OUR discord</span>
+									</>
+								</Button>
+							</a>
 						</div>
-						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
-							<img src={bracket} alt={''} className={style['discordWrapper__bracket-left']} />
-							<DiscordIcon />
-							<span>Join OUR discord community</span>
-							<img src={bracket} alt={''} className={style['discordWrapper__bracket-right']} />
+						<a href={TWITTER_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
+							<DiscorBracket className={style['bracket-left']} />
+							<TwitterIcon />
+							<span>Follow us on Twitter</span>
+							<DiscorBracket className={style['bracket-right']} />
 						</a>
 					</div>
 					<div className={style.avatarsContainer}>
