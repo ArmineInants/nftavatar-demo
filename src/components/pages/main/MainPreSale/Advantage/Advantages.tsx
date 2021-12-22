@@ -26,12 +26,12 @@ const ADVANTAGES: TAdvantages[] = [
 	{
 		name: '25K Unique ai generated Novatars',
 		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession',
-		image: second,
+		image: first,
 	},
 	{
 		name: 'aging technology for Avatars',
 		info: 'Take part in the aging process on the blockchain, see how your baby avatar will turn into an adult',
-		image: first,
+		image: second,
 	},
 	{
 		name: 'Your own Avatar for social life',

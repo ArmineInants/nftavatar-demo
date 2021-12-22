@@ -353,6 +353,12 @@
 					text-transform: uppercase;
 					color: #221F5C;
 				}
+				.btnIcon {
+					margin-right: 13px;
+					path {
+						fill: #221F5C;
+					}
+				}
 			}
 			.discordWrapper {
 				display: flex;

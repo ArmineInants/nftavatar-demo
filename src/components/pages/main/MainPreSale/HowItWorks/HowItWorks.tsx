@@ -29,7 +29,7 @@ export const HowItWorks: React.FC = () => {
 								<div className={style.textBlock}>
 									<h4>Find Your Novatar</h4>
 									<p className={'body-font-20'}>Choose the baby avatar that you think is a great match to represent your identity in virtual reality. When you are certain, it's time to buy it to gain your unique passing ticket into virtual life.</p>
-									<p className={cx(style.secondP, 'body-font-20')}>All the <span>25K Novatars</span> are newborn babies. All of them are unique, with different facial features and expressions, race, and color.</p>
+									<p className={cx(style.secondP, 'body-font-20')}>All the <span>25K Novatars NFT</span> are newborn babies. All of them are unique, with different facial features and expressions, race, and color.</p>
 								</div>
 							</div>
 							<div className={style.block}>

@@ -46,6 +46,9 @@
             justify-content: center;
             position: relative;
             margin-top: 60px;
+            @include respond-to($tablet) {
+                align-items: flex-end;
+            }
             img {
                 width: 100%;
             }
@@ -54,23 +57,23 @@
                 position: absolute;
                 top: 0px;
                 right: 0;
-                padding-top: 72px;
+                // padding-top: 72px;
                 z-index: 2;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
                 height: 100%;
-                h1 {
-                    height: 64px;
-                }
+                // h1 {
+                //     height: 64px;
+                // }
                 @include respond-to($tablet) {
                    width: 100%;
                    top: unset;
                    bottom: 0;
-                   justify-content: flex-end;
-                   height: auto;
-                   padding-bottom: 110px;
+                   justify-content: center;
+                   height: 50%;
+                //    padding-bottom: 110px;
                 //    height: 45%;
                    padding-top: 0;
                 }
@@ -108,7 +111,7 @@
                         line-height: 42px;
                     }
                     @include respond-to($mobile) {
-                        font-size: 34px;
+                        font-size: 28px;
                         line-height: 36px;
                     }
                 }
@@ -250,7 +253,7 @@
                 }
         
                 .reserveButton {
-                    margin: auto;
+                    // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
                     @include respond-to($mobile) {
