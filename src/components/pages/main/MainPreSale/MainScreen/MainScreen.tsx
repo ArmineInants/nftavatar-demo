@@ -121,8 +121,10 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 						<a href={TWITTER_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
 							<DiscorBracket className={style['bracket-left']} />
-							<TwitterIcon />
-							<span>Follow us on Twitter</span>
+							<span>
+								<TwitterIcon />
+								Follow us on Twitter
+								</span>
 							<DiscorBracket className={style['bracket-right']} />
 						</a>
 					</div>
