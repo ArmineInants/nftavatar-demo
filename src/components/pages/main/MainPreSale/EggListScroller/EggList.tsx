@@ -46,7 +46,6 @@ export const EggList: React.FC = observer(() => {
 	useEffect(() => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
-		console.log('wrapperWidth', wrapperWidth);
 		// 34 is the card persent width
 		const cardWidth = wrapperWidth * cardPercentWidth;
 		const cardContentWidth = cardWidth * cardCount;
@@ -73,7 +72,7 @@ export const EggList: React.FC = observer(() => {
 				<div className={style.sliderList} ref={sliderElement}>
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
-							{range(1, cardCount).map((i) => {
+							{range(1, cardCount + 1).map((i) => {
 								return <AvatarCard skin={i} key={i} className={style.sliderItem} />;
 							})}
 						</div>

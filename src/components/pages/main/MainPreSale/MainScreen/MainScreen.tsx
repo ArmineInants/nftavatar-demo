@@ -30,7 +30,7 @@ import { DISCORD_LINK } from 'constants/socials';
 import { viewportScrollTo } from 'utils/viewport';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // import { isMobileOrTabletWidth } from 'utils/responsive';
-import bracket from './bracket.svg';
+import { ReactComponent as DiscorBracket } from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -113,10 +113,10 @@ export const MainScreen: React.FC = observer(() => {
 							</Button>
 						</div>
 						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
-							<img src={bracket} alt={''} className={style['discordWrapper__bracket-left']} />
+							<DiscorBracket className={style['bracket-left']} />
 							<DiscordIcon />
 							<span>Join OUR discord community</span>
-							<img src={bracket} alt={''} className={style['discordWrapper__bracket-right']} />
+							<DiscorBracket className={style['bracket-right']} />
 						</a>
 					</div>
 					<div className={style.avatarsContainer}>
