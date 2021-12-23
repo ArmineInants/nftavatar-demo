@@ -132,21 +132,28 @@ const gensInfo: any = {
 	},
 };
 
-// const settings = {
-// 	infinite: true,
-// 	speed: 3000,
-// 	slidesToShow: 2,
-// 	autoplay: false,
-// 	arrows: false,
-// 	// centerMode: true,
-// 	centerPadding: '0px',
-// };
-
 export const Gens: React.FC = () => {
+	// const [activeGen, setActiveGen] = useState(1);
+	// setActiveGen(1)
+	// const sliderBox = document.getElementById('slider-box');
+	// let rect: any = {};
+	// if (sliderBox) {
+	// 	rect = sliderBox.getBoundingClientRect();
+	// }
+	const wrapper = document.getElementById('genes-wrapper');
+	// console.log('here', wrapper, activeGen)
+	if (!wrapper) {
+		console.log('here')
+		// setActiveGen(1)
+	}
+
+	const onScroll = (e: any) => {
+		console.log('scrolled')
+	}
 	return (
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
-				<div className={style.wrapper}>
+				<div className={style.wrapper} id={'genes-wrapper'}>
 					{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
 					<h1 className={cx(style.title, 'headline-semi-large-font')}>
 						Large number of genes
@@ -235,15 +242,15 @@ export const Gens: React.FC = () => {
 									<div className={style.genBlocks}>
 										{Object.keys(gensInfo).map((genId: any) => (
 											<div key={genId} className={cx(style['genBlockOuter-mob'])}>
-												<div className={cx(style.genBlock, style[`block${genId}`])}>
-													<img src={left} alt={''} />
+												<div className={cx(style.genBlock, style[`block${genId}`])} id={genId} onScroll={onScroll}>
+													<img className={style.miniImg} src={avatarMob} alt={''} />
 													<div className={style.textBlock}>
 														<p className={style.boxTitle}>
 															{gensInfo[genId].title}
 														</p>
 														<p className={style.boxDescription}>{gensInfo[genId].text}</p>
 													</div>
-													<img src={right} alt={''} />
+													{/* <img src={right} alt={''} /> */}
 												</div>
 											</div>
 										))}
