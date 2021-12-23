@@ -106,7 +106,7 @@ export const UserState: React.FC = observer(() => {
 			<Button
 				buttonType={'transparent'}
 				id={'header_start_button'}
-				classNames={[style.userState__startButton, 'hover-transformation']}
+				classNames={[style.userState__startButton]}
 				onClick={controller.gameStartHandler}
 				size="small"
 				fontSize="small"
