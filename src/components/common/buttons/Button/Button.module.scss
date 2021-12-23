@@ -118,6 +118,7 @@
 	background-color: transparent;
 	font-weight: bold;
 	text-transform: uppercase;
+	letter-spacing: 0.02em;
 
 	$buttonContext: &;
 
@@ -422,6 +423,18 @@
 		#{$buttonContext}__children {
 			flex-direction: row-reverse;
 		}
+	}
+
+	&-small-font {
+		font-size: 16px;
+		line-height: 150%;
+		letter-spacing: 0.04em;
+	}
+
+	&-large-font {
+		font-size: 20px;
+		line-height: 150%;
+		letter-spacing: 0.02em;
 	}
 }
 

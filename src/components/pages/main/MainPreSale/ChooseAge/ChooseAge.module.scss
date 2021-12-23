@@ -14,8 +14,8 @@
     }
 
     @include respond-to($mobile) {
-        padding-bottom: 21px;
-        padding-top: 77px;
+        padding-bottom:21px;
+        padding-top: 90px;
     }
 
     .wrapper {
@@ -294,7 +294,7 @@
     }
     .slideLineWrap {
         height: 100%;
-        width: 0px;
+        width: 1px;
         position: relative;
         .slideZone {
             width: 50px;
@@ -315,18 +315,21 @@
                 .commentBlock {
                     text-shadow: none;
                     position: absolute;
-                    top: -72px;
+                    bottom: calc(100% + 7px);
                     left: 0;
                     text-align: left;
                     display: flex;
                     align-items: flex-end;
-                    @include respond-to($tablet) {
-                        top: -68px;
-                        // right: 45px;
-                    }
+                    // @include respond-to($tablet) {
+                    //     top: -68px;
+                    //     // right: 45px;
+                    // }
                     @include respond-to($mobile) {
-                        top: -66px;
-                        // right: 3px;
+                        left: -90px;
+                        bottom: calc(100% + 25px);
+                        .commentLine {
+                            display: none;
+                        }
                     }
                     .commentBox {
                         width: 184px;
@@ -358,7 +361,7 @@
                                 font-weight: 300;
                                 font-size: 12px;
                                 line-height: 16px;
-                                color: #75ADFF;
+                                color: #65C7FF !important;
                                 text-transform: none;
                             }
                         }

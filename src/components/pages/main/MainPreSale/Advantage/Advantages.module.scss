@@ -105,6 +105,9 @@
             // width: 1700px;
             grid-template-columns: repeat(5, max-content);
             // width: 1200px;
+            @include respond-to($tablet) {
+                padding-top: 72px;
+            }
             .teamMember {
                 display: flex;
                 flex-direction: column;
