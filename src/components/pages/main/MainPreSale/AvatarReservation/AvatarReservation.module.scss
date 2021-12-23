@@ -270,10 +270,6 @@
                     @include respond-to($watch) {
                         font-size: 17px;
                     }
-                    transform: scale(1);
-                    &:hover {
-                        transform: scale(1.02);
-                    }
                 }
         
                 .availabilityTip {
