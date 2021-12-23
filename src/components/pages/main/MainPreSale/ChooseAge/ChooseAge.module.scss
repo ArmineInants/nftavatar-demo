@@ -3,19 +3,19 @@
 
 .section {
     padding-top: 88px;
-    padding-bottom: 96px;
+    padding-bottom: 36px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
 
     @include respond-to($tablet) {
         padding-top: 90px;
-        padding-bottom: 72px;
+        padding-bottom: 37px;
     }
 
     @include respond-to($mobile) {
-        padding-bottom: 72px;
-        padding-top: 77px;
+        padding-bottom:21px;
+        padding-top: 90px;
     }
 
     .wrapper {
@@ -25,9 +25,26 @@
         height: 560px;
         display: flex;
         justify-content: center;
-        // background: rgba(255, 255, 255, 0.1);
-        // border: 1px solid red;
         --notchSize: 32px;
+        @include respond-to($laptop) {
+            height: 517px;
+            --notchSize: 30px;
+        }
+        @include respond-to($tablet) {
+            --notchSize: 32px;
+            width: 680px;
+            height: 1112px;
+        }
+        @include respond-to($mobile) {
+            --notchSize: 16px;
+            width: 328px;
+            height: 904px;
+        }
+        @include respond-to($watch) {
+            --notchSize: 16px;
+            width: 288px;
+            height: 796px;
+        }
         &:before {
             content: '';
             position: absolute;
@@ -49,8 +66,6 @@
                 0% calc(100% - var(--notchSize))
             );
             @include respond-to($tablet) {
-                --notchSize: 32px;
-                height: 1112px;
                 clip-path: 
                     polygon(
                     0% var(--notchSize), 
@@ -63,20 +78,8 @@
                     0% 100%
                 );
             }
-            @include respond-to($mobile) {
-                --notchSize: 16px;
-                height: 904px;
-            }
         }
 
-    
-        // background: rgba(255, 255, 255, 0.1);
-        // box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-        // backdrop-filter: blur(8px);
-        // overflow: hidden;
-        // background-image: url('../../../../../static/images/Box.png');
-        // background-repeat: no-repeat;
-        // background-size: 100%;
         .blockBorders {
             position: absolute;
             left: 0;
@@ -92,11 +95,11 @@
             position: absolute;
             left: 0px;
             top: 0px;
-            bottom: 0px;
+            // bottom: 0px;
             // right: 0;
             height: 100%;
             width: 100%;
-            z-index: 2;
+            z-index: 1;
             img {
                 height: 100%;
                 width: 100%;
@@ -105,16 +108,29 @@
         .blockLeft, .blockRight {
             width: 50%;
             height: 100%;
-            // z-index: 1;
-            // position: relative;
-            // position: absolute;
-            // top: 0;
-            // right: 0;
         }
         .blockLeft {
             width: 560px;
             height: 560px;
             position: relative;
+            left: -2px;
+            @include respond-to($laptop) {
+                height: 517px;
+                width: 517px;
+            }
+            @include respond-to($tablet) {
+                left: unset;
+                height: 680px;
+                width: 680px;
+            }
+            @include respond-to($mobile) {
+                height: 328px;
+                width: 328px;
+            }
+            @include respond-to($watch) {
+                height: 288px;
+                width: 288px;
+            }
             // padding-right: 30px;
             &:before {
                 content: '';
@@ -137,63 +153,65 @@
             }
         }
         .blockRight {
-            padding-left: 30px;
-            p {
-                text-align: left;
-                margin-top: 55px;
-                margin-bottom: 16px;
-                color: #56CCF2;;
-            }
+            z-index: 2;
+            padding: 71px 82px 71px 72px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
             .title {
                 text-align: left;
-                margin-bottom: 35px;
+                margin-bottom: 24px;
+                @include respond-to($laptop) {
+                    font-size: 60px;
+                }
+                @include respond-to($tablet) {
+                    font-size: 56px;
+                    line-height: 60px;
+                }
+                @include respond-to($mobile) {
+                    font-size: 44px;
+                    line-height: 48px;
+                }
+                @include respond-to($watch) {
+                    font-size: 34px;
+                }
+            }
+            p {
+                font-family: Inter;
             }
         }
-        // img {
-        //     width: 100%;
-        // }
-        .socials {
-            display: flex;
-        }
-        .social {
-            color: white;
-            &:first-child {
-                margin-right: 48px;
-            }
 
-            &__icon {
-                margin-right: 13px;
-            }
-        }
         @include respond-to($tablet) {
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
+            letter-spacing: unset;
             .blockRight {
-                padding: 0;
+                // padding: 0;
                 width: 100%;
-                text-align: center;
-                bottom: 0;
-                top: unset;
-                height: 40%;
-                display: flex;
-                justify-content: center;
-                & * {
-                    text-align: center !important;
-                }
+                // text-align: center;
+                // bottom: 0;
+                // top: unset;
+                height: 38%;
+                padding: 60px 56px 60px 56px;
+                // display: flex;
+                // justify-content: center;
+                // & * {
+                //     text-align: center !important;
+                // }
                 & > div {
-                    width: 83%;
+                    width: 100%;
                     // padding-bottom: 40px;
                 }
-            }
-            .socials {
-                justify-content: center;
             }
         }
         @include respond-to($mobile) {
             text-align: center;
             .blockRight {
-                height: 65%;
+                height: 55%;
+                padding: 56px 32px;
             }
             .socials {
                 flex-direction: column;
@@ -206,12 +224,12 @@
                 }
             }
         }
-        @include respond-to($watch) {
-            text-align: center;
-            .blockRight {
-                height: 60%;
-            }
-        }
+        // @include respond-to($watch) {
+        //     text-align: center;
+        //     .blockRight {
+        //         height: 60%;
+        //     }
+        // }
         // width: 1136px;
         // height: 250px;
         // background: #0C0E4E;
@@ -252,6 +270,10 @@
     height: 100%;
     display: flex;
     cursor: move;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
     
     .sliderImg1 {
         width: 50%;
@@ -259,7 +281,8 @@
         background-image: url('./components/child.png');
         background-size: auto 100%;
         background-position-x: left;
-        z-index: 10;
+        background-position-y: 1px;
+        z-index: 2;
     }
     .sliderImg2 {
         width: 50%;
@@ -267,11 +290,11 @@
         background-image: url('./components/adult.png');
         background-size: auto 100%;
         background-position-x: right;
-        z-index: 10;
+        z-index: 2;
     }
     .slideLineWrap {
         height: 100%;
-        width: 0px;
+        width: 1px;
         position: relative;
         .slideZone {
             width: 50px;
@@ -281,12 +304,208 @@
             top: -30px;
             display: flex;
             justify-content: center;
+            align-items: center;
             .slideLine {
-                width: 4px;
+                width: 6px;
                 height: 620px;
                 background-color: white;
-                z-index: 20;
-            } 
+                z-index: 4;
+                position: relative;
+                left: 6px;
+                .commentBlock {
+                    text-shadow: none;
+                    position: absolute;
+                    bottom: calc(100% + 7px);
+                    left: 0;
+                    text-align: left;
+                    display: flex;
+                    align-items: flex-end;
+                    // @include respond-to($tablet) {
+                    //     top: -68px;
+                    //     // right: 45px;
+                    // }
+                    @include respond-to($mobile) {
+                        left: -90px;
+                        bottom: calc(100% + 25px);
+                        .commentLine {
+                            display: none;
+                        }
+                    }
+                    .commentBox {
+                        width: 184px;
+                        height: 56px;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-left: 2px;
+                        & > div {
+                            height: 100%;
+                        }
+                        img {
+                            height: 100%;
+                            path {
+                                height: 100%;
+                            }
+                        }
+                        .commentTextBox {
+                            padding: 8px 10px;
+                            .commentTitle {
+                                font-weight: normal;
+                                font-size: 12px;
+                                line-height: 16px;
+                                text-transform: uppercase;
+                                color: #65C7FF;
+                                margin-bottom: 8px;
+                            }
+                            .commentText {
+                                font-weight: 300;
+                                font-size: 12px;
+                                line-height: 16px;
+                                color: #65C7FF !important;
+                                text-transform: none;
+                            }
+                        }
+                    }
+                }
+            }
+            .blueLine {
+                width: 12px;
+                height: 64px;
+                z-index: 4;
+                background: #56CCF2;
+                // position: absolute;
+                // left: -3px;
+                // top: 50%;
+            }
+            .arrowLeft {
+                margin-right: 9px;
+                width: 10px;
+                z-index: 3;
+                position: relative;
+                animation: leftmove 2s ease-in-out both infinite;
+            }
+            .arrowRight {
+                position: relative;
+                width: 10px;
+                margin-left: 9px;
+                transform: scaleX(-1);
+                z-index: 3;
+                animation: rightmove 2s ease-in-out both infinite;
+            }
+            .notAnimated {
+                animation: none !important;
+            }
+            @include respond-to($laptop) {
+                height: 580px;
+                .slideLine {
+                    height: 580px;
+                }
+            }
+            @include respond-to($tablet) {
+                height: 740px;
+                .slideLine {
+                    height: 740px;
+                }
+            }
+            @include respond-to($mobile) {
+                height: 388px;
+                .slideLine {
+                    height: 388px;
+                }
+            }
+            @include respond-to($watch) {
+                height: 353px;
+                .slideLine {
+                    height: 353px;
+                }
+            }
         }
     }
+}
+
+.commentWrapper {
+    position: relative;
+    .commentBlock {
+        text-shadow: none;
+        position: absolute;
+        top: -78px;
+        right: -103px;
+        text-align: left;
+        display: flex;
+        align-items: flex-end;
+        @include respond-to($tablet) {
+            top: -48px;
+            right: 45px;
+        }
+        @include respond-to($mobile) {
+            top: 56px;
+            right: 3px;
+            .commentLine {
+                transform: scaleY(-1);
+                position: relative;
+                bottom: 42px;
+            }
+        }
+        .commentBox {
+            width: 100px;
+            height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-left: 2px;
+            & > div {
+                height: 100%;
+            }
+            img {
+                height: 100%;
+                path {
+                    height: 100%;
+                }
+            }
+            .commentTextBox {
+                padding: 8px 10px;
+                .commentTitle {
+                    font-weight: normal;
+                    font-size: 12px;
+                    line-height: 16px;
+                    text-transform: uppercase;
+                    color: #C1EBFA;
+                    margin-bottom: 8px;
+                }
+                .commentText {
+                    font-weight: 300;
+                    font-size: 12px;
+                    line-height: 16px;
+                    color: #75ADFF;
+                    text-transform: none;
+                }
+            }
+        }
+    }
+}
+
+@keyframes leftmove {
+    0% {
+        left: 0;
+    }
+    50% {
+        left: -6px;
+    }
+    100% {
+        left: 0;
+    }
+    
+}
+
+@keyframes rightmove {
+    0% {
+        left: 0;
+    }
+    50% {
+        left: 6px;
+    }
+    100% {
+        left: 0;
+    }
+    
 }
