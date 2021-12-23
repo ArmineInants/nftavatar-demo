@@ -262,7 +262,7 @@
         "wins": "Total Wins Arena"
     },
     "egg": {
-        "hatched": "You hatched an Egg",
+        "hatched": "You hatched an Egg [[NEED_REVIEW]]",
         "type": {
             "common": "Common",
             "epic": "Epic",
@@ -630,7 +630,10 @@
         "sendRequest": "Send request",
         "startFight": "Start the fight",
         "state": {
-            "pendingAccept": "Awaiting confirmation from {0}..."
+            "attackerIsPaying": "2/3 Attacker dragon {0} is paying [[NEED_REVIEW]]",
+            "defenderIsPaying": "2/3 Defender dragon {0} is paying [[NEED_REVIEW]]",
+            "pendingAccept": "Awaiting confirmation from {0}...",
+            "waitingForPayment": "3/3 Waiting for payment [[NEED_REVIEW]]"
         },
         "transactionFee": "Transaction gas cost"
     },
