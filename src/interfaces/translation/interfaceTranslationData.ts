@@ -632,7 +632,10 @@ export type ITranslationData = {
 		['sendRequest']: () => React.ReactNode;
 		['startFight']: () => React.ReactNode;
 		['state']: {
+			['attackerIsPaying']: (param1: React.ReactNode) => React.ReactNode;
+			['defenderIsPaying']: (param1: React.ReactNode) => React.ReactNode;
 			['pendingAccept']: (param1: React.ReactNode) => React.ReactNode;
+			['waitingForPayment']: () => React.ReactNode;
 		};
 		['transactionFee']: () => React.ReactNode;
 	};

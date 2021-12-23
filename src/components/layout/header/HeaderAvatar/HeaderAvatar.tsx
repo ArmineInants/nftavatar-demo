@@ -1,7 +1,7 @@
 import React from 'react';
 
 import style from 'components/layout/header/HeaderAvatar/HeaderAvatar.module.scss';
-import defaultAvatar from './images/Avatar.png';
+import defaultAvatar from 'static/icons/Header/UserIcon.svg';
 
 interface HeaderAvatarProps {
 	url: string;
