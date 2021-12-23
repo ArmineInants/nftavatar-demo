@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import cx from 'classnames';
 import { ReactComponent as BurgerIcon } from 'static/icons/Header/BurgerIcon.svg';
-import { ReactComponent as CrossIcon } from 'static/icons/Header/CrossIcon.svg';
+import { ReactComponent as CrossIcon } from 'static/icons/Header/Cross2Icon.svg';
 import style from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu.module.scss';
 import { COMMON_PATHS } from 'utils/navigation';
 import { Link } from 'react-router-dom';

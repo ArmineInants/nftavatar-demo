@@ -63,21 +63,12 @@
 	display: flex;
 	align-items: center;
 
-	transition: .05s;
 	backface-visibility: hidden;
-
-	&:hover {
-		transform: translateZ(0) scale(1.03, 1.03);
-	}
 
 	@include respond-to($tablet) {
 		margin-left: 56px;
 		position: absolute;
 		z-index: 1;
-
-		&:hover {
-			transform: initial;
-		}
 	}
 	@include respond-to($watch) {
 		margin-left: 40px;
