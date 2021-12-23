@@ -69,7 +69,7 @@ export const Button: React.FC<ButtonProps> = ({
 	height = 48,
 	widht = 181,
 	heightToWidth = 'default',
-    brackets = false,
+	brackets = false,
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -114,6 +114,7 @@ export const Button: React.FC<ButtonProps> = ({
 
 	// }
 
+	console.log('height', height);
 	return wrapper(
 		<button
 			style={{ width: `${widht}px`, height: `${height}px` }}
@@ -123,10 +124,11 @@ export const Button: React.FC<ButtonProps> = ({
 				elevation && style[`button-${buttonType}--elevation`],
 				!elevation && buttonType === 'default' && style[`button-${buttonType}--flat`],
 				style[`button-${buttonType}--${size}`],
-				`button-${fontSize}-font`,
+				// `button-${fontSize}-font`,
 				fullWidth && style[`button--full-width`],
 				fullHeight && style[`button--full-height`],
 				icon && icon !== true && style[`button--${icon.side}`],
+				height === 48 ? 'button-small-font' : 'button-large-font',
 				classNames.join(' ')
 			)}
 			disabled={disabled}
