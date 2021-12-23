@@ -15,6 +15,10 @@ import Type9 from 'components/egg/EggStubCardScroller/eggsImages/Avatar9.png';
 import Type10 from 'components/egg/EggStubCardScroller/eggsImages/Avatar10.png';
 import Type11 from 'components/egg/EggStubCardScroller/eggsImages/Avatar11.png';
 import Type12 from 'components/egg/EggStubCardScroller/eggsImages/Avatar12.png';
+import Type13 from 'components/egg/EggStubCardScroller/eggsImages/Avatar13.png';
+import Type14 from 'components/egg/EggStubCardScroller/eggsImages/Avatar14.png';
+import Type15 from 'components/egg/EggStubCardScroller/eggsImages/Avatar15.png';
+import Type16 from 'components/egg/EggStubCardScroller/eggsImages/Avatar16.png';
 
 // import Background1 from 'components/egg/EggStubCardScroller/eggsImages/Type=1.png';
 // import Background2 from 'components/egg/EggStubCardScroller/eggsImages/Type=2.png';
@@ -36,6 +40,10 @@ const childrenUrls = {
 	2: Type4,
 	3: Type7,
 	4: Type10,
+	5: Type13,
+	6: Type14,
+	7: Type15,
+	8: Type16,
 };
 
 const imageUrls = {
