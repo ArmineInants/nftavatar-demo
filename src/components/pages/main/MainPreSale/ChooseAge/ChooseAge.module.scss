@@ -26,42 +26,50 @@
         display: flex;
         justify-content: center;
         // background: rgba(255, 255, 255, 0.1);
-        box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-        backdrop-filter: blur(8px);
         // border: 1px solid red;
-
         --notchSize: 32px;
-    
-        clip-path: 
-            polygon(
-            0% var(--notchSize), 
-            var(--notchSize) 0%, 
-            100% 0%, 
-            100% 0%, 
-            100% calc(100% - var(--notchSize)), 
-            calc(100% - var(--notchSize)) 100%, 
-            var(--notchSize) 100%, 
-            0% calc(100% - var(--notchSize))
-        );
-        @include respond-to($tablet) {
-            --notchSize: 32px;
-            height: 1112px;
+        &:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            backdrop-filter: blur(8px);
             clip-path: 
                 polygon(
                 0% var(--notchSize), 
                 var(--notchSize) 0%, 
-                calc(100% - var(--notchSize)) 0%, 
-                100% var(--notchSize), 
+                100% 0%, 
+                100% 0%, 
                 100% calc(100% - var(--notchSize)), 
                 calc(100% - var(--notchSize)) 100%, 
-                0% 100%, 
-                0% 100%
+                var(--notchSize) 100%, 
+                0% calc(100% - var(--notchSize))
             );
+            @include respond-to($tablet) {
+                --notchSize: 32px;
+                height: 1112px;
+                clip-path: 
+                    polygon(
+                    0% var(--notchSize), 
+                    var(--notchSize) 0%, 
+                    calc(100% - var(--notchSize)) 0%, 
+                    100% var(--notchSize), 
+                    100% calc(100% - var(--notchSize)), 
+                    calc(100% - var(--notchSize)) 100%, 
+                    0% 100%, 
+                    0% 100%
+                );
+            }
+            @include respond-to($mobile) {
+                --notchSize: 16px;
+                height: 904px;
+            }
         }
-        @include respond-to($mobile) {
-            --notchSize: 16px;
-            height: 904px;
-        }
+
+    
         // background: rgba(255, 255, 255, 0.1);
         // box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
         // backdrop-filter: blur(8px);
@@ -105,19 +113,28 @@
         }
         .blockLeft {
             width: 560px;
+            height: 560px;
             position: relative;
             // padding-right: 30px;
-            background: rgba(123, 176, 255, 0.2);
-            clip-path: polygon(
-                0% var(--notchSize), 
-                var(--notchSize) 0%, 
-                calc(100% - var(--notchSize)) 0%, 
-                100% var(--notchSize), 
-                100% calc(100% - var(--notchSize)), 
-                calc(100% - var(--notchSize)) 100%, 
-                var(--notchSize) 100%, 
-                0% calc(100% - var(--notchSize))
-            );
+            &:before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                background-color: rgba(123, 176, 255, 0.2);
+                clip-path: polygon(
+                    0% var(--notchSize), 
+                    var(--notchSize) 0%, 
+                    calc(100% - var(--notchSize)) 0%, 
+                    100% var(--notchSize), 
+                    100% calc(100% - var(--notchSize)), 
+                    calc(100% - var(--notchSize)) 100%, 
+                    var(--notchSize) 100%, 
+                    0% calc(100% - var(--notchSize))
+                );
+            }
         }
         .blockRight {
             padding-left: 30px;
@@ -228,4 +245,48 @@
 
 .box {
     position: relative;
+}
+
+.sliderBox {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    cursor: move;
+    
+    .sliderImg1 {
+        width: 50%;
+        height: 100%;
+        background-image: url('./components/child.png');
+        background-size: auto 100%;
+        background-position-x: left;
+        z-index: 10;
+    }
+    .sliderImg2 {
+        width: 50%;
+        height: 100%;
+        background-image: url('./components/adult.png');
+        background-size: auto 100%;
+        background-position-x: right;
+        z-index: 10;
+    }
+    .slideLineWrap {
+        height: 100%;
+        width: 0px;
+        position: relative;
+        .slideZone {
+            width: 50px;
+            height: 620px;
+            position: absolute;
+            left: -25px;
+            top: -30px;
+            display: flex;
+            justify-content: center;
+            .slideLine {
+                width: 4px;
+                height: 620px;
+                background-color: white;
+                z-index: 20;
+            } 
+        }
+    }
 }
