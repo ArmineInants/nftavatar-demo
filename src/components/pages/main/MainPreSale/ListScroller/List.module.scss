@@ -186,15 +186,15 @@
 
 		.sliderConstraintInner {
 			display: block;
-			width: 392px !important;
-			height: 392px !important;
+			width: 456px !important;
+			height: 456px !important;
 
 			.sliderItem {
 				transition: transform 0.2s ease-in;
 				cursor: pointer;
 
 				&:hover {
-					transform: scale(1.09);
+					transform: scale(1.05);
 					@include respond-to($tablet) {
 						transform: scale(1.02);
 					}
@@ -216,11 +216,11 @@
 				//margin-bottom: 0 !important;
 				margin-right: 24px;
 
-				width: 392px !important;
-				height: 392px !important;
+				width: 456px !important;
+				height: 456px !important;
 
 				svg {
-					height: 392px !important;
+					height: 456px !important;
 					width: 71px;
 				}
 			}
