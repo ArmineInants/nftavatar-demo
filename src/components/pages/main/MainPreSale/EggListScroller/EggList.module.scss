@@ -125,11 +125,18 @@
 				transform: rotate(45deg);
 				background-color: rgba(69, 142, 201, 0.5);
 				margin: 0 10px;
+				transition: background-color 0.2s ease-in;
+
+				&:hover {
+					background-color: #458EC9;
+				}
 
 				&.activeProgressPoint {
 					width: 18px;
 					height: 18px;
-					background: #56CCF2;
+					max-width: 18px;
+					max-height: 18px;
+					background-color: #56CCF2;
 				}
 			}
 		}
