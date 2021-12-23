@@ -7,25 +7,34 @@ import block from './components/Box.svg';
 import blockTablet from './components/Box-tablet.svg';
 import blockMob from './components/Box-mob.svg';
 
-// import blockAvatar from './components/avatarBox.svg';
-// import blockAvatarTablet from './components/avatarBox-tablet.svg';
-// import blockAvatarMob from './components/avatarBox-mob.svg';
-import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
-import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
+import blockAvatar from './components/avatarBox.svg';
+import blockAvatarTablet from './components/avatarBox-tablet.svg';
+import blockAvatarMob from './components/avatarBox-mob.svg';
+// import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
+// import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
 // import child from './components/child.png';
 // import adult from './components/adult.png';
 // import { ReactComponent as Box } from 'static/images/Box.svg';
 // import { ReactComponent as Box } from './components/Block.svg';
 // import box from 'static/images/Box.svg';
 
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
+// import { ReactComponent as BraketLeft } from './components/bracket-left.svg';
+// import { ReactComponent as BraketRight } from './components/bracket-right.svg';
+import left from './components/bracket-left.svg';
+import right from './components/bracket-right.svg';
+import leftBracket from './components/bracket-left-avatar.svg';
+import rightBracket from './components/bracket-right-avatar.svg';
+import iconArrowLeft from './components/icon-left.svg';
+import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
+import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
 
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { Button } from 'components/common/buttons/Button/Button';
-import { isMobileWidth } from 'utils/responsive';
-import { DISCORD_LINK, TWITTER_LINK } from 'constants/socials';
+import { isMobileOrTablet } from 'utils/responsive';
+// import { Button } from 'components/common/buttons/Button/Button';
+// import { isMobileWidth } from 'utils/responsive';
+// import { DISCORD_LINK, TWITTER_LINK } from 'constants/socials';
 
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
@@ -35,18 +44,21 @@ export const ChooseAge: React.FC = () => {
 	if (sliderBox) {
 		rect = sliderBox.getBoundingClientRect();
 	}
-	const onSlideStart = (e: any) => {
+	const onSlideStart = () => {
 		setIsClicked(true);
    }
 
-   const slideOver = (e: any) => {
-	if (!isClicked) return false;
-	   const leftWidth = (e.pageX - rect.x) *100 / rect.width;
-	   setLeftWidth(leftWidth)
+   const slideOver = (event: any) => {
+	   if (!isClicked) return false;
+	   const e = isMobileOrTablet() && event?.touches ? event?.touches[0] : event;
+	   if (!e) {return false;}
+	   const leftWidth = (e.pageX - rect.x) * 100 / rect.width;
+	   if (e.pageX - rect.x < 20 || e.pageX - rect.x > rect.width - 20) {return;}
+	   setLeftWidth(leftWidth);
    }
 
-   const drop = (e: any) => {
-	setIsClicked(false);
+   const drop = () => {
+		setIsClicked(!isClicked);
    }
 	return (
 		<section className={style.section}>
@@ -71,23 +83,42 @@ export const ChooseAge: React.FC = () => {
 							</picture>
 						</div> */}
 						<div className={style.blockLeft}>
-							{/* <picture className={style.avatarBorders}>
+							<picture className={style.avatarBorders}>
 								<source srcSet={blockAvatarMob} media="(max-width: 767px)" />
 								<source srcSet={blockAvatarTablet} media="(max-width: 1279px)" />
 								<img src={blockAvatar} alt="" className={style.avatarBox} />
-							</picture> */}
+							</picture>
 							
 							{/* <div className="togglepic" onMouseMove={onSlide}>
 								<div className="tgp1" id={'tgp1'}><img src={child} alt={''} /></div>
 								<div className="tgp2"><img src={adult} alt={''} /></div>
 							</div> */}
-							<div className={cx(style.sliderBox, 'img-comp-container')} id={'slider-box'} onMouseMove={slideOver} onMouseLeave={drop}>
+							<div className={cx(style.sliderBox, 'img-comp-container')} id={'slider-box'} onMouseMove={slideOver} onTouchMove={slideOver} onClick={drop}>
 								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `${leftWidth}%`}}>
 									{/* <img src={child} /> */}
 								</div>
 								<div className={style.slideLineWrap}>
-									<div className={style.slideZone} onMouseDown={onSlideStart}  onMouseUp={drop}>
-										<div className={style.slideLine}></div>
+									<div className={style.slideZone} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
+										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
+										<div className={style.slideLine}>
+											{!isClicked &&
+												<div className={style.commentBlock}>
+													<CommentLineAvatar className={style.commentLine} />
+													<div className={style.commentBox}>
+														{/* <BraketLeft /> */}
+														<img src={leftBracket} alt={''} />
+														<div className={style.commentTextBox}>
+															<div className={style.commentTitle}>slide to reveal</div>
+															<div className={style.commentText}>Slide to see how a Novatar ages</div>
+														</div>
+														<img src={rightBracket} alt={''} />
+														{/* <BraketRight /> */}
+													</div>
+												</div>
+											}
+										</div>
+										<div className={style.blueLine}></div>
+										<img src={iconArrowLeft} className={cx(style.arrowRight, !!isClicked && style.notAnimated)} alt={''} />
 									</div>
 								</div>
 								<div className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}  style={{width: `calc(100% - ${leftWidth}%)`}}>
@@ -97,51 +128,26 @@ export const ChooseAge: React.FC = () => {
 						</div>
 						<div className={style.blockRight}>
 							<div>
-								{/* <p className={'body-font-18'}>CHOOSE YOUR AVATAR’S AGE</p> */}
 								<h1 className={cx(style.title, 'headline-semi-large-font')}>
 									CHOOSE YOUR AVATAR’S AGE
 								</h1>
-								<div className={style.socials}>
-									<a
-										href={DISCORD_LINK}
-										target={'_blank'}
-										className={style.social}
-										rel="noreferrer"
-									>
-										<Button
-											buttonType="transparent"
-											size="small"
-											disabled={false}
-											onClick={() => ''}
-											isLoading={false}
-											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
-											height={64}
-										>
-											<Discord />
-											<span>Discord</span>
-										</Button>
-									</a>
-									<a
-										href={TWITTER_LINK}
-										target={'_blank'}
-										className={style.social}
-										rel="noreferrer"
-									>
-										<Button
-											buttonType="transparent"
-											size="small"
-											disabled={false}
-											onClick={() => ''}
-											isLoading={false}
-											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
-											height={64}
-										>
-											<Twitter />
-											<span>Twitter</span>
-										</Button>
-									</a>
+								<p className={'body-font-18'}>30 days after minting your Novatar, make a choice to age it into a mature adult or leave as a cute baby.</p>
+
+							</div>
+							<div className={cx(style.commentWrapper)}>
+								<span className={'headline-medium-font'}>25,000 Novatar</span>
+								<div className={style.commentBlock}>
+									<CommentLineRight className={style.commentLine} />
+									<div className={style.commentBox}>
+										{/* <BraketLeft /> */}
+										<img src={left} alt={''} />
+										<div className={style.commentTextBox}>
+											<div className={style.commentTitle}>unique</div>
+											<div className={style.commentText}>All Avatars are AI generated</div>
+										</div>
+										<img src={right} alt={''} />
+										{/* <BraketRight /> */}
+									</div>
 								</div>
 							</div>
 						</div>
