@@ -4,13 +4,21 @@
 .avatarCard {
     display: inline;
     height: unset !important;
-    width: 360px;
-    height: 360px;
+    width: 456px;
+    height: 456px;
     position: relative;
     text-align: center;
     //mix-blend-mode: overlay;
     //border-top: 1px solid #FFFFFF;
     //background: #C4C4C4;
+    @include respond-to($tablet) {
+        width: 504px;
+        height: 504px;
+    }
+    @include respond-to($mobile) {
+        width: 288px;
+        height: 288px;
+    }
 
     img {
         z-index: 2;

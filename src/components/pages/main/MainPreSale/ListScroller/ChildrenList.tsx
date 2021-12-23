@@ -3,18 +3,18 @@ import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
 import { AvatarCard } from 'components/egg/EggStubCardScroller/AvatarCard';
-import style from 'components/pages/main/MainPreSale/EggListScroller/EggList.module.scss';
+import style from 'components/pages/main/MainPreSale/ListScroller/List.module.scss';
 // import { langService } from 'services/LangService';
 import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const cardCount = 12;
+const cardCount = 4;
 const pointsCount = 5;
 const cardPercentWidth = 1;
 
-export const EggList: React.FC = observer(() => {
+export const ChildrenList: React.FC = observer(() => {
 	// const { eggListController } = controller.home;
 
 	const sliderElement = useRef<HTMLDivElement>(null);
@@ -29,6 +29,7 @@ export const EggList: React.FC = observer(() => {
 		if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
 		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 16;
+		console.log(scrollWidth)
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -73,7 +74,7 @@ export const EggList: React.FC = observer(() => {
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount + 1).map((i) => {
-								return <AvatarCard skin={i} key={i} className={style.sliderItem} />;
+								return <AvatarCard skin={i} key={i} className={style.sliderItem} children />;
 							})}
 						</div>
 					</ConstrainedBox>
