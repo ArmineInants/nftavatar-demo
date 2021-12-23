@@ -46,9 +46,17 @@
             justify-content: center;
             position: relative;
             margin-top: 60px;
+            margin-left: -16px;
+            margin-right: -16px;
+
             @include respond-to($tablet) {
                 align-items: flex-end;
             }
+
+            @include respond-to($mobile) {
+                margin-top: 50px;
+            }
+
             img {
                 width: 100%;
             }

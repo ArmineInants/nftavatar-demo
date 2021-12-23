@@ -114,7 +114,6 @@ export const Button: React.FC<ButtonProps> = ({
 
 	// }
 
-	console.log('height', height);
 	return wrapper(
 		<button
 			style={{ width: `${widht}px`, height: `${height}px` }}
