@@ -40,9 +40,9 @@ import Type20 from 'components/egg/EggStubCardScroller/eggsImages/Avatar20.png';
 import { ReactComponent as Border } from './eggsImages/Border-white.svg';
 
 const childrenUrls = {
-	1: Type15,
+	1: Type16,
 	2: Type18,
-	3: Type16,
+	3: Type15,
 	4: Type10,
 	5: Type13,
 	6: Type14,
