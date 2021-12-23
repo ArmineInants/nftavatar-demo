@@ -19,6 +19,10 @@ import Type13 from 'components/egg/EggStubCardScroller/eggsImages/Avatar13.png';
 import Type14 from 'components/egg/EggStubCardScroller/eggsImages/Avatar14.png';
 import Type15 from 'components/egg/EggStubCardScroller/eggsImages/Avatar15.png';
 import Type16 from 'components/egg/EggStubCardScroller/eggsImages/Avatar16.png';
+import Type17 from 'components/egg/EggStubCardScroller/eggsImages/Avatar17.png';
+import Type18 from 'components/egg/EggStubCardScroller/eggsImages/Avatar18.png';
+import Type19 from 'components/egg/EggStubCardScroller/eggsImages/Avatar19.png';
+import Type20 from 'components/egg/EggStubCardScroller/eggsImages/Avatar20.png';
 
 // import Background1 from 'components/egg/EggStubCardScroller/eggsImages/Type=1.png';
 // import Background2 from 'components/egg/EggStubCardScroller/eggsImages/Type=2.png';
@@ -36,25 +40,29 @@ import Type16 from 'components/egg/EggStubCardScroller/eggsImages/Avatar16.png';
 import { ReactComponent as Border } from './eggsImages/Border-white.svg';
 
 const childrenUrls = {
-	1: Type1,
-	2: Type4,
-	3: Type7,
+	1: Type16,
+	2: Type18,
+	3: Type15,
 	4: Type10,
 	5: Type13,
 	6: Type14,
-	7: Type15,
-	8: Type16,
+	7: Type17,
+	8: Type1,
+	9: Type7,
+	10: Type4,
 };
 
 const imageUrls = {
-	1: Type3,
-	2: Type2,
+	1: Type19,
+	2: Type20,
 	3: Type6,
 	4: Type5,
 	5: Type9,
 	6: Type8,
 	7: Type12,
 	8: Type11,
+	9: Type3,
+	10: Type2,
 };
 
 // const backgrooundUrls = {
