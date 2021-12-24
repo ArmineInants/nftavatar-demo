@@ -1,6 +1,6 @@
 # PRIVACY POLICY
 
-Last updated: December 17, 2021
+Last updated: December 22, 2021
 
 This Privacy Policy describes Novatar Technologies Ltd (referred to as either "We", "Us" or "Our") policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
 
@@ -168,7 +168,7 @@ If you have any concerns as to how your Personal Data is processed or you would 
 
 ### Transfer of Your Personal Data
 
-Your information, including Personal Data, is processed at Our operating offices and in any other places where the parties involved in the processing are located. It means that Your Personal Data may be stored and processed in Canada or any other country by Us or Our affiliated companies. In all cases, it is Our choice as to where such data is stored. This is due to factors of efficiency, performance and others that might be necessary to protect your Personal Data in the event of system failure or other problems. Your Personal Data will be processed in accordance with the provisions of this Policy and the requirements of applicable law, wherever that data is located.
+Your information, including Personal Data, is processed at Our operating offices and in any other places where the parties involved in the processing are located. It means that Your Personal Data may be stored and processed in Japan or any other country by Us or Our affiliated companies. In all cases, it is Our choice as to where such data is stored. This is due to factors of efficiency, performance and others that might be necessary to protect your Personal Data in the event of system failure or other problems. Your Personal Data will be processed in accordance with the provisions of this Policy and the requirements of applicable law, wherever that data is located.
 
 Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to that transfer.
 
