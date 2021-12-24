@@ -33,7 +33,7 @@ import lineTablet8 from './components/tablet/line-8.svg';
 import lineTablet9 from './components/tablet/line-9.svg';
 import lineTablet10 from './components/tablet/line-10.svg';
 import lineTablet11 from './components/tablet/line-11.svg';
-import lineTablet12 from './components/tablet/line-9.svg';
+import lineTablet12 from './components/tablet/line-12.svg';
 import lineTablet13 from './components/tablet/line-13.svg';
 import lineTablet14 from './components/tablet/line-14.svg';
 
@@ -78,7 +78,7 @@ import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 import { throttle } from 'lodash';
 const gensInfo: any = {
 	1: {
-		title: 'Gene 1: Hairstyle and headdress',
+		title: 'Gene 1: Hairstyle',
 		text: 'Long hair without head unit',
 		line: line1,
 		lineTablet: lineTablet1,
@@ -238,6 +238,7 @@ export const Gens: React.FC = () => {
 												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
 													<div className={cx(style.genBlock, style[`block${genId}`])}>
 														<img src={left} alt={''} />
+														<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
 																{gensInfo[genId].title}
@@ -264,6 +265,7 @@ export const Gens: React.FC = () => {
 													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
 													<div className={cx(style.genBlock, style[`block${genId}`])}>
 														<img src={left} alt={''} />
+														<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
 																{gensInfo[genId].title}
@@ -283,6 +285,7 @@ export const Gens: React.FC = () => {
 											<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
 												<div className={cx(style.genBlock, style[`block${genId}`])}>
 													<img src={left} alt={''} />
+													<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
 													<div className={style.textBlock}>
 														<p className={style.boxTitle}>
 															{gensInfo[genId].title}
