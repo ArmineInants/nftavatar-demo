@@ -28,7 +28,7 @@ export const AdultList: React.FC = observer(() => {
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 16;
+		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 24;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -54,7 +54,7 @@ export const AdultList: React.FC = observer(() => {
 		sliderElement?.current.addEventListener('scroll', (e: any) => {
 			const scrollLeft = e.target?.scrollLeft;
 			const scrollableWidth =
-				cardContentWidth - (sliderElement as any)?.current.getBoundingClientRect().width;
+				cardContentWidth - (sliderElement as any)?.current.getBoundingClientRect().width + 24 * cardCount;
 			const percent = (scrollLeft / scrollableWidth) * 100;
 			const pointPercent = 100 / pointsCount;
 			const currentActivePoint = Math.floor(percent / pointPercent);
