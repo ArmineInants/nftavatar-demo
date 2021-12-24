@@ -207,7 +207,7 @@ export const Gens: React.FC = () => {
 			target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive, behavior: 'smooth'});
 			setActiveGen(blockToBeActive + 1);
 		}
-	}, 2000);
+	}, 2300);
 
 	const makeActive = (e: any) => {
 		const target = e.currentTarget || e.target;
