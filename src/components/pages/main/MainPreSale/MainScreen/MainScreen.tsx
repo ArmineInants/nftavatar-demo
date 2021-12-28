@@ -3,21 +3,23 @@ import cx from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
 // import playVideoSvg from 'static/icons/MainPage/preSaleMainScreen/play-video.svg';
-import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
+// import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
 // import rightAvatarTablet from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
-import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
-import avatars from 'static/images/MainPage/preSaleMainScreen/avatars.png';
+// import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
+import avatars from 'static/images/MainPage/evolution.png';
+// import avatarsMob from 'static/images/MainPage/evolution-mob.png';
 // import leftAvatarTablet from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 // import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
 // import rightAvatarWebp from 'static/images/MainPage/preSaleMainScreen/right-dragon.webp';
 // import outlineSvg from 'static/icons/MainPage/preSaleMainScreen/outline.svg';
 // import { GradientText } from 'components/common/GradientText/GradientText';
 import { Button } from 'components/common/buttons/Button/Button';
-import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
+// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 // import { langService } from 'services/LangService';
 //import { DISCORD_LINK } from 'constants/socials';
 // import { ERoute } from 'enum/route';
 import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
+import { ReactComponent as TwitterIcon } from 'static/icons/Socials/white/twitter.svg';
 import { observer } from 'mobx-react-lite';
 // import { Button } from 'components/common/buttons/Button/Button';
 // import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
@@ -26,10 +28,11 @@ import { observer } from 'mobx-react-lite';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
-import { viewportScrollTo } from 'utils/viewport';
+import { TWITTER_LINK } from 'constants/socials';
+// import { viewportScrollTo } from 'utils/viewport';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
-import { isMobileOrTabletWidth } from 'utils/responsive';
-import bracket from './bracket.svg';
+// import { isMobileOrTabletWidth } from 'utils/responsive';
+import { ReactComponent as DiscorBracket } from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -71,70 +74,66 @@ export const MainScreen: React.FC = observer(() => {
 	// 		? presaleEggs.random.total + presaleEggs.epic.total + presaleEggs.legendary.total
 	// 		: 0;
 
-	const onButtonClickHandler = () => {
-		viewportScrollTo('avatar-reservation');
-	};
+	// const onButtonClickHandler = () => {
+	// 	viewportScrollTo('avatar-reservation');
+	// };
 
 	return (
 		<section className={style.mainScreen}>
 			{/* <div className={style.eclipse} />  */}
-			<div className={style.eclipse1} />
+			{/* <div className={style.eclipse1} /> */}
 			{/*<img src={eclipse} alt={''} className={style.eclipse2} />*/}
 			{/* <div className={style.gatesBG} /> */}
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>
-					<div className={style.avatarsContainer}>
-						{
-							isMobileOrTabletWidth() ? (
-								<img src={avatars} className={style.avatarWrapper} alt="babyAndMen" />
-							) : (
-								<>
-									<div className={cx(style.avatarWrapper, style.leftAvatar)}>
-										<picture>
-											{/*<source srcSet={leftAvatarTablet} media="(max-width: 1279px)" />*/}
-											<img src={leftAvatar} alt="baby" />
-										</picture>
-										{/* <Eclipse className={style.eclipse} /> */}
-									</div>
-									<div className={cx(style.avatarWrapper, style.rightAvatar)}>
-										<picture>
-											{/*<source srcSet={rightAvatarTablet} media="(max-width: 1279px)" />*/}
-											<img src={rightAvatar} alt="child" />
-										</picture>
-									</div>
-								</>
-							)
-						}
-					</div>
-					<div className={style.blurred}>
+					{/* <div className={style.blurred}>
 						<BlurredFigure className={style.blurredEllipse1} figure="ellipse" />
 						<BlurredFigure className={style.blurredEllipse2} figure="ellipse" />
-					</div>
+					</div> */}
 					<div className={style.center}>
-						<h1 className={cx(style.title, 'headline-large-font')}>Your new meta identity</h1>
+						<h1 className={cx(style.title, 'headline-large-font')}>
+							<span className={cx(style.subtitle, 'headline-large-font')}>
+								baby to adult
+							</span>
+							<span>EVOLUTION</span>
+						</h1>
 						<p className={'body-font-20'}>
-							A collection of 25,000 Novatars ready to represent you in the virtual life
+							A limited collection of 25k NFT avatars which can age from a baby to an adult
 						</p>
 						<div className={style.buttonWrapper}>
-							<Button
-								// buttonType="void"
-								size="small"
-								disabled={false}
-								onClick={onButtonClickHandler}
-								isLoading={false}
-								widht={264}
-								height={64}
-								brackets
-							>
-								Private sale
-							</Button>
+							<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" id={'join discord'}>
+								<Button
+									// buttonType="void"
+									size="small"
+									disabled={false}
+									onClick={() => ''}
+									isLoading={false}
+									widht={264}
+									height={64}
+									brackets
+								>
+									<>
+										<DiscordIcon className={style.btnIcon} />
+										<span>Join OUR discord</span>
+									</>
+								</Button>
+							</a>
 						</div>
-						<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
-							<img src={bracket} alt={''} className={style['discordWrapper__bracket-left']} />
-							<DiscordIcon />
-							<span>Join the discord community</span>
-							<img src={bracket} alt={''} className={style['discordWrapper__bracket-right']} />
+						<a href={TWITTER_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
+							<DiscorBracket className={style['bracket-left']} />
+							<span>
+								<TwitterIcon />
+								Follow us on Twitter
+								</span>
+							<DiscorBracket className={style['bracket-right']} />
 						</a>
+					</div>
+					<div className={style.avatarsContainer}>
+						{/* <picture>
+							<source srcSet={avatarsMob} media="(min-width: 767px)" />
+							<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
+						</picture> */}
+						<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
 					</div>
 				</ConstrainedBox>
 			</div>

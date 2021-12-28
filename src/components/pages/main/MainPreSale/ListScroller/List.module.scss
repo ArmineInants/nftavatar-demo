@@ -114,10 +114,13 @@
 		}
 
 		.progressBar {
-			padding: 0 24px;
+			padding: 0px 24px;
 			display: flex;
 			justify-content: center;
 			align-items: center;
+			// @include respond-to($mobile) {
+			// 	padding: -0.5px 24px;
+			// }
 
 			.progressPoint {
 				width: 12px;
@@ -125,18 +128,25 @@
 				transform: rotate(45deg);
 				background-color: rgba(69, 142, 201, 0.5);
 				margin: 0 10px;
+				transition: background-color 0.2s ease-in;
+
+				&:hover {
+					background-color: #458EC9;
+				}
 
 				&.activeProgressPoint {
 					width: 18px;
 					height: 18px;
-					background: #56CCF2;
+					max-width: 18px;
+					max-height: 18px;
+					background-color: #56CCF2;
 				}
 			}
 		}
 
-		@include respond-to($tablet) {
-			display: none;
-		}
+		// @include respond-to($tablet) {
+		// 	display: none;
+		// }
 	}
 }
 
@@ -176,14 +186,18 @@
 
 		.sliderConstraintInner {
 			display: block;
-			width: 392px !important;
-			height: 392px !important;
+			width: 456px !important;
+			height: 456px !important;
 
 			.sliderItem {
 				transition: transform 0.2s ease-in;
+				cursor: pointer;
 
 				&:hover {
-					transform: scale(1.09);
+					transform: scale(1.05);
+					@include respond-to($tablet) {
+						transform: scale(1.02);
+					}
 
 					@include respond-to($mobile) {
 						transform: none;
@@ -202,11 +216,11 @@
 				//margin-bottom: 0 !important;
 				margin-right: 24px;
 
-				width: 392px !important;
-				height: 392px !important;
+				width: 456px !important;
+				height: 456px !important;
 
 				svg {
-					height: 392px !important;
+					height: 456px !important;
 					width: 71px;
 				}
 			}

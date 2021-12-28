@@ -46,12 +46,12 @@
         }
     }
 
-    &--bordered {
-        .socials__link {
-            width: 48px;
-            height: 48px;
-            margin-right: 15px;
-        }
+    .bordered {
+        width: 48px;
+        height: 48px;
+        margin-right: 16px;
+        background: rgba(72, 99, 219, 0.3);
+        border: 1px solid #4863DB;
     }
 
     //.link {

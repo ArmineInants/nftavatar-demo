@@ -13,7 +13,7 @@ export const WhatWeDo: React.FC = () => {
 		<ConstrainedBox>
 			<div className={style.whatWeDoWrapper}>
 				<div className={style.titleWrapper}>
-					<div className={style.eclipse} />
+					{/* <div className={style.eclipse} /> */}
 					<img
 						src={starFall1Svg}
 						alt={''}

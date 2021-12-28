@@ -1,8 +1,8 @@
 # Terms and Conditions
 
-Last updated: December 17, 2021
+Last updated: December 22, 2021
 
-Presented by **Novatar Technologies Ltd** (referred to as either "We", "Us" or "Our").
+Presented by **Novatar Technologies Ltd**, a company incorporated under the laws of Cayman Islands, registration number 384886, with the registered office at 5th Floor, Genesis Building, Genesis Close, PO Box 446, Grand Cayman, KY1-1106, Cayman Islands  (referred to as either "**We**", "**Us**" or "**Our**").
 
 Please read these Terms and Conditions carefully before using Our Service.
 
@@ -26,7 +26,7 @@ For the purposes of these Terms and Conditions:
 
 **Device** means any device that may access the Service like a computer, a cellphone, or a digital tablet.
 
-**Concept Paper** means  the  concept paper that describes general terms and conditions of the ecosystem of Novatars.
+**Novatar Paper** means  the  Novatar paper that describes general terms and conditions of the ecosystem of Novatars.
 
 **Feedback** means feedback, innovations or suggestions sent by You regarding the attributes, performance or features of our Service.
 
@@ -58,9 +58,9 @@ For the purposes of these Terms and Conditions:
 
 # Acknowledgment
 
-Please read these Terms along with **Concept Paper** carefully before using the Service, the Smart Contract(s), or the Website. The Terms govern Your use of the Service, the Smart Contract(s), and therefore the Website, unless we have executed a separate written agreement (official document) with You for such purposes. We are only willing to make the Service, the Smart Contract(s), and the Website available to You if you accept all of these Terms.
+Please read these Terms along with **Novatar Paper** carefully before using the Service, the Smart Contract(s), or the Website. The Terms govern Your use of the Service, the Smart Contract(s), and therefore the Website, unless we have executed a separate written agreement (official document) with You for such purposes. We are only willing to make the Service, the Smart Contract(s), and the Website available to You if you accept all of these Terms.
 
-These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and Us. These Terms along with Concept Paper (which may be updated from time to time by Us) set out the rights and obligations of all users regarding the use of the Service.
+These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and Us. These Terms along with Novatar Paper (which may be updated from time to time by Us) set out the rights and obligations of all users regarding the use of the Service.
 
 Your access to and use of the Service is conditioned on Your acceptance of and compliance with the Terms. These Terms apply to all visitors, users and others who access or use the Service.
 
@@ -131,7 +131,7 @@ We reserve the right to revise its prices at any time prior to accepting an Orde
 
 If You elect to purchase, sale Novatars on the Service, or with or from other users via the Service, any financial transactions that You engage in will be conducted solely through the Ethereum network. We will have no insight into or control over these payments or transactions, nor do we have the ability to reverse any transactions. In consideration of the above mentioned, We will have no liability to You or to any third party for any claims or damages that may arise as a result of any transactions that you engage in through the Service, or using the Smart Contract (s), or any other transactions that You conduct via the Ethereum network.
 
-Ethereum requires the payment of a transaction fee (a **“Gas Fee”**) for every transaction that occurs on the Ethereum network. The Gas Fee funds the network of computers that run the decentralized Ethereum network. This means that You will need to pay a Gas Fee for each transaction that occurs through the Service.
+Ethereum requires the payment of a transaction fee (a “**Gas Fee**”) for every transaction that occurs on the Ethereum network. The Gas Fee funds the network of computers that run the decentralized Ethereum network. This means that You will need to pay a Gas Fee for each transaction that occurs through the Service.
 
 You are solely responsible to pay any and all sales, use, goods and services (GST), value-added (VAT) and other taxes, duties, and assessments (except taxes on our net income) now or hereafter claimed or imposed by any governmental authority (collectively referred as the “Taxes”) related to Your use of the Website (including, without limitation, any Taxes that may become payable as the result of your ownership, transfer, or any other further transitions of any of your Novatars). Subject to the above, You: will pay or reimburse Us for all national, federal, state, local or other taxes and assessments of any jurisdiction, including value added taxes and taxes as required by international tax treaties, customs or other import or export taxes, and amounts levied in lieu thereof based on charges set, services performed or payments made hereunder, as are now or hereafter may be imposed under the authority of any national, state, local or any other taxing jurisdiction. And We shall be entitled to deduct the amount of any such taxes, duties or assessments from payments made to Us pursuant to the Terms.
 

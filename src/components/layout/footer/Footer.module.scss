@@ -97,6 +97,11 @@
         margin-bottom: 20px;
         font-size: 24px;
         line-height: 150%;
+        transition: color 0.3s ease-in;
+
+        &:hover {
+            color: #7ee0ff;
+        }
     }
 
     &__socialLinks {

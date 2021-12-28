@@ -46,6 +46,17 @@
             justify-content: center;
             position: relative;
             margin-top: 60px;
+            margin-left: -16px;
+            margin-right: -16px;
+
+            @include respond-to($tablet) {
+                align-items: flex-end;
+            }
+
+            @include respond-to($mobile) {
+                margin-top: 50px;
+            }
+
             img {
                 width: 100%;
             }
@@ -54,25 +65,29 @@
                 position: absolute;
                 top: 0px;
                 right: 0;
-                padding-top: 72px;
+                // padding-top: 72px;
                 z-index: 2;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
                 height: 100%;
-                h1 {
-                    height: 64px;
-                }
+                // h1 {
+                //     height: 64px;
+                // }
                 @include respond-to($tablet) {
                    width: 100%;
                    top: unset;
                    bottom: 0;
-                   height: 45%;
+                   justify-content: center;
+                   height: 50%;
+                //    padding-bottom: 110px;
+                //    height: 45%;
                    padding-top: 0;
                 }
                 @include respond-to($mobile) {
-                    height: 60%;
+                    // height: 60%;
+                    padding-bottom: 95px;
                 }
                 .title {
                     // font-style: italic;
@@ -104,7 +119,7 @@
                         line-height: 42px;
                     }
                     @include respond-to($mobile) {
-                        font-size: 34px;
+                        font-size: 28px;
                         line-height: 36px;
                     }
                 }
@@ -246,7 +261,7 @@
                 }
         
                 .reserveButton {
-                    margin: auto;
+                    // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
                     @include respond-to($mobile) {
@@ -254,10 +269,6 @@
                     }
                     @include respond-to($watch) {
                         font-size: 17px;
-                    }
-                    transform: scale(1);
-                    &:hover {
-                        transform: scale(1.02);
                     }
                 }
         

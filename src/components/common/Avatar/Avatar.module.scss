@@ -37,6 +37,14 @@
     transition: box-shadow 0.2s;
 
     $avatarContext: &;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 43px;
+    @include respond-to($tablet) {
+        border-radius: 26px;
+    }
+    @include respond-to($mobile) {
+        border-radius: 30px;
+    }
 
     img {
         width: 100%;

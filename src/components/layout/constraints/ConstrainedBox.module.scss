@@ -8,7 +8,7 @@
 
   .constrainedBox {
     width: 100%;
-    max-width: 1136px;
+    max-width: 1128px;
 
     @include respond-to($laptop) {
       max-width: 1040px;

@@ -6,7 +6,7 @@
     margin-bottom: 120px;
     position: relative;
     @include respond-to($tablet) {
-        margin-bottom: 48px;
+        margin-bottom: 39px;
         margin-top: 0;
     }
     .eclipse {
@@ -16,7 +16,7 @@
         height: 1210px;
 	}
     @include respond-to($mobile) {
-        margin-bottom: 48px;
+        margin-bottom: 33px;
         margin-top: 0;
     }
     .wrapper {
@@ -72,7 +72,7 @@
                 white-space: nowrap;
                 -ms-overflow-style: none;
                 scrollbar-width: none;
-                padding: 26px 156px 42px;
+                padding: 0 156px;
                 width: 100vw;
                 text-align: center;
                 cursor: all-scroll;
@@ -87,7 +87,7 @@
                 //     grid-template-columns: repeat(8, max-content);
                 // }
                 @include respond-to($mobile) {
-                    padding: 26px 56px 42px;
+                    padding: 0 56px;
                     // margin-right: 20px;
                 }
             }
@@ -105,6 +105,9 @@
             // width: 1700px;
             grid-template-columns: repeat(5, max-content);
             // width: 1200px;
+            @include respond-to($tablet) {
+                padding-top: 72px;
+            }
             .teamMember {
                 display: flex;
                 flex-direction: column;
@@ -122,7 +125,7 @@
                     // max-width: 336px;
                     width: 240px;
                     margin: 0;
-                    margin-bottom: 32px;
+                    // margin-bottom: 32px;
                 }
                 .imgWrap {
                     position: relative;
@@ -172,9 +175,9 @@
 
                 &__info {
                     margin-top: 12px;
-                    font-size: 14px;
-                    line-height: 20px;
-                    color: #ADAEC1;
+                    font-size: 16px;
+                    line-height: 24px;
+                    color: #ACDBFD;
                     // max-width: 240px;
                     text-align: left;
                     font-family: $fontFamilySecond;
