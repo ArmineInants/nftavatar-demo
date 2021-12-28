@@ -72,14 +72,14 @@ export const User: React.FC = observer(() => {
 			<ContentLayout
 				breadcrumbs={[
 					{
-						text: langService.getTranslationByPath('pages', 'main', 'title'),
+						text: 'Home page',
 						link: ERoute.Main,
 					},
 					{
-						text: walletId === null ? '' : walletId,
+						text: 'My profile',
 					},
 				]}
-				isBreadcrumbsVisible={false}
+				isBreadcrumbsVisible={true}
 			>
 				<div className={style.userPage__header}>
 					<div className={style.userPage__userInfo}>
@@ -101,7 +101,7 @@ export const User: React.FC = observer(() => {
 									style.nickname
 								)}
 							>
-								{walletId}
+								{ walletId ? `${walletId.substring(0, 4)}...${walletId.substring(walletId.length - 5, walletId.length)}` : ''}
 							</h4>
 							{isBlocked && (
 								<div className={style.userPage__blockedAlert}>
@@ -125,6 +125,9 @@ export const User: React.FC = observer(() => {
 										classNames={[style.userPage__userButton]}
 										size="small"
 										fontSize="small"
+										heightToWidth={'high'}
+										// widht={123}
+										height={48}
 									>
 										Setings
 									</Button>
@@ -136,6 +139,8 @@ export const User: React.FC = observer(() => {
 									size="small"
 									fontSize="small"
 									buttonType={'transparent'}
+									// widht={152}
+									height={48}
 								>
 									Copy wallet
 								</Button>
@@ -162,13 +167,15 @@ export const User: React.FC = observer(() => {
 									<div className={style.buyTopBlock}>
 										<div className={style.center}>
 											<h1>GET YOUR AVATAR</h1>
-											<p className={'body-font-18'}>Buy your unique avatar and get your new meta identity to represent you in virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
+											<p className={'body-font-18'}>Buy your unique Novatar and get your new Meta identity to represent you in the virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
 											<Link to={ERoute.Main} onClick={() => viewportScrollTo('avatar-reservation')}>
 												<Button
 													onClick={() => ''}
 													classNames={[style.userPage__userButton]}
 													size="small"
 													fontSize="small"
+													heightToWidth={'high'}
+													height={64}
 												>
 													Buy avatar
 												</Button>

@@ -18,7 +18,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ crumbs }) => {
 		<ul className={cx(styles.breadcrumbs, crumbs.length >= 4 && styles.breadcrumbs_wrap)}>
 			{crumbs.map((crumb, index) => (
 				<li key={index} className={styles.breadcrumbs__item}>
-					{index !== 0 && <div className={styles.breadcrumbs__dash} />}
+					{index !== 0 && <div className={styles.breadcrumbs__dash}>/</div>}
 					{crumb.link ? (
 						<Link to={crumb.link}>
 							<span className={styles.breadcrumbs__crumb}>{crumb.text}</span>

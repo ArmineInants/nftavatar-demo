@@ -5,6 +5,19 @@
     position: relative;
     width: 168px;
     height: 168px;
+    // --notchSize: 20px;
+  
+    // clip-path: 
+    //     polygon(
+    //     0% var(--notchSize), 
+    //     var(--notchSize) 0%, 
+    //     calc(100% - var(--notchSize)) 0%, 
+    //     100% var(--notchSize), 
+    //     100% calc(100% - var(--notchSize)), 
+    //     calc(100% - var(--notchSize)) 100%, 
+    //     var(--notchSize) 100%, 
+    //     0% calc(100% - var(--notchSize))
+    // );
 
     @include respond-to($mobile){
         width: 90px;
@@ -37,14 +50,15 @@
     transition: box-shadow 0.2s;
 
     $avatarContext: &;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 43px;
-    @include respond-to($tablet) {
-        border-radius: 26px;
-    }
-    @include respond-to($mobile) {
-        border-radius: 30px;
-    }
+    background: #221F5C;
+    // mix-blend-mode: overlay;
+    // border-radius: 43px;
+    // @include respond-to($tablet) {
+    //     border-radius: 26px;
+    // }
+    // @include respond-to($mobile) {
+    //     border-radius: 30px;
+    // }
 
     img {
         width: 100%;
@@ -53,6 +67,10 @@
     .avatarDeafault {
         width: 70%;
         height: 70%;
+        fill: #fff;
+        path {
+            fill: #fff;
+        }
     }
 
     &--pointer {
