@@ -4,7 +4,6 @@ import cx from 'classnames';
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import { Button } from 'components/common/buttons/Button/Button';
-import ReserveEggs from 'static/images/reserveEggs.png';
 import style from 'components/modals/reserveEgg/ModalReserveEgg.module.scss';
 import { langService } from 'services/LangService';
 // import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
@@ -26,7 +25,7 @@ export const ModalReserveEgg: React.FC = observer(() => {
 		<Modal
 			header={{
 				type: 'image',
-				content: ReserveEggs,
+				content: '',
 				classNames: style.darkHeader,
 			}}
 			isSubmitEnabled={true}

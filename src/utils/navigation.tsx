@@ -1,7 +1,8 @@
 import { ERoute } from 'enum/route';
 // import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
-import SettingsIcon from 'static/icons/Header/SettingsIcon.svg';
-import { langService } from 'services/LangService';
+// import SettingsIcon from 'static/icons/Header/SettingsIcon.svg';
+import ProfileIcon from 'static/icons/Profile-icon.svg';
+// import { langService } from 'services/LangService';
 
 import { avatarPaperPath } from 'constants/static';
 // import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
@@ -66,19 +67,19 @@ export const COMMON_PATHS: ICommonPath[] = [
 ];
 
 export const ONLY_AUTH_PATHS: IOnlyAuthPath[] = [
-	// {
-	// 	url: ERoute.User,
-	// 	name: langService.getTranslationByPath('pages', 'profile', 'title'),
-	// 	icon: DragonIcon,
-	// },
+	{
+		url: ERoute.User,
+		name: 'My profile',
+		icon: ProfileIcon,
+	},
 	// {
 	// 	url: ERoute.CabinetTransactions,
 	// 	name: langService.getTranslationByPath('pages', 'transactions', 'title'),
 	// 	icon: TransactionsIcon,
 	// },
-	{
-		url: ERoute.CabinetSettings,
-		name: langService.getTranslationByPath('pages', 'settings', 'title'),
-		icon: SettingsIcon,
-	},
+	// {
+	// 	url: ERoute.CabinetSettings,
+	// 	name: langService.getTranslationByPath('pages', 'settings', 'title'),
+	// 	icon: SettingsIcon,
+	// },
 ];

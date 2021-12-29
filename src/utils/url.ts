@@ -4,7 +4,7 @@ import { EEntityType } from 'enum/entity';
 import { ERoute } from 'enum/route';
 import { GITBOOK_URL, PROD_HOSTNAME } from 'constants/constants';
 
-import { eggAvatarsArray } from 'static/images/Avatars';
+import { avatarsArray } from 'static/images/Avatars';
 
 export const getApiHost = (protocol: 'wss' | 'https'): string => {
 	if (window.location.href.includes('localhost') || window.location.href.includes('192')) {
@@ -43,9 +43,9 @@ export const getEntityUrl = (entityType: EEntityType, id: string): string => {
 };
 
 export const getAvatarIconImageUrl = (avatarId: number | null): string => {
-	if (!avatarId) return eggAvatarsArray[0];
+	if (!avatarId) return avatarsArray[0];
 
-	return eggAvatarsArray[avatarId];
+	return avatarsArray[avatarId];
 
 	// return `https://avatars.dicebear.com/api/female/${avatarId ? avatarId : ''}.svg`;
 };
