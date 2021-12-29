@@ -28,6 +28,7 @@ export class UserProfileController extends PageController {
 	form: UserProfileReportFormController;
 
 	isOpenedReportModal = false;
+	isOpenedSettingsModal = false;
 
 	constructor(root: RootController) {
 		super();
@@ -45,6 +46,7 @@ export class UserProfileController extends PageController {
 			getUserInfoStatus: observable,
 			getDragonsStatus: observable,
 			isOpenedReportModal: observable,
+			isOpenedSettingsModal: observable,
 			totalDragons: observable,
 			getUserInfoByWalletId: action,
 			isProfileWalletEqualCurrentUserWallet: computed,
@@ -139,6 +141,15 @@ export class UserProfileController extends PageController {
 
 	closeReportModal = (): void => {
 		this.isOpenedReportModal = false;
+	};
+
+	openSettingsModal = async (): Promise<void> => {
+		console.log('here')
+		this.isOpenedSettingsModal = true;
+	};
+
+	closeSettingsModal = (): void => {
+		this.isOpenedSettingsModal = false;
 	};
 
 	copyWalletToClipboard = async (): Promise<void> => {

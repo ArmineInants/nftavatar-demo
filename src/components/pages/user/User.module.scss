@@ -39,6 +39,7 @@
 
         @include respond-to($mobile) {
             flex-direction: column;
+            align-items: flex-start;
         }
     }
 
@@ -58,12 +59,24 @@
     }
 
     &__userButtons {
-        display: grid;
-        grid-template-columns: auto auto;
-        column-gap: 24px;
+        // display: grid;
+        // grid-template-columns: auto auto;
+        // column-gap: 20px;
+        display: flex;
+        &>*:first-child {
+            margin-right: 20px;
+        }
 
         @include respond-to($mobile) {
             margin-top: 24px;
+        }
+        @include respond-to($watch) {
+            // display: block;
+            flex-direction: column;
+            &>*:first-child {
+                margin-right: 0px;
+                margin-bottom: 20px;
+            }
         }
     }
 
@@ -89,10 +102,12 @@
     &__avatarWrapper {
         display: flex;
         align-items: center;
+        width: 168px;
+        height: 168px;
 
         @include respond-to($mobile) {
-            margin: auto;
-            margin-bottom: 32px;
+            // margin: auto;
+            margin-bottom: 24px;
         }
     }
 
@@ -115,7 +130,8 @@
         @include respond-to($mobile) {
             margin-left: unset;
             padding: unset;
-            text-align: center
+            text-align: center;
+            align-items: flex-start;
         }
     }
 }
@@ -185,6 +201,9 @@
     @include respond-to($tablet) {
         height: 730px;
     }
+    @include respond-to($mobile) {
+        height: 710px;
+    }
     
     svg {
         height: 100%;
@@ -197,9 +216,20 @@
         text-transform: uppercase;
         font-weight: normal;
         margin-bottom: 24px;
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 36px;
+        }
+        @include respond-to($watch) {
+            font-size: 30px;
+            line-height: 32px;
+        }
     }
     p {
+        font-size: 18px;
+        line-height: 28px;
         margin-bottom: 24px;
+        font-family: Inter;
     }
     img {
         position: absolute;
@@ -208,13 +238,24 @@
         left: 0;
         @include respond-to($tablet) {
             height: auto;
-            width: 100%;
+            width: 61%;
+            bottom: 53%;
+            // top: -50px;
+        }
+        @include respond-to($mobile) {
+            width: calc(100% + 90px);
+            left: -45px;
+            top: -40px;
+            bottom: unset;
         }
         
     }
     .right {
         right: 0;
         left: unset;
+        @include respond-to($mobile) {
+            display: none;
+        }
     }
 }
 .buyTopBlock {
@@ -232,6 +273,15 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
+        @include respond-to($mobile) {
+            width: 100%;
+        }
+    }
+    @include respond-to($tablet) {
+        padding-bottom: 56px;
+    }
+    @include respond-to($mobile) {
+        padding: 43px 12px 40px;
     }
 
 }

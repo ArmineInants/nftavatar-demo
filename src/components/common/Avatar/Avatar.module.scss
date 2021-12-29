@@ -3,8 +3,8 @@
 
 .avatar-wrapper {
     position: relative;
-    width: 168px;
-    height: 168px;
+    width: 100%;
+    height: 100%;
     // --notchSize: 20px;
   
     // clip-path: 
@@ -19,10 +19,10 @@
     //     0% calc(100% - var(--notchSize))
     // );
 
-    @include respond-to($mobile){
-        width: 90px;
-        height: 90px;
-    }
+    // @include respond-to($mobile){
+    //     width: 90px;
+    //     height: 90px;
+    // }
     .wrapperSvg {
         position: absolute;
         top: -2px;

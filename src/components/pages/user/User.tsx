@@ -34,7 +34,7 @@ export const User: React.FC = observer(() => {
 		// nickname,
 		avatarId,
 		walletId,
-		// openReportModal,
+		openSettingsModal,
 		isProfileWalletEqualCurrentUserWallet,
 		// totalDragons,
 		copyWalletToClipboard,
@@ -97,7 +97,6 @@ export const User: React.FC = observer(() => {
 							<h4
 								className={cx(
 									'body-font-18',
-									'overflow-ellipsis',
 									style.nickname
 								)}
 							>
@@ -119,26 +118,27 @@ export const User: React.FC = observer(() => {
 								</div>
 							)}
 							<div className={style.userPage__userButtons}>
-								<Link to={ERoute.CabinetSettings}>
-									<Button
-										onClick={() => ''}
-										classNames={[style.userPage__userButton]}
-										size="small"
-										fontSize="small"
-										heightToWidth={'high'}
-										// widht={123}
-										height={48}
-									>
-										Setings
-									</Button>
+								{/* <Link to={ERoute.CabinetSettings}> */}
+								<Button
+									onClick={openSettingsModal}
+									classNames={[style.userPage__userButton]}
+									size="small"
+									fontSize="small"
+									heightToWidth={'high'}
+									widht={123}
+									height={48}
+								>
+									Setings
+								</Button>
 
-								</Link>
+								{/* </Link> */}
 								<Button
 									onClick={async () => copyWalletToClipboard()}
 									classNames={[style.userPage__userButton]}
 									size="small"
 									fontSize="small"
 									buttonType={'transparent'}
+									// heightToWidth={'high'}
 									// widht={152}
 									height={48}
 								>
@@ -168,7 +168,7 @@ export const User: React.FC = observer(() => {
 										<div className={style.center}>
 											<h1>GET YOUR AVATAR</h1>
 											<p className={'body-font-18'}>Buy your unique Novatar and get your new Meta identity to represent you in the virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
-											<Link to={ERoute.Main} onClick={() => viewportScrollTo('avatar-reservation')}>
+											<Link to={ERoute.Main} onClick={() => setTimeout(() => viewportScrollTo('avatar-reservation'), 100)}>
 												<Button
 													onClick={() => ''}
 													classNames={[style.userPage__userButton]}
@@ -176,6 +176,7 @@ export const User: React.FC = observer(() => {
 													fontSize="small"
 													heightToWidth={'high'}
 													height={64}
+													widht={176}
 												>
 													Buy avatar
 												</Button>
