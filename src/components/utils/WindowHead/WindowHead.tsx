@@ -19,7 +19,7 @@ export const WindowHead: React.FC = observer(() => {
 
 	const titles: TTitles = {
 		[ERoute.Main]: () => {
-			return 'Novatar: 25k avatars ready to become your new Meta Identity';
+			return 'Novatar: 25k NFT avatars ready to become your new Meta Identity';
 		},
 
 		[ERoute.User]: () => {
