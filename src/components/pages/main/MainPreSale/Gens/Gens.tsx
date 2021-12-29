@@ -75,6 +75,7 @@ import { ReactComponent as Border } from './components/Border.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
+import { createScrollStopListener } from 'utils/scrollStop';
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle',
@@ -192,28 +193,6 @@ const gensInfo: any = {
 
 const mobileBlockWidth = 242;
 const mobileGap = 24;
-
-const createScrollStopListener = (element: any, callback: any, timeout: any) => {
-    let removed = false;
-    let handle: any = null;
-    const onScroll = () => {
-        if (handle) {
-             clearTimeout(handle);
-        }
-        handle = setTimeout(callback, timeout || 200); // default 200 ms
-    };
-    element.addEventListener('scroll', onScroll);
-    return () => {
-        if (removed) {
-            return;
-        }
-        removed = true;
-      	if (handle) {
-      		clearTimeout(handle);
-        }
-    	element.removeEventListener('scroll', onScroll);
-    };
-};
 
 export const Gens: React.FC = () => {
 	const containerRef: any = React.useRef();
