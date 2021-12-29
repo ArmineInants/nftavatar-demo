@@ -196,16 +196,35 @@ const mobileGap = 24;
 
 export const Gens: React.FC = () => {
 	const [activeGen, setActiveGen] = useState(1);
+	// let onScrollEnded = false;
 
-	const onScroll = throttle((e: any) => {
+	const onScrollStart = (e: any) => {
+		const target = e.currentTarget || e.target;
+		if (target.scrollLeft % (mobileBlockWidth + mobileGap) !== 0 || target.scrollLeft % (mobileBlockWidth + mobileGap - 1) !== 0) {
+			setActiveGen(0);
+		}
+	}
+
+	const onScroll =  throttle(async (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		// onScrollEnded = false;
 		const target = e.currentTarget || e.target;
 		const blockToBeActive = Math.ceil(target.scrollLeft / (mobileBlockWidth + mobileGap));
+
+		// if (blockToBeActive === activeGen - 1) {return}
+		// if (target.scrollLeft % (mobileBlockWidth + mobileGap) === 0) return;
 		if (blockToBeActive === 14) {
-			target.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1), behavior: 'smooth'});
+			// if (target.scrollLeft % (mobileBlockWidth + mobileGap - 1) !== 0) {
+				await target.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1, behavior: 'smooth'});
+				// onScrollEnded = true;
+			// }
 			setActiveGen(blockToBeActive);
 		} else {
-			target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive, behavior: 'smooth'});
-			setActiveGen(blockToBeActive + 1);
+			// if (target.scrollLeft % (mobileBlockWidth + mobileGap - 1) !== 0) {
+				await target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive - 1, behavior: 'smooth'});
+				setActiveGen(blockToBeActive + 1);
+			// }
 		}
 	}, 2300);
 
@@ -321,29 +340,29 @@ export const Gens: React.FC = () => {
 							</div>
 						</div>
 					</ConstrainedBox>
-							<div className={style.scrollWrapper} onScroll={onScroll} id={'genesScrollWrap'}>
-								<ConstrainedBox boxClass={style.box}>
-									<div className={style.genBlocks} style={{gridGap: `${mobileGap}px`}}>
-										{Object.keys(gensInfo).map((genId: any) => (
-											<div key={genId} className={cx(style['genBlockOuter-mob'], Number(activeGen) === Number(genId) && style.active)} id={genId} onClick={makeActive}>
-												<img className={cx(style.lineMob, style[`lineMob${genId}`])} src={gensInfo[genId].lineMob} alt={''} />
-												<div className={cx(style.genBlock, style[`block${genId}`])} style={{width: `${mobileBlockWidth}px`}}>
-													<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
-													<div className={style.textBlock}>
-														<p className={style.boxTitle}>
-															{gensInfo[genId].title}
-														</p>
-														<p className={style.boxDescription}>{gensInfo[genId].text}</p>
-													</div>
-													{/* <img src={right} alt={''} /> */}
-												</div>
+					<div className={style.scrollWrapper} onTouchMove={onScrollStart} onScroll={onScroll} id={'genesScrollWrap'}>
+						<ConstrainedBox boxClass={style.box}>
+							<div className={style.genBlocks} style={{gridGap: `${mobileGap}px`}}>
+								{Object.keys(gensInfo).map((genId: any) => (
+									<div key={genId} className={cx(style['genBlockOuter-mob'], Number(activeGen) === Number(genId) && style.active)} id={genId} onClick={makeActive}>
+										<img className={cx(style.lineMob, style[`lineMob${genId}`])} src={gensInfo[genId].lineMob} alt={''} />
+										<div className={cx(style.genBlock, style[`block${genId}`])} style={{width: `${mobileBlockWidth}px`}}>
+											<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
+											<div className={style.textBlock}>
+												<p className={style.boxTitle}>
+													{gensInfo[genId].title}
+												</p>
+												<p className={style.boxDescription}>{gensInfo[genId].text}</p>
 											</div>
-										))}
+											{/* <img src={right} alt={''} /> */}
+										</div>
 									</div>
-								</ConstrainedBox>
+								))}
 							</div>
-						</>
-					)}
+						</ConstrainedBox>
+					</div>
+				</>
+			)}
 		</section>
 	);
 };

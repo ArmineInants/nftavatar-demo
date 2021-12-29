@@ -30,7 +30,7 @@ export const JoinUs: React.FC = () => {
 						<picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
+							<img src={block} alt="join the Novatar community" className={style.avatarBox} loading={'lazy'} />
 						</picture>
 						{/* <img className={style.wrapBox} src={box} alt={''} /> */}
 						{/* <div className={style.blockLeft}>
