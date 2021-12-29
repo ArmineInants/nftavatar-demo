@@ -9,8 +9,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 export const ModalUserSettings: React.FC = observer(() => {
 	const modalContentNode = useRef<HTMLDivElement>(null);
 	const { isOpenedSettingsModal, closeSettingsModal, walletId } = controller.userProfile;
-	const {disableWallet} = controller.wallet
-	console.log(isOpenedSettingsModal)
+	const {disableWallet} = controller.wallet;
 
 	return (
 		<Modal

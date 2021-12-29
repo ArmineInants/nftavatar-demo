@@ -75,7 +75,6 @@ import { ReactComponent as Border } from './components/Border.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
-import { throttle } from 'lodash';
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle',
@@ -194,46 +193,61 @@ const gensInfo: any = {
 const mobileBlockWidth = 242;
 const mobileGap = 24;
 
+const createScrollStopListener = (element: any, callback: any, timeout: any) => {
+    let removed = false;
+    let handle: any = null;
+    const onScroll = () => {
+        if (handle) {
+             clearTimeout(handle);
+        }
+        handle = setTimeout(callback, timeout || 200); // default 200 ms
+    };
+    element.addEventListener('scroll', onScroll);
+    return () => {
+        if (removed) {
+            return;
+        }
+        removed = true;
+      	if (handle) {
+      		clearTimeout(handle);
+        }
+    	element.removeEventListener('scroll', onScroll);
+    };
+};
+
 export const Gens: React.FC = () => {
+	const containerRef: any = React.useRef();
 	const [activeGen, setActiveGen] = useState(1);
-	// let onScrollEnded = false;
+
+	React.useEffect(() => {
+        const destroyListener = createScrollStopListener(containerRef?.current, () => {
+			const target = containerRef?.current;
+			const blockToBeActive = Math.ceil(target.scrollLeft / (mobileBlockWidth + mobileGap));
+
+			if (blockToBeActive === 14 ) {
+				target.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1, behavior: 'smooth'});
+				setActiveGen(blockToBeActive);
+			} else {
+				target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive - 1, behavior: 'smooth'});
+				setActiveGen(blockToBeActive + 1);
+			}
+        }, 50);
+      	return () => destroyListener(); // when App component is unmounted
+    }, []);
 
 	const onScrollStart = (e: any) => {
 		const target = e.currentTarget || e.target;
-		if (target.scrollLeft % (mobileBlockWidth + mobileGap) !== 0 || target.scrollLeft % (mobileBlockWidth + mobileGap - 1) !== 0) {
+		if (target.scrollLeft !== 0) {
 			setActiveGen(0);
 		}
 	}
-
-	const onScroll =  throttle(async (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-		// onScrollEnded = false;
-		const target = e.currentTarget || e.target;
-		const blockToBeActive = Math.ceil(target.scrollLeft / (mobileBlockWidth + mobileGap));
-
-		// if (blockToBeActive === activeGen - 1) {return}
-		// if (target.scrollLeft % (mobileBlockWidth + mobileGap) === 0) return;
-		if (blockToBeActive === 14) {
-			// if (target.scrollLeft % (mobileBlockWidth + mobileGap - 1) !== 0) {
-				await target.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1, behavior: 'smooth'});
-				// onScrollEnded = true;
-			// }
-			setActiveGen(blockToBeActive);
-		} else {
-			// if (target.scrollLeft % (mobileBlockWidth + mobileGap - 1) !== 0) {
-				await target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive - 1, behavior: 'smooth'});
-				setActiveGen(blockToBeActive + 1);
-			// }
-		}
-	}, 2300);
 
 	const makeActive = (e: any) => {
 		const target = e.currentTarget || e.target;
 		const wrapper = document.getElementById('genesScrollWrap');
 		if (!wrapper) return;
 		const blockToBeActive = Number(target.id);
-		wrapper.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1), behavior: 'smooth'});
+		wrapper.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1, behavior: 'smooth'});
 		setActiveGen(blockToBeActive);
 	};
 
@@ -340,7 +354,7 @@ export const Gens: React.FC = () => {
 							</div>
 						</div>
 					</ConstrainedBox>
-					<div className={style.scrollWrapper} onTouchMove={onScrollStart} onScroll={onScroll} id={'genesScrollWrap'}>
+					<div className={style.scrollWrapper} onTouchMove={onScrollStart} id={'genesScrollWrap'} ref={containerRef}>
 						<ConstrainedBox boxClass={style.box}>
 							<div className={style.genBlocks} style={{gridGap: `${mobileGap}px`}}>
 								{Object.keys(gensInfo).map((genId: any) => (
