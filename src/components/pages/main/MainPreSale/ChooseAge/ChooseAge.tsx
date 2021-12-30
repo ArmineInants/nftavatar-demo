@@ -95,11 +95,11 @@ export const ChooseAge: React.FC = () => {
 								<div className="tgp2"><img src={adult} alt={''} /></div>
 							</div> */}
 							<div className={cx(style.sliderBox, 'img-comp-container')} id={'slider-box'} onMouseMove={slideOver} onTouchMove={slideOver} onClick={drop}>
-								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `${leftWidth}%`}}>
+								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `calc(${leftWidth}%)`}}>
 									{/* <img src={child} /> */}
 								</div>
-								<div className={cx(style.slideLineWrap, !!isClicked && style.notAnimated)}>
-									<div className={style.slideZone} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
+								<div className={style.slideLineWrap}>
+									<div className={cx(style.slideZone, !!isClicked && style.notAnimated)} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
 										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
 										<div className={style.slideLine}>
 											{!isClicked &&
@@ -122,7 +122,7 @@ export const ChooseAge: React.FC = () => {
 										<img src={iconArrowLeft} className={cx(style.arrowRight, !!isClicked && style.notAnimated)} alt={''} />
 									</div>
 								</div>
-								<div className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}  style={{width: `calc(100% - ${leftWidth}%)`}}>
+								<div className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}  style={{width: `calc(100% - ${leftWidth}% - 0.5px)`}}>
 									{/* <img src={adult} /> */}
 								</div>
 							</div>
