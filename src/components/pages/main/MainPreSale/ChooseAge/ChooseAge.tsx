@@ -3,13 +3,13 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.scss';
 
-import block from './components/Box.svg';
-import blockTablet from './components/Box-tablet.svg';
-import blockMob from './components/Box-mob.svg';
+// import block from './components/Box.svg';
+// import blockTablet from './components/Box-tablet.svg';
+// import blockMob from './components/Box-mob.svg';
 
-import blockAvatar from './components/avatarBox.svg';
-import blockAvatarTablet from './components/avatarBox-tablet.svg';
-import blockAvatarMob from './components/avatarBox-mob.svg';
+// import blockAvatar from './components/avatarBox.svg';
+// import blockAvatarTablet from './components/avatarBox-tablet.svg';
+// import blockAvatarMob from './components/avatarBox-mob.svg';
 // import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
 // import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
 // import child from './components/child.png';
@@ -64,11 +64,12 @@ export const ChooseAge: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					<picture className={style.blockBorders}>
+					<div className={style.blockBorders} />
+					{/* <picture className={style.blockBorders}>
 						<source srcSet={blockMob} media="(max-width: 767px)" />
 						<source srcSet={blockTablet} media="(max-width: 1279px)" />
 						<img src={block} alt="" className={style.avatarBox} />
-					</picture>
+					</picture> */}
 					{/* <div className={style.content}> */}
 						{/* <picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
@@ -83,11 +84,11 @@ export const ChooseAge: React.FC = () => {
 							</picture>
 						</div> */}
 						<div className={style.blockLeft}>
-							<picture className={style.avatarBorders}>
+							{/* <picture className={style.avatarBorders}>
 								<source srcSet={blockAvatarMob} media="(max-width: 767px)" />
 								<source srcSet={blockAvatarTablet} media="(max-width: 1279px)" />
 								<img src={blockAvatar} alt="" className={style.avatarBox} />
-							</picture>
+							</picture> */}
 							
 							{/* <div className="togglepic" onMouseMove={onSlide}>
 								<div className="tgp1" id={'tgp1'}><img src={child} alt={''} /></div>

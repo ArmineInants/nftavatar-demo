@@ -23,6 +23,10 @@ import Type17 from 'components/egg/EggStubCardScroller/eggsImages/Avatar17.png';
 import Type18 from 'components/egg/EggStubCardScroller/eggsImages/Avatar18.png';
 import Type19 from 'components/egg/EggStubCardScroller/eggsImages/Avatar19.png';
 import Type20 from 'components/egg/EggStubCardScroller/eggsImages/Avatar20.png';
+import Type21 from 'components/egg/EggStubCardScroller/eggsImages/Avatar21.png';
+import Type22 from 'components/egg/EggStubCardScroller/eggsImages/Avatar22.png';
+import Type23 from 'components/egg/EggStubCardScroller/eggsImages/Avatar23.png';
+import Type24 from 'components/egg/EggStubCardScroller/eggsImages/Avatar24.png';
 
 // import Background1 from 'components/egg/EggStubCardScroller/eggsImages/Type=1.png';
 // import Background2 from 'components/egg/EggStubCardScroller/eggsImages/Type=2.png';
@@ -37,32 +41,36 @@ import Type20 from 'components/egg/EggStubCardScroller/eggsImages/Avatar20.png';
 // import Background11 from 'components/egg/EggStubCardScroller/eggsImages/Type=11.png';
 // import Background12 from 'components/egg/EggStubCardScroller/eggsImages/Type=12.png';
 // import { ReactComponent as Border } from 'static/icons/Border.svg';
-import { ReactComponent as Border } from './eggsImages/Border-white.svg';
+// import { ReactComponent as Border } from './eggsImages/Border-white.svg';
 
 const childrenUrls = {
-	1: Type16,
-	2: Type18,
-	3: Type15,
-	4: Type10,
-	5: Type13,
-	6: Type14,
-	7: Type17,
-	8: Type1,
-	9: Type7,
-	10: Type4,
+	1: Type1,
+	2: Type2,
+	3: Type3,
+	4: Type4,
+	5: Type5,
+	6: Type6,
+	7: Type7,
+	8: Type8,
+	9: Type9,
+	10: Type10,
+	11: Type11,
+	12: Type12,
 };
 
 const imageUrls = {
-	1: Type19,
-	2: Type20,
-	3: Type6,
-	4: Type5,
-	5: Type9,
-	6: Type8,
-	7: Type12,
-	8: Type11,
-	9: Type3,
-	10: Type2,
+	1: Type13,
+	2: Type14,
+	3: Type15,
+	4: Type16,
+	5: Type17,
+	6: Type18,
+	7: Type19,
+	8: Type20,
+	9: Type21,
+	10: Type22,
+	11: Type23,
+	12: Type24,
 };
 
 // const backgrooundUrls = {
@@ -114,7 +122,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className, childre
 				<div className={styles.triangle3}></div>
 				<div className={styles.triangle4}></div>
 			</div> */}
-			<Border className={styles.avatarCard__border} />
+			{/* <Border className={styles.avatarCard__border} /> */}
 			{/* <div className={styles.avatarCard__border} /> */}
 			{/* <BracketIcon className={styles.avatarCard__bracketRight} /> */}
 		</div>

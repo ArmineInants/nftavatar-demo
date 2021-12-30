@@ -104,27 +104,28 @@
         // width: 49%;
         position: relative;
         img {
+            border: 1.5px solid #251f97;
             width: 100%;
             background: rgba(255, 255, 255, 0.05);
-            --notchSize: 30px;
-            @include respond-to($tablet) {
-                --notchSize: 16px;
-            }
-            @include respond-to($mobile) {
-                --notchSize: 16px;
-            }
+            // --notchSize: 30px;
+            // @include respond-to($tablet) {
+            //     --notchSize: 16px;
+            // }
+            // @include respond-to($mobile) {
+            //     --notchSize: 16px;
+            // }
         
-            clip-path: 
-                polygon(
-                0% var(--notchSize), 
-                var(--notchSize) 0%, 
-                calc(100% - var(--notchSize)) 0%, 
-                100% var(--notchSize), 
-                100% calc(100% - var(--notchSize)), 
-                calc(100% - var(--notchSize)) 100%, 
-                var(--notchSize) 100%, 
-                0% calc(100% - var(--notchSize))
-            );
+            // clip-path: 
+            //     polygon(
+            //     0% var(--notchSize), 
+            //     var(--notchSize) 0%, 
+            //     calc(100% - var(--notchSize)) 0%, 
+            //     100% var(--notchSize), 
+            //     100% calc(100% - var(--notchSize)), 
+            //     calc(100% - var(--notchSize)) 100%, 
+            //     var(--notchSize) 100%, 
+            //     0% calc(100% - var(--notchSize))
+            // );
         }
         // @include respond-to($laptop) {
         //     width: 45%;

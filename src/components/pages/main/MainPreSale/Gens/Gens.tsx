@@ -68,7 +68,7 @@ import part13 from './components/parts/part13-min.png';
 import part14 from './components/parts/part14-min.png';
 // import numbers from './components/numbers.svg';
 
-import { ReactComponent as Border } from './components/Border.svg';
+// import { ReactComponent as Border } from './components/Border.svg';
 
 // import { langService } from 'services/LangService';
 
@@ -267,7 +267,7 @@ export const Gens: React.FC = () => {
 									<picture>
 										{/* <source srcSet={avatar} media="(min-width: 768px)" /> */}
 										<img src={avatar} alt="gens"  loading={'lazy'} />
-										<Border className={style.border} />
+										{/* <Border className={style.border} /> */}
 										{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 									</picture>
 									<div className={style.genBlockRight}>
@@ -327,7 +327,7 @@ export const Gens: React.FC = () => {
 								<picture>
 									<source srcSet={avatarMob} media="(max-width: 767px)" />
 									<img src={avatarMob} alt="gens"  loading={'lazy'} />
-									<Border className={style.border} />
+									{/* <Border className={style.border} /> */}
 									{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 								</picture>
 							</div>

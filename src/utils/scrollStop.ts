@@ -1,4 +1,5 @@
 export const createScrollStopListener = (element: any, callback: any, timeout: any) => {
+    if (!element) return () => {return;}
     let removed = false;
     let handle: any = null;
     const onScroll = () => {
