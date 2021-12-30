@@ -10,7 +10,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const cardCount = 10;
+const cardCount = 12;
 const pointsCount = 5;
 const cardPercentWidth = 1;
 
