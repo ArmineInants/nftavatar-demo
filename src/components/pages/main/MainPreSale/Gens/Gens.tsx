@@ -210,7 +210,7 @@ export const Gens: React.FC = () => {
 				target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive - 1, behavior: 'smooth'});
 				setActiveGen(blockToBeActive + 1);
 			}
-        }, 50);
+        }, 500);
       	return () => destroyListener(); // when App component is unmounted
     }, []);
 
