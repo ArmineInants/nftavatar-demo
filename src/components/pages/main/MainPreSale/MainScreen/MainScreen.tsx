@@ -133,7 +133,7 @@ export const MainScreen: React.FC = observer(() => {
 							<source srcSet={avatarsMob} media="(min-width: 767px)" />
 							<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
 						</picture> */}
-						<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
+						<img src={avatars} className={style.avatarWrapper} alt="baby and woman Novatars" />
 					</div>
 				</ConstrainedBox>
 			</div>

@@ -4,7 +4,6 @@ import cx from 'classnames';
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import { Button } from 'components/common/buttons/Button/Button';
-import Eggs from 'static/images/reserveEggs.png';
 import style from 'components/modals/congratsBuyEgg/ModalCongratsBuyEgg.module.scss';
 import { TransactionWrapper } from 'components/pages/main/MainPreSale/VerifiedAddress/components/TransactionWrapper/TransactionWrapper';
 import { getEtherscanUrl, getReplacedUrlById } from 'utils/url';
@@ -18,7 +17,7 @@ export const ModalCongratsBuyEgg: React.FC = observer(() => {
 		<Modal
 			header={{
 				type: 'image',
-				content: Eggs,
+				content: '',
 				classNames: style.darkHeader,
 			}}
 			isSubmitEnabled={true}

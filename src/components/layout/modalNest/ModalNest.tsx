@@ -27,6 +27,7 @@ import { WalletSelectionModal } from 'components/modals/walletSelection/WalletSe
 // import { CookieConsent } from 'components/common/CookieConsent/CookieConsent';
 import { ModalReserveEgg } from 'components/modals/reserveEgg/ModalReserveEgg';
 import { ModalCongratsBuyEgg } from 'components/modals/congratsBuyEgg/ModalCongratsBuyEgg';
+import { ModalUserSettings } from 'components/modals/userSettings/ModalUserSettings';
 
 export const ModalNest: React.FC = () => {
 	return (
@@ -55,6 +56,7 @@ export const ModalNest: React.FC = () => {
 			{/* <Onboarding /> */}
 			<ModalReserveEgg />
 			<ModalCongratsBuyEgg />
+			<ModalUserSettings />
 
 			{/* Toast container */}
 			<Toast />

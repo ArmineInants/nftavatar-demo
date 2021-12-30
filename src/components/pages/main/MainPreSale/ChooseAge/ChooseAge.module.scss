@@ -54,30 +54,30 @@
             left: 0;
             box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
             backdrop-filter: blur(8px);
-            clip-path: 
-                polygon(
-                0% var(--notchSize), 
-                var(--notchSize) 0%, 
-                100% 0%, 
-                100% 0%, 
-                100% calc(100% - var(--notchSize)), 
-                calc(100% - var(--notchSize)) 100%, 
-                var(--notchSize) 100%, 
-                0% calc(100% - var(--notchSize))
-            );
-            @include respond-to($tablet) {
-                clip-path: 
-                    polygon(
-                    0% var(--notchSize), 
-                    var(--notchSize) 0%, 
-                    calc(100% - var(--notchSize)) 0%, 
-                    100% var(--notchSize), 
-                    100% calc(100% - var(--notchSize)), 
-                    calc(100% - var(--notchSize)) 100%, 
-                    0% 100%, 
-                    0% 100%
-                );
-            }
+            // clip-path: 
+            //     polygon(
+            //     0% var(--notchSize), 
+            //     var(--notchSize) 0%, 
+            //     100% 0%, 
+            //     100% 0%, 
+            //     100% calc(100% - var(--notchSize)), 
+            //     calc(100% - var(--notchSize)) 100%, 
+            //     var(--notchSize) 100%, 
+            //     0% calc(100% - var(--notchSize))
+            // );
+            // @include respond-to($tablet) {
+            //     clip-path: 
+            //         polygon(
+            //         0% var(--notchSize), 
+            //         var(--notchSize) 0%, 
+            //         calc(100% - var(--notchSize)) 0%, 
+            //         100% var(--notchSize), 
+            //         100% calc(100% - var(--notchSize)), 
+            //         calc(100% - var(--notchSize)) 100%, 
+            //         0% 100%, 
+            //         0% 100%
+            //     );
+            // }
         }
 
         .blockBorders {
@@ -86,6 +86,7 @@
             top: 0;
             height: 100%;
             width: 100%;
+            border: 1px solid #65B3F7;
             img {
                 height: 100%;
                 width: 100%;
@@ -114,6 +115,7 @@
             height: 560px;
             position: relative;
             left: -2px;
+            border: 1px solid #6B59CF;
             @include respond-to($laptop) {
                 height: 517px;
                 width: 517px;
@@ -140,16 +142,16 @@
                 top: 0;
                 left: 0;
                 background-color: rgba(123, 176, 255, 0.2);
-                clip-path: polygon(
-                    0% var(--notchSize), 
-                    var(--notchSize) 0%, 
-                    calc(100% - var(--notchSize)) 0%, 
-                    100% var(--notchSize), 
-                    100% calc(100% - var(--notchSize)), 
-                    calc(100% - var(--notchSize)) 100%, 
-                    var(--notchSize) 100%, 
-                    0% calc(100% - var(--notchSize))
-                );
+                // clip-path: polygon(
+                //     0% var(--notchSize), 
+                //     var(--notchSize) 0%, 
+                //     calc(100% - var(--notchSize)) 0%, 
+                //     100% var(--notchSize), 
+                //     100% calc(100% - var(--notchSize)), 
+                //     calc(100% - var(--notchSize)) 100%, 
+                //     var(--notchSize) 100%, 
+                //     0% calc(100% - var(--notchSize))
+                // );
             }
         }
         .blockRight {
@@ -276,20 +278,21 @@
     user-select: none;
     
     .sliderImg1 {
-        width: 50%;
+        width: calc(50% - 0.5px);
         height: 100%;
         background-image: url('./components/child.png');
         background-size: auto 100%;
         background-position-x: left;
-        background-position-y: 1px;
+        background-position-y: 0px;
         z-index: 2;
     }
     .sliderImg2 {
-        width: 50%;
+        width: calc(50% - 0.5px);
         height: 100%;
         background-image: url('./components/adult.png');
         background-size: auto 100%;
         background-position-x: right;
+        background-position-y: 0px;
         z-index: 2;
     }
     .slideLineWrap {
@@ -297,10 +300,12 @@
         width: 1px;
         position: relative;
         .slideZone {
+            // transition: all 0.5s;
+            animation: leftRightmove 1.4s ease-in both infinite;
             width: 50px;
             height: 620px;
             position: absolute;
-            left: -25px;
+            left: -26px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -349,6 +354,7 @@
                         }
                         .commentTextBox {
                             padding: 8px 10px;
+                            width: 170px;
                             .commentTitle {
                                 font-weight: normal;
                                 font-size: 12px;
@@ -382,7 +388,7 @@
                 width: 10px;
                 z-index: 3;
                 position: relative;
-                animation: leftmove 2s ease-in-out both infinite;
+                // animation: leftmove 2s ease-in-out both infinite;
             }
             .arrowRight {
                 position: relative;
@@ -390,7 +396,7 @@
                 margin-left: 9px;
                 transform: scaleX(-1);
                 z-index: 3;
-                animation: rightmove 2s ease-in-out both infinite;
+                // animation: rightmove 2s ease-in-out both infinite;
             }
             .notAnimated {
                 animation: none !important;
@@ -419,6 +425,9 @@
                     height: 353px;
                 }
             }
+        }
+        .notAnimated {
+            animation: none !important;
         }
     }
 }
@@ -508,4 +517,26 @@
         left: 0;
     }
     
+}
+
+@keyframes leftRightmove {
+    0% {
+        margin-left: 0px;
+    }
+    25% {
+        margin-left: -1.5px;
+        // left: -27.5px;
+    }
+    50% {
+        margin-left: 0px;
+        // left: -26px;
+    }
+    75% {
+        margin-left: 1px;
+        // left: -25.5px;
+    }
+    100% {
+        margin-left: 0px;
+        // left: -26px;
+    }
 }

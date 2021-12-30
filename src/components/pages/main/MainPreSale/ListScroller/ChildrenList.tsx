@@ -10,7 +10,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const cardCount = 10;
+const cardCount = 12;
 const pointsCount = 5;
 const cardPercentWidth = 1;
 
@@ -28,8 +28,7 @@ export const ChildrenList: React.FC = observer(() => {
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 16;
-		console.log(scrollWidth)
+		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 24;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -55,7 +54,7 @@ export const ChildrenList: React.FC = observer(() => {
 		sliderElement?.current.addEventListener('scroll', (e: any) => {
 			const scrollLeft = e.target?.scrollLeft;
 			const scrollableWidth =
-				cardContentWidth - (sliderElement as any)?.current.getBoundingClientRect().width;
+				cardContentWidth - (sliderElement as any)?.current.getBoundingClientRect().width + 24 * cardCount;
 			const percent = (scrollLeft / scrollableWidth) * 100;
 			const pointPercent = 100 / pointsCount;
 			const currentActivePoint = Math.floor(percent / pointPercent);

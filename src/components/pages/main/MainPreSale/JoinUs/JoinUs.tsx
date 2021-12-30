@@ -6,6 +6,9 @@ import style from 'components/pages/main/MainPreSale/JoinUs/JoinUs.module.scss';
 import block from './components/join.png';
 import blockTablet from './components/join-tablet.png';
 import blockMob from './components/join-mobile.png';
+import border from './components/Box.svg';
+import borderTablet from './components/Box-tablet.svg';
+import borderMob from './components/Box-mob.svg';
 import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
 import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
 // import { ReactComponent as Box } from 'static/images/Box.svg';
@@ -27,10 +30,16 @@ export const JoinUs: React.FC = () => {
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.content}>
-						<picture>
+						{/* <img src={border} alt="join the Novatar community" className={style.avatarBox} /> */}
+						<picture className={style.borderPicture}>
+							<source srcSet={borderMob} media="(max-width: 767px)" />
+							<source srcSet={borderTablet} media="(max-width: 1279px)" />
+							<img src={border} alt="join the Novatar community" className={style.avatarBox} />
+						</picture>
+						<picture className={style.imgPicture}>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
+							<img src={block} alt="join the Novatar community" className={style.avatarImg} loading={'lazy'} />
 						</picture>
 						{/* <img className={style.wrapBox} src={box} alt={''} /> */}
 						{/* <div className={style.blockLeft}>

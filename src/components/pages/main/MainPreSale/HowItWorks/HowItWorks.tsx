@@ -52,7 +52,7 @@ export const HowItWorks: React.FC = () => {
 						<picture >
 							<source srcSet={blockMob													} media="(max-width: 767px)" />
 							<source srcSet={block} media="(max-width: 1279px)" />
-							<img src={block} alt="doctor" className={style.avatar} loading={'lazy'} />
+							<img src={block} alt="woman Novatar" className={style.avatar} loading={'lazy'} />
 						</picture>
 					</div>
 					{/* <picture className={style.block}>

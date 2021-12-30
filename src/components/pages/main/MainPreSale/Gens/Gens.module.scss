@@ -12,7 +12,8 @@
         margin-top: 40px;
     }
     @include respond-to($mobile) {
-        margin-bottom: 48px;
+        margin-bottom: -300px;
+        padding-bottom: 48px;
         margin-top: 32px;
     }
     .wrapper {
@@ -26,293 +27,405 @@
             right: 15%;
             transform: scaleX(1.5);
         }
+    }
 
-        .scrollWrapper {
-            @include respond-to($mobile) {
-                overflow-x: scroll;
-                display: block;
-                overflow-y: hidden;
-                white-space: nowrap;
-                -ms-overflow-style: none;
-                scrollbar-width: none;
-                padding: 0px 50px 42px;
-                width: 100vw;
-                text-align: center;
-                z-index: 2;
-                cursor: all-scroll;
-                // display: flex;
-                // justify-content: center;
-                &::-webkit-scrollbar {
-                    display: none;
+    .scrollWrapper {
+        @include respond-to($mobile) {
+            // overflow-x: scroll;
+            display: block;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding: 0px 0px 42px;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+            overflow-x: auto !important;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            position: relative;
+            padding-top: 300px;
+            top: -300px;
+            cursor: all-scroll;
+            // display: flex;
+            // justify-content: center;
+            &::-webkit-scrollbar {
+                display: none;
+            }
+            // .wrapper {
+            //     width: calc(100% + 500px);
+            //     width: 1700px;
+            //     grid-template-columns: repeat(8, max-content);
+            // }
+            .scrollContent {
+                height: 100%;
+            }
+            .genBlocks {
+                padding-top: 20px;
+                // flex-wrap: wrap;
+                // justify-content: space-between;
+                display: grid;
+                grid-gap: 24px;
+                width: auto;
+                width: 100%;
+                // width: 1700px;
+                grid-template-columns: repeat(14, max-content);
+                .genBlockOuter-mob {
+                    position: relative;
                 }
-                // .wrapper {
-                //     width: calc(100% + 500px);
-                //     width: 1700px;
-                //     grid-template-columns: repeat(8, max-content);
-                // }
-                .scrollContent {
-                    height: 100%;
-                }
-                .genBlocks {
-                    padding-top: 36px;
-                    // flex-wrap: wrap;
-                    // justify-content: space-between;
-                    display: grid;
-                    grid-gap: 24px;
-                    width: auto;
-                    width: 100%;
-                    // width: 1700px;
-                    grid-template-columns: repeat(14, max-content);
-                    .genBlockOuter-mob:last-child {
-                        padding-right: 50px;
-                    }
+                .genBlockOuter-mob:last-child {
+                    padding-right: 300px;
                 }
             }
         }
-        .content {
-            position: relative;
+    }
+    .content {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 16px;
+        // padding-bottom: 174px;
+        // @include respond-to($tablet) {
+        //     padding-top: 238px;
+        //     padding-bottom: 238px;
+        // }
+        @include respond-to($mobile) {
+            padding-bottom: 0;
+            padding-top: 20px;
+        }
+    }
+    picture {
+        // width: 49%;
+        position: relative;
+        img {
+            border: 1.5px solid #251f97;
             width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding-top: 16px;
-            // padding-bottom: 174px;
+            background: rgba(255, 255, 255, 0.05);
+            // --notchSize: 30px;
             // @include respond-to($tablet) {
-            //     padding-top: 238px;
-            //     padding-bottom: 238px;
+            //     --notchSize: 16px;
             // }
-            @include respond-to($mobile) {
-                padding-bottom: 0;
-                padding-top: 20px;
-            }
-            picture {
-                // width: 49%;
-                position: relative;
-                img {
-                    width: 100%;
-                    background: rgba(255, 255, 255, 0.05);
-                    // border-radius: 43px;
-                    // @include respond-to($tablet) {
-                    //     border-radius: 26px;
-                    // }
-                    // @include respond-to($mobile) {
-                    //     border-radius: 30px;
-                    // }
-                    --notchSize: 30px;
-                    @include respond-to($tablet) {
-                        --notchSize: 16px;
-                    }
-                    @include respond-to($mobile) {
-                        --notchSize: 16px;
-                    }
-              
-                    clip-path: 
-                        polygon(
-                        0% var(--notchSize), 
-                        var(--notchSize) 0%, 
-                        calc(100% - var(--notchSize)) 0%, 
-                        100% var(--notchSize), 
-                        100% calc(100% - var(--notchSize)), 
-                        calc(100% - var(--notchSize)) 100%, 
-                        var(--notchSize) 100%, 
-                        0% calc(100% - var(--notchSize))
-                    );
-                    // border: 3px solid transparent;
-                }
-                // @include respond-to($laptop) {
-                //     width: 45%;
-                // }
-                // @include respond-to($tablet) {
-                //     width: 55%;
-                // }
-                .border {
-                    position: absolute;
-                    top: -2px;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                }
-                @include respond-to($mobile) {
-                    margin-bottom: 0;
-                    width: 100%;
-                    position: relative;
-                    .numbers {
-                        position: absolute;
-                        top: 27px;
-                        left: -23px;
-                        z-index: 1;
-                        height: 283px;
-                    }
-                }
-
-            }
-            .genBlockOuter {
-                position: relative;
-                display: flex;
-                align-items: center;
-                margin-bottom: 29px;
-            }
-            .outer-block7, .outer-block8 {
-                margin: 0 13px;
-            }
-            .genBlock {
-                //position: absolute;
-                // top: 0;
-                // left: 50%;
-                width: 165px;
-                height: 52px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                color: #65C7FF;
-                @include respond-to($tablet) {
-                    width: 155px;
-                }
-                @include respond-to($mobile) {
-                    position: unset;
-                    display: flex;
-                    width: 100% !important;
-                    height: 68px !important;
-                    margin-bottom: 20px;
-                }
-                img {
-                    height: 100%;
-                }
-                .textBlock {
-                    text-align: left;
-                    margin: 0 6px;
-                    width: 99%;
-                    .boxTitle {
-                        margin-bottom: 8px;
-                        text-transform: uppercase;
-                        font-size: 14px;
-                        line-height: 16px;
-                        color: #ACDBFD;
-                    }
-                    .boxDescription {
-                        font-family: $fontFamilySecond;
-                        font-size: 12px;
-                        line-height: 18px;
-                    }
-                    @include respond-to($mobile) {
-                        margin: 0 20px;
-                    }
-                }
-            }
-
-            @include respond-to($mobile) {
-                .genBlockRight,
-                .genBlockBottom,
-                .genBlockLeft {
-                    display: none;
-                }
-            }
-            .genBlockTop {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 100%;
-                @include respond-to($tablet) {
-                    justify-content: space-between;
-                }
-                picture {
-                    margin: 41px;
-                    width: 552px;
-                    @include respond-to($tablet) {
-                        width: 328px;
-                        margin:  123px 10px;
-                    }
-                }
-            }
-            .genBlockLeft {
-                margin-top: 8px;
-                display: flex;
-                flex-direction: column-reverse;
-            }
-            .genBlockRight {
-                margin-top: 28px;
-            }
-            .genBlockBottom {
-                display: flex;
-                flex-direction: row-reverse;
-            }
-
-            .genBlockBottom {
-                display: flex;
-                justify-content: center;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .block1 {
-                height: 90px;
-            }
-            .block2, .block7, .block8 {
-                height: 70px;
-            }
-            .block12 {
-                height: 90px;
-            }
-
-            .line {
+            // @include respond-to($mobile) {
+            //     --notchSize: 16px;
+            // }
+        
+            // clip-path: 
+            //     polygon(
+            //     0% var(--notchSize), 
+            //     var(--notchSize) 0%, 
+            //     calc(100% - var(--notchSize)) 0%, 
+            //     100% var(--notchSize), 
+            //     100% calc(100% - var(--notchSize)), 
+            //     calc(100% - var(--notchSize)) 100%, 
+            //     var(--notchSize) 100%, 
+            //     0% calc(100% - var(--notchSize))
+            // );
+        }
+        // @include respond-to($laptop) {
+        //     width: 45%;
+        // }
+        // @include respond-to($tablet) {
+        //     width: 55%;
+        // }
+        .border {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        @include respond-to($mobile) {
+            margin-bottom: 0;
+            width: 100%;
+            position: relative;
+            .numbers {
                 position: absolute;
-                top: 50%;
-                @include respond-to($mobile) {
-                    display: none;
-                }
+                top: 27px;
+                left: -23px;
+                z-index: 1;
+                height: 283px;
             }
-            .line1, .line2, .line3, .line4, .line5, .line6 {
-                right: 168px;
-            }
-            .line9, .line10, .line11, .line12, .line13, .line14 {
-                left: 168px;
-            }
-            .line3, .line4, .line5, .line6, .line11, .line12 {
-                top: unset;
-                bottom: 50%;
-            }
-            .line7, .line8 {
-                right: unset;
-                left: 50%;
-                top: unset;
-                bottom: 76px;
-            }
-            .line7 {
-                right: 50%;
-                left: unset;
-                top: unset;
-                bottom: 76px;
-            }
-
-            @include respond-to($tablet) {
-                .genBlockLeft {
-                    margin-top: 28px;
-                }
-                .line1, .line2, .line3, .line4, .line5, .line6 {
-                    right: 160px;
-                }
-                .line9, .line10, .line11, .line12, .line13, .line14 {
-                    left: 162px;
-                }
-                .block3, .block9, .block13 {
-                    height: 70px;
-                }
-                .line3, .line4, .line5, .line6, .line11, .line12, .line9 {
-                    top: unset;
-                    bottom: 50%;
-                }
-                .line12 {
-                    display: none;
-                }
-                .line7, .line8 {
-                    bottom: 96px;
-                }
-            }
-
         }
 
     }
+    .genBlockOuter {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .outer-block7, .outer-block8 {
+        margin: 0 7px;
+    }
+    .genBlock {
+        //position: absolute;
+        // top: 0;
+        // left: 50%;
+        width: 174px;
+        height: 90px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        color: #65C7FF;
+        
+        img {
+            height: 100%;
+        }
+        .textBlock {
+            text-align: left;
+            margin: 6px 5px 0 8px;
+            width: 99%;
+            .boxTitle {
+                margin-bottom: 8px;
+                text-transform: uppercase;
+                font-size: 14px;
+                line-height: 16px;
+                color: #ACDBFD;
+            }
+            .boxDescription {
+                font-family: $fontFamilySecond;
+                font-size: 12px;
+                line-height: 18px;
+                // letter-spacing: 0.01em;
+            }
+            @include respond-to($mobile) {
+                margin: 0 20px;
+            }
+        }
+        .miniImg {
+            height: 40px;
+            width: 40px;
+            margin-left: 8px;
+            margin-top: 6px;
+        }
+        @include respond-to($mobile) {
+            position: unset;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            width: 242px !important;
+            height: 144px !important;
+            padding: 8px;
+            margin-bottom: 0;
+            margin-top: 0;
+            border: 1px solid #ACDBFD;
+            box-sizing: border-box;
+            filter: drop-shadow(0px 0px 4px #39C5FF);
+            background-color: $cosmos_2;
+            opacity: 0.6;
+            .miniImg {
+                height: 74px;
+                width: 74px;
+                margin-right: 10px;
+                margin-left: 0;
+                margin-top: 0;
+            }
+            .textBlock {
+                text-align: left;
+                margin: 0 !important;
+                width: 99%;
+                white-space: normal !important;
+                filter: none;
+                .boxTitle {
+                    font-size: 18px;
+                    line-height: 24px;
+                    text-transform: uppercase;
+                    color: #FFFFFF;
+                    margin-bottom: 8px;
+                    box-shadow: none;
+                }
+                .boxDescription {
+                    font-size: 16px;
+                    line-height: 24px;
+                    color: #65C7FF;
+                    box-shadow: none;
+                }
+                @include respond-to($mobile) {
+                    margin: 0 20px;
+                }
+            }
+        }
+    }
+    .lineMob {
+        position: absolute;
+        bottom: calc(100% - 10px);
+        left: calc(50% - 13px);
+        // visibility: hidden;
+        opacity: 0;
+    }
+    .lineMob9, .lineMob10 {
+        left: unset;
+        right: calc(50% - 13px);
+        // transition: all ease-in 1s;
+    }
+    .lineMob14 {
+        left: 114px;
+    }
+    .active {
+        .lineMob {
+            visibility: visible;
+            transition: opacity ease-in 0.5s;
+            opacity: 1;
+            // transition: all 0.5s;
+        }
+        .genBlock {
+            opacity: 1;
+            border: 1px solid #56CCF2;
+
+        }
+    }
+
+    @include respond-to($mobile) {
+        .genBlockRight,
+        .genBlockBottom,
+        .genBlockLeft {
+            display: none;
+        }
+    }
+    .genBlockTop {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        width: 100%;
+        @include respond-to($tablet) {
+            justify-content: space-between;
+        }
+        picture {
+            margin: 40px;
+            width: 552px;
+            margin-top: 30px;
+            @include respond-to($tablet) {
+                width: 328px;
+                margin:  140px 10px;
+            }
+        }
+    }
+    .genBlockLeft {
+        margin-top: 44px;
+        display: flex;
+        flex-direction: column-reverse;
+    }
+    .genBlockRight {
+        margin-top: 44px;
+    }
+    .genBlockBottom {
+        margin-top: -45px;
+        display: flex;
+        flex-direction: row-reverse;
+        display: flex;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .block7 {
+        width: 188px;
+    }
+    .block8 {
+        width: 160px;
+    }
+
+    .line {
+        position: absolute;
+        top: 50%;
+        z-index: 1;
+        @include respond-to($mobile) {
+            display: none;
+        }
+    }
+    .line1, .line2, .line3, .line4, .line5, .line6 {
+        right: calc(100% + 4.5px);
+    }
+    .line9, .line10, .line11, .line12, .line13, .line14 {
+        left: calc(100% + 3.5px);
+    }
+    .line3, .line4, .line5, .line6, .line9, .line11, .line12 {
+        top: unset;
+        bottom: 50%;
+    }
+    .line7, .line8 {
+        right: unset;
+        left: 50%;
+        top: unset;
+        bottom: calc(100% + 7.5px);
+    }
+    .line7 {
+        right: 45%;
+        left: unset;
+        top: unset;
+    }
+    .line1 {
+        top: 59%;
+    }
+    .line10 {
+        top: 40%;
+    }
+    .line13 {
+        top: 13%;
+    }
+    .line14 {
+        top: 39%;
+    }
+    .line3 {
+        bottom: 39%;
+    }
+
+    @include respond-to($tablet) {
+        .genBlockLeft {
+            margin-top: 18px;
+        }
+        .genBlockRight {
+            margin-top: 18px;
+        }
+        .genBlockBottom {
+            margin-top: -53px;
+        }
+        .genBlockOuter {
+            margin-bottom: 8px;
+        }
+        .genBlock {
+            width: 157px;
+        }
+        .block1, .block12 {
+            height: 142px;
+        }
+        .block2, .block3, .block7, .block8, .block9 {
+            height: 108px;
+        }
+        .block4 {
+            height: 76px;
+        }
+        .line1, .line2, .line3, .line4, .line5, .line6 {
+            top: 50%;
+        }
+        .line3, .line4, .line5, .line6, .line11, .line12, .line9, .line10 {
+            top: unset;
+            // bottom: 50%;
+        }
+        .line13, .line2 {
+            top: 39%;
+        }
+        .line14 {
+            top: 39%;
+        }
+        .line3, .line10, .line11 {
+            bottom: 40%;
+        }
+        .line4, .line9 {
+            bottom: 60%;
+        }
+        .line6 {
+            bottom: 75%;
+        }
+
+    }
+
 }
 
 .box {

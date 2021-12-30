@@ -1,0 +1,43 @@
+@import 'src/styles/common/mixins';
+
+.ModalUserSettings{
+    padding: 16px 0px 40px;
+
+    // &Description{
+    //     margin-bottom: 24px;
+
+    //     @include respond-to($mobile) {
+    //         margin-top: 16px;
+    //     }
+    // }
+    p {
+        font-family: Inter;
+    }
+    @include respond-to($mobile) {
+        padding-top: 70px;
+    }
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-bottom: 16px;
+
+    // @include respond-to($mobile) {
+    //     margin-top: 24px;
+    //     padding-bottom: 20px;
+    // }
+
+    // & > button {
+    //     width: 50%;
+    // }
+}
+
+.wallet {
+    color: white;
+}
+
+.modalContent {
+    height: 100%;
+}

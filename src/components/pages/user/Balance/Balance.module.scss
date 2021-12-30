@@ -1,0 +1,46 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.balance {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px;
+    background-color: $rain_100;
+    border-radius: 16px;
+
+    &__title {
+        margin-bottom: 4px;
+    }
+
+    &__currentBalance {
+        margin: 0 8px 0 4px;
+    }
+
+    &__buttonWrapper {
+        display: flex;
+        align-items: center;
+        @include respond-to($mobile) {
+            margin-top: 24px;
+        }
+    }
+
+    &__pendingWrapper {
+        display: flex;
+        align-items: center;
+    }
+
+    &__pending {
+        margin-left: 4px;
+        margin-right: 32px;
+    }
+
+    &__withdrawalButton{
+        @include respond-to($mobile) {
+            width: 100%;
+        }
+    }
+
+    @include respond-to($mobile) {
+        flex-direction: column;
+    }
+}

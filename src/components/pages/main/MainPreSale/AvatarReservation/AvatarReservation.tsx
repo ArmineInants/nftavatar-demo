@@ -95,7 +95,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						<picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
+							<img src={block} alt="man Novatar" className={style.avatarBox} loading={'lazy'} />
 						</picture>
 						<div className={style.rightBlock}>
 							<h1 className={cx(style.title, 'headline-large-font')}> </h1>

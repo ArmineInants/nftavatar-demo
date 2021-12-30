@@ -3,13 +3,13 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.scss';
 
-import block from './components/Box.svg';
-import blockTablet from './components/Box-tablet.svg';
-import blockMob from './components/Box-mob.svg';
+// import block from './components/Box.svg';
+// import blockTablet from './components/Box-tablet.svg';
+// import blockMob from './components/Box-mob.svg';
 
-import blockAvatar from './components/avatarBox.svg';
-import blockAvatarTablet from './components/avatarBox-tablet.svg';
-import blockAvatarMob from './components/avatarBox-mob.svg';
+// import blockAvatar from './components/avatarBox.svg';
+// import blockAvatarTablet from './components/avatarBox-tablet.svg';
+// import blockAvatarMob from './components/avatarBox-mob.svg';
 // import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
 // import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
 // import child from './components/child.png';
@@ -27,6 +27,7 @@ import rightBracket from './components/bracket-right-avatar.svg';
 import iconArrowLeft from './components/icon-left.svg';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
 import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
+import { ReactComponent as Comment } from './components/Comment.svg';
 
 // import { langService } from 'services/LangService';
 
@@ -64,11 +65,12 @@ export const ChooseAge: React.FC = () => {
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					<picture className={style.blockBorders}>
+					<div className={style.blockBorders} />
+					{/* <picture className={style.blockBorders}>
 						<source srcSet={blockMob} media="(max-width: 767px)" />
 						<source srcSet={blockTablet} media="(max-width: 1279px)" />
 						<img src={block} alt="" className={style.avatarBox} />
-					</picture>
+					</picture> */}
 					{/* <div className={style.content}> */}
 						{/* <picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
@@ -83,22 +85,22 @@ export const ChooseAge: React.FC = () => {
 							</picture>
 						</div> */}
 						<div className={style.blockLeft}>
-							<picture className={style.avatarBorders}>
+							{/* <picture className={style.avatarBorders}>
 								<source srcSet={blockAvatarMob} media="(max-width: 767px)" />
 								<source srcSet={blockAvatarTablet} media="(max-width: 1279px)" />
 								<img src={blockAvatar} alt="" className={style.avatarBox} />
-							</picture>
+							</picture> */}
 							
 							{/* <div className="togglepic" onMouseMove={onSlide}>
 								<div className="tgp1" id={'tgp1'}><img src={child} alt={''} /></div>
 								<div className="tgp2"><img src={adult} alt={''} /></div>
 							</div> */}
 							<div className={cx(style.sliderBox, 'img-comp-container')} id={'slider-box'} onMouseMove={slideOver} onTouchMove={slideOver} onClick={drop}>
-								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `${leftWidth}%`}}>
+								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `calc(${leftWidth}%)`}}>
 									{/* <img src={child} /> */}
 								</div>
 								<div className={style.slideLineWrap}>
-									<div className={style.slideZone} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
+									<div className={cx(style.slideZone, !!isClicked && style.notAnimated)} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
 										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
 										<div className={style.slideLine}>
 											{!isClicked &&
@@ -108,8 +110,9 @@ export const ChooseAge: React.FC = () => {
 														{/* <BraketLeft /> */}
 														<img src={leftBracket} alt={''} />
 														<div className={style.commentTextBox}>
-															<div className={style.commentTitle}>slide to reveal</div>
-															<div className={style.commentText}>Slide to see how a Novatar ages</div>
+															<Comment />
+															{/* <div className={style.commentTitle}>slide to reveal</div>
+															<div className={style.commentText}>Slide to see how a Novatar ages</div> */}
 														</div>
 														<img src={rightBracket} alt={''} />
 														{/* <BraketRight /> */}
@@ -121,7 +124,7 @@ export const ChooseAge: React.FC = () => {
 										<img src={iconArrowLeft} className={cx(style.arrowRight, !!isClicked && style.notAnimated)} alt={''} />
 									</div>
 								</div>
-								<div className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}  style={{width: `calc(100% - ${leftWidth}%)`}}>
+								<div className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}  style={{width: `calc(100% - ${leftWidth}% - 0.5px)`}}>
 									{/* <img src={adult} /> */}
 								</div>
 							</div>

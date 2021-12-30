@@ -134,13 +134,16 @@ export const Button: React.FC<ButtonProps> = ({
 			{...(!isLoading && { onClick })}
 			{...props}
 		>
-			<Background
-				className={style.button__background}
-				style={{
-					width: `${widht}px`,
-					height: `${height}px`,
-				}}
-			/>
+			{buttonType === 'transparent' &&
+				<Background
+					className={style.button__background}
+					style={{
+						width: `${widht}px`,
+						height: `${height}px`,
+					}}
+				/>
+			}
+			
 			{isLoading && (
 				<>
 					<Loader

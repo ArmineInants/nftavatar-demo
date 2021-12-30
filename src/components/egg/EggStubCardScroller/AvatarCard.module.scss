@@ -24,6 +24,7 @@
         z-index: 2;
         bottom: 0;
         position: absolute;
+        border: 3px solid #251f97;
         //width: calc(100% - 34px);
         //left: 16px;
         //right: 16px;
@@ -31,25 +32,25 @@
         width: 100%;
         left: 10px;
         right: 10px;
-        --notchSize: 20px;
-        @include respond-to($tablet) {
-            --notchSize: 25px;
-        }
-        @include respond-to($mobile) {
-            --notchSize: 15px;
-        }
+        // --notchSize: 20px;
+        // @include respond-to($tablet) {
+        //     --notchSize: 25px;
+        // }
+        // @include respond-to($mobile) {
+        //     --notchSize: 15px;
+        // }
   
-        clip-path: 
-            polygon(
-            0% var(--notchSize), 
-            var(--notchSize) 0%, 
-            calc(100% - var(--notchSize)) 0%, 
-            100% var(--notchSize), 
-            100% calc(100% - var(--notchSize)), 
-            calc(100% - var(--notchSize)) 100%, 
-            var(--notchSize) 100%, 
-            0% calc(100% - var(--notchSize))
-        );
+        // clip-path: 
+        //     polygon(
+        //     0% var(--notchSize), 
+        //     var(--notchSize) 0%, 
+        //     calc(100% - var(--notchSize)) 0%, 
+        //     100% var(--notchSize), 
+        //     100% calc(100% - var(--notchSize)), 
+        //     calc(100% - var(--notchSize)) 100%, 
+        //     var(--notchSize) 100%, 
+        //     0% calc(100% - var(--notchSize))
+        // );
 
         // border-bottom-left-radius: 35px;
         // border-bottom-right-radius: 35px;
