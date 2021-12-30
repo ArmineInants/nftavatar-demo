@@ -102,6 +102,8 @@ const getSkinImage = (skin: number, children: boolean): string => {
 	return (imageUrls as any)[skin] as string;
 };
 
+const onClockImage = ()
+
 // const getSkinBackground = (skin: number): string => {
 // 	// TODO: Разобраться с типизацией
 // 	return (backgrooundUrls as any)[skin] as string;
@@ -111,6 +113,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className, childre
 	return (
 		<div
 			className={cx(styles.avatarCard, className)}
+			onClick={}
 		>
 			{/* <BracketIcon className={styles.avatarCard__bracketLeft} /> */}
 			{/* <img src={getSkinBackground(skin)} alt="background" className={styles.avatarCard__background} /> */}
