@@ -100,9 +100,6 @@ export const ChooseAge: React.FC = () => {
 									{/* <img src={child} /> */}
 								</div>
 								<div className={style.slideLineWrap}>
-									<div className={cx(style.slideZone, !!isClicked && style.notAnimated)} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
-										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
-										<div className={style.slideLine}>
 											{!isClicked &&
 												<div className={style.commentBlock}>
 													<CommentLineAvatar className={style.commentLine} />
@@ -119,6 +116,9 @@ export const ChooseAge: React.FC = () => {
 													</div>
 												</div>
 											}
+									<div className={cx(style.slideZone, !!isClicked && style.notAnimated)} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
+										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
+										<div className={style.slideLine}>
 										</div>
 										<div className={style.blueLine}></div>
 										<img src={iconArrowLeft} className={cx(style.arrowRight, !!isClicked && style.notAnimated)} alt={''} />
