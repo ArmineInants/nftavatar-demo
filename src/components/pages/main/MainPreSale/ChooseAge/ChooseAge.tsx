@@ -27,6 +27,7 @@ import rightBracket from './components/bracket-right-avatar.svg';
 import iconArrowLeft from './components/icon-left.svg';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
 import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
+import { ReactComponent as Comment } from './components/Comment.svg';
 
 // import { langService } from 'services/LangService';
 
@@ -109,8 +110,9 @@ export const ChooseAge: React.FC = () => {
 														{/* <BraketLeft /> */}
 														<img src={leftBracket} alt={''} />
 														<div className={style.commentTextBox}>
-															<div className={style.commentTitle}>slide to reveal</div>
-															<div className={style.commentText}>Slide to see how a Novatar ages</div>
+															<Comment />
+															{/* <div className={style.commentTitle}>slide to reveal</div>
+															<div className={style.commentText}>Slide to see how a Novatar ages</div> */}
 														</div>
 														<img src={rightBracket} alt={''} />
 														{/* <BraketRight /> */}

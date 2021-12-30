@@ -354,6 +354,7 @@
                         }
                         .commentTextBox {
                             padding: 8px 10px;
+                            // width: 173px;
                             .commentTitle {
                                 font-weight: normal;
                                 font-size: 12px;
@@ -520,27 +521,22 @@
 
 @keyframes leftRightmove {
     0% {
-        left: -26px;
+        margin-left: 0px;
     }
     25% {
-        left: -27.5px;
+        margin-left: -1.5px;
+        // left: -27.5px;
     }
     50% {
-        left: -26px;
+        margin-left: 0px;
+        // left: -26px;
     }
     75% {
-        left: -25.5px;
+        margin-left: 1px;
+        // left: -25.5px;
     }
     100% {
-        left: -26px;
+        margin-left: 0px;
+        // left: -26px;
     }
-    // 0% {
-    //     left: 0px;
-    // }
-    // 50% {
-    //     left: -1.5px;
-    // }
-    // 100% {
-    //     left: 1.5px;
-    // }
 }
