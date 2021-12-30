@@ -98,7 +98,7 @@ export const ChooseAge: React.FC = () => {
 								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `${leftWidth}%`}}>
 									{/* <img src={child} /> */}
 								</div>
-								<div className={style.slideLineWrap}>
+								<div className={cx(style.slideLineWrap, !!isClicked && style.notAnimated)}>
 									<div className={style.slideZone} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
 										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
 										<div className={style.slideLine}>

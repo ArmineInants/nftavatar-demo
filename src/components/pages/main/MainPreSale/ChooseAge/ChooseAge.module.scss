@@ -298,11 +298,13 @@
         height: 100%;
         width: 1px;
         position: relative;
+        transition: all 0.5s;
+        animation: leftRightmove 1.4s ease-in-out both infinite;
         .slideZone {
             width: 50px;
             height: 620px;
             position: absolute;
-            left: -25px;
+            left: -26px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -384,7 +386,7 @@
                 width: 10px;
                 z-index: 3;
                 position: relative;
-                animation: leftmove 2s ease-in-out both infinite;
+                // animation: leftmove 2s ease-in-out both infinite;
             }
             .arrowRight {
                 position: relative;
@@ -392,7 +394,7 @@
                 margin-left: 9px;
                 transform: scaleX(-1);
                 z-index: 3;
-                animation: rightmove 2s ease-in-out both infinite;
+                // animation: rightmove 2s ease-in-out both infinite;
             }
             .notAnimated {
                 animation: none !important;
@@ -422,6 +424,9 @@
                 }
             }
         }
+    }
+    .notAnimated {
+        animation: none !important;
     }
 }
 
@@ -510,4 +515,31 @@
         left: 0;
     }
     
+}
+
+@keyframes leftRightmove {
+    0% {
+        left: 0;
+    }
+    25% {
+        left: -1.5px;
+    }
+    50% {
+        left: 0px;
+    }
+    75% {
+        left: 1.5px;
+    }
+    100% {
+        left: 0;
+    }
+    // 0% {
+    //     left: 0px;
+    // }
+    // 50% {
+    //     left: -1.5px;
+    // }
+    // 100% {
+    //     left: 1.5px;
+    // }
 }
