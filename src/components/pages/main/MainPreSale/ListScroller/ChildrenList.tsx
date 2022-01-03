@@ -73,7 +73,7 @@ export const ChildrenList: React.FC = observer(() => {
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount + 1).map((i) => {
-								return <AvatarCard skin={i} key={i} className={style.sliderItem} children />;
+								return <AvatarCard skin={i} key={i} id={i} className={style.sliderItem} children />;
 							})}
 						</div>
 					</ConstrainedBox>

@@ -6,6 +6,7 @@ import { TimerController } from 'controllers/home/TimerController';
 import { langService } from 'services/LangService';
 import { isMobileWidth } from 'utils/responsive';
 import { PRESALE_DATE } from 'constants/constants';
+import { HomeGalleryController } from './HomeGalleryController';
 
 // const HOME_DRAGON_LIST_PARAMS = {
 // 	limit: 4,
@@ -22,6 +23,7 @@ export class HomeController {
 	// parallax: HomeParallaxController;
 	parallax: PresaleParallaxController;
 	video: HomeVideoController;
+	gallery: HomeGalleryController;
 	timer: TimerController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
@@ -33,6 +35,7 @@ export class HomeController {
 		this.parallax = new PresaleParallaxController();
 
 		this.video = new HomeVideoController();
+		this.gallery = new HomeGalleryController();
 		this.timer = new TimerController();
 
 		(window as any).setPresaleDate = (timestamp: number) => this.setPresaleDate(timestamp);
