@@ -342,7 +342,7 @@
 				}
 			}
 			.buttonWrapper {
-				padding: 15px;
+				padding: 15px 0 23px;
 				// z-index: 3;
 				button {
 					padding: 0;
@@ -352,34 +352,67 @@
 					// letter-spacing: 0.02em;
 					text-transform: uppercase;
 					color: #221F5C;
-				}
-				.btnIcon {
-					margin-right: 13px;
-					path {
-						fill: #221F5C;
+					@include respond-to($mobile) {
+						width: 328px !important;
+						height: 58px !important;
+					}
+					@include respond-to($watch) {
+						width: 288px !important;
+						height: 51px !important;
+					}
+					.btnIcon {
+						path {
+							fill: #221F5C;
+						}
 					}
 				}
 			}
-			.discordWrapper {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				margin-top: 10px;
-				font-size: 16px;
-				line-height: 150%;
-				text-transform: uppercase;
-				width: 264px;
-				color: #56CCF2;
-				margin-left: 15px;
+			.btnIcon {
+				margin-right: 13px;
+			}
+			.twitterWrapper {
+				// display: flex;
+				// align-items: center;
+				// justify-content: space-between;
+				// margin-top: 10px;
+				// font-size: 16px;
+				// line-height: 150%;
+				// text-transform: uppercase;
+				// width: 264px;
+				// // color: #56CCF2;
+				// margin-left: 15px;
+				button {
+					padding: 0;
+					font-weight: bold;
+					font-size: 20px;
+					line-height: 150%;
+					letter-spacing: 0.02em;
+					text-transform: uppercase;
+					@include respond-to($mobile) {
+						width: 328px !important;
+						svg {
+							width: 328px !important;
+						}
+						.btnIcon {
+							width: auto !important;
+						}
+							
+					}
+					@include respond-to($watch) {
+						width: 288px !important;
+						svg {
+							width: 288px !important;
+						}
+						.btnIcon {
+							width: auto !important;
+						}
+							
+					}
+				}
 				@include respond-to($tablet) {
 					margin-left: 0px;
 				}
-				svg {
-					margin-right: 9px;
-					path {
-						fill: #56CCF2;
-					}
-				}
+
 				span {
 					display: flex;
 					align-items: center;
