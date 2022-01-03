@@ -5,8 +5,8 @@ import style from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 
 import avatar from './components/Avatar.png';
 import avatarMob from './components/Avatar-mob.png';
-import left from './components/bracket-left.svg';
-import right from './components/bracket-right.svg';
+// import left from './components/bracket-left.svg';
+// import right from './components/bracket-right.svg';
 import line1 from './components/line-1.svg';
 import line2 from './components/line-2.svg';
 import line3 from './components/line-3.svg';
@@ -249,7 +249,7 @@ export const Gens: React.FC = () => {
 											Object.keys(gensInfo).slice(8).map((genId: any) => (
 												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
 													<div className={cx(style.genBlock, style[`block${genId}`])}>
-														<img src={left} alt={''} />
+														{/* <img src={left} alt={''} /> */}
 														<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
@@ -257,7 +257,7 @@ export const Gens: React.FC = () => {
 															</p>
 															<p className={style.boxDescription}>{gensInfo[genId].text}</p>
 														</div>
-														<img src={right} alt={''} />
+														{/* <img src={right} alt={''} /> */}
 													</div>
 													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
 												</div>
@@ -276,7 +276,7 @@ export const Gens: React.FC = () => {
 												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
 													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
 													<div className={cx(style.genBlock, style[`block${genId}`])}>
-														<img src={left} alt={''} />
+														{/* <img src={left} alt={''} /> */}
 														<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
@@ -284,7 +284,7 @@ export const Gens: React.FC = () => {
 															</p>
 															<p className={style.boxDescription}>{gensInfo[genId].text}</p>
 														</div>
-														<img src={right} alt={''} />
+														{/* <img src={right} alt={''} /> */}
 													</div>
 												</div>
 											))
@@ -296,7 +296,7 @@ export const Gens: React.FC = () => {
 										Object.keys(gensInfo).slice(6, 8).map((genId: any) => (
 											<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
 												<div className={cx(style.genBlock, style[`block${genId}`])}>
-													<img src={left} alt={''} />
+													{/* <img src={left} alt={''} /> */}
 													<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
 													<div className={style.textBlock}>
 														<p className={style.boxTitle}>
@@ -304,7 +304,7 @@ export const Gens: React.FC = () => {
 														</p>
 														<p className={style.boxDescription}>{gensInfo[genId].text}</p>
 													</div>
-													<img src={right} alt={''} />
+													{/* <img src={right} alt={''} /> */}
 												</div>
 												<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
 											</div>

@@ -54,6 +54,7 @@
             left: 0;
             box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
             backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.1);
             // clip-path: 
             //     polygon(
             //     0% var(--notchSize), 
@@ -319,12 +320,16 @@
                 }
             }
             .commentBox {
-                width: 184px;
-                height: 56px;
+                // width: 184px;
+                // height: 56px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 margin-left: 2px;
+                border: 1px solid #56CCF2;
+                box-sizing: border-box;
+                -webkit-box-shadow: 0px 0px 7px 0px #39C5FF; 
+                box-shadow: 0px 0px 7px 0px #39C5FF;
                 & > div {
                     height: 100%;
                 }
@@ -335,8 +340,8 @@
                     }
                 }
                 .commentTextBox {
-                    padding: 8px 10px;
-                    width: 170px;
+                    padding: 8px;
+                    // width: 170px;
                     .commentTitle {
                         font-weight: normal;
                         font-size: 12px;
@@ -437,31 +442,38 @@
     .commentBlock {
         text-shadow: none;
         position: absolute;
-        top: -78px;
-        right: -103px;
+        top: -101px;
+        right: -108px;
         text-align: left;
         display: flex;
         align-items: flex-end;
+        @include respond-to($laptop) {
+            right: -95px;
+        }
         @include respond-to($tablet) {
-            top: -48px;
+            top: -60px;
             right: 45px;
         }
         @include respond-to($mobile) {
             top: 56px;
             right: 3px;
             .commentLine {
-                transform: scaleY(-1);
+                // transform: scaleY(-1);
                 position: relative;
                 bottom: 42px;
             }
         }
         .commentBox {
             width: 100px;
-            height: 72px;
+            // height: 72px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-left: 2px;
+            border: 1px solid #56CCF2;
+            box-sizing: border-box;
+            -webkit-box-shadow: 0px 0px 7px 0px #39C5FF; 
+            box-shadow: 0px 0px 7px 0px #39C5FF;
             & > div {
                 height: 100%;
             }
@@ -472,7 +484,7 @@
                 }
             }
             .commentTextBox {
-                padding: 8px 10px;
+                padding: 16px 8px;
                 .commentTitle {
                     font-weight: normal;
                     font-size: 12px;
