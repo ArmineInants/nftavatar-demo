@@ -334,6 +334,7 @@
     .line {
         position: absolute;
         top: 50%;
+        z-index: 1;
         @include respond-to($mobile) {
             display: none;
         }
