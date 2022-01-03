@@ -168,6 +168,15 @@ $headerHeight: 64px;
                 height: 19.41px;
                 top: 0px;
                 right: -40px;
+                
+                svg {
+                    width: 19.4px;
+                    height: 19.4px;
+
+                    &--frameless > path {
+                        fill: #fff;
+                    }
+                }
 
                 &:hover {
                     background: rgba(255, 255, 255, 0.3);
