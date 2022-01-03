@@ -20,19 +20,20 @@ import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.
 
 // import { ReactComponent as BraketLeft } from './components/bracket-left.svg';
 // import { ReactComponent as BraketRight } from './components/bracket-right.svg';
-import left from './components/bracket-left.svg';
-import right from './components/bracket-right.svg';
-import leftBracket from './components/bracket-left-avatar.svg';
-import rightBracket from './components/bracket-right-avatar.svg';
+// import left from './components/bracket-left.svg';
+// import right from './components/bracket-right.svg';
+// import leftBracket from './components/bracket-left-avatar.svg';
+// import rightBracket from './components/bracket-right-avatar.svg';
 import iconArrowLeft from './components/icon-left.svg';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
+import { ReactComponent as CommentLineRightMob } from './components/commentLine-right-mob.svg';
 import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
 import { ReactComponent as Comment } from './components/Comment.svg';
 
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { isMobileOrTablet } from 'utils/responsive';
+import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 // import { Button } from 'components/common/buttons/Button/Button';
 // import { isMobileWidth } from 'utils/responsive';
 // import { DISCORD_LINK, TWITTER_LINK } from 'constants/socials';
@@ -105,13 +106,13 @@ export const ChooseAge: React.FC = () => {
 													<CommentLineAvatar className={style.commentLine} />
 													<div className={style.commentBox}>
 														{/* <BraketLeft /> */}
-														<img src={leftBracket} alt={''} />
+														{/* <img src={leftBracket} alt={''} /> */}
 														<div className={style.commentTextBox}>
 															<Comment />
 															{/* <div className={style.commentTitle}>slide to reveal</div>
 															<div className={style.commentText}>Slide to see how a Novatar ages</div> */}
 														</div>
-														<img src={rightBracket} alt={''} />
+														{/* <img src={rightBracket} alt={''} /> */}
 														{/* <BraketRight /> */}
 													</div>
 												</div>
@@ -140,15 +141,15 @@ export const ChooseAge: React.FC = () => {
 							<div className={cx(style.commentWrapper)}>
 								<span className={'headline-medium-font'}>25,000 Novatar</span>
 								<div className={style.commentBlock}>
-									<CommentLineRight className={style.commentLine} />
+									{isMobileWidth() ? <CommentLineRightMob  className={style.commentLine} /> : <CommentLineRight className={style.commentLine} />}
 									<div className={style.commentBox}>
 										{/* <BraketLeft /> */}
-										<img src={left} alt={''} />
+										{/* <img src={left} alt={''} /> */}
 										<div className={style.commentTextBox}>
 											<div className={style.commentTitle}>unique</div>
 											<div className={style.commentText}>All Avatars are AI generated</div>
 										</div>
-										<img src={right} alt={''} />
+										{/* <img src={right} alt={''} /> */}
 										{/* <BraketRight /> */}
 									</div>
 								</div>
