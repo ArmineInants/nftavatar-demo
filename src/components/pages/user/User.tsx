@@ -20,10 +20,12 @@ import { ContentLayout } from 'components/layout/contentLayout/ContentLayout';
 // import { EDragonSmartListTheme } from 'enum/dragonList';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import style from 'components/pages/user/User.module.scss';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 import avatarLeft from './components/Avatar-left.png';
 import avatarRight from './components/Avatar-right.png';
-import { viewportScrollTo } from 'utils/viewport';
+// import { viewportScrollTo } from 'utils/viewport';
+import { DISCORD_LINK } from 'constants/socials';
+import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
 
 // import { ReactComponent as CrackedEggIcon } from 'static/icons/CrackedEggIcon.svg';
 // import { ReserveEggBlock } from 'components/pages/user/ReserveEggBlock/ReserveEggBlock';
@@ -168,7 +170,7 @@ export const User: React.FC = observer(() => {
 										<div className={style.center}>
 											<h1>GET YOUR AVATAR</h1>
 											<p className={'body-font-18'}>Buy your unique Novatar and get your new Meta identity to represent you in the virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
-											<Link to={ERoute.Main} onClick={() => setTimeout(() => viewportScrollTo('avatar-reservation'), 100)}>
+											{/* <Link to={ERoute.Main} onClick={() => setTimeout(() => viewportScrollTo('avatar-reservation'), 100)}>
 												<Button
 													onClick={() => ''}
 													classNames={[style.userPage__userButton]}
@@ -180,7 +182,24 @@ export const User: React.FC = observer(() => {
 												>
 													Buy avatar
 												</Button>
-											</Link>
+											</Link> */}
+											<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" id={'join discord'} className={style.discordBtn}>
+												<Button
+													// buttonType="void"
+													size="small"
+													disabled={false}
+													onClick={() => ''}
+													isLoading={false}
+													widht={248}
+													height={64}
+													// brackets
+												>
+													<>
+														<DiscordIcon className={style.btnIcon} />
+														<span>Join OUR discord</span>
+													</>
+												</Button>
+											</a>
 										</div>
 									</div>
 									<img src={avatarRight} className={style.right} />
