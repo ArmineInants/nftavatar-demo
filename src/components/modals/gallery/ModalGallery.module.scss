@@ -2,31 +2,146 @@
 @import "src/styles/common/variables";
 
 .modalBox {
+    display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    & > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        // justify-content: center;
+        padding: 0 !important;
+        height: auto !important;
+        max-height: 100%;
+        width: auto !important;
+
+    }
+    width: auto;
+    height: auto;
+    // height: 960px;
     @include respond-to($tablet){
         max-height: unset !important;
     }
+    & * {
+        padding: 0 !important;
+    }
 }
 
-.video {
+.image {
     position: relative;
-    width: 100%;
-    height: 0;
-    padding-bottom: 56.25%;
-    border-radius: 8px;
+    width: auto;
+    height: 85vh;
+    max-height: 936px;
+    // width: 936px;
 
-    video {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
+    
+    // padding-bottom: 56.25%;
+    // border-radius: 8px;
+    @include respond-to($tablet){
+        width: 504px;
+        height: 504px;
+    }
+    @include respond-to($mobile){
+        width: 328px;
+        height: 328px;
+    }
+    @include respond-to($watch){
+        width: 288px;
+        height: 288px;
+    }
+
+    img {
+        // position: absolute;
+        // top: 0;
+        // left: 0;
+        // width: 100%;
         height: 100%;
-        border-radius: 8px;
-        outline: none;
-
+        background: #120C40;
+        border: 6px solid #251f97;
+        // border-radius: 8px;
+        // outline: none;
+        @include respond-to($tablet){
+            border: 3px solid #251f97;
+        }
         @include respond-to($mobile) {
-            border-radius: unset;
+            border: 2px solid #251f97;
         }
     }
+}
+
+.navigationWrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    height: 50px;
+
+    .navigationButton {
+        display: flex;
+        position: relative;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.3;
+        cursor: not-allowed;
+
+        svg {
+            transition: fill 0.2s ease-in;
+        }
+
+        &:hover {
+            svg {
+                fill: #56CCF2 !important;
+            }
+        }
+
+        &.navActive {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+
+        &.navLeft {
+            transform: rotate(180deg);
+        }
+
+    }
+
+    .progressBar {
+        padding: 0px 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        // @include respond-to($mobile) {
+        // 	padding: -0.5px 24px;
+        // }
+
+        .progressPoint {
+            width: 12px;
+            height: 12px;
+            transform: rotate(45deg);
+            background-color: rgba(69, 142, 201, 0.5);
+            margin: 0 10px;
+            transition: background-color 0.2s ease-in;
+
+            &:hover {
+                background-color: #458EC9;
+            }
+
+            &.activeProgressPoint {
+                width: 18px;
+                height: 18px;
+                max-width: 18px;
+                max-height: 18px;
+                background-color: #56CCF2;
+            }
+        }
+    }
+
+    // @include respond-to($tablet) {
+    // 	display: none;
+    // }
 }
 
 
