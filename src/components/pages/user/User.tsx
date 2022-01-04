@@ -169,7 +169,7 @@ export const User: React.FC = observer(() => {
 									<div className={style.buyTopBlock}>
 										<div className={style.center}>
 											<h1>GET YOUR AVATAR</h1>
-											<p className={'body-font-18'}>Buy your unique Novatar and get your new Meta identity to represent you in the virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
+											<p className={'body-font-18'}>Find your unique avatar among thousands of unique characters in the Novatar. See how your baby avatar ages on the blockchain to an adult.</p>
 											{/* <Link to={ERoute.Main} onClick={() => setTimeout(() => viewportScrollTo('avatar-reservation'), 100)}>
 												<Button
 													onClick={() => ''}
