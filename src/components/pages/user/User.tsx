@@ -168,7 +168,7 @@ export const User: React.FC = observer(() => {
 								<img src={avatarLeft} className={style.left} />
 								<div className={style.buyTopBlock}>
 									<div className={style.center}>
-										<h1>GET YOUR AVATAR</h1>
+										<h1>find YOUR avatar</h1>
 										<p className={'body-font-18'}>
 											Find your unique avatar among thousands of unique
 											characters in the Novatar. See how your baby avatar ages
