@@ -7,16 +7,23 @@ import cx from'classnames';
 import { map, range } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const pointsCount = 5;
+// const pointsCount = 5;
 ;
 export const ModalGallery: React.FC = observer(() => {
 	const { isOpenedGalleryModal, closeGalleryModal, currentImage, imagesList, setCurrentImage } = controller.home.gallery;
 	// const videoRef = useRef(null);
 	const slide = (side: 'left' | 'right') => {
+		const bar = document.getElementById('scrollable-bar');
 		if (side === 'left' && currentImage !== 1) {
 			setCurrentImage(currentImage - 1);
+			if (bar && currentImage < Object.keys(imagesList).length - 2) {
+				bar.scrollTo({left: bar.scrollLeft - 32});
+			}
 		} else if ( side === 'right' && currentImage !== Object.keys(imagesList).length) {
 			setCurrentImage(currentImage + 1);
+			if (bar && currentImage > 3) {
+				bar.scrollTo({left: bar.scrollLeft + 32});
+			}
 		}
 		// if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		// const currentScroll = sliderElement.current.scrollLeft;
@@ -59,18 +66,20 @@ export const ModalGallery: React.FC = observer(() => {
 					>
 						<ArrowIcon />
 					</div>
-					<div className={style.progressBar}>
-						{map(range(pointsCount), (i) => {
-							return (
-								<div
-									key={i}
-									className={cx(
-										style.progressPoint,
-										(currentImage === i + 1 || (i === pointsCount - 1 && currentImage > i + 1)) && style.activeProgressPoint
-									)}
-								/>
-							);
-						})}
+					<div className={style.progressBarVisible} id={'scrollable-bar'}>
+						<div className={style.progressBar} style={{width: `${32 * Object.keys(imagesList).length}px`}}>
+							{map(range(Object.keys(imagesList).length), (i) => {
+								return (
+									<div
+										key={i}
+										className={cx(
+											style.progressPoint,
+											(currentImage === i + 1) && style.activeProgressPoint
+										)}
+									/>
+								);
+							})}
+						</div>
 					</div>
 					<div
 						className={cx(

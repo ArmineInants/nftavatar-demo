@@ -108,11 +108,20 @@
 
     }
 
+    .progressBarVisible {
+        width: 164px;
+        height: 100%;
+        overflow: hidden;
+        transition: all 1s;
+    }
+
     .progressBar {
         padding: 0px 24px;
         display: flex;
         justify-content: center;
         align-items: center;
+        width: auto;
+        height: 100%;
         // @include respond-to($mobile) {
         // 	padding: -0.5px 24px;
         // }
