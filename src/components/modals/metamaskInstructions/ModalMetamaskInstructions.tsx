@@ -33,18 +33,16 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 			onCancel={closeMetaMaskInstructions}
 			showSubmitButton={false}
 			showCancelButton={false}
-			description={isMobileOrTablet()
-				? langService.getTranslationByPath('auth', 'coinbaseDescription')
-				: selectedWalletName === EWalletName.MathWallet
+			description={
+				isMobileOrTablet()
+					? langService.getTranslationByPath('auth', 'coinbaseDescription')
+					: selectedWalletName === EWalletName.MathWallet
 					? langService.getTranslationByPath('auth', 'mathwalletDescription')
-					: langService.getTranslationByPath('auth', 'metamaskDescription')}
+					: langService.getTranslationByPath('auth', 'metamaskDescription')
+			}
 		>
 			<div className={style.instruction}>
-				<p
-					className={cx(
-						style.instruction__alert
-					)}
-				>
+				<p className={cx(style.instruction__alert)}>
 					Please, make sure the ethereum network is connected
 				</p>
 				{!isMobileOrTablet() && (
@@ -70,13 +68,14 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 					</a>
 				)}
 				{isMobileOrTablet() ? (
-					<a
-						href={appSettings ? appSettings?.coinbase?.link : ''}
-					>
+					<a href={appSettings ? appSettings?.coinbase?.link : ''}>
 						<Button
 							widht={buttonWidth}
 							heightToWidth="xthin"
-							classNames={[style.instruction__button, style["instruction__button--last"]]}
+							classNames={[
+								style.instruction__button,
+								style['instruction__button--last'],
+							]}
 						>
 							{langService.getTranslationByPath('auth', 'openWithCoinbase')}
 						</Button>
@@ -87,7 +86,7 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 						buttonType="transparent"
 						widht={buttonWidth}
 						heightToWidth="xthin"
-						classNames={[style.instruction__button, style["instruction__button--last"]]}
+						classNames={[style.instruction__button, style['instruction__button--last']]}
 					>
 						{langService.getTranslationByPath('auth', 'installationDone')}
 					</Button>

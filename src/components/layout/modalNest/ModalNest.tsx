@@ -28,6 +28,7 @@ import { WalletSelectionModal } from 'components/modals/walletSelection/WalletSe
 import { ModalReserveEgg } from 'components/modals/reserveEgg/ModalReserveEgg';
 import { ModalCongratsBuyEgg } from 'components/modals/congratsBuyEgg/ModalCongratsBuyEgg';
 import { ModalUserSettings } from 'components/modals/userSettings/ModalUserSettings';
+import { ModalGallery } from 'components/modals/gallery/ModalGallery';
 
 export const ModalNest: React.FC = () => {
 	return (
@@ -41,6 +42,7 @@ export const ModalNest: React.FC = () => {
 			<ModalDragonProfile /> */}
 			<ModalUserAvatars />
 			<ModalVideo />
+			<ModalGallery />
 			{/* <ModalDragonReport />
 			<ModalPutToArenaByPage />
 			<ModalPutToArenaByInventrory />

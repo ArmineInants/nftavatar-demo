@@ -8,21 +8,17 @@ import { ReactComponent as Discord } from 'static/icons/Socials/box/discord.svg'
 import { ReactComponent as Twitter } from 'static/icons/Socials/box/twitter.svg';
 // import { ReactComponent as Bordered } from 'static/icons/Socials/box/bordered.svg';
 
-import {
-	INSTAGRAM_LINK,
-	TWITTER_LINK,
-	DISCORD_LINK,
-} from 'constants/socials';
+import { INSTAGRAM_LINK, TWITTER_LINK, DISCORD_LINK } from 'constants/socials';
 
 interface SocialsProps {
 	theme?: 'bordered';
-	withBorder?: boolean,
+	withBorder?: boolean;
 	listClass?: string;
 }
 
 // NOTE: ютуб временно выключены по требованию
 
-export const Socials: React.FC<SocialsProps> = ({ theme, listClass, withBorder= false }) => {
+export const Socials: React.FC<SocialsProps> = ({ theme, listClass, withBorder = false }) => {
 	const icons: { [key: string]: { icon: React.FC; link: string } } = {
 		discord: {
 			icon: Discord,
@@ -35,23 +31,22 @@ export const Socials: React.FC<SocialsProps> = ({ theme, listClass, withBorder= 
 		instagram: {
 			icon: Instagram,
 			link: INSTAGRAM_LINK,
-		}
+		},
 	};
 
 	return (
 		<ul
-			className={cx(
-				styles.socials,
-				listClass,
-				{
-					[styles[`socials--${theme}`]] : theme,
-				},
-			)}
+			className={cx(styles.socials, listClass, {
+				[styles[`socials--${theme}`]]: theme,
+			})}
 		>
 			{Object.entries(icons).map(([name, item]) => (
 				<li key={name}>
 					<a
-						className={cx(styles['socials__link'], theme === 'bordered' && styles.bordered)}
+						className={cx(
+							styles['socials__link'],
+							theme === 'bordered' && styles.bordered
+						)}
 						target="_blank"
 						rel="noreferrer"
 						id={`${name}_${theme}`}

@@ -17,7 +17,7 @@ export const HowItWorks: React.FC = () => {
 	return (
 		<section className={style.section} id={'how-it-works'}>
 			<ConstrainedBox boxClass={style.box}>
-					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
+				{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 				<div className={style.wrapper}>
 					<div className={style.leftBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
@@ -28,31 +28,55 @@ export const HowItWorks: React.FC = () => {
 								<div className={style.number}>1</div>
 								<div className={style.textBlock}>
 									<h4>Find Your Novatar</h4>
-									<p className={'body-font-20'}>Choose the baby avatar that you think is a great match to represent your identity in virtual reality. When you are certain, it's time to buy it to gain your unique passing ticket into virtual life.</p>
-									<p className={cx(style.secondP, 'body-font-20')}>All the <span>25K Novatars</span> are newborn babies. All of them are unique, with different facial features and expressions, race, and color.</p>
+									<p className={'body-font-20'}>
+										Choose the baby avatar that you think is a great match to
+										represent your identity in virtual reality. When you are
+										certain, it's time to buy it to gain your unique passing
+										ticket into virtual life.
+									</p>
+									<p className={cx(style.secondP, 'body-font-20')}>
+										All the <span>25K Novatars</span> are newborn babies. All of
+										them are unique, with different facial features and
+										expressions, race, and color.
+									</p>
 								</div>
 							</div>
 							<div className={style.block}>
-							<div className={style.number}>2</div>
+								<div className={style.number}>2</div>
 								<div className={style.textBlock}>
 									<h4>Growing up</h4>
-									<p className={'body-font-20'}>Here on Novatar you are given the supernatural power to choose on either becoming an adult or being a baby forever. You have 30 days to decide. The corresponding “aging” button will be available on the website.</p>
+									<p className={'body-font-20'}>
+										Here on Novatar you are given the supernatural power to
+										choose on either becoming an adult or being a baby forever.
+										You have 30 days to decide. The corresponding “aging” button
+										will be available on the website.
+									</p>
 								</div>
 							</div>
 							<div className={style.block}>
-							<div className={style.number}>3</div>
+								<div className={style.number}>3</div>
 								<div className={style.textBlock}>
 									<h4>Get an adult</h4>
-									<p className={'body-font-20'}>If you decided to age your Novatar into a mature adult, you can now enjoy its exceptional genetic development. Eventually, the choice is only yours and you still have the option to leave your Novatar as a baby.</p>
+									<p className={'body-font-20'}>
+										If you decided to age your Novatar into a mature adult, you
+										can now enjoy its exceptional genetic development.
+										Eventually, the choice is only yours and you still have the
+										option to leave your Novatar as a baby.
+									</p>
 								</div>
 							</div>
 						</div>
 					</div>
 					<div className={style.rightBlock}>
-						<picture >
-							<source srcSet={blockMob													} media="(max-width: 767px)" />
+						<picture>
+							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={block} media="(max-width: 1279px)" />
-							<img src={block} alt="woman Novatar" className={style.avatar} loading={'lazy'} />
+							<img
+								src={block}
+								alt="woman Novatar"
+								className={style.avatar}
+								loading={'lazy'}
+							/>
 						</picture>
 					</div>
 					{/* <picture className={style.block}>

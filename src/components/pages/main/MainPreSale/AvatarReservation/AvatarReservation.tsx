@@ -29,7 +29,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	// const eggsLeft = 5;
 	// const maxCount = 5;
 
-	const buttonWidth = isMobileWidth() ? undefined : 264 ;
+	const buttonWidth = isMobileWidth() ? undefined : 264;
 	const buttonHeight = isMobileWidth() ? undefined : 64;
 
 	// const increaseAmount = () => {
@@ -63,20 +63,20 @@ export const AvatarReservation: React.FC = observer(() => {
 	// 		`Reservation is not available now`,
 	// 		'error'
 	// 	);
-		// setIsBuying(true);
-		// try {
-		// 	await onActionClick(
-		// 		rarity === 'random'
-		// 			? EDragonType.Unknown
-		// 			: rarity === 'epic'
-		// 			? EDragonType.Epic20
-		// 			: EDragonType.Legendary,
-		// 		reservedEggsCount
-		// 	);
-		// } catch (e) {
-		// 	setIsBuying(false);
-		// }
-		// setIsBuying(false);
+	// setIsBuying(true);
+	// try {
+	// 	await onActionClick(
+	// 		rarity === 'random'
+	// 			? EDragonType.Unknown
+	// 			: rarity === 'epic'
+	// 			? EDragonType.Epic20
+	// 			: EDragonType.Legendary,
+	// 		reservedEggsCount
+	// 	);
+	// } catch (e) {
+	// 	setIsBuying(false);
+	// }
+	// setIsBuying(false);
 	// };
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
@@ -88,20 +88,26 @@ export const AvatarReservation: React.FC = observer(() => {
 							Find your novatar
 						</h1>
 						<p className={cx('body-font-20', style.description)}>
-							Find your baby Novatar and transform it into an adult 30 days after minting your Novatar. Have the option to impact the aging process of your baby avatar on the blockchain. Either leave it as a baby forever or mature into an adult with unique traits and personality.
+							Find your baby Novatar and transform it into an adult 30 days after
+							minting your Novatar. Have the option to impact the aging process of
+							your baby avatar on the blockchain. Either leave it as a baby forever or
+							mature into an adult with unique traits and personality.
 						</p>
 					</div>
 					<div className={style.content}>
 						<picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img src={block} alt="man Novatar" className={style.avatarBox} loading={'lazy'} />
+							<img
+								src={block}
+								alt="man Novatar"
+								className={style.avatarBox}
+								loading={'lazy'}
+							/>
 						</picture>
 						<div className={style.rightBlock}>
 							<h1 className={cx(style.title, 'headline-large-font')}> </h1>
-							<div className={style.description}>
-								Owning an avatar
-							</div>
+							<div className={style.description}>Owning an avatar</div>
 							<div className={style.stageText}>
 								<div />
 								<span>Coming soon</span>

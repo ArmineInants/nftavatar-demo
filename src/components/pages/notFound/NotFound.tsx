@@ -13,12 +13,15 @@ export const NotFound: React.FC = () => {
 			<picture className={styles.pageNotFound__illustration}>
 				<source srcSet={illustrationMob} media="(max-width: 767px)" />
 				<source srcSet={illustrationTablet} media="(max-width: 1279px)" />
-				<img src={illustration} alt="reservation" className={styles.pageNotFound__illustration__image} loading={'lazy'} />
+				<img
+					src={illustration}
+					alt="reservation"
+					className={styles.pageNotFound__illustration__image}
+					loading={'lazy'}
+				/>
 			</picture>
 			<div className={styles.pageNotFound__content}>
-				<h1 className="headline-large-font-clean">
-					404
-				</h1>
+				<h1 className="headline-large-font-clean">404</h1>
 				<span className={cx('body-font-20', styles.pageNotFound__content__description)}>
 					The page you’re looking for isn’t found.
 					{'\n'}

@@ -30,7 +30,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 	{
 		url: ERoute.Main,
 		name: 'About',
-		blockId: 'how-it-works'
+		blockId: 'how-it-works',
 		// icon: <MarketIcon />,
 	},
 	// {

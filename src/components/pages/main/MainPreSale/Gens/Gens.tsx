@@ -1,12 +1,12 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 
 import avatar from './components/Avatar.png';
 import avatarMob from './components/Avatar-mob.png';
-import left from './components/bracket-left.svg';
-import right from './components/bracket-right.svg';
+// import left from './components/bracket-left.svg';
+// import right from './components/bracket-right.svg';
 import line1 from './components/line-1.svg';
 import line2 from './components/line-2.svg';
 import line3 from './components/line-3.svg';
@@ -199,34 +199,49 @@ export const Gens: React.FC = () => {
 	const [activeGen, setActiveGen] = useState(1);
 
 	React.useEffect(() => {
-        const destroyListener = createScrollStopListener(containerRef?.current, () => {
-			const target = containerRef?.current;
-			const blockToBeActive = Math.ceil(target.scrollLeft / (mobileBlockWidth + mobileGap));
+		const destroyListener = createScrollStopListener(
+			containerRef?.current,
+			() => {
+				const target = containerRef?.current;
+				const blockToBeActive = Math.ceil(
+					target.scrollLeft / (mobileBlockWidth + mobileGap)
+				);
 
-			if (blockToBeActive === 14 ) {
-				target.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1, behavior: 'smooth'});
-				setActiveGen(blockToBeActive);
-			} else {
-				target.scrollTo({left: (mobileBlockWidth + mobileGap) * blockToBeActive - 1, behavior: 'smooth'});
-				setActiveGen(blockToBeActive + 1);
-			}
-        }, 500);
-      	return () => destroyListener(); // when App component is unmounted
-    }, []);
+				if (blockToBeActive === 14) {
+					target.scrollTo({
+						left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1,
+						behavior: 'smooth',
+					});
+					setActiveGen(blockToBeActive);
+				} else {
+					target.scrollTo({
+						left: (mobileBlockWidth + mobileGap) * blockToBeActive - 1,
+						behavior: 'smooth',
+					});
+					setActiveGen(blockToBeActive + 1);
+				}
+			},
+			500
+		);
+		return () => destroyListener(); // when App component is unmounted
+	}, []);
 
 	const onScrollStart = (e: any) => {
 		const target = e.currentTarget || e.target;
 		if (target.scrollLeft !== 0) {
 			setActiveGen(0);
 		}
-	}
+	};
 
 	const makeActive = (e: any) => {
 		const target = e.currentTarget || e.target;
 		const wrapper = document.getElementById('genesScrollWrap');
 		if (!wrapper) return;
 		const blockToBeActive = Number(target.id);
-		wrapper.scrollTo({left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1, behavior: 'smooth'});
+		wrapper.scrollTo({
+			left: (mobileBlockWidth + mobileGap) * (blockToBeActive - 1) - 1,
+			behavior: 'smooth',
+		});
 		setActiveGen(blockToBeActive);
 	};
 
@@ -242,74 +257,156 @@ export const Gens: React.FC = () => {
 						<div className={style.content}>
 							<>
 								<div className={style.genBlockTop}>
-
-									
 									<div className={style.genBlockLeft}>
-										{
-											Object.keys(gensInfo).slice(8).map((genId: any) => (
-												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
-													<div className={cx(style.genBlock, style[`block${genId}`])}>
-														<img src={left} alt={''} />
-														<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
+										{Object.keys(gensInfo)
+											.slice(8)
+											.map((genId: any) => (
+												<div
+													key={genId}
+													className={cx(
+														style.genBlockOuter,
+														style[`outer-block${genId}`]
+													)}
+												>
+													<div
+														className={cx(
+															style.genBlock,
+															style[`block${genId}`]
+														)}
+													>
+														{/* <img src={left} alt={''} /> */}
+														<img
+															className={style.miniImg}
+															src={gensInfo[genId].part}
+															alt={''}
+														/>
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
 																{gensInfo[genId].title}
 															</p>
-															<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+															<p className={style.boxDescription}>
+																{gensInfo[genId].text}
+															</p>
 														</div>
-														<img src={right} alt={''} />
+														{/* <img src={right} alt={''} /> */}
 													</div>
-													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
+													<img
+														className={cx(
+															style.line,
+															style[`line${genId}`]
+														)}
+														src={
+															isMobileOrTabletWidth()
+																? gensInfo[genId].lineTablet
+																: gensInfo[genId].line
+														}
+														alt={''}
+													/>
 												</div>
-											))
-										}
+											))}
 									</div>
 									<picture>
 										{/* <source srcSet={avatar} media="(min-width: 768px)" /> */}
-										<img src={avatar} alt="gens"  loading={'lazy'} />
+										<img src={avatar} alt="gens" loading={'lazy'} />
 										{/* <Border className={style.border} /> */}
 										{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 									</picture>
 									<div className={style.genBlockRight}>
-										{
-											Object.keys(gensInfo).slice(0, 6).map((genId: any) => (
-												<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
-													<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
-													<div className={cx(style.genBlock, style[`block${genId}`])}>
-														<img src={left} alt={''} />
-														<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
+										{Object.keys(gensInfo)
+											.slice(0, 6)
+											.map((genId: any) => (
+												<div
+													key={genId}
+													className={cx(
+														style.genBlockOuter,
+														style[`outer-block${genId}`]
+													)}
+												>
+													<img
+														className={cx(
+															style.line,
+															style[`line${genId}`]
+														)}
+														src={
+															isMobileOrTabletWidth()
+																? gensInfo[genId].lineTablet
+																: gensInfo[genId].line
+														}
+														alt={''}
+													/>
+													<div
+														className={cx(
+															style.genBlock,
+															style[`block${genId}`]
+														)}
+													>
+														{/* <img src={left} alt={''} /> */}
+														<img
+															className={style.miniImg}
+															src={gensInfo[genId].part}
+															alt={''}
+														/>
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
 																{gensInfo[genId].title}
 															</p>
-															<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+															<p className={style.boxDescription}>
+																{gensInfo[genId].text}
+															</p>
 														</div>
-														<img src={right} alt={''} />
+														{/* <img src={right} alt={''} /> */}
 													</div>
 												</div>
-											))
-										}
+											))}
 									</div>
 								</div>
 								<div className={style.genBlockBottom}>
-									{
-										Object.keys(gensInfo).slice(6, 8).map((genId: any) => (
-											<div key={genId} className={cx(style.genBlockOuter, style[`outer-block${genId}`])}>
-												<div className={cx(style.genBlock, style[`block${genId}`])}>
-													<img src={left} alt={''} />
-													<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
+									{Object.keys(gensInfo)
+										.slice(6, 8)
+										.map((genId: any) => (
+											<div
+												key={genId}
+												className={cx(
+													style.genBlockOuter,
+													style[`outer-block${genId}`]
+												)}
+											>
+												<div
+													className={cx(
+														style.genBlock,
+														style[`block${genId}`]
+													)}
+												>
+													{/* <img src={left} alt={''} /> */}
+													<img
+														className={style.miniImg}
+														src={gensInfo[genId].part}
+														alt={''}
+													/>
 													<div className={style.textBlock}>
 														<p className={style.boxTitle}>
 															{gensInfo[genId].title}
 														</p>
-														<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+														<p className={style.boxDescription}>
+															{gensInfo[genId].text}
+														</p>
 													</div>
-													<img src={right} alt={''} />
+													{/* <img src={right} alt={''} /> */}
 												</div>
-												<img className={cx(style.line, style[`line${genId}`])} src={isMobileOrTabletWidth() ? gensInfo[genId].lineTablet :  gensInfo[genId].line} alt={''} />
+												<img
+													className={cx(
+														style.line,
+														style[`line${genId}`]
+													)}
+													src={
+														isMobileOrTabletWidth()
+															? gensInfo[genId].lineTablet
+															: gensInfo[genId].line
+													}
+													alt={''}
+												/>
 											</div>
-										))
-									}
+										))}
 								</div>
 							</>
 						</div>
@@ -319,33 +416,59 @@ export const Gens: React.FC = () => {
 				<>
 					<ConstrainedBox boxClass={style.box}>
 						<div className={style.wrapper} id={'genes-wrapper'}>
-						{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
+							{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
 								Large number of genes
 							</h1>
 							<div className={style.content}>
 								<picture>
 									<source srcSet={avatarMob} media="(max-width: 767px)" />
-									<img src={avatarMob} alt="gens"  loading={'lazy'} />
+									<img src={avatarMob} alt="gens" loading={'lazy'} />
 									{/* <Border className={style.border} /> */}
 									{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 								</picture>
 							</div>
 						</div>
 					</ConstrainedBox>
-					<div className={style.scrollWrapper} onTouchMove={onScrollStart} id={'genesScrollWrap'} ref={containerRef}>
+					<div
+						className={style.scrollWrapper}
+						onTouchMove={onScrollStart}
+						id={'genesScrollWrap'}
+						ref={containerRef}
+					>
 						<ConstrainedBox boxClass={style.box}>
-							<div className={style.genBlocks} style={{gridGap: `${mobileGap}px`}}>
+							<div className={style.genBlocks} style={{ gridGap: `${mobileGap}px` }}>
 								{Object.keys(gensInfo).map((genId: any) => (
-									<div key={genId} className={cx(style['genBlockOuter-mob'], Number(activeGen) === Number(genId) && style.active)} id={genId} onClick={makeActive}>
-										<img className={cx(style.lineMob, style[`lineMob${genId}`])} src={gensInfo[genId].lineMob} alt={''} />
-										<div className={cx(style.genBlock, style[`block${genId}`])} style={{width: `${mobileBlockWidth}px`}}>
-											<img className={style.miniImg} src={gensInfo[genId].part} alt={''} />
+									<div
+										key={genId}
+										className={cx(
+											style['genBlockOuter-mob'],
+											Number(activeGen) === Number(genId) && style.active
+										)}
+										id={genId}
+										onClick={makeActive}
+									>
+										<img
+											className={cx(style.lineMob, style[`lineMob${genId}`])}
+											src={gensInfo[genId].lineMob}
+											alt={''}
+										/>
+										<div
+											className={cx(style.genBlock, style[`block${genId}`])}
+											style={{ width: `${mobileBlockWidth}px` }}
+										>
+											<img
+												className={style.miniImg}
+												src={gensInfo[genId].part}
+												alt={''}
+											/>
 											<div className={style.textBlock}>
 												<p className={style.boxTitle}>
 													{gensInfo[genId].title}
 												</p>
-												<p className={style.boxDescription}>{gensInfo[genId].text}</p>
+												<p className={style.boxDescription}>
+													{gensInfo[genId].text}
+												</p>
 											</div>
 											{/* <img src={right} alt={''} /> */}
 										</div>

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.scss';
@@ -20,19 +20,20 @@ import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.
 
 // import { ReactComponent as BraketLeft } from './components/bracket-left.svg';
 // import { ReactComponent as BraketRight } from './components/bracket-right.svg';
-import left from './components/bracket-left.svg';
-import right from './components/bracket-right.svg';
-import leftBracket from './components/bracket-left-avatar.svg';
-import rightBracket from './components/bracket-right-avatar.svg';
+// import left from './components/bracket-left.svg';
+// import right from './components/bracket-right.svg';
+// import leftBracket from './components/bracket-left-avatar.svg';
+// import rightBracket from './components/bracket-right-avatar.svg';
 import iconArrowLeft from './components/icon-left.svg';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
+import { ReactComponent as CommentLineRightMob } from './components/commentLine-right-mob.svg';
 import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
 import { ReactComponent as Comment } from './components/Comment.svg';
 
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { isMobileOrTablet } from 'utils/responsive';
+import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 // import { Button } from 'components/common/buttons/Button/Button';
 // import { isMobileWidth } from 'utils/responsive';
 // import { DISCORD_LINK, TWITTER_LINK } from 'constants/socials';
@@ -47,20 +48,24 @@ export const ChooseAge: React.FC = () => {
 	}
 	const onSlideStart = () => {
 		setIsClicked(true);
-   }
+	};
 
-   const slideOver = (event: any) => {
-	   if (!isClicked) return false;
-	   const e = isMobileOrTablet() && event?.touches ? event?.touches[0] : event;
-	   if (!e) {return false;}
-	   const leftWidth = (e.pageX - rect.x) * 100 / rect.width;
-	   if (e.pageX - rect.x < 20 || e.pageX - rect.x > rect.width - 20) {return;}
-	   setLeftWidth(leftWidth);
-   }
+	const slideOver = (event: any) => {
+		if (!isClicked) return false;
+		const e = isMobileOrTablet() && event?.touches ? event?.touches[0] : event;
+		if (!e) {
+			return false;
+		}
+		const leftWidth = ((e.pageX - rect.x) * 100) / rect.width;
+		if (e.pageX - rect.x < 20 || e.pageX - rect.x > rect.width - 20) {
+			return;
+		}
+		setLeftWidth(leftWidth);
+	};
 
-   const drop = () => {
+	const drop = () => {
 		setIsClicked(!isClicked);
-   }
+	};
 	return (
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
@@ -72,88 +77,128 @@ export const ChooseAge: React.FC = () => {
 						<img src={block} alt="" className={style.avatarBox} />
 					</picture> */}
 					{/* <div className={style.content}> */}
-						{/* <picture>
+					{/* <picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
 							<img src={block} alt="reservation" className={style.avatarBox} loading={'lazy'} />
 						</picture> */}
-						{/* <img className={style.wrapBox} src={box} alt={''} /> */}
-						{/* <div className={style.blockLeft}>
+					{/* <img className={style.wrapBox} src={box} alt={''} /> */}
+					{/* <div className={style.blockLeft}>
 							<picture>
 								<source srcSet={avatar} media="(min-width: 768px)" />
 								<img src={avatar} alt="reservation" className={style.avatar} />
 							</picture>
 						</div> */}
-						<div className={style.blockLeft}>
-							{/* <picture className={style.avatarBorders}>
+					<div className={style.blockLeft}>
+						{/* <picture className={style.avatarBorders}>
 								<source srcSet={blockAvatarMob} media="(max-width: 767px)" />
 								<source srcSet={blockAvatarTablet} media="(max-width: 1279px)" />
 								<img src={blockAvatar} alt="" className={style.avatarBox} />
 							</picture> */}
-							
-							{/* <div className="togglepic" onMouseMove={onSlide}>
+
+						{/* <div className="togglepic" onMouseMove={onSlide}>
 								<div className="tgp1" id={'tgp1'}><img src={child} alt={''} /></div>
 								<div className="tgp2"><img src={adult} alt={''} /></div>
 							</div> */}
-							<div className={cx(style.sliderBox, 'img-comp-container')} id={'slider-box'} onMouseMove={slideOver} onTouchMove={slideOver} onClick={drop}>
-								<div className={cx(style.sliderImg1, 'img-comp-img')} style={{width: `calc(${leftWidth}%)`}}>
-									{/* <img src={child} /> */}
-								</div>
-								<div className={style.slideLineWrap}>
-											{!isClicked &&
-												<div className={style.commentBlock}>
-													<CommentLineAvatar className={style.commentLine} />
-													<div className={style.commentBox}>
-														{/* <BraketLeft /> */}
-														<img src={leftBracket} alt={''} />
-														<div className={style.commentTextBox}>
-															<Comment />
-															{/* <div className={style.commentTitle}>slide to reveal</div>
+						<div
+							className={cx(style.sliderBox, 'img-comp-container')}
+							id={'slider-box'}
+							onMouseMove={slideOver}
+							onTouchMove={slideOver}
+							onClick={drop}
+						>
+							<div
+								className={cx(style.sliderImg1, 'img-comp-img')}
+								style={{ width: `calc(${leftWidth}%)` }}
+							>
+								{/* <img src={child} /> */}
+							</div>
+							<div className={style.slideLineWrap}>
+								{!isClicked && (
+									<div className={style.commentBlock}>
+										<CommentLineAvatar className={style.commentLine} />
+										<div className={style.commentBox}>
+											{/* <BraketLeft /> */}
+											{/* <img src={leftBracket} alt={''} /> */}
+											<div className={style.commentTextBox}>
+												<Comment />
+												{/* <div className={style.commentTitle}>slide to reveal</div>
 															<div className={style.commentText}>Slide to see how a Novatar ages</div> */}
-														</div>
-														<img src={rightBracket} alt={''} />
-														{/* <BraketRight /> */}
-													</div>
-												</div>
-											}
-									<div className={cx(style.slideZone, !!isClicked && style.notAnimated)} onMouseDown={onSlideStart} onTouchStart={onSlideStart}>
-										<img src={iconArrowLeft} className={cx(style.arrowLeft, !!isClicked && style.notAnimated)} alt={''} />
-										<div className={style.slideLine}>
+											</div>
+											{/* <img src={rightBracket} alt={''} /> */}
+											{/* <BraketRight /> */}
 										</div>
-										<div className={style.blueLine}></div>
-										<img src={iconArrowLeft} className={cx(style.arrowRight, !!isClicked && style.notAnimated)} alt={''} />
 									</div>
+								)}
+								<div
+									className={cx(
+										style.slideZone,
+										!!isClicked && style.notAnimated
+									)}
+									onMouseDown={onSlideStart}
+									onTouchStart={onSlideStart}
+								>
+									<img
+										src={iconArrowLeft}
+										className={cx(
+											style.arrowLeft,
+											!!isClicked && style.notAnimated
+										)}
+										alt={''}
+									/>
+									<div className={style.slideLine}></div>
+									<div className={style.blueLine}></div>
+									<img
+										src={iconArrowLeft}
+										className={cx(
+											style.arrowRight,
+											!!isClicked && style.notAnimated
+										)}
+										alt={''}
+									/>
 								</div>
-								<div className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}  style={{width: `calc(100% - ${leftWidth}% - 0.5px)`}}>
-									{/* <img src={adult} /> */}
-								</div>
+							</div>
+							<div
+								className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}
+								style={{ width: `calc(100% - ${leftWidth}% - 0.5px)` }}
+							>
+								{/* <img src={adult} /> */}
 							</div>
 						</div>
-						<div className={style.blockRight}>
-							<div>
-								<h1 className={cx(style.title, 'headline-semi-large-font')}>
-									CHOOSE YOUR AVATAR’S AGE
-								</h1>
-								<p className={'body-font-18'}>30 days after minting your Novatar, make a choice to age it into a mature adult or leave as a cute baby.</p>
-
-							</div>
-							<div className={cx(style.commentWrapper)}>
-								<span className={'headline-medium-font'}>25,000 Novatar</span>
-								<div className={style.commentBlock}>
+					</div>
+					<div className={style.blockRight}>
+						<div>
+							<h1 className={cx(style.title, 'headline-semi-large-font')}>
+								CHOOSE YOUR AVATAR’S AGE
+							</h1>
+							<p className={'body-font-18'}>
+								30 days after minting your Novatar, make a choice to age it into a
+								mature adult or leave as a cute baby.
+							</p>
+						</div>
+						<div className={cx(style.commentWrapper)}>
+							<span className={'headline-medium-font'}>25,000 Novatar</span>
+							<div className={style.commentBlock}>
+								{isMobileWidth() ? (
+									<CommentLineRightMob className={style.commentLine} />
+								) : (
 									<CommentLineRight className={style.commentLine} />
-									<div className={style.commentBox}>
-										{/* <BraketLeft /> */}
-										<img src={left} alt={''} />
-										<div className={style.commentTextBox}>
-											<div className={style.commentTitle}>unique</div>
-											<div className={style.commentText}>All Avatars are AI generated</div>
+								)}
+								<div className={style.commentBox}>
+									{/* <BraketLeft /> */}
+									{/* <img src={left} alt={''} /> */}
+									<div className={style.commentTextBox}>
+										<div className={style.commentTitle}>unique</div>
+										<div className={style.commentText}>
+											All Avatars are AI generated
 										</div>
-										<img src={right} alt={''} />
-										{/* <BraketRight /> */}
 									</div>
+									{/* <img src={right} alt={''} /> */}
+									{/* <BraketRight /> */}
 								</div>
 							</div>
 						</div>
+					</div>
 					{/* </div> */}
 				</div>
 			</ConstrainedBox>
@@ -223,18 +268,18 @@ export const ChooseAge: React.FC = () => {
 // 		/* Execute a function that will resize the overlay image according to the cursor: */
 // 		slide(pos);
 // 	  }
-	//   function getCursorPos(e: any) {
-	// 	const a  = img.getBoundingClientRect();
-	// 	// let x = 0;
-	// 	e = (e.changedTouches) ? e.changedTouches[0] : e;
-	// 	/* Get the x positions of the image: */
-	// 	// a = img.getBoundingClientRect();
-	// 	/* Calculate the cursor's x coordinate, relative to the image: */
-	// 	let x = e.pageX - a.left;
-	// 	/* Consider any page scrolling: */
-	// 	x = x - window.pageXOffset;
-	// 	return x;
-	//   }
+//   function getCursorPos(e: any) {
+// 	const a  = img.getBoundingClientRect();
+// 	// let x = 0;
+// 	e = (e.changedTouches) ? e.changedTouches[0] : e;
+// 	/* Get the x positions of the image: */
+// 	// a = img.getBoundingClientRect();
+// 	/* Calculate the cursor's x coordinate, relative to the image: */
+// 	let x = e.pageX - a.left;
+// 	/* Consider any page scrolling: */
+// 	x = x - window.pageXOffset;
+// 	return x;
+//   }
 // 	  function slide(x: any) {
 // 		/* Resize the image: */
 // 		img.style.width = x + "px";

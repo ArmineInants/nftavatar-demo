@@ -20,10 +20,12 @@ import { ContentLayout } from 'components/layout/contentLayout/ContentLayout';
 // import { EDragonSmartListTheme } from 'enum/dragonList';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import style from 'components/pages/user/User.module.scss';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 import avatarLeft from './components/Avatar-left.png';
 import avatarRight from './components/Avatar-right.png';
-import { viewportScrollTo } from 'utils/viewport';
+// import { viewportScrollTo } from 'utils/viewport';
+import { DISCORD_LINK } from 'constants/socials';
+import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
 
 // import { ReactComponent as CrackedEggIcon } from 'static/icons/CrackedEggIcon.svg';
 // import { ReserveEggBlock } from 'components/pages/user/ReserveEggBlock/ReserveEggBlock';
@@ -94,13 +96,13 @@ export const User: React.FC = observer(() => {
 						</div>
 						<div className={style.userPage__nameAndButtons}>
 							<div>MY WALLET</div>
-							<h4
-								className={cx(
-									'body-font-18',
-									style.nickname
-								)}
-							>
-								{ walletId ? `${walletId.substring(0, 4)}...${walletId.substring(walletId.length - 5, walletId.length)}` : ''}
+							<h4 className={cx('body-font-18', style.nickname)}>
+								{walletId
+									? `${walletId.substring(0, 4)}...${walletId.substring(
+											walletId.length - 5,
+											walletId.length
+									  )}`
+									: ''}
 							</h4>
 							{isBlocked && (
 								<div className={style.userPage__blockedAlert}>
@@ -160,15 +162,19 @@ export const User: React.FC = observer(() => {
 						<h2 className={cx('headline-small-font', 'sky-font-color', style.title)}>
 							MY NOVATARS
 						</h2>
-							{!userReservedNovatars && (
-								<div className={style.buyBlock}>
-									{/* <BorderLeft /> */}
-									<img src={avatarLeft} className={style.left} />
-									<div className={style.buyTopBlock}>
-										<div className={style.center}>
-											<h1>GET YOUR AVATAR</h1>
-											<p className={'body-font-18'}>Buy your unique Novatar and get your new Meta identity to represent you in the virtual world. See how your baby avatar ages on the blockchain to an adult avatar.</p>
-											<Link to={ERoute.Main} onClick={() => setTimeout(() => viewportScrollTo('avatar-reservation'), 100)}>
+						{!userReservedNovatars && (
+							<div className={style.buyBlock}>
+								{/* <BorderLeft /> */}
+								<img src={avatarLeft} className={style.left} />
+								<div className={style.buyTopBlock}>
+									<div className={style.center}>
+										<h1>find YOUR avatar</h1>
+										<p className={'body-font-18'}>
+											Find your unique avatar among thousands of unique
+											characters in the Novatar. See how your baby avatar ages
+											on the blockchain to an adult.
+										</p>
+										{/* <Link to={ERoute.Main} onClick={() => setTimeout(() => viewportScrollTo('avatar-reservation'), 100)}>
 												<Button
 													onClick={() => ''}
 													classNames={[style.userPage__userButton]}
@@ -180,15 +186,37 @@ export const User: React.FC = observer(() => {
 												>
 													Buy avatar
 												</Button>
-											</Link>
-										</div>
+											</Link> */}
+										<a
+											href={DISCORD_LINK}
+											target={'_blank'}
+											rel="noreferrer"
+											id={'join discord'}
+											className={style.discordBtn}
+										>
+											<Button
+												// buttonType="void"
+												size="small"
+												disabled={false}
+												onClick={() => ''}
+												isLoading={false}
+												widht={248}
+												height={64}
+												// brackets
+											>
+												<>
+													<DiscordIcon className={style.btnIcon} />
+													<span>Join OUR discord</span>
+												</>
+											</Button>
+										</a>
 									</div>
-									<img src={avatarRight} className={style.right} />
-									{/* <BorderRight /> */}
-
 								</div>
-							)}
-							{/* <ReserveEggBlock
+								<img src={avatarRight} className={style.right} />
+								{/* <BorderRight /> */}
+							</div>
+						)}
+						{/* <ReserveEggBlock
 								userReservedEggs={userReservedEggs}
 								isPending={reservationPending.pending}
 							/>

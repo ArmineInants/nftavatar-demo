@@ -27,6 +27,7 @@ import Type21 from 'components/egg/EggStubCardScroller/eggsImages/Avatar21.png';
 import Type22 from 'components/egg/EggStubCardScroller/eggsImages/Avatar22.png';
 import Type23 from 'components/egg/EggStubCardScroller/eggsImages/Avatar23.png';
 import Type24 from 'components/egg/EggStubCardScroller/eggsImages/Avatar24.png';
+import { controller } from 'controllers/RootController';
 
 // import Background1 from 'components/egg/EggStubCardScroller/eggsImages/Type=1.png';
 // import Background2 from 'components/egg/EggStubCardScroller/eggsImages/Type=2.png';
@@ -92,6 +93,7 @@ interface AvatarCardProps {
 	skin: number;
 	className?: string;
 	children?: boolean;
+	id: number;
 }
 
 const getSkinImage = (skin: number, children: boolean): string => {
@@ -102,19 +104,40 @@ const getSkinImage = (skin: number, children: boolean): string => {
 	return (imageUrls as any)[skin] as string;
 };
 
+const onClickImage = (isChildren: boolean, id: number) => {
+	const { openGalleryModal, setImagesList, setCurrentImage } = controller.home.gallery;
+	if (isChildren) {
+		setImagesList(childrenUrls);
+	} else {
+		setImagesList(imageUrls);
+	}
+	setCurrentImage(id);
+	openGalleryModal();
+};
+
 // const getSkinBackground = (skin: number): string => {
 // 	// TODO: Разобраться с типизацией
 // 	return (backgrooundUrls as any)[skin] as string;
 // };
 
-export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className, children = false }) => {
+export const AvatarCard: React.FC<AvatarCardProps> = ({
+	skin,
+	className,
+	children = false,
+	id = 1,
+}) => {
 	return (
 		<div
 			className={cx(styles.avatarCard, className)}
+			onClick={() => onClickImage(children, id)}
 		>
 			{/* <BracketIcon className={styles.avatarCard__bracketLeft} /> */}
 			{/* <img src={getSkinBackground(skin)} alt="background" className={styles.avatarCard__background} /> */}
-			<img src={getSkinImage(skin, children)} alt="novatar" className={styles.avatarCard__image} />
+			<img
+				src={getSkinImage(skin, children)}
+				alt="novatar"
+				className={styles.avatarCard__image}
+			/>
 			{/* <div className={styles.avatarCard__border} >
 				<Border className={styles.avatarCard__border} />
 				<div className={styles.triangle1}></div>

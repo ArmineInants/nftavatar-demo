@@ -1,6 +1,6 @@
 import { customHistory } from 'utils/history';
 import { Location } from 'history';
-import {  RootController } from 'controllers/RootController';
+import { RootController } from 'controllers/RootController';
 import { ERoute } from 'enum/route';
 import { match, matchPath } from 'react-router-dom';
 import { makeAutoObservable } from 'mobx';
@@ -52,7 +52,6 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.Main]: {
 		onPageArrive: async () => {
-
 			root.home.onArrive();
 
 			root.getCosts();

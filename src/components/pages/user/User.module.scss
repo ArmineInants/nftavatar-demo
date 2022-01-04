@@ -205,10 +205,25 @@
         height: 710px;
     }
     
-    svg {
-        height: 100%;
-        height: 420px;
-        width: auto;
+    // svg {
+    //     height: 100%;
+    //     height: 420px;
+    //     width: auto;
+    // }
+    .discordBtn {
+        svg {
+            margin-right: 13px;
+            path {
+                fill: #221F5C;
+            }
+        }
+        @include respond-to($mobile) {
+            // width: 100% !important;
+           button {
+               width: 100% !important;
+           }
+
+        }
     }
     h1 {
         color: white;
@@ -216,6 +231,12 @@
         text-transform: uppercase;
         font-weight: normal;
         margin-bottom: 24px;
+        @include respond-to($laptop) {
+            font-size: 43px;
+        }
+        @include respond-to($tablet) {
+            font-size: 48px;
+        }
         @include respond-to($mobile) {
             font-size: 34px;
             line-height: 36px;
@@ -273,6 +294,12 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
+        @include respond-to($laptop) {
+            width: 355px;
+        }
+        @include respond-to($tablet) {
+            width: 406px;
+        }
         @include respond-to($mobile) {
             width: 100%;
         }
@@ -281,7 +308,7 @@
         padding-bottom: 56px;
     }
     @include respond-to($mobile) {
-        padding: 43px 12px 40px;
+        padding: 43px 13px 40px;
     }
 
 }

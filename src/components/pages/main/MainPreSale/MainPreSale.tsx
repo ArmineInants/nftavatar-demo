@@ -20,7 +20,7 @@ export const MainPreSale: React.FC = () => {
 	return (
 		<div className={styles.main}>
 			{/* <div style={{height: '100%', overflow: 'hidden'}}> */}
-				{/* <Eclipse className={styles.eclipse} /> */}
+			{/* <Eclipse className={styles.eclipse} /> */}
 
 			{/* </div> */}
 			<MainScreen />

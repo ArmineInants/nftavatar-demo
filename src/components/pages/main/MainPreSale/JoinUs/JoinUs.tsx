@@ -34,12 +34,21 @@ export const JoinUs: React.FC = () => {
 						<picture className={style.borderPicture}>
 							<source srcSet={borderMob} media="(max-width: 767px)" />
 							<source srcSet={borderTablet} media="(max-width: 1279px)" />
-							<img src={border} alt="join the Novatar community" className={style.avatarBox} />
+							<img
+								src={border}
+								alt="join the Novatar community"
+								className={style.avatarBox}
+							/>
 						</picture>
 						<picture className={style.imgPicture}>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img src={block} alt="join the Novatar community" className={style.avatarImg} loading={'lazy'} />
+							<img
+								src={block}
+								alt="join the Novatar community"
+								className={style.avatarImg}
+								loading={'lazy'}
+							/>
 						</picture>
 						{/* <img className={style.wrapBox} src={box} alt={''} /> */}
 						{/* <div className={style.blockLeft}>

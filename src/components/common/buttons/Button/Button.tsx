@@ -6,13 +6,10 @@ import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
 import style from 'components/common/buttons/Button/Button.module.scss';
 import { Loader } from 'components/common/Loader/Loader';
 import { ReactComponent as transparent } from './images/transparent.svg';
-import { ReactComponent as transparentThin } from './images/transparent-xthin.svg'; //replace when will have in design
+import { ReactComponent as transparentThin } from './images/transparent-thin.svg'; //replace when will have in design
 import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
 import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
 import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
-
-
-
 
 import { ReactComponent as white } from './images/white-thin.svg'; //replace when will have in design
 import { ReactComponent as whiteThin } from './images/white-thin.svg';
@@ -90,27 +87,27 @@ export const Button: React.FC<ButtonProps> = ({
 
 	let Background;
 	// const getBoxSrc = () => {
-		switch (heightToWidth) {
-			case 'xthin': {
-				Background = buttonType === 'transparent' ? transparentXThin : whiteXThin;
-				break;
-			}
-			case 'thin': {
-				Background = buttonType === 'transparent' ? transparentThin : whiteThin;
-				break;
-			}
-			case 'high': {
-				Background = buttonType === 'transparent' ? transparentHigh : whiteHigh;
-				break;
-			}
-			case 'xhigh': {
-				Background = buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
-				break;
-			}
-			default: {
-				Background = buttonType === 'transparent' ? transparent : white;
-			}
+	switch (heightToWidth) {
+		case 'xthin': {
+			Background = buttonType === 'transparent' ? transparentXThin : whiteXThin;
+			break;
 		}
+		case 'thin': {
+			Background = buttonType === 'transparent' ? transparentThin : whiteThin;
+			break;
+		}
+		case 'high': {
+			Background = buttonType === 'transparent' ? transparentHigh : whiteHigh;
+			break;
+		}
+		case 'xhigh': {
+			Background = buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
+			break;
+		}
+		default: {
+			Background = buttonType === 'transparent' ? transparent : white;
+		}
+	}
 
 	// }
 
@@ -134,7 +131,7 @@ export const Button: React.FC<ButtonProps> = ({
 			{...(!isLoading && { onClick })}
 			{...props}
 		>
-			{buttonType === 'transparent' &&
+			{buttonType === 'transparent' && (
 				<Background
 					className={style.button__background}
 					style={{
@@ -142,8 +139,8 @@ export const Button: React.FC<ButtonProps> = ({
 						height: `${height}px`,
 					}}
 				/>
-			}
-			
+			)}
+
 			{isLoading && (
 				<>
 					<Loader
@@ -183,14 +180,12 @@ export const Button: React.FC<ButtonProps> = ({
 						</>
 					))}
 			</div>
-			{
-				brackets && (
-					<>
-						<BracketsIcon className={style['button__brackets-left-top']} />
-						<BracketsIcon className={style['button__brackets-right-bottom']} />
-					</>
-				)
-			}
+			{brackets && (
+				<>
+					<BracketsIcon className={style['button__brackets-left-top']} />
+					<BracketsIcon className={style['button__brackets-right-bottom']} />
+				</>
+			)}
 		</button>
 	);
 };

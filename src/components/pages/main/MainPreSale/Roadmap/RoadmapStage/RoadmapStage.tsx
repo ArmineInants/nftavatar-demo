@@ -74,13 +74,7 @@ export const RoadmapStage: React.FC<IRoadmapStage> = ({ title, subtitle, descrip
 					{title}
 				</h4> */}
 				{subtitle && (
-					<h6
-						className={cx(
-							styles.subtitle,
-							'headline-micro-font',
-							'sky-font-color'
-						)}
-					>
+					<h6 className={cx(styles.subtitle, 'headline-micro-font', 'sky-font-color')}>
 						{subtitle}
 					</h6>
 				)}

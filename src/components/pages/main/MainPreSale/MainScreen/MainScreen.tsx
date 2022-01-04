@@ -32,7 +32,7 @@ import { TWITTER_LINK } from 'constants/socials';
 // import { viewportScrollTo } from 'utils/viewport';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // import { isMobileOrTabletWidth } from 'utils/responsive';
-import { ReactComponent as DiscorBracket } from './bracket.svg';
+// import { ReactComponent as DiscorBracket } from './bracket.svg';
 // const FIRST_STAGE_EGGS_AMOUNT =
 // 	EGGS_STAGING_CONFIG[1].random.total +
 // 	EGGS_STAGING_CONFIG[1].epic.total +
@@ -98,19 +98,25 @@ export const MainScreen: React.FC = observer(() => {
 							<span>EVOLUTION</span>
 						</h1>
 						<p className={'body-font-20'}>
-							A limited collection of 25k NFT avatars which can age from a baby to an adult
+							A limited collection of 25k NFT avatars which can age from a baby to an
+							adult
 						</p>
 						<div className={style.buttonWrapper}>
-							<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" id={'join discord'}>
+							<a
+								href={DISCORD_LINK}
+								target={'_blank'}
+								rel="noreferrer"
+								id={'join discord'}
+							>
 								<Button
 									// buttonType="void"
 									size="small"
 									disabled={false}
 									onClick={() => ''}
 									isLoading={false}
-									widht={264}
+									widht={361}
 									height={64}
-									brackets
+									// brackets
 								>
 									<>
 										<DiscordIcon className={style.btnIcon} />
@@ -119,13 +125,39 @@ export const MainScreen: React.FC = observer(() => {
 								</Button>
 							</a>
 						</div>
-						<a href={TWITTER_LINK} target={'_blank'} rel="noreferrer" className={cx(style.discordWrapper, 'body-font-16')}>
-							<DiscorBracket className={style['bracket-left']} />
-							<span>
+						<a
+							href={TWITTER_LINK}
+							target={'_blank'}
+							rel="noreferrer"
+							className={cx(style.twitterWrapper, 'body-font-16')}
+						>
+							{/* <DiscorBracket className={style['bracket-left']} /> */}
+							<Button
+								// buttonType="void"
+								size="small"
+								buttonType={'transparent'}
+								disabled={false}
+								onClick={() => ''}
+								isLoading={false}
+								widht={361}
+								height={64}
+								heightToWidth={'thin'}
+								// brackets
+							>
+								{/* <span>
+									<TwitterIcon />
+									Follow us on Twitter
+								</span> */}
+								<>
+									<TwitterIcon className={style.btnIcon} />
+									<span>Follow us on Twitter</span>
+								</>
+							</Button>
+							{/* <span>
 								<TwitterIcon />
 								Follow us on Twitter
-								</span>
-							<DiscorBracket className={style['bracket-right']} />
+							</span> */}
+							{/* <DiscorBracket className={style['bracket-right']} /> */}
 						</a>
 					</div>
 					<div className={style.avatarsContainer}>
@@ -133,7 +165,11 @@ export const MainScreen: React.FC = observer(() => {
 							<source srcSet={avatarsMob} media="(min-width: 767px)" />
 							<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
 						</picture> */}
-						<img src={avatars} className={style.avatarWrapper} alt="baby and woman Novatars" />
+						<img
+							src={avatars}
+							className={style.avatarWrapper}
+							alt="baby and woman Novatars"
+						/>
 					</div>
 				</ConstrainedBox>
 			</div>
