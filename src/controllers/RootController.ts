@@ -167,7 +167,7 @@ export class RootController {
 		if (web3Controller.isProviderSet) {
 			await web3Controller.resetControllerAndProvider();
 		}
-		
+
 		if (isCoinbaseBrowser()) {
 			await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
 		} else {

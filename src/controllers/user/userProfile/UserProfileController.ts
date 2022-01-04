@@ -144,7 +144,7 @@ export class UserProfileController extends PageController {
 	};
 
 	openSettingsModal = async (): Promise<void> => {
-		console.log('here')
+		console.log('here');
 		this.isOpenedSettingsModal = true;
 	};
 

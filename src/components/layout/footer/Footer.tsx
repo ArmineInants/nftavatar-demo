@@ -38,7 +38,10 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} onClick={() => viewportScrollTo('how-it-works')}>
+								<Link
+									to={ERoute.Main}
+									onClick={() => viewportScrollTo('how-it-works')}
+								>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
@@ -60,9 +63,7 @@ export const Footer: React.FC = () => {
 								</a>
 							</li>*/}
 							<li className={style.usefulLinks__list__item}>
-								<Link href={avatarPaperPath}>
-									Novatar Paper
-								</Link>
+								<Link href={avatarPaperPath}>Novatar Paper</Link>
 							</li>
 							{/* <li className={style.usefulLinks__list__item}>
 								<Link
@@ -113,16 +114,13 @@ export const Footer: React.FC = () => {
 										: undefined
 								}
 								onClick={controller.share.copyContactUsMail}
-								className={cx(
-									'nipple-font-color',
-									style.contactUs__email
-								)}
+								className={cx('nipple-font-color', style.contactUs__email)}
 							>
 								suport@thenovatar.com
 							</a>
 						</div>
 						<div className={style.contactUsSocials}>
-							<Socials listClass={style.contactUs__socialLinks} theme="bordered"/>
+							<Socials listClass={style.contactUs__socialLinks} theme="bordered" />
 						</div>
 					</div>
 				</div>

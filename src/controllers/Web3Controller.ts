@@ -85,10 +85,10 @@ class Web3Controller {
 			await controller.currentUser.logout();
 			return;
 		}
-			
+
 		if (!this.web3 && !!provider && !this.web3InitInProgress) {
 			this.web3InitInProgress = true;
-			
+
 			this.web3 = await getWeb3(this.isWindowLoaded ? 'execute' : 'addListener', provider);
 			if (this.web3) {
 				await this.initWeb3Instance();

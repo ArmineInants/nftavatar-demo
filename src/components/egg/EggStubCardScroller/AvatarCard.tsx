@@ -113,15 +113,19 @@ const onClickImage = (isChildren: boolean, id: number) => {
 	}
 	setCurrentImage(id);
 	openGalleryModal();
-
-}
+};
 
 // const getSkinBackground = (skin: number): string => {
 // 	// TODO: Разобраться с типизацией
 // 	return (backgrooundUrls as any)[skin] as string;
 // };
 
-export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className, children = false, id = 1 }) => {
+export const AvatarCard: React.FC<AvatarCardProps> = ({
+	skin,
+	className,
+	children = false,
+	id = 1,
+}) => {
 	return (
 		<div
 			className={cx(styles.avatarCard, className)}
@@ -129,7 +133,11 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({ skin, className, childre
 		>
 			{/* <BracketIcon className={styles.avatarCard__bracketLeft} /> */}
 			{/* <img src={getSkinBackground(skin)} alt="background" className={styles.avatarCard__background} /> */}
-			<img src={getSkinImage(skin, children)} alt="novatar" className={styles.avatarCard__image} />
+			<img
+				src={getSkinImage(skin, children)}
+				alt="novatar"
+				className={styles.avatarCard__image}
+			/>
 			{/* <div className={styles.avatarCard__border} >
 				<Border className={styles.avatarCard__border} />
 				<div className={styles.triangle1}></div>

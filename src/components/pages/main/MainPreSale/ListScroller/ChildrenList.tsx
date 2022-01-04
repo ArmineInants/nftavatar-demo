@@ -54,7 +54,9 @@ export const ChildrenList: React.FC = observer(() => {
 		sliderElement?.current.addEventListener('scroll', (e: any) => {
 			const scrollLeft = e.target?.scrollLeft;
 			const scrollableWidth =
-				cardContentWidth - (sliderElement as any)?.current.getBoundingClientRect().width + 24 * cardCount;
+				cardContentWidth -
+				(sliderElement as any)?.current.getBoundingClientRect().width +
+				24 * cardCount;
 			const percent = (scrollLeft / scrollableWidth) * 100;
 			const pointPercent = 100 / pointsCount;
 			const currentActivePoint = Math.floor(percent / pointPercent);
@@ -73,7 +75,15 @@ export const ChildrenList: React.FC = observer(() => {
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount + 1).map((i) => {
-								return <AvatarCard skin={i} key={i} id={i} className={style.sliderItem} children />;
+								return (
+									<AvatarCard
+										skin={i}
+										key={i}
+										id={i}
+										className={style.sliderItem}
+										children
+									/>
+								);
 							})}
 						</div>
 					</ConstrainedBox>

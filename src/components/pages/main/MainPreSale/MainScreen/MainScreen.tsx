@@ -98,10 +98,16 @@ export const MainScreen: React.FC = observer(() => {
 							<span>EVOLUTION</span>
 						</h1>
 						<p className={'body-font-20'}>
-							A limited collection of 25k NFT avatars which can age from a baby to an adult
+							A limited collection of 25k NFT avatars which can age from a baby to an
+							adult
 						</p>
 						<div className={style.buttonWrapper}>
-							<a href={DISCORD_LINK} target={'_blank'} rel="noreferrer" id={'join discord'}>
+							<a
+								href={DISCORD_LINK}
+								target={'_blank'}
+								rel="noreferrer"
+								id={'join discord'}
+							>
 								<Button
 									// buttonType="void"
 									size="small"
@@ -119,7 +125,12 @@ export const MainScreen: React.FC = observer(() => {
 								</Button>
 							</a>
 						</div>
-						<a href={TWITTER_LINK} target={'_blank'} rel="noreferrer" className={cx(style.twitterWrapper, 'body-font-16')}>
+						<a
+							href={TWITTER_LINK}
+							target={'_blank'}
+							rel="noreferrer"
+							className={cx(style.twitterWrapper, 'body-font-16')}
+						>
 							{/* <DiscorBracket className={style['bracket-left']} /> */}
 							<Button
 								// buttonType="void"
@@ -154,7 +165,11 @@ export const MainScreen: React.FC = observer(() => {
 							<source srcSet={avatarsMob} media="(min-width: 767px)" />
 							<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
 						</picture> */}
-						<img src={avatars} className={style.avatarWrapper} alt="baby and woman Novatars" />
+						<img
+							src={avatars}
+							className={style.avatarWrapper}
+							alt="baby and woman Novatars"
+						/>
 					</div>
 				</ConstrainedBox>
 			</div>

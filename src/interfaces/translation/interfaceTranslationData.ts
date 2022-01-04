@@ -33,7 +33,10 @@ export type ITranslationData = {
 		['coinbaseDescription']: () => React.ReactNode;
 		['createAccount']: () => React.ReactNode;
 		['createAccountDescription']: () => React.ReactNode;
-		['createAccountDisclaimer']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+		['createAccountDisclaimer']: (
+			param1: React.ReactNode,
+			param2: React.ReactNode
+		) => React.ReactNode;
 		['downloadChrome']: () => React.ReactNode;
 		['downloadFirefox']: () => React.ReactNode;
 		['getFromChromeStore']: () => React.ReactNode;
@@ -793,7 +796,10 @@ export type ITranslationData = {
 		};
 		['filter']: {
 			['battles']: () => React.ReactNode;
-			['battlesSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['battlesSelected']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['birthday']: () => React.ReactNode;
 			['birthdaySelected']: () => React.ReactNode;
 			['dragonBirth']: () => React.ReactNode;
@@ -803,12 +809,18 @@ export type ITranslationData = {
 			['maxWins']: () => React.ReactNode;
 			['minPrice']: () => React.ReactNode;
 			['minWins']: () => React.ReactNode;
-			['priceSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['priceSelected']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['search']: () => React.ReactNode;
 			['searchById']: () => React.ReactNode;
 			['type']: () => React.ReactNode;
 			['typeAndAttributes']: () => React.ReactNode;
-			['typeAndAttributesSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['typeAndAttributesSelected']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['typeSelected']: (param1: React.ReactNode) => React.ReactNode;
 		};
 		['filters']: {
@@ -1355,10 +1367,25 @@ export type ITranslationData = {
 			['sellDragon']: (param1: React.ReactNode) => React.ReactNode;
 			['sendGift']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
 			['siringDragon']: (param1: React.ReactNode) => React.ReactNode;
-			['siringOwnDragons']: (param1: React.ReactNode, param2: React.ReactNode, param3: React.ReactNode) => React.ReactNode;
-			['siringWithMyDragon']: (param1: React.ReactNode, param2: React.ReactNode, param3: React.ReactNode) => React.ReactNode;
-			['siringWithOthersDragon']: (param1: React.ReactNode, param2: React.ReactNode, param3: React.ReactNode) => React.ReactNode;
-			['successfulDragonSale']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['siringOwnDragons']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode,
+				param3: React.ReactNode
+			) => React.ReactNode;
+			['siringWithMyDragon']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode,
+				param3: React.ReactNode
+			) => React.ReactNode;
+			['siringWithOthersDragon']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode,
+				param3: React.ReactNode
+			) => React.ReactNode;
+			['successfulDragonSale']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['transferredBalanceFromSiring']: () => React.ReactNode;
 			['winArena']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
 			['withdrawDragonFromArena']: (param1: React.ReactNode) => React.ReactNode;

@@ -26,12 +26,9 @@ export const Navigation: React.FC = observer(() => {
 				return (
 					<div
 						key={index}
-						className={cx(
-							styles.linkWrapper,
-							{
-								[styles[`linkWrapper--active`]]: currentRoute === path.url,
-							},
-						)}
+						className={cx(styles.linkWrapper, {
+							[styles[`linkWrapper--active`]]: currentRoute === path.url,
+						})}
 						{...(path.id && { id: path.id })}
 					>
 						{/* <div className={styles.activeWrapper}>
@@ -51,7 +48,7 @@ export const Navigation: React.FC = observer(() => {
 							)}
 							to={path.isExternalUrl ? { pathname: path.url } : path.url}
 							{...(path.isTargetBlank && { target: '_blank', rel: 'noreferrer' })}
-							onClick={() => path.blockId ? viewportScrollTo(path.blockId) : ''}
+							onClick={() => (path.blockId ? viewportScrollTo(path.blockId) : '')}
 						>
 							{path.name}
 							{/*{path.url === ERoute.Arena && !!getCountOfMessages && (

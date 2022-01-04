@@ -30,7 +30,12 @@ export const Evolution: React.FC = () => {
 					<div className={style.content}>
 						<picture>
 							<source srcSet={evolution} media="(min-width: 768px)" />
-							<img src={evolution} alt="evolution" className={style.evolution} loading={'lazy'} />
+							<img
+								src={evolution}
+								alt="evolution"
+								className={style.evolution}
+								loading={'lazy'}
+							/>
 						</picture>
 					</div>
 				</div>

@@ -47,11 +47,9 @@ export class HomeController {
 
 	onArrive(): void {
 		// this.parallax.init();
-
 		// const checkPresaleDateInterval = setInterval(() => {
 		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 		// }, 1000);
-
 		// reaction(
 		// 	() => this.isPresaleDateNotExpired,
 		// 	async () => {

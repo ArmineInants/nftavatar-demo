@@ -35,14 +35,12 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 	return (
 		<li onClick={onClick}>
 			<LinkWrapper url={url}>
-				{!icon ? <LogoutIcon className={style.dropdownMenu__list__item__icon} /> :
-				<img className={style.dropdownMenu__list__item__icon} src={icon} alt={name} />}
-				<span
-					className={
-						style.dropdownMenu__list__item__text +
-						' body-medium-font'
-					}
-				>
+				{!icon ? (
+					<LogoutIcon className={style.dropdownMenu__list__item__icon} />
+				) : (
+					<img className={style.dropdownMenu__list__item__icon} src={icon} alt={name} />
+				)}
+				<span className={style.dropdownMenu__list__item__text + ' body-medium-font'}>
 					{name}
 					{!!counter && (
 						<Notification
@@ -57,7 +55,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 };
 
 export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
-	const { logout, walletId, /*unreadTransactions*/ } = controller.currentUser;
+	const { logout, walletId /*unreadTransactions*/ } = controller.currentUser;
 
 	return (
 		<div className={cx(style.dropdownMenu, isOpen && style[`dropdownMenu--active`])}>
@@ -67,8 +65,7 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
 						<MenuItem
 							key={index}
 							url={
-								path.url &&
-								path.url === ERoute.User
+								path.url && path.url === ERoute.User
 									? getReplacedUrlById(
 											ERoute.User,
 											walletId === null ? '' : walletId
