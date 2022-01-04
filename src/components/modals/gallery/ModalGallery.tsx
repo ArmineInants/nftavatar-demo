@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
@@ -11,18 +11,21 @@ import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 ;
 export const ModalGallery: React.FC = observer(() => {
 	const { isOpenedGalleryModal, closeGalleryModal, currentImage, imagesList, setCurrentImage } = controller.home.gallery;
-	// const videoRef = useRef(null);
+	// const imageRef = useRef(null);
+	const imageRef = useRef<HTMLDivElement>(null);
+	const [modalWidth, setModalWidth] = useState<number>(936);
+
 	const slide = (side: 'left' | 'right') => {
 		const bar = document.getElementById('scrollable-bar');
 		if (side === 'left' && currentImage !== 1) {
 			setCurrentImage(currentImage - 1);
 			if (bar && currentImage < Object.keys(imagesList).length - 2) {
-				bar.scrollTo({left: bar.scrollLeft - 32});
+				bar.scrollTo({left: bar.scrollLeft - 32, behavior: 'smooth'});
 			}
 		} else if ( side === 'right' && currentImage !== Object.keys(imagesList).length) {
 			setCurrentImage(currentImage + 1);
 			if (bar && currentImage > 3) {
-				bar.scrollTo({left: bar.scrollLeft + 32});
+				bar.scrollTo({left: bar.scrollLeft + 32, behavior: 'smooth'});
 			}
 		}
 		// if (!(sliderElement?.current && slideContentWidth?.current)) return;
@@ -37,9 +40,13 @@ export const ModalGallery: React.FC = observer(() => {
 		// });
 	};
 
+	const setWidth = (e: any) => {
+		setModalWidth(e.target.offsetWidth)
+	}
+
 	return (
 		<Modal
-			maxWidth="960px"
+			maxWidth={`${modalWidth}px`}
 			header={{
 				type: 'custom',
 				content: <></>,
@@ -52,8 +59,8 @@ export const ModalGallery: React.FC = observer(() => {
 			classNames={[style['modalBox']]}
 			frameless
 		>
-			<div className={style['image']}>
-				<img src={(imagesList as any)[currentImage] as string} alt="novatar" />
+			<div className={style['image']} ref={imageRef} id={'image-gallery'}>
+				<img src={(imagesList as any)[currentImage] as string} alt="novatar" onLoad={setWidth} />
 			</div>
 			<div className={style.navigationWrapper}>
 					<div

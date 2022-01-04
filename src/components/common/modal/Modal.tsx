@@ -195,7 +195,7 @@ export const Modal: React.FC<IModalProps> = ({
 							<img
 								className={style.headerImageInContent}
 								src={String(header.content)}
-								alt="Dragons"
+								alt="Novatars"
 							/>
 						)}
 						{children}
