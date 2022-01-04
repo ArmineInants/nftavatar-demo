@@ -6,6 +6,7 @@ import style from 'components/modals/gallery/ModalGallery.module.scss';
 import cx from'classnames';
 import { map, range } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
+import { ReactComponent as Box } from 'static/images/AvatarBox.svg';
 
 // const pointsCount = 5;
 ;
@@ -61,6 +62,7 @@ export const ModalGallery: React.FC = observer(() => {
 		>
 			<div className={style['image']} ref={imageRef} id={'image-gallery'}>
 				<img src={(imagesList as any)[currentImage] as string} alt="novatar" onLoad={setWidth} />
+				<Box className={style.avatarBox} />
 			</div>
 			<div className={style.navigationWrapper}>
 					<div
