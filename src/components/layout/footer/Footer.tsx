@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
 							<a
 								href={
 									!isCoinbaseBrowser()
-										? `mailto:support@novatar.com`
+										? `mailto:suport@thenovatar.com`
 										: undefined
 								}
 								onClick={controller.share.copyContactUsMail}
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
 									style.contactUs__email
 								)}
 							>
-								support@novatar.com
+								suport@thenovatar.com
 							</a>
 						</div>
 						<div className={style.contactUsSocials}>
