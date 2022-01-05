@@ -95,15 +95,17 @@ export const User: React.FC = observer(() => {
 							/>
 						</div>
 						<div className={style.userPage__nameAndButtons}>
-							<div>MY WALLET</div>
-							<h4 className={cx('body-font-18', style.nickname)}>
-								{walletId
-									? `${walletId.substring(0, 4)}...${walletId.substring(
-											walletId.length - 5,
-											walletId.length
-									  )}`
-									: ''}
-							</h4>
+							<div>
+								<div className={style.myWallet}>MY WALLET</div>
+								<h4 className={cx('body-font-18', style.nickname)}>
+									{walletId
+										? `${walletId.substring(0, 4)}...${walletId.substring(
+												walletId.length - 5,
+												walletId.length
+										  )}`
+										: ''}
+								</h4>
+							</div>
 							{isBlocked && (
 								<div className={style.userPage__blockedAlert}>
 									<p className="body-small-font">
