@@ -65,26 +65,6 @@ export const JoinUs: React.FC = () => {
 								</h1>
 								<div className={style.socials}>
 									<a
-										href={DISCORD_LINK}
-										target={'_blank'}
-										className={style.social}
-										rel="noreferrer"
-									>
-										<Button
-											buttonType="transparent"
-											size="small"
-											disabled={false}
-											onClick={() => ''}
-											isLoading={false}
-											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
-											height={64}
-										>
-											<Discord />
-											<span>Discord</span>
-										</Button>
-									</a>
-									<a
 										href={TWITTER_LINK}
 										target={'_blank'}
 										className={style.social}
@@ -102,6 +82,26 @@ export const JoinUs: React.FC = () => {
 										>
 											<Twitter />
 											<span>Twitter</span>
+										</Button>
+									</a>
+									<a
+										href={DISCORD_LINK}
+										target={'_blank'}
+										className={style.social}
+										rel="noreferrer"
+									>
+										<Button
+											buttonType="transparent"
+											size="small"
+											disabled={false}
+											onClick={() => ''}
+											isLoading={false}
+											heightToWidth={isMobileWidth() ? 'default' : 'high'}
+											widht={isMobileWidth() ? 248 : 168}
+											height={64}
+										>
+											<Discord />
+											<span>Discord</span>
 										</Button>
 									</a>
 								</div>
