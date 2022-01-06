@@ -143,14 +143,6 @@ export class RootController {
 			}
 
 			await this.triggerGameStartIfNeeded();
-			this.toast.makeToast(
-				langService.getTranslationByPath('errors', 'reloadError'),
-				'error',
-				{
-					autoClose: false,
-					closeOnClick: false,
-				}
-			);
 
 			// const eggsExpDate = await apiController.getEggsExpDate();
 			// const eggsCounts = await apiController.getEggsSupply();
