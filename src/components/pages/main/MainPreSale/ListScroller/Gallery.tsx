@@ -12,9 +12,9 @@ export const Gallery: React.FC = observer(() => {
 		<section className={style.section}>
 			<ConstrainedBox>
 				<h1 className={cx(style.title, 'headline-semi-large-font')}>Gallery</h1>
-				<ChildrenList />
-				<AdultList />
 			</ConstrainedBox>
+			<ChildrenList />
+			<AdultList />
 		</section>
 	);
 });
