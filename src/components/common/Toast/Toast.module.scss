@@ -31,16 +31,18 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 24px;
-        height: 24px;
+        width: 29.7px;
+        height: 29.7px;
         align-self: center;
         transition: 0s;
         svg {
             fill: transparent;
-            width: 19.4px;
-            height: 19.4px;
+            width: 29.7px;
+            height: 29.7px;
             path {
                 fill: #FFF;
+                width: 19.4px !important;
+                height: 19.4px !important;
             }
         }
         // background-color: $rain_100;

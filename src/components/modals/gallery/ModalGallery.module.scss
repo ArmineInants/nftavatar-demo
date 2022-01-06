@@ -13,7 +13,7 @@
         align-items: center;
         // justify-content: center;
         padding: 0 !important;
-        height: auto !important;
+        height: 100%;
         max-height: 100%;
         width: auto !important;
         // overflow: unset !important;
@@ -22,7 +22,7 @@
 
     }
     width: auto;
-    height: auto;
+    height: 88%;
     // height: 960px;
     @include respond-to($tablet){
         max-height: unset !important;
@@ -35,8 +35,8 @@
 .image {
     position: relative;
     width: auto;
-    height: 90vh;
-    max-height: 936px;
+    height: calc(100% - 70px);
+    max-height: 934px;
     // width: 936px;
 
     
@@ -54,31 +54,34 @@
         width: 288px;
         height: 288px;
     }
-
-    background: #120C40;
+    
     img {
+        background: #120C40;
         // position: absolute;
         // top: 0;
         // left: 0;
-        // width: 100%;
+        width: auto;
         height: 100%;
-        // border: 6px solid #251f97;
-        // // border-radius: 8px;
-        // // outline: none;
-        // @include respond-to($tablet){
-        //     border: 3px solid #251f97;
-        // }
-        // @include respond-to($mobile) {
-        //     border: 2px solid #251f97;
-        // }
+        border: 6px solid #251f97;
+        // border-radius: 8px;
+        // outline: none;
+        @include respond-to($tablet){
+            border: 3px solid #251f97;
+        }
+        @include respond-to($mobile) {
+            border: 2px solid #251f97;
+        }
     }
-    .avatarBox {
-        position: absolute;
-        top: -1px;
-        left: 0px;
-        width: 100%;
-        height: calc(100% + 1px);
-    }
+}
+.avatarBox {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: calc(100% + 1px);
+    // path {
+    //     stroke: #251f97 !important;
+    // }
 }
 
 .navigationWrapper {
