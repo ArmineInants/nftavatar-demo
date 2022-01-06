@@ -272,7 +272,6 @@
     width: 100%;
     height: 100%;
     display: flex;
-    cursor: move;
     -moz-user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
@@ -371,6 +370,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 6;
+            cursor: move;
             .slideLine {
                 width: 6px;
                 height: 620px;

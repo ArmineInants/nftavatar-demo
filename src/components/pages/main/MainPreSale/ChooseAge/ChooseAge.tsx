@@ -64,7 +64,7 @@ export const ChooseAge: React.FC = () => {
 	};
 
 	const drop = () => {
-		setIsClicked(!isClicked);
+		setIsClicked(false);
 	};
 	return (
 		<section className={style.section}>
