@@ -272,11 +272,20 @@
     width: 100%;
     height: 100%;
     display: flex;
-    cursor: move;
+    user-drag: none;
+    -webkit-user-drag: none;
     -moz-user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
     user-select: none;
+    & * {
+        user-drag: none;
+        -webkit-user-drag: none;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
     
     .sliderImg1 {
         width: calc(50% - 0.5px);
@@ -371,6 +380,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 10;
+            cursor: move;
             .slideLine {
                 width: 6px;
                 height: 620px;

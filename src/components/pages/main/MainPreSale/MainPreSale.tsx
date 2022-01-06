@@ -2,7 +2,6 @@ import React from 'react';
 
 import { MainScreen } from 'components/pages/main/MainPreSale/MainScreen/MainScreen';
 import { Roadmap } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
-import { ChildrenList } from 'components/pages/main/MainPreSale/ListScroller/ChildrenList';
 import { Advantages } from 'components/pages/main/MainPreSale/Advantage/Advantages';
 
 import styles from 'components/pages/main/MainPreSale/MainPreSale.module.scss';
@@ -13,7 +12,7 @@ import { AvatarReservation } from './AvatarReservation/AvatarReservation';
 import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
 import { ChooseAge } from './ChooseAge/ChooseAge';
-import { AdultList } from './ListScroller/AdultList';
+import { Gallery } from './ListScroller/Gallery';
 // import { ReactComponent as Eclipse } from 'static/backgrounds/BG-main.svg';
 
 export const MainPreSale: React.FC = () => {
@@ -30,8 +29,7 @@ export const MainPreSale: React.FC = () => {
 			<HowItWorks />
 			{/* <Evolution /> */}
 			<Gens />
-			<ChildrenList />
-			<AdultList />
+			<Gallery />
 			<AvatarReservation />
 			<Roadmap />
 			<JoinUs />

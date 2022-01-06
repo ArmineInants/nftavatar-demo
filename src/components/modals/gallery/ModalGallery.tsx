@@ -6,7 +6,7 @@ import style from 'components/modals/gallery/ModalGallery.module.scss';
 import cx from 'classnames';
 import { map, range } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
-import { ReactComponent as Box } from 'static/images/AvatarBox.svg';
+// import { ReactComponent as Box } from 'static/images/AvatarBox.svg';
 
 // const pointsCount = 5;
 export const ModalGallery: React.FC = observer(() => {
@@ -16,17 +16,23 @@ export const ModalGallery: React.FC = observer(() => {
 	const imageRef = useRef<HTMLDivElement>(null);
 	const [modalWidth, setModalWidth] = useState<number>(936);
 
+	const bar = document.getElementById('scrollable-bar');
+	if (currentImage > 4 && bar) {
+		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+		if (!translate) {
+			if (currentImage < Object.keys(imagesList).length) {
+				bar.style.transform = `translateX(${-32 * (currentImage - 4)}px)`;
+			} else {
+				bar.style.transform = `translateX(${-32 * (currentImage - 5)}px)`;
+			}
+		}
+	}
+
 	const slide = (side: 'left' | 'right') => {
-		const wrapper = document.getElementById('scrollable-wrap');
 		const bar = document.getElementById('scrollable-bar');
 		if (side === 'left' && currentImage !== 1) {
 			setCurrentImage(currentImage - 1);
-			if (
-				bar &&
-				wrapper &&
-				currentImage < Object.keys(imagesList).length - 2 &&
-				currentImage > 2
-			) {
+			if (bar && currentImage < Object.keys(imagesList).length - 2 && currentImage > 2) {
 				// bar.scrollTo({ left: bar.scrollLeft - 32, behavior: 'smooth' });
 				const translate: number =
 					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
@@ -36,12 +42,7 @@ export const ModalGallery: React.FC = observer(() => {
 			}
 		} else if (side === 'right' && currentImage !== Object.keys(imagesList).length) {
 			setCurrentImage(currentImage + 1);
-			if (
-				bar &&
-				wrapper &&
-				currentImage > 3 &&
-				currentImage < Object.keys(imagesList).length - 1
-			) {
+			if (bar && currentImage > 3 && currentImage < Object.keys(imagesList).length - 1) {
 				// bar.scrollTo({ left: bar.scrollLeft + 32, behavior: 'smooth' });
 				const translate: number =
 					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
@@ -74,6 +75,12 @@ export const ModalGallery: React.FC = observer(() => {
 				content: <></>,
 			}}
 			onCancel={() => {
+				const bar = document.getElementById('scrollable-bar');
+				if (bar) {
+					const translate: number =
+						Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+					bar.style.transform = `translateX(${-translate}px)`;
+				}
 				closeGalleryModal();
 			}}
 			isOpened={isOpenedGalleryModal}
@@ -87,7 +94,7 @@ export const ModalGallery: React.FC = observer(() => {
 					alt="novatar"
 					onLoad={setWidth}
 				/>
-				<Box className={style.avatarBox} />
+				{/* <Box className={style.avatarBox} /> */}
 			</div>
 			<div className={style.navigationWrapper}>
 				<div

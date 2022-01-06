@@ -115,12 +115,25 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 18px 0;
+        padding: 13px 0;
         margin-left: 32px;
         color: white;
+        .myWallet {
+            font-size: 24px;
+            line-height: 26px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            @include respond-to($mobile) {
+                font-size: 34px;
+                line-height: 36px;
+                margin-bottom: 16px;
+            }
+        }
 
         .nickname {
             max-width: 3150px;
+            text-align: left;
 
             @include respond-to($mobile) {
                 max-width: 100%;

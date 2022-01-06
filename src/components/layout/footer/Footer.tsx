@@ -110,13 +110,13 @@ export const Footer: React.FC = () => {
 							<a
 								href={
 									!isCoinbaseBrowser()
-										? `mailto:suport@thenovatar.com`
+										? `mailto:support@thenovatar.com`
 										: undefined
 								}
 								onClick={controller.share.copyContactUsMail}
 								className={cx('nipple-font-color', style.contactUs__email)}
 							>
-								suport@thenovatar.com
+								support@thenovatar.com
 							</a>
 						</div>
 						<div className={style.contactUsSocials}>

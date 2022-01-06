@@ -64,7 +64,7 @@ export const ChooseAge: React.FC = () => {
 	};
 
 	const drop = () => {
-		setIsClicked(!isClicked);
+		setIsClicked(false);
 	};
 	return (
 		<section className={style.section}>
@@ -137,6 +137,7 @@ export const ChooseAge: React.FC = () => {
 									)}
 									onMouseDown={onSlideStart}
 									onTouchStart={onSlideStart}
+									draggable={false}
 								>
 									<img
 										src={iconArrowLeft}
@@ -145,6 +146,7 @@ export const ChooseAge: React.FC = () => {
 											!!isClicked && style.notAnimated
 										)}
 										alt={''}
+										draggable={false}
 									/>
 									<div className={style.slideLine}></div>
 									<div className={style.blueLine}></div>
