@@ -20,9 +20,21 @@
 }
 
 .title {
-    margin-bottom: 40px;
-    color: white;
+    margin-bottom: 48px;
+    font-weight: normal;
+    font-size: 48px;
+    line-height: 104%;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    @include respond-to($tablet) {
+        margin-bottom: 38px;
+        font-size: 56px;
+        line-height: 60px;
+    }
     @include respond-to($mobile) {
-        margin-bottom: 32px;
+        margin-bottom: 22px;
+        font-size: 34px;
+        line-height: 36px;
     }
 }

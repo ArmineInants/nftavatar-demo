@@ -49,7 +49,7 @@ export const ModalShare: React.FC = observer(() => {
 			<div
 				className={cx(
 					style.modalContent,
-					shareController.entity?.type === EEntityType.DRAGON &&
+					shareController.entity?.type === EEntityType.ADULT &&
 						style['modalContent--bigMargin']
 				)}
 			>

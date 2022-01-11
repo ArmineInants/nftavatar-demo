@@ -14,7 +14,7 @@ import { getReplacedUrlById } from 'utils/url';
 
 interface MenuItemProps {
 	url: string;
-	icon?: string;
+	icon?: string | React.ReactNode;
 	name: string;
 	counter?: number;
 	onClick?: (e: any) => void;
@@ -35,11 +35,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 	return (
 		<li onClick={onClick}>
 			<LinkWrapper url={url}>
-				{!icon ? (
-					<LogoutIcon className={style.dropdownMenu__list__item__icon} />
-				) : (
-					<img className={style.dropdownMenu__list__item__icon} src={icon} alt={name} />
-				)}
+				{icon}
 				<span className={style.dropdownMenu__list__item__text + ' body-medium-font'}>
 					{name}
 					{!!counter && (
@@ -55,7 +51,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 };
 
 export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
-	const { logout, walletId /*unreadTransactions*/ } = controller.currentUser;
+	const { logout, walletId, unreadTransactions } = controller.currentUser;
 
 	return (
 		<div className={cx(style.dropdownMenu, isOpen && style[`dropdownMenu--active`])}>
@@ -74,9 +70,9 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
 							}
 							icon={path.icon}
 							name={path.name}
-							// counter={
-							// 	path.url === ERoute.CabinetTransactions ? unreadTransactions : 0
-							// }
+							counter={
+								path.url === ERoute.CabinetTransactions ? unreadTransactions : 0
+							}
 						/>
 					);
 				})}
@@ -84,7 +80,7 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
 				<MenuItem
 					onClick={logout}
 					url={''}
-					icon={''}
+					icon={<LogoutIcon />}
 					name={langService.getTranslationByPath('common', 'logout')}
 				/>
 			</ul>

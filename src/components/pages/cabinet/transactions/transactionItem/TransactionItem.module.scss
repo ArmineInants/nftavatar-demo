@@ -3,45 +3,58 @@
 
 .transaction {
     display: flex;
-    background-color: #221B58;
+    // background-color: #221B58;
     border-radius: 16px;
-    padding: 24px 24px 29px;
-    margin-bottom: 8px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    // padding: 24px 24px 29px;
+    margin-bottom: 32px;
+    min-height: 71px;
+    align-items: center;
+    p {
+        font-family: Inter;
+    }
+    // border: 2px solid rgba(255, 255, 255, 0.1);
+    @include respond-to($tablet) {
+        align-items: flex-start;
+    }
     @include respond-to($mobile) {
-        padding: 16px;
+        // padding: 16px;
     }
 
     &__status {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-width: 56px;
-        height: 56px;
+        min-width: 71px;
+        width: 71px;
+        height: 71px;
         margin-right: 16px;
-        border-radius: 50%;
-        background-color: $rare_6;
+        border: 1px solid #251f97;
+        // border-radius: 50%;
+        // background-color: $rare_6;
 
         &__icon {
-            width: 100%;
-            height: 100%;
+            height: 60%;
+            width: auto;
+            // height: 100%;
         }
 
-        @include respond-to($mobile) {
-            min-width: 48px;
-            height: 48px;
-            margin-right: 12px;
+        // @include respond-to($mobile) {
+        //     min-width: 48px;
+        //     height: 48px;
+        //     // margin-right: 12px;
 
-            svg {
-                width: 24px;
-                height: 24px;
-            }
-        }
+        //     svg {
+        //         width: 24px;
+        //         height: 24px;
+        //     }
+        // }
     }
 
     &__content {
         display: flex;
-        width: 100%;
+        // align-items: center;
+        // height: 100%;
+        width: calc(100% - 71px - 16px);
 
         @include respond-to($mobile) {
             display: block;
@@ -52,7 +65,7 @@
             margin-right: 16px;
             color: #97979B;
             @include respond-to($mobile) {
-                margin-bottom: 16px;
+                margin-bottom: 24px;
                 margin-right: 0;
             }
 
@@ -63,15 +76,22 @@
 
         &-text {
             color: white;
+            margin-bottom: 8px;
+            font-size: 16px;
+            line-height: 24px;
+            @include respond-to($mobile) {
+                margin-bottom: 12px;
+            }
             a {
                 color: white;
-                border-bottom: 1px solid white;
-                transition: all 0.2s ease-in;
+                // border-bottom: 1px solid white;
+                // transition: all 0.2s ease-in;
 
-                &:hover {
-                    color: $rare_1;
-                    border-bottom: 1px solid $rare_1;
-                }
+                // &:hover {
+                // }
+            }
+            .underline {
+                border-bottom: 1px solid #56CCF2;
             }
         }
     }
