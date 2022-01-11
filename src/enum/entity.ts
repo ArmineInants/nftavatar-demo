@@ -1,5 +1,5 @@
 export enum EEntityType {
 	USER = 'USER',
-	DRAGON = 'DRAGON',
-	EGG = 'EGG',
+	ADULT = 'ADULT',
+	BABY = 'BABY',
 }

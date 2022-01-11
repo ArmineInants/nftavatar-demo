@@ -41,7 +41,7 @@
 
     &__list {
         &__item {
-            color: white !important;
+            color: white;
 
             position: relative;
             display: flex;
@@ -57,20 +57,22 @@
                 fill: white;
             }
 
-            &:hover {
+            &:hover, &:active, &:focus {
                 background-color: #2D2470;
+                color: #ACDBFD;
 
-                #{$itemContext}__icon {
-                    opacity: 1;
+                svg {
+                    path {
+                        fill: #56CCF2;
+                    }
                 }
             }
 
-            &__icon {
-                margin-right: 12px;
-                opacity: 0.5;
+            svg {
+                margin-right: 13px;
+                // opacity: 0.5;
 
                 transition: 0.2s;
-                color: white !important;
 
             }
             &__text {

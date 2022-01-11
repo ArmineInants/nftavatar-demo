@@ -7,7 +7,7 @@ import { UserRegistrationController } from 'controllers/user/UserRegistrationCon
 import { UserSettingsController } from 'controllers/user/settings/UserSettingsController';
 import { CurrentUserController } from 'controllers/user/CurrentUserController';
 import { UserWithdrawalController } from 'controllers/user/UserWithdrawalController';
-// import { UserTransactionsController } from 'controllers/user/UserTransactionsController';
+import { UserTransactionsController } from 'controllers/user/UserTransactionsController';
 import { UserSettingsWalletController } from 'controllers/user/settings/UserSettingsWalletController';
 import { UserSettingsAvatarsController } from 'controllers/user/settings/UserSettingsAvatarsController';
 import { UserProfileController } from 'controllers/user/userProfile/UserProfileController';
@@ -57,7 +57,7 @@ export class RootController {
 	withdrawal: UserWithdrawalController;
 	share: ShareController;
 	toast: ToastController;
-	// transactions: UserTransactionsController;
+	transactions: UserTransactionsController;
 	wallet: UserSettingsWalletController;
 	avatars: UserSettingsAvatarsController;
 	//chat: ChatController;
@@ -91,7 +91,7 @@ export class RootController {
 		this.userProfile = new UserProfileController(this);
 		this.settings = new UserSettingsController(this);
 		this.withdrawal = new UserWithdrawalController(this);
-		// this.transactions = new UserTransactionsController(this);
+		this.transactions = new UserTransactionsController(this);
 		this.wallet = new UserSettingsWalletController(this);
 		//this.chat = new ChatController(this);
 		this.home = new HomeController(this);

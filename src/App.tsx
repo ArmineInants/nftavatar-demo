@@ -32,6 +32,7 @@ import { ModalNest } from 'components/layout/modalNest/ModalNest';
 // import { Faq } from 'components/pages/static/faq/Faq';
 // import { LatestUpdates } from 'components/pages/static/latestUpdates/LatestUpdates';
 import { Document } from 'components/pages/static/document/Document';
+import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 
 const App: React.FC = observer(() => {
 	const { currentPage } = controller.router;
@@ -76,6 +77,7 @@ const App: React.FC = observer(() => {
 					<Switch>
 						{/* <Route path={ERoute.Cabinet} component={Cabinet} /> */}
 						<Route path={ERoute.User} component={User} />
+						<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
 						{/* <Route path={ERoute.Faq} component={Faq} /> */}
 
 						<Route exact path={ERoute.Main} component={Main} />
