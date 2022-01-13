@@ -98,7 +98,7 @@ const steps = {
 	},
 	3: {
 		description:
-			'25K Novatars - available for sale. Anyone can now find a digital identity for social and virtual life.',
+			'25K Novatars - available for sale. Anyone can now get a digital identity for social and virtual life.',
 		subtitle: 'private sale and public sale',
 		title: '',
 	},

@@ -30,7 +30,7 @@ const ADVANTAGES: TAdvantages[] = [
 	},
 	{
 		name: 'aging technology for Avatars',
-		info: 'Take part in the aging process on the blockchain, see how your baby avatar will turn into an adult',
+		info: 'Make a choice to launch the aging process on the blockchain, reveal the adult version of your baby avatar',
 		image: second,
 	},
 	{
@@ -39,8 +39,8 @@ const ADVANTAGES: TAdvantages[] = [
 		image: third,
 	},
 	{
-		name: 'Find your Meta identity',
-		info: 'Find a Novatar that looks like you and has similar character, develop your meta-human that resembles yourself',
+		name: 'GAIN your Meta identity',
+		info: 'Get your unique passing ticket into virtual life that has no boundaries',
 		image: fourth,
 	},
 ];
