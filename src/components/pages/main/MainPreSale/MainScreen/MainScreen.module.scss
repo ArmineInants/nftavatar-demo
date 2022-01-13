@@ -498,14 +498,18 @@
 				&::after {
 					bottom: -15px;
 					right: -5px;
-					animation: move-right-down 2s linear infinite both;
+					animation: move-right-down 2s ease-in-out infinite both;
+					-webkit-animation: move-right-down 2s ease-in-out infinite alternate;
+					-moz-animation: move-right-down 2s ease-in-out infinite alternate;
 				}
 
 				&::before {
 					left: -35px;
 					top: -35px;
 					transform: rotate(180deg);
-					animation: move-left-up 2s linear infinite both;
+					animation: move-left-up 2s ease-in-out infinite both;
+					-webkit-animation: move-left-up 2s ease-in-out infinite alternate;
+					-moz-animation: move-left-up 2s ease-in-out infinite alternate;
 				}
 				.subtitle {
 					font-size: 70px;
@@ -665,7 +669,7 @@
         transform: translate(0px, 0px);
     }
     50% {
-        transform: translate(4px, 4px);
+        transform: translate(5px, 5px);
     }
 	100% {
         transform: translate(0px, 0px);
@@ -677,7 +681,7 @@
         transform: rotate(180deg) translate(0px, 0px);
     }
     50% {
-        transform: rotate(180deg) translate(4px, 4px);
+        transform: rotate(180deg) translate(5px, 5px);
     }
 	100% {
         transform: rotate(180deg) translate(0px, 0px);
