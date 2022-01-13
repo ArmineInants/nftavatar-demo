@@ -246,7 +246,7 @@ export const Gens: React.FC = () => {
 	};
 
 	return (
-		<section className={style.section}>
+		<section className={style.section} id={'genes'}>
 			{!isMobileWidth() ? (
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.wrapper} id={'genes-wrapper'}>
@@ -257,7 +257,7 @@ export const Gens: React.FC = () => {
 						<div className={style.content}>
 							<>
 								<div className={style.genBlockTop}>
-									<div className={style.genBlockLeft}>
+									<div className={style.genBlockLeft} id={'gens-left'}>
 										{Object.keys(gensInfo)
 											.slice(8)
 											.map((genId: any) => (
@@ -311,7 +311,7 @@ export const Gens: React.FC = () => {
 										{/* <Border className={style.border} /> */}
 										{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 									</picture>
-									<div className={style.genBlockRight}>
+									<div className={style.genBlockRight} id={'gens-right'}>
 										{Object.keys(gensInfo)
 											.slice(0, 6)
 											.map((genId: any) => (
@@ -360,7 +360,7 @@ export const Gens: React.FC = () => {
 											))}
 									</div>
 								</div>
-								<div className={style.genBlockBottom}>
+								<div className={style.genBlockBottom} id={'gens-bottom'}>
 									{Object.keys(gensInfo)
 										.slice(6, 8)
 										.map((genId: any) => (

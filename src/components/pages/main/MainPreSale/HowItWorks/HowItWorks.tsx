@@ -25,7 +25,9 @@ export const HowItWorks: React.FC = () => {
 						</h1>
 						<div className={style.blocks}>
 							<div className={style.block}>
-								<div className={style.number}>1</div>
+								<div className={style.number} id={'how-it-works-1'}>
+									1
+								</div>
 								<div className={style.textBlock}>
 									<h4>Find Your Novatar</h4>
 									<p className={'body-font-20'}>
@@ -42,7 +44,9 @@ export const HowItWorks: React.FC = () => {
 								</div>
 							</div>
 							<div className={style.block}>
-								<div className={style.number}>2</div>
+								<div className={style.number} id={'how-it-works-2'}>
+									2
+								</div>
 								<div className={style.textBlock}>
 									<h4>Growing up</h4>
 									<p className={'body-font-20'}>
@@ -54,7 +58,9 @@ export const HowItWorks: React.FC = () => {
 								</div>
 							</div>
 							<div className={style.block}>
-								<div className={style.number}>3</div>
+								<div className={style.number} id={'how-it-works-3'}>
+									3
+								</div>
 								<div className={style.textBlock}>
 									<h4>Get an adult</h4>
 									<p className={'body-font-20'}>

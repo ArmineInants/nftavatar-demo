@@ -685,8 +685,8 @@
             "headerInner": "beloved"
         },
         "buyDragon": {
-            "description": "Collect NFT Dragons, breed them and battle with other Dragons.",
-            "header": "{0} a dragon",
+            "description": "Get your favorite NFT Dragons, collect them, breed and battle with other Dragons on the Arena.",
+            "header": "{0} a Dragon",
             "headerInner": "Buy"
         },
         "earnTogether": {
@@ -695,8 +695,8 @@
             "headerInner": "Earn together"
         },
         "expensiveDragons": {
-            "description": "The Dragons with the highest selling price on the Marketplace.",
-            "header": "The most {0} dragons",
+            "description": "The Dragons with the highest selling price on the Marketplace. Choose one and start your adventure.",
+            "header": "The most {0} Dragons",
             "headerInner": "expensive"
         },
         "features": {
@@ -747,14 +747,14 @@
             "title": "makes money"
         },
         "pumpUp": {
-            "description": "Use your Dragon in battles and breeding, see what your offspring can look like.",
-            "header": "{0} you like and start using it",
+            "description": "Choose and buy your Dragon to use it in battles and breeding, see what your offspring can look like.",
+            "header": "{0} you like, buy and start using it",
             "headerInner": "Find a Dragon",
             "title": "Get started"
         },
         "rarestDragons": {
-            "description": "Dragons which have the rarest gene combinations.",
-            "header": "{0} dragons",
+            "description": "Dragons which have the rarest gene combinations. Get one that will fit best in your unique collection.",
+            "header": "{0} Dragons",
             "headerInner": "The rarest"
         }
     },
@@ -957,7 +957,7 @@
                     "title": "Battle on the Arena with other Dragons"
                 },
                 "options": {
-                    "title1": "Use your dragon in the",
+                    "title1": "Use your Dragon in the",
                     "title2": "Dragon Metaverse"
                 },
                 "step1": {
@@ -966,11 +966,10 @@
                 },
                 "step2": {
                     "description": "Own 2 NFTs at the same time - the Egg and the Dragon after the Hatch Day. This is the only rare chance.",
-                    "title1": "Hatch your Dragon on",
-                    "title2": "December 25th"
+                    "title1": "Hatch your Dragon"
                 },
                 "step3": {
-                    "title": "There are 4 classes of the Dragons"
+                    "title": "There are 4 classes of Dragons"
                 },
                 "title": {
                     "1": "How the CryptoDragons",
@@ -984,21 +983,25 @@
                 "cardTitle": "Don’t miss out on all the action here",
                 "title": {
                     "1": "Follow us",
-                    "2": "On social networks"
+                    "2": "on social networks"
                 }
             },
             "MainScreen": {
                 "advantagesBlock": {
                     "1": {
-                        "description": "DNA of each dragon consists of 12000 attributes. The result is billions of unique dragons",
+                        "description": "A complex DNA with hundreds of genes variations and various color layers.",
                         "title": "Art & Technology"
                     },
                     "2": {
-                        "description": "CryptoDragons shares 50% of all breeding earnings with Legendary Dragons’ owners ",
-                        "title": "50% to NFT owners forever"
+                        "description": "The token of CryptoDragons project and will be used in our Metaverse.",
+                        "title": "Dragon Coin"
                     },
                     "3": {
-                        "description": "Battle on Arena and win Ethereum or NFT dragon",
+                        "description": "Choose a couple for your Dragon, breed it and gain your unique offspring.",
+                        "title": "Breeding on blockchain"
+                    },
+                    "4": {
+                        "description": "Battle on the Arena, and win Ethereum or NFT Dragons.",
                         "title": "First NFT battles"
                     }
                 },
@@ -1126,11 +1129,11 @@
             "eggPresentation": {
                 "NFTCount": "10K limited NFT eggs.",
                 "step1": {
-                    "description": "An Egg is the first attribute in the CryptoDragons Metaverse from it a firstborn will hatch. All of the eggs are unique collectables with their genetic combinations and are generated using AI algorithms.",
+                    "description": "Buy your Egg to become a member of the unique Metaverse. An Egg is the first attribute in the CryptoDragons Metaverse from it a firstborn  hatches. All of the Eggs are unique with their genetic combinations and are generated using AI algorithms.",
                     "title": "Egg"
                 },
                 "step2": {
-                    "description": "An Egg hatches a Firstborn Dragon on December 25th. The Firstborns will always differ from other Dragons with their unique DNA, and the platform will give special airdrops to their owners.",
+                    "description": "An Egg hatches a Firstborn Dragon that will always differ from other Dragons with their unique DNA, and the platform will give special airdrops to their owners.",
                     "title": "Dragon"
                 },
                 "text": {

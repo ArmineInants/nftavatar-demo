@@ -152,12 +152,14 @@
 	}
 
 	&__brackets-left-top {
+		animation: move-left-up 2s linear infinite both;
 		top: -16px;
 		left: -16px;
-		transform: rotate(180deg);
+		transform: rotate(180deg) translate(0, 0);
 	}
 
 	&__brackets-right-bottom {
+		animation: move-right-down 2s linear infinite both;
 		bottom: -16px;
 		right: -16px;
 	}
@@ -199,10 +201,14 @@
 			);
 		}
 		&:hover {
-			#{$buttonContext}__background {
-				path[id="button-background"] {
-					fill: #DDF5FC;
-				}
+			// background: #DDF5FC;
+			// #{$buttonContext}__background {
+			// 	path[id="button-background"] {
+			// 		fill: #DDF5FC;
+			// 	}
+			// }
+			&::before {
+				background-color: #DDF5FC;
 			}
 		}
 
@@ -289,7 +295,8 @@
 		&:hover {
 			#{$buttonContext}__background {
 				path[id="button-background"] {
-					fill: rgba(152, 171, 255, 0.3);
+					// fill: rgba(152, 171, 255, 0.3);
+					fill: #98ABFF;
 				}
 
 				path[id="button-border"] {
@@ -480,5 +487,29 @@
     }
 	100% {
         transform: translateX(0px);
+    }
+}
+
+@keyframes move-right-down {
+    0% {
+        transform: translate(0px, 0px);
+    }
+    50% {
+        transform: translate(4px, 4px);
+    }
+	100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+@keyframes move-left-up {
+    0% {
+        transform: rotate(180deg) translate(0px, 0px);
+    }
+    50% {
+        transform: rotate(180deg) translate(4px, 4px);
+    }
+	100% {
+        transform: rotate(180deg) translate(0px, 0px);
     }
 }

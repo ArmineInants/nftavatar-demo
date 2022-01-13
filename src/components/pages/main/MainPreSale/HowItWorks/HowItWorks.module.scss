@@ -119,6 +119,15 @@
                 padding: 11px 18px;
             }
         }
+        .how-it-works-1-appeared {
+            animation: appear 2s ease both 0s;
+        }
+        .how-it-works-2-appeared {
+            animation: appear 2s ease both 0.5s;
+        }
+        .how-it-works-3-appeared {
+            animation: appear 2s ease both 1s;
+        }
         .textBlock {
             margin-left: 24px;
         }
@@ -169,5 +178,14 @@
 
 .box {
     position: relative;
+}
+
+@keyframes appear {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
 }
 

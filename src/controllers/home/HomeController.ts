@@ -1,8 +1,9 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
-import { PresaleParallaxController } from 'controllers/presale/PresaleParallaxController';
-import { TimerController } from 'controllers/home/TimerController';
+// import { PresaleParallaxController } from 'controllers/presale/PresaleParallaxController';
+// import { TimerController } from 'controllers/home/TimerController';
+import { HomeAppearController } from 'controllers/home/AppearController';
 import { langService } from 'services/LangService';
 import { isMobileWidth } from 'utils/responsive';
 import { PRESALE_DATE } from 'constants/constants';
@@ -20,11 +21,11 @@ export class HomeController {
 	isCongratsOpen = false;
 	congratsTransactionHash: string | null = null;
 
-	// parallax: HomeParallaxController;
-	parallax: PresaleParallaxController;
+	appearing: HomeAppearController;
+	// parallax: PresaleParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
-	timer: TimerController;
+	// timer: TimerController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 
@@ -32,20 +33,22 @@ export class HomeController {
 		this.root = root;
 
 		// this.parallax = new HomeParallaxController();
-		this.parallax = new PresaleParallaxController();
+		// this.parallax = new PresaleParallaxController();
+		this.appearing = new HomeAppearController();
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
-		this.timer = new TimerController();
+		// this.timer = new TimerController();
 
-		(window as any).setPresaleDate = (timestamp: number) => this.setPresaleDate(timestamp);
-		(window as any).resetPresaleTimer = () => this.setPresaleDate(new Date().valueOf() + 5000);
-		(window as any).stopPresaleTimer = () => this.setPresaleDate(1635304405000);
+		// (window as any).setPresaleDate = (timestamp: number) => this.setPresaleDate(timestamp);
+		// (window as any).resetPresaleTimer = () => this.setPresaleDate(new Date().valueOf() + 5000);
+		// (window as any).stopPresaleTimer = () => this.setPresaleDate(1635304405000);
 
 		makeAutoObservable(this);
 	}
 
 	onArrive(): void {
+		this.appearing.init();
 		// this.parallax.init();
 		// const checkPresaleDateInterval = setInterval(() => {
 		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;

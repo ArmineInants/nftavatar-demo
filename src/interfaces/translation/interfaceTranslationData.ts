@@ -981,7 +981,6 @@ export type ITranslationData = {
 				['step2']: {
 					['description']: () => React.ReactNode;
 					['title1']: () => React.ReactNode;
-					['title2']: () => React.ReactNode;
 				};
 				['step3']: {
 					['title']: () => React.ReactNode;
@@ -1012,6 +1011,10 @@ export type ITranslationData = {
 						['title']: () => React.ReactNode;
 					};
 					['3']: {
+						['description']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['4']: {
 						['description']: () => React.ReactNode;
 						['title']: () => React.ReactNode;
 					};
