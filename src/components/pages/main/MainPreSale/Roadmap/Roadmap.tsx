@@ -104,7 +104,7 @@ const steps = {
 	},
 	4: {
 		description:
-			'These Novatars will represent you not only in virtual life but in our reality as well. There will be 4 events in 2022, in 4 big cities of the world, where your Novatar will act as an entrance ticket.',
+			'These Novatars will represent you in virtual life and will act as an entrance ticket to the organized events.',
 		subtitle: 'novatar utility and further expansion',
 		title: '',
 	},
