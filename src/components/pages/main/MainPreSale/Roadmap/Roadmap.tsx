@@ -98,13 +98,13 @@ const steps = {
 	},
 	3: {
 		description:
-			'25K Novatars - available for sale. Anyone can now find a digital identity for social and virtual life.',
+			'25K Novatars - available for sale. Anyone can now get a digital identity for social and virtual life.',
 		subtitle: 'private sale and public sale',
 		title: '',
 	},
 	4: {
 		description:
-			'These Novatars will represent you not only in virtual life but in our reality as well. There will be 4 events in 2022, in 4 big cities of the world, where your Novatar will act as an entrance ticket.',
+			'These Novatars will represent you in virtual life and will act as an entrance ticket to the organized events.',
 		subtitle: 'novatar utility and further expansion',
 		title: '',
 	},

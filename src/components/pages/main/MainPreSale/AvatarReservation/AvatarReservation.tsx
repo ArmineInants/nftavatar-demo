@@ -85,13 +85,13 @@ export const AvatarReservation: React.FC = observer(() => {
 					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Find your novatar
+							BUY your novatar
 						</h1>
 						<p className={cx('body-font-20', style.description)}>
-							Find your baby Novatar and transform it into an adult 30 days after
+							Buy your baby Novatar and transform it into an adult 30 days after
 							minting your Novatar. Have the option to impact the aging process of
-							your baby avatar on the blockchain. Either leave it as a baby forever or
-							mature into an adult with unique traits and personality.
+							your baby avatar on the blockchain. Either leave it as a baby or mature
+							into an adult with unique traits and personality.
 						</p>
 					</div>
 					<div className={style.content}>

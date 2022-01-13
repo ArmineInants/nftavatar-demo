@@ -1,6 +1,52 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
 
+.box {
+    height: 100%;
+    h1 {
+        padding-top: 40px;
+        @include respond-to($tablet) {
+            padding-top: 24px;
+        }
+        @include respond-to($mobile) {
+            padding-top: 16px;
+        }
+    }
+    .count {
+        color: #ACDBFD;
+    }
+}
+
+.noContentWrapper {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: calc(100vh - 480px);
+    h1 {
+        font-weight: normal;
+        font-size: 48px;
+        line-height: 104%;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+        padding-top: 0;
+        @include respond-to($tablet) {
+            font-size: 40px;
+        }
+        @include respond-to($mobile) {
+            font-size: 34px;
+        }
+    }
+    p {
+        font-family: Inter;
+        margin-bottom: 24px;
+        text-align: center;
+    }
+}
+
 .transactions {
     &__load-more {
         margin-bottom: 32px;

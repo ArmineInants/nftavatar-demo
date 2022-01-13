@@ -167,6 +167,7 @@
         //position: absolute;
         // top: 0;
         // left: 50%;
+        z-index: 2;
         width: 178px;
         height: 92px;
         display: flex;
@@ -177,6 +178,7 @@
         box-sizing: border-box;
         -webkit-box-shadow: 0px 0px 7px 0px #39C5FF; 
         box-shadow: 0px 0px 7px 0px #39C5FF;
+        background-color: $cosmos_2;
         
         img {
             height: 100%;
@@ -330,6 +332,15 @@
         margin-left: auto;
         margin-right: auto;
     }
+    .gens-left-appeared .line {
+        animation: appearLeft 2s ease both;
+    }
+    .gens-right-appeared .line {
+        animation: appearRight 2s ease both;
+    }
+    .gens-bottom-appeared .line {
+        animation: appearBottom 2s ease both;
+    }
 
     .block7 {
         width: 188px;
@@ -437,5 +448,32 @@
 
 .box {
     position: relative;
+}
+
+@keyframes appearBottom {
+    0% {
+        transform: translateY(50%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes appearLeft {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes appearRight {
+    0% {
+        transform: translateX(50%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
 }
 

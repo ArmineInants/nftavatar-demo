@@ -23,15 +23,15 @@ type IPageListeners = {
 };
 
 const getPageListeners = (root: RootController): IPageListeners => ({
-	// [ERoute.CabinetTransactions]: {
-	// 	onPageArrive: async () => {
-	// 		await root.transactions.getTransactionsByPaginate(1);
-	// 		await root.transactions.clearTransactions();
-	// 	},
-	// 	// onPageLeave: () => {
-	// 	// 	root.onboarding.endTour();
-	// 	// },
-	// },
+	[ERoute.CabinetTransactions]: {
+		onPageArrive: async () => {
+			await root.transactions.getTransactionsByPaginate(1);
+			await root.transactions.clearTransactions();
+		},
+		// onPageLeave: () => {
+		// 	root.onboarding.endTour();
+		// },
+	},
 	[ERoute.CabinetSettings]: {
 		onPageLeave: () => {
 			root.settings.resetFormToDefault();

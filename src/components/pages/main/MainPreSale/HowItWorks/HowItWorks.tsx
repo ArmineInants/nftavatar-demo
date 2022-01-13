@@ -25,14 +25,14 @@ export const HowItWorks: React.FC = () => {
 						</h1>
 						<div className={style.blocks}>
 							<div className={style.block}>
-								<div className={style.number}>1</div>
+								<div className={style.number} id={'how-it-works-1'}>
+									1
+								</div>
 								<div className={style.textBlock}>
-									<h4>Find Your Novatar</h4>
+									<h4>GET Your Novatar</h4>
 									<p className={'body-font-20'}>
-										Choose the baby avatar that you think is a great match to
-										represent your identity in virtual reality. When you are
-										certain, it's time to buy it to gain your unique passing
-										ticket into virtual life.
+										Buy your Novatar to gain your unique passing ticket into
+										virtual life.
 									</p>
 									<p className={cx(style.secondP, 'body-font-20')}>
 										All the <span>25K Novatars</span> are newborn babies. All of
@@ -42,19 +42,23 @@ export const HowItWorks: React.FC = () => {
 								</div>
 							</div>
 							<div className={style.block}>
-								<div className={style.number}>2</div>
+								<div className={style.number} id={'how-it-works-2'}>
+									2
+								</div>
 								<div className={style.textBlock}>
 									<h4>Growing up</h4>
 									<p className={'body-font-20'}>
 										Here on Novatar you are given the supernatural power to
-										choose on either becoming an adult or being a baby forever.
-										You have 30 days to decide. The corresponding “aging” button
-										will be available on the website.
+										choose on either becoming an adult or being a baby. You have
+										30 days to decide. The corresponding “aging” button will be
+										available on the website.
 									</p>
 								</div>
 							</div>
 							<div className={style.block}>
-								<div className={style.number}>3</div>
+								<div className={style.number} id={'how-it-works-3'}>
+									3
+								</div>
 								<div className={style.textBlock}>
 									<h4>Get an adult</h4>
 									<p className={'body-font-20'}>

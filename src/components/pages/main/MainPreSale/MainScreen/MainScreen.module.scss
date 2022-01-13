@@ -418,34 +418,43 @@
 					align-items: center;
 				}
 
-				.bracket-left,
-				.bracket-right {
-					margin: 0;
-					height: 100%;
-					path {
-						stroke: white;
-					}
-				}
+				// .bracket-left,
+				// .bracket-right {
+				// 	margin: 0;
+				// 	height: 100%;
+				// 	path {
+				// 		stroke: white;
+				// 	}
+				// }
 
-				.bracket-left {
-					transform: rotate(180deg);
-				}
-				&:hover {
-					color: #B1ECFF;
-					svg {
-						path {
-							fill: #B1ECFF;
-						}
-					}
-					.bracket-left,
-					.bracket-right {
-						fill: #56CCF2;
-						path {
-							stroke: #56CCF2 !important;
-							fill: #56CCF2;
-						}
-					}
-				}
+				// .bracket-left {
+				// 	transform: rotate(180deg);
+				// }
+				// &:hover {
+					// svg {
+					// 	path[id="button-background"] {
+					// 		fill: rgba(152, 171, 255, 0.3) !important;
+					// 	}
+		
+					// 	path[id="button-border"] {
+					// 		fill: #98ABFF !important;
+					// 	}
+					// }
+					// color: #B1ECFF;
+					// svg {
+					// 	path {
+					// 		fill: #B1ECFF;
+					// 	}
+					// }
+					// .bracket-left,
+					// .bracket-right {
+					// 	fill: #56CCF2;
+					// 	path {
+					// 		stroke: #56CCF2 !important;
+					// 		fill: #56CCF2;
+					// 	}
+					// }
+				// }
 			}
 		}
 
@@ -489,12 +498,18 @@
 				&::after {
 					bottom: -15px;
 					right: -5px;
+					animation: move-right-down 2s ease-in-out infinite alternate;
+					// -webkit-animation: move-right-down 2s ease-in-out infinite alternate;
+					// -moz-animation: move-right-down 2s ease-in-out infinite alternate;
 				}
 
 				&::before {
 					left: -35px;
 					top: -35px;
 					transform: rotate(180deg);
+					animation: move-left-up 2s ease-in-out infinite alternate;
+					// -webkit-animation: move-left-up 2s ease-in-out infinite alternate;
+					// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
 				}
 				.subtitle {
 					font-size: 70px;
@@ -647,4 +662,28 @@
 			}
 		}
 	}
+}
+
+@keyframes move-right-down {
+    0% {
+        transform: translate(0px, 0px);
+    }
+    50% {
+        transform: translate(8px, 8px);
+    }
+	100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+@keyframes move-left-up {
+    0% {
+        transform: rotate(180deg) translate(0px, 0px);
+    }
+    50% {
+        transform: rotate(180deg) translate(8px, 8px);
+    }
+	100% {
+        transform: rotate(180deg) translate(0px, 0px);
+    }
 }
