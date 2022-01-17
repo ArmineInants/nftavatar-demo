@@ -6,7 +6,8 @@ import { providerInstances } from 'web3/ProviderInstances';
 
 export const connectToPortis = (): Web3 => {
 	if (providerInstances.portis === null) {
-		providerInstances.portis = new Portis('7a393d63-70b4-49f4-9c21-187282e34213', NETWORK_NAME);
+		console.log(NETWORK_NAME);
+		providerInstances.portis = new Portis('7a393d63-70b4-49f4-9c21-187282e34213', 'rinkeby');
 	}
 	const web3 = new Web3(providerInstances.portis.provider);
 	currentProviderEvents.setLogoutFromProvider(async () => {
