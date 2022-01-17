@@ -232,7 +232,7 @@ class Web3Controller {
 
 	needInit = async (cb: () => Promise<any>) => {
 		// init web3 if not yet
-		if (!this.web3Inited) await this.init();
+		if (!this.web3Inited || this.web3InitInProgress) await this.init();
 
 		// show wallet instructions if metamask or other wallet is not enabled
 		controller.registration.showInstructionsIfNotSetProvider();

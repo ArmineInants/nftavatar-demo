@@ -307,7 +307,7 @@
     }
     .slideLineWrap {
         height: 100%;
-        width: 1px;
+        width: 0.1px;
         position: relative;
         .commentBlock {
             text-shadow: none;
@@ -371,11 +371,11 @@
         }
         .slideZone {
             // transition: all 0.5s;
-            animation: leftRightmove 1.4s ease-in both infinite;
+            animation: leftRightmove 1.3s linear both infinite;
             width: 50px;
             height: 620px;
             position: absolute;
-            left: -26px;
+            left: -27px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -543,23 +543,27 @@
 }
 
 @keyframes leftRightmove {
+    // 0% {
+    //     margin-left: 0px;
+    // }
     0% {
-        margin-left: 0px;
-    }
-    25% {
-        margin-left: -1.5px;
+        margin-left: -2px;
         // left: -27.5px;
     }
+    // 50% {
+    //     margin-left: 0px;
+    //     // left: -26px;
+    // }
     50% {
-        margin-left: 0px;
-        // left: -26px;
-    }
-    75% {
-        margin-left: 1px;
+        margin-left: 2px;
         // left: -25.5px;
     }
     100% {
-        margin-left: 0px;
-        // left: -26px;
+        margin-left: -2px;
+        // left: -27.5px;
     }
+    // 100% {
+    //     margin-left: 0px;
+    //     // left: -26px;
+    // }
 }

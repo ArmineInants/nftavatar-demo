@@ -293,46 +293,9 @@ class ApiController {
 		});
 	}
 
-	// бои ---
-
-	async getFightCost(firstDragonId: string, secondDragonId: string) {
-		// return await axiosInstance.post(`/fight/cost`, {
-		// 	firstDragonId,
-		// 	secondDragonId,
-		// });
-		return {
-			data: {
-				fightFee: '0.005',
-			},
-		};
-	}
-
-	async getCurrentBattles(limit = 10) {
-		return await axiosInstance.get(`/arena/fights/?limit=${limit}`);
-	}
-
-	async initTestBattleRequest(userDragonId: string, opponentDragonId: string) {
-		return await axiosInstance.post('battle_requests/init_test', {
-			userDragonId: userDragonId,
-			opponentDragonId: opponentDragonId,
-		});
-	}
-
 	async transactionStarted(hash: string) {
 		return await axiosInstance.post('/transactionStarted', {
 			txHash: hash,
-		});
-	}
-
-	async rejectBattleInvite(fightId: string) {
-		return await axiosInstance.post('/fight/reject', {
-			fightId,
-		});
-	}
-
-	async acceptBattleInvite(fightId: string) {
-		return await axiosInstance.post('/fight/accept', {
-			fightId,
 		});
 	}
 
