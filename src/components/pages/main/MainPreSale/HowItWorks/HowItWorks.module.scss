@@ -121,12 +121,21 @@
         }
         .how-it-works-1-appeared {
             animation: appear 2s ease both 0s;
+            @include respond-to($mobile) {
+                animation: appearMob 2s ease both 0s;
+            }
         }
         .how-it-works-2-appeared {
             animation: appear 2s ease both 0.5s;
+            @include respond-to($mobile) {
+                animation: appearMob 2s ease both 0.5s;
+            }
         }
         .how-it-works-3-appeared {
             animation: appear 2s ease both 1s;
+            @include respond-to($mobile) {
+                animation: appearMob 2s ease both 1s;
+            }
         }
         .textBlock {
             margin-left: 24px;
@@ -183,6 +192,15 @@
 @keyframes appear {
     0% {
         transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes appearMob {
+    0% {
+        transform: translateY(28%);
     }
     100% {
         transform: translateY(0%);
