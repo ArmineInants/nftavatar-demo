@@ -1,4 +1,4 @@
-import mainVideo from 'static/videos/cryptoDragons.mp4';
+import mainVideo from 'static/videos/NOVATARS_PROMO_004.mp4';
 import { langService } from 'services/LangService';
 
 // export const termsOfUsePath = langService.getTranslationByPath('variable', 'termsOfUsePath');

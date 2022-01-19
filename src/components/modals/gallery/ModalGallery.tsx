@@ -51,16 +51,6 @@ export const ModalGallery: React.FC = observer(() => {
 				}
 			}
 		}
-		// if (!(sliderElement?.current && slideContentWidth?.current)) return;
-		// const currentScroll = sliderElement.current.scrollLeft;
-		// const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 24;
-		// const newScroll =
-		// 	side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
-		// sliderElement.current.scrollTo({
-		// 	top: 0,
-		// 	left: newScroll,
-		// 	behavior: 'smooth',
-		// });
 	};
 
 	const setWidth = (e: any) => {
