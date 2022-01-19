@@ -213,7 +213,7 @@
 				left: -22%;
 
 				@include respond-to($tablet) {
-					left: -20%;
+					left: -17%;
 					// margin-top: -115px;
 					//bottom: -10px;
 					width: 140%;
@@ -223,7 +223,7 @@
 
 				@include respond-to($mobile) {
 					width: 120%;
-					left: -8%;
+					left: -7%;
 				}
 			}
 

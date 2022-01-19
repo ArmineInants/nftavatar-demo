@@ -206,7 +206,7 @@ export const MainScreen: React.FC = observer(() => {
 									alt="baby and woman Novatars"
 								/>
 							) : (
-								<video autoPlay controls preload="metadata">
+								<video autoPlay muted controls preload="metadata">
 									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
 								</video>
 							)}
