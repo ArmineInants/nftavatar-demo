@@ -5,8 +5,8 @@ import { ReactComponent as CrossIcon } from 'static/icons/Header/Cross2Icon.svg'
 import style from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu.module.scss';
 import { COMMON_PATHS } from 'utils/navigation';
 import { Link } from 'react-router-dom';
-import { HeaderAvatar } from 'components/layout/header/HeaderAvatar/HeaderAvatar';
-import { getAvatarIconImageUrl } from 'utils/url';
+// import { HeaderAvatar } from 'components/layout/header/HeaderAvatar/HeaderAvatar';
+// import { getAvatarIconImageUrl } from 'utils/url';
 import { controller } from 'controllers/RootController';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import ThreeLines from 'static/icons/Header/ThreeLines.svg';
@@ -17,8 +17,8 @@ import { langService } from 'services/LangService';
 import { browserType } from 'utils/browser';
 import { EBrowser } from 'enum/browser';
 import { Button } from 'components/common/buttons/Button/Button';
-import { MetamaskConnection } from '../MetaMaskConnection/MetamaskConnection';
-import { web3Controller } from 'controllers/Web3Controller';
+// import { MetamaskConnection } from '../MetaMaskConnection/MetamaskConnection';
+// import { web3Controller } from 'controllers/Web3Controller';
 import { Socials } from 'components/common/Socials/Socials';
 import { viewportScrollTo } from 'utils/viewport';
 // import { Loader } from 'components/common/Loader/Loader';
@@ -29,9 +29,9 @@ export const MobileBurgerMenu: React.FC<{
 }> = observer(({ isOpenedMenu, setIsOpenedMenu }) => {
 	const { gameStartHandler } = controller;
 	const { currentPage } = controller.router;
-	const { isRegistered, avatarId, /* balance, */ nickname } = controller.currentUser;
+	const { isRegistered /* balance, */ } = controller.currentUser;
 	//const { getCountOfMessages } = controller.chat;
-	const { walletStatus } = web3Controller;
+	// const { walletStatus } = web3Controller;
 
 	useEffect(() => {
 		setIsOpenedMenu(false);
@@ -82,7 +82,7 @@ export const MobileBurgerMenu: React.FC<{
 					<div className={style.mobileBurgerMenu__body}>
 						{isRegistered() && (
 							<>
-								<div className={style.userBar}>
+								{/* <div className={style.userBar}>
 									<HeaderAvatar size={64} url={getAvatarIconImageUrl(avatarId)} />
 
 									<div className={cx(style.userBar__info)}>
@@ -99,7 +99,7 @@ export const MobileBurgerMenu: React.FC<{
 										</div>
 										<MetamaskConnection walletStatus={walletStatus} />
 									</div>
-								</div>
+								</div> */}
 
 								{/*<div className={cx(style.totalEarned)}>
 									<span className="moon-font-color body-medium-font">
