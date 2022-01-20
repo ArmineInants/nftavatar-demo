@@ -1,6 +1,7 @@
 @import 'src/styles/common/variables';
 
 .metamaskConnectionWrapper {
+    font-size: 12px;
 
     &__success {
         color: $success_1

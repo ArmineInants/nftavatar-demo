@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import cx from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
@@ -6,7 +6,7 @@ import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.modul
 // import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
 // import rightAvatarTablet from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
 // import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
-import avatars from 'static/images/MainPage/evolution.png';
+import avatars from 'static/images/MainPage/evolution2.png';
 // import avatarsMob from 'static/images/MainPage/evolution-mob.png';
 // import leftAvatarTablet from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 // import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
@@ -29,6 +29,9 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { DISCORD_LINK } from 'constants/socials';
 import { TWITTER_LINK } from 'constants/socials';
+import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
+import { map, range } from 'lodash';
+import { mainVideoPath } from 'constants/static';
 // import { viewportScrollTo } from 'utils/viewport';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // import { isMobileOrTabletWidth } from 'utils/responsive';
@@ -44,8 +47,13 @@ import { TWITTER_LINK } from 'constants/socials';
 // 	EGGS_STAGING_CONFIG[2].legendary.total;
 
 // const HACKEN_URL = 'https://hacken.io/audits/#crypto_dragons';
+const imagesList = {
+	1: avatars,
+	2: '',
+};
 
 export const MainScreen: React.FC = observer(() => {
+	const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
 
 	// const { isPresaleDateNotExpired } = controller.home;
@@ -77,6 +85,31 @@ export const MainScreen: React.FC = observer(() => {
 	// const onButtonClickHandler = () => {
 	// 	viewportScrollTo('avatar-reservation');
 	// };
+
+	const slide = (side: 'left' | 'right') => {
+		// const bar = document.getElementById('scrollable-bar');
+		if (side === 'left' && currentImage !== 1) {
+			setCurrentImage(currentImage - 1);
+			// if (bar && currentImage < Object.keys(imagesList).length - 2 && currentImage > 2) {
+			// 	// bar.scrollTo({ left: bar.scrollLeft - 32, behavior: 'smooth' });
+			// 	const translate: number =
+			// 		Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+			// 	if ((currentImage * 32 + translate) / 32 <= 2) {
+			// 		bar.style.transform = `translateX(${32 + translate}px)`;
+			// 	}
+			// }
+		} else if (side === 'right' && currentImage !== Object.keys(imagesList).length) {
+			setCurrentImage(currentImage + 1);
+			// if (bar && currentImage > 3 && currentImage < Object.keys(imagesList).length - 1) {
+			// 	// bar.scrollTo({ left: bar.scrollLeft + 32, behavior: 'smooth' });
+			// 	const translate: number =
+			// 		Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+			// 	if ((currentImage * 32 + translate) / 32 > 3) {
+			// 		bar.style.transform = `translateX(${-32 + translate}px)`;
+			// 	}
+			// }
+		}
+	};
 
 	return (
 		<section className={style.mainScreen}>
@@ -160,16 +193,73 @@ export const MainScreen: React.FC = observer(() => {
 							{/* <DiscorBracket className={style['bracket-right']} /> */}
 						</a>
 					</div>
-					<div className={style.avatarsContainer}>
-						{/* <picture>
-							<source srcSet={avatarsMob} media="(min-width: 767px)" />
-							<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
-						</picture> */}
-						<img
-							src={avatars}
-							className={style.avatarWrapper}
-							alt="baby and woman Novatars"
-						/>
+					<div>
+						<div className={style.avatarsContainer}>
+							{/* <picture>
+								<source srcSet={avatarsMob} media="(min-width: 767px)" />
+								<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
+							</picture> */}
+							{currentImage === 1 ? (
+								<img
+									src={(imagesList as any)[currentImage] as string}
+									className={style.avatarWrapper}
+									alt="baby and woman Novatars"
+								/>
+							) : (
+								<video
+									autoPlay
+									muted={true}
+									loop
+									// controls
+									preload="auto"
+									poster="https://pin.it/5fZHwwX"
+									// disablePictureInPicture
+								>
+									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
+								</video>
+							)}
+						</div>
+						<div className={style.navigationWrapper}>
+							<div
+								className={cx(
+									style.navigationButton,
+									style.navLeft,
+									currentImage > 1 && style.navActive
+								)}
+								onClick={() => slide('left')}
+							>
+								<ArrowIcon />
+							</div>
+							<div className={style.progressBarVisible}>
+								<div
+									className={style.progressBar}
+									// style={{ width: `${32 * Object.keys(imagesList).length}px` }}
+								>
+									{map(range(Object.keys(imagesList).length), (i) => {
+										return (
+											<div
+												key={i}
+												className={cx(
+													style.progressPoint,
+													currentImage === i + 1 &&
+														style.activeProgressPoint
+												)}
+											/>
+										);
+									})}
+								</div>
+							</div>
+							<div
+								className={cx(
+									style.navigationButton,
+									style.navRight,
+									currentImage < Object.keys(imagesList).length && style.navActive
+								)}
+								onClick={() => slide('right')}
+							>
+								<ArrowIcon />
+							</div>
+						</div>
 					</div>
 				</ConstrainedBox>
 			</div>
