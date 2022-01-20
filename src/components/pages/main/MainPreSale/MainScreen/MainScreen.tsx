@@ -206,13 +206,7 @@ export const MainScreen: React.FC = observer(() => {
 									alt="baby and woman Novatars"
 								/>
 							) : (
-								<video
-									autoPlay
-									muted
-									controls
-									preload="metadata"
-									poster="https://archive.org/download/WebmVp8Vorbis/webmvp8.gif"
-								>
+								<video autoPlay muted controls preload="metadata" poster="">
 									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
 								</video>
 							)}

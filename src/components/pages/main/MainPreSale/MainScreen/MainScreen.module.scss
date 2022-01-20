@@ -679,7 +679,7 @@
     display: flex;
     justify-content: center;
     margin-top: 24px;
-    height: 23px;
+    height: 26px;
 
     .navigationButton {
         display: flex;
@@ -740,9 +740,9 @@
             margin: 0 10px;
             transition: background-color 0.2s ease-in;
 
-            &:hover {
-                background-color: #458EC9;
-            }
+            // &:hover {
+            //     background-color: #458EC9;
+            // }
 
             &.activeProgressPoint {
                 width: 18px;
