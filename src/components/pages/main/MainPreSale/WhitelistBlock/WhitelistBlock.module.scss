@@ -1,0 +1,215 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 128px;
+    margin-bottom: 120px;
+    position: relative;
+    // overflow-x: hidden;
+    // overflow-y: visible;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        text-align: center;
+        position: relative;
+
+        .titleBlock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .title {
+                margin-bottom: 24px;
+            }
+
+            .description {
+                max-width: 799px;
+            }
+        }
+
+        .content {
+            display: flex;
+            align-items: baseline;
+            // justify-content: center;
+            position: relative;
+            margin-top: -50px;
+            // width: 1124px;
+            // height: 345px;
+            // border: 1px solid #56CCF2;
+            // background: rgba(255, 255, 255, 0.1);
+            // /* Box Glass: Type 2 */
+
+            // box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            // backdrop-filter: blur(8px);
+            // margin-left: -16px;
+            // margin-right: -16px;
+
+            @include respond-to($tablet) {
+                align-items: flex-end;
+            }
+
+            @include respond-to($mobile) {
+                margin-top: 0px;
+            }
+
+            .borderSvg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+
+            }
+
+            img {
+                width: 100%;
+            }
+            .leftBlock {
+                width: 50%;
+                position: absolute;
+                bottom: 69px;
+                left: 94px;
+                z-index: 2;
+                display: flex;
+                flex-direction: column;
+                // justify-content: flex-end;
+                // align-items: center;
+                height: 210px;
+                // h1 {
+                //     height: 64px;
+                // }
+                @include respond-to($tablet) {
+                   width: 100%;
+                   top: unset;
+                   bottom: 0;
+                   left: 0;
+                   justify-content: center;
+                   height: 50%;
+                   align-items: center;
+                //    padding-bottom: 110px;
+                //    height: 45%;
+                   padding-top: 0;
+                }
+                @include respond-to($mobile) {
+                    // height: 60%;
+                    padding-bottom: 95px;
+                }
+                .title {
+                    // font-style: italic;
+                    // font-weight: 600;
+                    // font-size: 74px;
+                    // line-height: 110%;
+                    // text-align: center;
+        
+                    // background: -webkit-linear-gradient(#FFFFFF, #FADDFF);
+                    // -webkit-background-clip: text;
+                    // -webkit-text-fill-color: transparent;
+                    margin-bottom: 8px;
+                }
+        
+                .description {
+                    font-size: 48px;
+                    line-height: 50px;
+                    text-align: center;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    color: #ACDBFD;
+                    margin-bottom: 24px;
+                    .descriptionBold {
+                        font-weight: bold;
+                        color: $win_1;
+                    }
+                    @include respond-to($tablet) {
+                        font-size: 40px;
+                        line-height: 42px;
+                    }
+                    @include respond-to($mobile) {
+                        font-size: 28px;
+                        line-height: 36px;
+                    }
+                }
+        
+                .counterTipWrapper {
+                    height: 48px;
+        
+                    .counterTip {
+                        text-align: center;
+                        display: block;
+                        margin-top: 8px;
+                        font-size: 14px;
+                        line-height: 20px;
+                        color: #ADAEC1;
+                        min-height: 20px;
+                    }
+                }
+        
+                &__summary {
+                    margin-top: 20px;
+        
+                    @include respond-to($mobile) {
+                        margin-top: 32px;
+                    }
+        
+                    .totalRow {
+                        display: flex;
+                        justify-content: space-between;
+                        font-weight: 500;
+                        font-size: 20px;
+                        line-height: 22px;
+                        color: #fff;
+        
+                        @include respond-to($mobile) {
+                            margin-top: 16px;
+                        }
+                    }
+                }
+        
+                .connectButton {
+                    // margin: auto;
+                    // margin-top: 31px;
+                    width: 181px !important;
+                    height: 48px !important;
+                    white-space: nowrap;
+                    @include respond-to($tablet) {
+                        width: 224px !important;
+                        height: 64px !important;
+                    }
+                    @include respond-to($mobile) {
+                        width: 181px !important;
+                        height: 48px !important;
+                    }
+                    @include respond-to($watch) {
+                        font-size: 17px;
+                    }
+                }
+        
+                .availabilityTip {
+                    font-size: 12px;
+                    line-height: 18px;
+                    text-align: center;
+                    color: rgba(255, 255, 255, 0.6);
+        
+                    padding: 16px;
+                    opacity: 0;
+                }
+
+                .warning {
+                    font-family: $fontFamilySecond;
+                }
+            }
+
+        }
+
+    }
+}
+
+.box {
+    position: relative;
+}
+

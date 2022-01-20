@@ -13,6 +13,7 @@ import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
 import { ChooseAge } from './ChooseAge/ChooseAge';
 import { Gallery } from './ListScroller/Gallery';
+import { WhitelistBlock } from './WhitelistBlock/WhitelistBlock';
 // import { ReactComponent as Eclipse } from 'static/backgrounds/BG-main.svg';
 
 export const MainPreSale: React.FC = () => {
@@ -31,6 +32,7 @@ export const MainPreSale: React.FC = () => {
 			<Gens />
 			<Gallery />
 			<AvatarReservation />
+			<WhitelistBlock />
 			<Roadmap />
 			<JoinUs />
 		</div>
