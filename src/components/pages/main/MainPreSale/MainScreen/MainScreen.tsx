@@ -211,7 +211,7 @@ export const MainScreen: React.FC = observer(() => {
 									muted={true}
 									loop
 									// controls
-									preload="none"
+									preload="auto"
 									poster="https://pin.it/5fZHwwX"
 									// disablePictureInPicture
 								>
