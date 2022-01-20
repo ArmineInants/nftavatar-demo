@@ -208,10 +208,12 @@ export const MainScreen: React.FC = observer(() => {
 							) : (
 								<video
 									autoPlay
-									muted
-									controls
-									preload="metadata"
+									muted={true}
+									loop
+									// controls
+									preload="none"
 									poster="https://pin.it/5fZHwwX"
+									// disablePictureInPicture
 								>
 									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
 								</video>
