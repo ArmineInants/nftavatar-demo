@@ -218,7 +218,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: flex-start;
-            width: 242px !important;
+            width: 255px !important;
             height: 144px !important;
             padding: 8px;
             margin-bottom: 0;
@@ -263,7 +263,8 @@
     }
     .lineMob {
         position: absolute;
-        bottom: calc(100% - 10px);
+        // bottom: calc(100% - 10px);
+        bottom: 100%;
         left: calc(50% - 13px);
         // visibility: hidden;
         opacity: 0;
