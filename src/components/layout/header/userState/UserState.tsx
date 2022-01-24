@@ -18,6 +18,7 @@ import { web3Controller } from 'controllers/Web3Controller';
 
 export const UserState: React.FC = observer(() => {
 	const [isOpenedMenu, setIsOpenedMenu] = useState<boolean>(false);
+	const { walletId } = controller.currentUser;
 	const dropdownRef = useRef(null);
 	const userBarRef = useRef(null);
 
@@ -32,8 +33,12 @@ export const UserState: React.FC = observer(() => {
 			setIsOpenedMenu(false);
 	};
 
-	const nickname =
-		controller.currentUser.walletId || langService.getTranslationByPath('common', 'anonymous');
+	const nickname = walletId
+		? `${walletId.substring(0, 4)}...${walletId.substring(
+				walletId.length - 4,
+				walletId.length
+		  )}`
+		: langService.getTranslationByPath('common', 'anonymous');
 	const {
 		// TODO: раскомменть после продажи яиц
 		// balance,
@@ -71,12 +76,12 @@ export const UserState: React.FC = observer(() => {
 							<DropdownMenu isOpen={isOpenedMenu} />
 						</div>
 						<HeaderAvatar url={getAvatarIconImageUrl(avatarId)} />
-						<img
+						{/* <img
 							className={cx(isOpenedMenu && style.rotatedAngleIcon, 'show-mobile')}
 							src={AngleBottomIcon}
 							alt=""
-						/>
-						<div className={cx(style.userBar__info, 'hidden-mobile')}>
+						/> */}
+						<div className={cx(style.userBar__info)}>
 							<div className={style.userBar__nicknameWrapper}>
 								<span
 									className={cx(

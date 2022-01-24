@@ -38,12 +38,14 @@
         @include respond-to($mobile) {
             --notchSize: 16px;
             width: 328px;
-            height: 904px;
+            height: auto;
+            padding-bottom: 80px;
+            // height: auto;
         }
         @include respond-to($watch) {
             --notchSize: 16px;
             width: 288px;
-            height: 796px;
+            // height: 796px;
         }
         &:before {
             content: '';
@@ -467,6 +469,8 @@
         }
         @include respond-to($mobile) {
             top: 56px;
+            top: unset;
+            bottom: -107px;
             right: 3px;
             .commentLine {
                 // transform: scaleY(-1);

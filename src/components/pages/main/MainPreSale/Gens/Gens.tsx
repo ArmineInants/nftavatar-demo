@@ -191,7 +191,7 @@ const gensInfo: any = {
 	},
 };
 
-const mobileBlockWidth = 242;
+const mobileBlockWidth = 255;
 const mobileGap = 24;
 
 export const Gens: React.FC = () => {

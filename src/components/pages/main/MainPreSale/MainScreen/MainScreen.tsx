@@ -208,10 +208,12 @@ export const MainScreen: React.FC = observer(() => {
 							) : (
 								<video
 									autoPlay
-									muted
-									controls
-									preload="metadata"
-									poster="https://archive.org/download/WebmVp8Vorbis/webmvp8.gif"
+									muted={true}
+									loop
+									// controls
+									preload="auto"
+									poster="https://pin.it/5fZHwwX"
+									// disablePictureInPicture
 								>
 									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
 								</video>

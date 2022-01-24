@@ -251,11 +251,11 @@
             font-size: 48px;
         }
         @include respond-to($mobile) {
-            font-size: 34px;
+            font-size: 32px;
             line-height: 36px;
         }
         @include respond-to($watch) {
-            font-size: 30px;
+            font-size: 28px;
             line-height: 32px;
         }
     }
