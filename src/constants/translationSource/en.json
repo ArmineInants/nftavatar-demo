@@ -136,7 +136,7 @@
         "other": "Other",
         "pending": "Pending",
         "press": "Press",
-        "prev": "Prev",
+        "prev": "Back",
         "reject": "Reject",
         "reload": "Reload",
         "reset": "Reset",
@@ -251,9 +251,9 @@
             "reportDescription": "What's wrong with this dragon profile? Let us know and we’ll act accordingly.",
             "title": "Report the Dragon"
         },
-        "reportDragon": "Report the Dragon",
+        "reportDragon": "Report Dragon",
         "selectOpponent": "Select an opponent",
-        "sireHeader": "Sire to the public",
+        "sireHeader": "Rent for breeding",
         "timeLeft": "Duration",
         "type": {
             "common": "Common",
@@ -815,7 +815,7 @@
         },
         "noResults": {
             "disclaimer": "No results found for this query.",
-            "title": "No Results"
+            "title": "No results"
         },
         "sort": {
             "likes": "Likes",
@@ -1406,7 +1406,7 @@
         "userBalance": "Your current balance"
     },
     "wrongNetwork": {
-        "subtitle": "Simply open your wallet and switch over to the",
+        "subtitle": "Open your wallet and switch over to the",
         "title": "Oops, you’re on the wrong network"
     }
 }

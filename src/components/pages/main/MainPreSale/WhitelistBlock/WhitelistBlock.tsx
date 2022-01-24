@@ -85,7 +85,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
-						<h1 className={cx(style.title, 'headline-semi-large-font')}>Whitelist</h1>
+						<h1 className={cx(style.title, 'headline-semi-large-font')}>Wish List</h1>
 						<p className={cx('body-font-20', style.description)}>
 							Connect your wallet and add your email address to be included in our
 							wishlist. Stay tuned! You will be contacted an hour before the start of
