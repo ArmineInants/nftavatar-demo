@@ -132,7 +132,7 @@ export const User: React.FC = observer(() => {
 									widht={123}
 									height={48}
 								>
-									Setings
+									Settings
 								</Button>
 
 								{/* </Link> */}
