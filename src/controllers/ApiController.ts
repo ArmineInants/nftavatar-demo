@@ -14,7 +14,12 @@ import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
 
 const apiHostUrl = getApiHost('https');
-const apiUrl = apiHostUrl + '/api-service/v1';
+const apiUserUrl = apiHostUrl + '/user/v1';
+const apiUrl = apiHostUrl + '/api/v1';
+
+const axiosUserInstance = axios.create({
+	baseURL: apiUserUrl,
+});
 
 const axiosInstance = axios.create({
 	baseURL: apiUrl,
@@ -25,8 +30,8 @@ export const requestRefresh: TokenRefreshRequest = async (
 ): Promise<IAuthTokens | string> => {
 	let response;
 	try {
-		response = await axios.post(`${apiUrl}/auth/refresh_token`, {
-			refresh_token: refreshToken,
+		response = await axios.post(`${apiUserUrl}/auth/exchange`, {
+			token: refreshToken,
 		});
 	} catch (error) {
 		controller.currentUser.logout().then();
@@ -35,17 +40,17 @@ export const requestRefresh: TokenRefreshRequest = async (
 	}
 
 	return {
-		accessToken: response.data.access_token,
-		refreshToken: response.data.refresh_token,
+		accessToken: response.data.result.access,
+		refreshToken: response.data.result.refresh,
 	};
 };
-applyAuthTokenInterceptor(axiosInstance, { requestRefresh });
+applyAuthTokenInterceptor(axiosUserInstance, { requestRefresh });
 
 class ApiController {
 	async getAppSettings(): Promise<IAppSettings> {
 		let response;
 		try {
-			response = await axios.get(`${apiHostUrl}/settings-service/settings`);
+			response = await axios.get(`${apiHostUrl}/settings/get`);
 		} catch (error) {
 			return {
 				chat: {
@@ -76,18 +81,18 @@ class ApiController {
 	}
 
 	async isUserRegistered(walletId: string) {
-		const resp = await axiosInstance.get(`/user/is_registered/${walletId}`);
-		return resp.data.result;
+		const resp = await axiosUserInstance.get(`/info/user/${walletId}`);
+		return !!resp.data.result;
 	}
 
 	async getUserSelf() {
-		const resp = await axiosInstance.get('/user/self');
+		const resp = await axiosUserInstance.get('/account/self');
 		return resp.data.result;
 	}
 
 	async getNonce(walletId: string) {
-		const resp = await axiosInstance.post(`/auth/${walletId}/nonce`);
-		return resp.data.nonce;
+		const resp = await axiosUserInstance.post(`/auth/signin`, { walletAddress: walletId });
+		return resp.data.result.nonce;
 	}
 
 	async signUser(walletId: string, sign: string) {
@@ -95,13 +100,21 @@ class ApiController {
 			return true;
 		}
 
-		const resp = await axiosInstance.post(`/auth/sign`, { address: walletId, sign });
-		if (!resp.data || !resp.data.access_token || !resp.data.refresh_token) {
+		const resp = await axiosUserInstance.post(`/auth/verify`, {
+			walletAddress: walletId,
+			sign,
+		});
+		if (
+			!resp.data ||
+			!resp.data.result ||
+			!resp.data.result.access ||
+			!resp.data.result.refresh
+		) {
 			throw new Error('Incorrect response payload');
 		}
 		setAuthTokens({
-			accessToken: resp.data.access_token,
-			refreshToken: resp.data.refresh_token,
+			accessToken: resp.data.result.access,
+			refreshToken: resp.data.result.refresh,
 		});
 		return true;
 	}
@@ -122,44 +135,44 @@ class ApiController {
 	) {
 		// TODO: типизировать реквесты и респонсы
 		const requestData: any = {
-			walletId,
+			walletAddress: walletId,
 			nickname,
 			//email,
 		};
 		if (avatarId) {
 			requestData['avatarId'] = avatarId;
 		}
-		const resp = await axiosInstance.patch(`/user/settings`, requestData);
-		return resp.data;
+		const resp = await axiosUserInstance.post(`/account/update`, requestData);
+		return resp.data.result;
 	}
 
 	async removeAccountInformation() {
-		return await axiosInstance.post('/user/wallet/remove-account');
+		return await axiosUserInstance.post('/account/remove');
 	}
 
 	async getUserInfoByWalletId(walletId: string) {
-		return await axiosInstance.get(`/user/${walletId}`);
+		return await axiosUserInstance.get(`/info/user/${walletId}`);
 	}
 
 	async changeAvatar(file: File) {
 		const formData = new FormData();
 		formData.set('avatar', file);
 
-		return await axiosInstance.post('/user/upload-avatar', formData);
+		return await axiosUserInstance.post('/user/upload-avatar', formData);
 	}
 
 	async getUserBalance() {
-		// return await axiosInstance.get('/user/balance');
+		return await axiosUserInstance.get('/account/balance');
 	}
 
 	async getCosts() {
 		return await axiosInstance.get('/costs');
 	}
 	async clearUnreadTransactions() {
-		// return await axiosInstance.post('/user/clearUnreadTransactions');
+		// return await axiosUserInstance.post('/user/clearUnreadTransactions');
 	}
 	async withdrawalBalance() {
-		// return await axiosInstance.post('/user/withdraw');
+		// return await axiosUserInstance.post('/user/withdraw');
 	}
 
 	async getTransactionsByPaginate(
@@ -168,13 +181,13 @@ class ApiController {
 		sortBy: string,
 		sortDirection: string
 	) {
-		return await axiosInstance.get(
-			`/user/transactions?from=${from}&limit=${limit}&sortBy=${sortBy}&sortDirection=${sortDirection}`
+		return await axiosUserInstance.get(
+			`/account/transactions?from=${from}&limit=${limit}&sortBy=${sortBy}&sortDirection=${sortDirection}`
 		);
 	}
 
 	// async getDragonsByPage(params: IDragonListParams) {
-	// 	return await axiosInstance.get(
+	// 	return await axiosUserInstance.get(
 	// 		`/dragons?${dragonListParamsToUrlParams(params).toString()}`
 	// 	);
 	// }
@@ -185,93 +198,85 @@ class ApiController {
 
 	// Дракон +++
 
-	async getDragonSelf(id: string) {
-		return axiosInstance.get(`/dragon/${id}`);
-	}
+	// async getDragonSelf(id: string) {
+	// 	return axiosUserInstance.get(`/dragon/${id}`);
+	// }
 
-	async setDragonName(id: string, name: string) {
-		return axiosInstance.post(`/dragon/${id}/name`, {
-			value: name,
-		});
-	}
+	// async setDragonName(id: string, name: string) {
+	// 	return axiosUserInstance.post(`/dragon/${id}/name`, {
+	// 		value: name,
+	// 	});
+	// }
 
-	async setDragonBiography(id: string, biography: string) {
-		return axiosInstance.post(`/dragon/${id}/biography`, {
-			value: biography,
-		});
-	}
+	// async setDragonBiography(id: string, biography: string) {
+	// 	return axiosUserInstance.post(`/dragon/${id}/biography`, {
+	// 		value: biography,
+	// 	});
+	// }
 
-	async setDragonLikeOrDislike(id: string, userId: string) {
-		const resp = await axiosInstance.post(`/dragon/${id}/like`);
-		return resp.data;
-	}
+	// async setDragonLikeOrDislike(id: string, userId: string) {
+	// 	const resp = await axiosUserInstance.post(`/dragon/${id}/like`);
+	// 	return resp.data;
+	// }
 
-	async putDragonToArena(dragonId: string) {
-		return axiosInstance.post(`/arena/add/${dragonId}`);
-	}
+	// async putDragonOnSale(
+	// 	dragonId: string,
+	// 	startPrice: number,
+	// 	endPrice: number,
+	// 	duration: number
+	// ) {
+	// 	return axiosUserInstance.post(`/dragon/putOnSale/${dragonId}`, {
+	// 		startPrice,
+	// 		endPrice,
+	// 		duration,
+	// 	});
+	// }
 
-	async withdrawDragonFromArena(dragonId: string) {
-		return axiosInstance.post(`/arena/remove/${dragonId}`);
-	}
+	// async withdrawDragonFromSale(dragonId: string) {
+	// 	return axiosUserInstance.post(`/dragon/withdrawFromSale/${dragonId}`);
+	// }
 
-	async putDragonOnSale(
-		dragonId: string,
-		startPrice: number,
-		endPrice: number,
-		duration: number
-	) {
-		return axiosInstance.post(`/dragon/putOnSale/${dragonId}`, {
-			startPrice,
-			endPrice,
-			duration,
-		});
-	}
+	// async putDragonOnSiring(
+	// 	dragonId: string,
+	// 	startPrice: number,
+	// 	endPrice: number,
+	// 	duration: number
+	// ) {
+	// 	return axiosUserInstance.post(`/dragon/putForSiring/${dragonId}`, {
+	// 		startPrice,
+	// 		endPrice,
+	// 		duration,
+	// 	});
+	// }
 
-	async withdrawDragonFromSale(dragonId: string) {
-		return axiosInstance.post(`/dragon/withdrawFromSale/${dragonId}`);
-	}
+	// async withdrawDragonFromSiring(dragonId: string) {
+	// 	return axiosUserInstance.post(`/dragon/removeFromSiring/${dragonId}`);
+	// }
 
-	async putDragonOnSiring(
-		dragonId: string,
-		startPrice: number,
-		endPrice: number,
-		duration: number
-	) {
-		return axiosInstance.post(`/dragon/putForSiring/${dragonId}`, {
-			startPrice,
-			endPrice,
-			duration,
-		});
-	}
+	// async reportDragon(dragonId: string, text: string) {
+	// 	return axiosUserInstance.post(`/dragon/${dragonId}/claim`, {
+	// 		description: text,
+	// 	});
+	// }
 
-	async withdrawDragonFromSiring(dragonId: string) {
-		return axiosInstance.post(`/dragon/removeFromSiring/${dragonId}`);
-	}
+	// async getDragonBreedingCost(firstDragonId: string, secondDragonId: string) {
+	// 	return axiosUserInstance.post(`/dragon/breed/costs`, {
+	// 		sireId: firstDragonId,
+	// 		dameId: secondDragonId,
+	// 	});
+	// }
 
-	async reportDragon(dragonId: string, text: string) {
-		return axiosInstance.post(`/dragon/${dragonId}/claim`, {
-			description: text,
-		});
-	}
+	// async breedDragons(firstDragonId: string, secondDragonId: string) {
+	// 	const response = await axiosUserInstance.post(`/dragon/breed`, {
+	// 		firstDragonId,
+	// 		secondDragonId,
+	// 	});
 
-	async getDragonBreedingCost(firstDragonId: string, secondDragonId: string) {
-		return axiosInstance.post(`/dragon/breed/costs`, {
-			sireId: firstDragonId,
-			dameId: secondDragonId,
-		});
-	}
-
-	async breedDragons(firstDragonId: string, secondDragonId: string) {
-		const response = await axiosInstance.post(`/dragon/breed`, {
-			firstDragonId,
-			secondDragonId,
-		});
-
-		if (response.data.success) return true;
-	}
+	// 	if (response.data.success) return true;
+	// }
 
 	async buyDragon(dragonId: string, user: string) {
-		const response = await axiosInstance.post(`/dragon/buy`, {
+		const response = await axiosUserInstance.post(`/dragon/buy`, {
 			dragonId,
 			user,
 		});
@@ -279,22 +284,22 @@ class ApiController {
 		if (response.data.success) return true;
 	}
 
-	async giftDragon(dragonId: string, walletId: string) {
-		return axiosInstance.post(`/dragon/gift/${dragonId}`, {
-			walletId,
-		});
-	}
+	// async giftDragon(dragonId: string, walletId: string) {
+	// 	return axiosUserInstance.post(`/dragon/gift/${dragonId}`, {
+	// 		walletId,
+	// 	});
+	// }
 
 	// Дракон ---
 
 	async reportUser(walletId: string, text: string) {
-		return await axiosInstance.post(`/user/${walletId}/claim`, {
+		return await axiosUserInstance.post(`/user/${walletId}/claim`, {
 			description: text,
 		});
 	}
 
 	async transactionStarted(hash: string) {
-		return await axiosInstance.post('/transactionStarted', {
+		return await axiosUserInstance.post('/transactionStarted', {
 			txHash: hash,
 		});
 	}
@@ -302,31 +307,31 @@ class ApiController {
 	// яйцо +++
 
 	async getEgg(eggId: string) {
-		return await axiosInstance.get(`/egg/${eggId}`);
+		return await axiosUserInstance.get(`/egg/${eggId}`);
 	}
 
 	async setEggBio(eggId: string, value: string) {
-		return await axiosInstance.post(`/egg/${eggId}/biography`, {
+		return await axiosUserInstance.post(`/egg/${eggId}/biography`, {
 			value,
 		});
 	}
 
 	// async getEggsByPage(params: IDragonListParams) {
-	// 	return await axiosInstance.get(`/eggs?${dragonListParamsToUrlParams(params).toString()}`);
+	// 	return await axiosUserInstance.get(`/eggs?${dragonListParamsToUrlParams(params).toString()}`);
 	// }
 
 	async getEggsExpDate() {
-		return await axiosInstance.get('/eggs/exp/date');
+		return await axiosUserInstance.get('/eggs/exp/date');
 	}
 
 	async getEggsSupply() {
-		const response = await axiosInstance.get('/eggs/supply');
+		const response = await axiosUserInstance.get('/eggs/supply');
 
 		return response.data;
 	}
 
 	async getEggsUserSupply() {
-		const response = await axiosInstance.get('/eggs/user/supply');
+		const response = await axiosUserInstance.get('/eggs/user/supply');
 
 		return response.data;
 	}
