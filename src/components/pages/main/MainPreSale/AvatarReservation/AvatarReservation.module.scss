@@ -36,6 +36,7 @@
             }
 
             .description {
+                color: white;
                 max-width: 799px;
             }
         }
@@ -103,13 +104,13 @@
                 }
         
                 .description {
-                    font-size: 48px;
-                    line-height: 50px;
+                    font-size: 96px;
+                    line-height: 100px;
                     text-align: center;
                     letter-spacing: 0.02em;
                     text-transform: uppercase;
-                    color: #ACDBFD;
-                    margin-bottom: 24px;
+                    margin-bottom: 16px;
+                    color: white;
                     .descriptionBold {
                         font-weight: bold;
                         color: $win_1;
@@ -137,7 +138,7 @@
                     div {
                         width: 10px;
                         height: 10px;
-                        background-color: #56CCF2;
+                        background-color: #F498FB;
                         transform: rotate(45deg);
                         margin: 0 10px;
                     }
@@ -296,3 +297,6 @@
     position: relative;
 }
 
+.pink {
+    color: #F498FB;
+}

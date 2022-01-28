@@ -166,6 +166,7 @@
 
         p {
             margin-top: 12px;
+            color: white;
             @include respond-to($mobile) {
                 font-size: 16px;
                 line-height: 24px;

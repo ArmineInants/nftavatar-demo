@@ -35,7 +35,7 @@ const ADVANTAGES: TAdvantages[] = [
 	},
 	{
 		name: 'Your own Avatar for social life',
-		info: 'Use your unique Novatar as your new identity on Social Networks and Metaverses',
+		info: 'Novatars can act as NFT profile pics on social networks. Twitter recently announced about new feature allowing to use NFTs as avatars.',
 		image: third,
 	},
 	{

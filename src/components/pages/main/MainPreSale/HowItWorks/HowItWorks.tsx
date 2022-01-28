@@ -4,6 +4,7 @@ import cx from 'classnames';
 import style from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.module.scss';
 
 import block from './components/doctor.png';
+import blockTab from './components/doctor-tablet.png';
 import blockMob from './components/doctor-mob.png';
 // import blockTablet from './components/white-block-tablet.png';
 // import blockMobile from './components/white-block-mobile.png';
@@ -68,7 +69,7 @@ export const HowItWorks: React.FC = () => {
 					<div className={style.rightBlock}>
 						<picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
-							<source srcSet={block} media="(max-width: 1279px)" />
+							<source srcSet={blockTab} media="(max-width: 1279px)" />
 							<img
 								src={block}
 								alt="woman Novatar"

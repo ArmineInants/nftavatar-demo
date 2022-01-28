@@ -1,0 +1,312 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.timerWrapper {
+    //max-width: 272px;
+    //max-height: 135px;
+    display: flex;
+    flex-direction: column;
+    // background: #0C0E4E;
+    border-radius: 16px;
+    padding: 20px 16px;
+    //margin-top: 28px;
+    position: relative;
+
+    @include respond-to($mobile) {
+        max-width: initial;
+        width: 100%;
+    }
+
+    &__pointerHover {
+        cursor: pointer;
+    }
+
+    &__stage {
+        padding-bottom: 27px;
+    }
+
+    .title {
+        padding: 0 30px;
+        font-weight: normal;
+        font-size: 18px;
+        line-height: 28px;
+        text-transform: uppercase;
+        color: #56CCF2;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        @include respond-to($watch) {
+            font-size: 16px;
+        }
+        div {
+            width: 10px;
+            height: 10px;
+            background-color: #56CCF2;
+            transform: rotate(45deg);
+        }
+        p {
+            margin: 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            @include respond-to($mobile) {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+        span {
+            color: #fff;
+        }
+    }
+
+    .stageTitle {
+        font-size: 18px;
+        line-height: 20px;
+    }
+
+    .bobbleTitleWrapper {
+        // position: absolute;
+        // bottom: -13px;
+        // left: 0;
+        // width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 12px;
+
+        // &__stageBobbleWrapper {
+        //     bottom: -12px;
+        // }
+
+        .bobbleTitle {
+            // width: fit-content;
+            padding: 4px 12px;
+
+            font-size: 14px;
+            line-height: 20px;
+
+            color: #F498FB;
+
+            &__stageBobble {
+                padding: 4px 12px;
+
+                font-size: 14px;
+                line-height: 20px;
+            }
+        }
+
+        // &:hover {
+        //     .bobbleTitle {
+        //         background: #FF28A9;
+        //         cursor: pointer;
+        //         box-shadow: 0 4px 28px rgba(255, 0, 153, 0.5);
+        //         //padding: 8px 16px;
+        //         margin-top: -2px;
+        //         transition: all 0.1s ease-in-out;
+        //     }
+        // }
+    }
+
+    .timer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 44px;
+        @include respond-to($tablet) {
+            margin-top: 32px;
+        }
+        @include respond-to($mobile) {
+            margin-top: 0px;
+        }
+
+        .number {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            font-size: 43px;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            justify-content: center;
+            width: 83px;
+            height: 98px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 24px;
+            &:last-child {
+                margin-right: 0;
+            }
+            .question {
+                display: flex;
+                text-align: center;
+                font-weight: 500;
+                background-image: url("data:image/svg+xml,%3Csvg width='13' height='24' viewBox='0 0 13 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5.60675 4.108C4.86008 4.108 4.14542 4.204 3.46275 4.396C2.78008 4.56667 2.06542 4.85467 1.31875 5.26L0.23075 2.284C1.02008 1.836 1.91608 1.484 2.91875 1.228C3.94275 0.950665 4.98808 0.811998 6.05475 0.811998C7.33475 0.811998 8.39075 0.993332 9.22275 1.356C10.0548 1.69733 10.7161 2.13467 11.2068 2.668C11.6974 3.20133 12.0388 3.788 12.2308 4.428C12.4228 5.068 12.5188 5.68667 12.5188 6.284C12.5188 7.00933 12.3801 7.66 12.1028 8.236C11.8468 8.812 11.5161 9.34533 11.1108 9.836C10.7054 10.3267 10.2681 10.796 9.79875 11.244C9.32942 11.6707 8.89208 12.1187 8.48675 12.588C8.08142 13.036 7.74008 13.516 7.46275 14.028C7.20675 14.54 7.07875 15.116 7.07875 15.756C7.07875 15.8627 7.07875 15.9907 7.07875 16.14C7.07875 16.268 7.08942 16.396 7.11075 16.524H3.78275C3.74008 16.3107 3.70808 16.0867 3.68675 15.852C3.66542 15.596 3.65475 15.3613 3.65475 15.148C3.65475 14.444 3.77208 13.8147 4.00675 13.26C4.24142 12.7053 4.54008 12.1933 4.90275 11.724C5.26542 11.2547 5.64942 10.8173 6.05475 10.412C6.48142 10.0067 6.87608 9.60133 7.23875 9.196C7.60142 8.79067 7.90008 8.37467 8.13475 7.948C8.36942 7.52133 8.48675 7.052 8.48675 6.54C8.48675 5.836 8.24142 5.26 7.75075 4.812C7.28142 4.34267 6.56675 4.108 5.60675 4.108ZM8.10275 21.388C8.10275 22.1347 7.85742 22.7427 7.36675 23.212C6.87608 23.6813 6.26808 23.916 5.54275 23.916C4.83875 23.916 4.23075 23.6813 3.71875 23.212C3.22808 22.7427 2.98275 22.1347 2.98275 21.388C2.98275 20.6413 3.22808 20.0333 3.71875 19.564C4.23075 19.0733 4.83875 18.828 5.54275 18.828C6.26808 18.828 6.87608 19.0733 7.36675 19.564C7.85742 20.0333 8.10275 20.6413 8.10275 21.388Z' fill='white'/%3E%3C/svg%3E%0A");
+                background-repeat: no-repeat;
+                background-position: center center;
+            }
+            @include respond-to($mobile) {
+                width: 70px;
+                margin-right: 16px;
+                // line-height: 40px;
+            }
+            @include respond-to($watch) {
+                font-size: 40px;
+            }
+        }
+
+        .footnote {
+            font-weight: normal;
+            font-size: 14px;
+            line-height: 16px;
+            text-transform: uppercase;
+            color: #ACDBFD;
+            @include respond-to($mobile) {
+                font-size: 12px;
+            }
+            @include respond-to($watch) {
+                font-size: 11px;
+            }
+        }
+
+        .littleMargin {
+            margin-top: 3px;
+
+            @include respond-to($mobile) {
+                margin-top: 8px;
+            }
+        }
+
+        .move-up {
+            animation: move-up 1s linear;
+        }
+
+        @keyframes move-up {
+            0% {
+                transform: translateY(0%);
+            }
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+    }
+
+    .dots {
+        position: relative;
+        top: -16px;
+        margin: 0 10px;
+
+        @include respond-to($mobile) {
+            margin: 0 10px;
+        }
+
+        .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: $rain_700;
+        }
+
+        .dot + .dot {
+            margin-top: 6px;
+        }
+    }
+
+    .shadowWrapper {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        max-height: 44px;
+        // height:40px;
+        // width:40px;
+
+        @include respond-to($mobile) {
+            // top: 4px;
+            // max-height: 46px;
+        }
+
+        .topShadow {
+            position: absolute;
+            z-index: 2;
+            top: -1px;
+            width: 100%;
+            box-shadow: 0px 0px 10px 12px rgba(#2a2553, 1);
+        }
+
+        .bottomShadow {
+            position: absolute;
+            bottom: -1px;
+            z-index: 2;
+            width: 100%;
+            box-shadow: 0px 0px 10px 12px rgba(#2a2553, 1);
+        }
+    }
+
+    &.gradient {
+        background: transparent;
+
+        .topShadow {
+            box-shadow: none;
+        }
+
+        .bottomShadow {
+            box-shadow: none;
+        }
+    }
+
+    // &.darkBobble {
+    //     // background: #000242;
+    //     .shadowWrapper {
+    //         .topShadow {
+    //             box-shadow: 0 0 10px 12px rgba(#2a2553, 1);
+    //         }
+
+    //         .bottomShadow {
+    //             box-shadow: 0 0 10px 12px rgba(#2a2553, 1);
+    //         }
+    //     }
+    // }
+    // &.bigBobble {
+    //     @include respond-to('(min-width: 1279px)') {
+    //         // background: #0C0E4E;
+    //         padding: 40px;
+    //         max-height: initial;
+    //         .shadowWrapper {
+    //             max-height: 52px;
+    //             width: 70px;
+    //             height: 70px;
+    //             // .topShadow {
+    //             //     box-shadow: 0 0 10px 12px rgba(#0C0E4E, 1)
+    //             // }
+
+    //             // .bottomShadow {
+    //             //     box-shadow: 0 0 10px 12px rgba(#0C0E4E, 1);
+    //             // }
+    //         }
+    //         .timer {
+    //             margin-top: 4px;
+    //             .number {
+    //                 font-size: 55px;
+    //                 line-height: 90%;
+    //                 min-height: 90px;
+    //                 width: 70px;
+    //                 min-width: 70px;
+    //             }
+    //             .footnote {
+    //                font-size: 18px;
+    //             }
+    //             .dots {
+    //                 .dot {
+    //                     height: 5px;
+    //                     width: 5px;
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+}
+
+.calendarStageStyle {
+    margin-top: 23px;
+}
