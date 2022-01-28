@@ -217,6 +217,9 @@
     @include respond-to($mobile) {
         height: 710px;
     }
+    @include respond-to($watch) {
+        height: 670px;
+    }
     
     // svg {
     //     height: 100%;
@@ -236,6 +239,11 @@
                width: 100% !important;
            }
 
+        }
+        @include respond-to($watch) {
+            button {
+                font-size: 18px;
+            }
         }
     }
     h1 {
@@ -267,26 +275,34 @@
     }
     img {
         position: absolute;
-        height: calc(100% + 30px);
+        height: 100%;
         bottom: 0;
         left: 0;
         @include respond-to($tablet) {
             height: auto;
-            width: 61%;
-            bottom: 53%;
+            width: 59%;
+            bottom: 50%;
             // top: -50px;
         }
         @include respond-to($mobile) {
-            width: calc(100% + 90px);
-            left: -45px;
-            top: -40px;
+            width: calc(100% + 66px);
+            left: -35px;
+            top: -17px;
             bottom: unset;
+        
+        }
+        @include respond-to($watch) {
+            top: -6px;
+        
         }
         
     }
     .right {
         right: 0;
         left: unset;
+        @include respond-to($tablet) {
+            right: 10px;
+        }
         @include respond-to($mobile) {
             display: none;
         }
