@@ -240,6 +240,7 @@ export type ITranslationData = {
 			['title']: () => React.ReactNode;
 		};
 		['findPair']: () => React.ReactNode;
+		['firstborn']: () => React.ReactNode;
 		['isInTheArena']: () => React.ReactNode;
 		['name']: () => React.ReactNode;
 		['parentType']: {
@@ -827,6 +828,10 @@ export type ITranslationData = {
 			['allFilters']: () => React.ReactNode;
 			['type']: () => React.ReactNode;
 		};
+		['firstborn']: {
+			['description']: () => React.ReactNode;
+			['title']: () => React.ReactNode;
+		};
 		['noResults']: {
 			['disclaimer']: () => React.ReactNode;
 			['title']: () => React.ReactNode;
@@ -1206,6 +1211,21 @@ export type ITranslationData = {
 						['title']: () => React.ReactNode;
 					};
 					['7']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['8']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['9']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['10']: {
 						['description']: () => React.ReactNode;
 						['subtitle']: () => React.ReactNode;
 						['title']: () => React.ReactNode;

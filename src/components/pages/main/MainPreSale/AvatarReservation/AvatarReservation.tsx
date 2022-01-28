@@ -16,45 +16,41 @@ import MinusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/co
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
-import { isMobileWidth } from 'utils/responsive';
 // import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 
 export const AvatarReservation: React.FC = observer(() => {
-	const [reservedEggsCount, setReservedEggsCount] = useState(1);
+	const [reservedAvatarsCount, setReservedEggsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
 	const isRegistered = controller.currentUser.isRegistered();
 	const eggsLeft = 5;
 	const maxCount = 5;
 
-	const buttonWidth = isMobileWidth() ? undefined : 264;
-	const buttonHeight = isMobileWidth() ? undefined : 64;
-
 	const increaseAmount = () => {
-		if (eggsLeft && reservedEggsCount + 1 > eggsLeft) {
+		if (eggsLeft && reservedAvatarsCount + 1 > eggsLeft) {
 			return;
 		}
 		if (isRegistered) {
-			// reservedEggsCount < userAvailableEggsCount &&
-			// 	reservedEggsCount < maxCount &&
-			// 	setReservedEggsCount(reservedEggsCount + 1);
-			reservedEggsCount < 5 && setReservedEggsCount(reservedEggsCount + 1);
+			// reservedAvatarsCount < userAvailableEggsCount &&
+			// 	reservedAvatarsCount < maxCount &&
+			// 	setReservedEggsCount(reservedAvatarsCount + 1);
+			reservedAvatarsCount < 5 && setReservedEggsCount(reservedAvatarsCount + 1);
 
-			if (reservedEggsCount === 4) {
+			if (reservedAvatarsCount === 4) {
 				controller.toast.makeToast(
 					`You cannot have more than ${5} avatars per wallet`,
 					'error'
 				);
 			}
 		} else {
-			reservedEggsCount < 5 && setReservedEggsCount(reservedEggsCount + 1);
+			reservedAvatarsCount < 5 && setReservedEggsCount(reservedAvatarsCount + 1);
 		}
 	};
 
 	const decreaseAmount = () => {
-		reservedEggsCount > 1 && setReservedEggsCount(reservedEggsCount - 1);
+		reservedAvatarsCount > 1 && setReservedEggsCount(reservedAvatarsCount - 1);
 	};
 
 	const onEggReserve = async () => {
@@ -67,7 +63,7 @@ export const AvatarReservation: React.FC = observer(() => {
 		// 			: rarity === 'epic'
 		// 			? EDragonType.Epic20
 		// 			: EDragonType.Legendary,
-		// 		reservedEggsCount
+		// 		reservedAvatarsCount
 		// 	);
 		// } catch (e) {
 		// 	setIsBuying(false);
@@ -112,9 +108,9 @@ export const AvatarReservation: React.FC = observer(() => {
 								<button
 									onClick={decreaseAmount}
 									className={style.controlButton}
-									disabled={reservedEggsCount <= 1}
+									disabled={reservedAvatarsCount <= 1}
 									title={
-										reservedEggsCount <= 1
+										reservedAvatarsCount <= 1
 											? 'You cannot select less than 1 Avatar'
 											: undefined
 									}
@@ -122,13 +118,13 @@ export const AvatarReservation: React.FC = observer(() => {
 									<Box className={style.buttonBox} />
 									<img src={MinusIcon} alt={'-'} />
 								</button>
-								<div className={style.number}>{reservedEggsCount}</div>
+								<div className={style.number}>{reservedAvatarsCount}</div>
 								<button
 									onClick={increaseAmount}
 									className={style.controlButton}
-									disabled={reservedEggsCount === maxCount}
+									disabled={reservedAvatarsCount === maxCount}
 									title={
-										reservedEggsCount === maxCount
+										reservedAvatarsCount === maxCount
 											? `You cannot select more than ${maxCount} Avatars`
 											: undefined
 									}
@@ -137,21 +133,21 @@ export const AvatarReservation: React.FC = observer(() => {
 									<img src={PlusIcon} alt={'+'} />
 								</button>
 							</div>
-							<p className={cx('body-font-12', style.warning)}>
-								Maximum 5 Novatars can be reserved per wallet
-							</p>
-							{isRegistered ? (
-								<Button
-									classNames={[style.reserveButton]}
-									buttonType="transparent"
-									onClick={onEggReserve}
-									widht={buttonWidth}
-									height={buttonHeight}
-									id={'reserve_avatar'}
-								>
-									Reserve avatar
-								</Button>
-							) : (
+							<p className={cx('body-font-12', style.warning)}>Maximum 5 Novatars</p>
+							{/* {isRegistered ? ( */}
+							<Button
+								classNames={[style.reserveButton]}
+								onClick={onEggReserve}
+								widht={264}
+								height={64}
+								id={'reserve_avatar'}
+								brackets
+								disabled
+								heightToWidth={'high'}
+							>
+								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
+							</Button>
+							{/* ) : (
 								<Button
 									classNames={[style.reserveButton]}
 									onClick={controller.gameStartHandler}
@@ -163,7 +159,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								>
 									Connect wallet
 								</Button>
-							)}
+							)} */}
 							{/* {!isRegistered && (
 								<Button
 									classNames={[style.reserveButton]}
@@ -177,6 +173,9 @@ export const AvatarReservation: React.FC = observer(() => {
 									Connect wallet
 								</Button>
 							)} */}
+							<p className={cx('body-font-18', style.novatarsLeft)}>
+								<span className={style.pink}>10 000 </span>Novatars left
+							</p>
 						</div>
 					</div>
 				</div>

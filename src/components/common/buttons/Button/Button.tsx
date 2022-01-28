@@ -182,8 +182,8 @@ export const Button: React.FC<ButtonProps> = ({
 			</div>
 			{brackets && (
 				<>
-					<BracketsIcon className={style['button__brackets-left-top']} />
-					<BracketsIcon className={style['button__brackets-right-bottom']} />
+					<BracketsIcon className={style['brackets-left-top']} />
+					<BracketsIcon className={style['brackets-right-bottom']} />
 				</>
 			)}
 		</button>

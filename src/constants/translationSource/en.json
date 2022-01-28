@@ -116,7 +116,7 @@
         "gasFee": "Gas fee",
         "goMarket": "Go to Market",
         "goToArena": "Go to Arena",
-        "hide": "Hide",
+        "hide": "Deny",
         "hours": "hours",
         "join": "Join",
         "legend": "Legend",
@@ -136,7 +136,7 @@
         "other": "Other",
         "pending": "Pending",
         "press": "Press",
-        "prev": "Prev",
+        "prev": "Back",
         "reject": "Reject",
         "reload": "Reload",
         "reset": "Reset",
@@ -235,6 +235,7 @@
             "title": "Select a Dragon to breed"
         },
         "findPair": "Find a pair",
+        "firstborn": "Firstborn",
         "isInTheArena": "Dragon is in the Arena",
         "name": "Name",
         "parentType": {
@@ -244,16 +245,16 @@
             "sire": "sire"
         },
         "parents": "Parents",
-        "priceEnded": "End price",
-        "priceStarted": "Start price",
+        "priceEnded": "Price goes to",
+        "priceStarted": "Starting price",
         "report": {
             "notLoggedInError": "You have to be logged in to report a dragon",
             "reportDescription": "What's wrong with this dragon profile? Let us know and we’ll act accordingly.",
             "title": "Report the Dragon"
         },
-        "reportDragon": "Report the Dragon",
+        "reportDragon": "Report Dragon",
         "selectOpponent": "Select an opponent",
-        "sireHeader": "Sire to the public",
+        "sireHeader": "Rent for breeding",
         "timeLeft": "Duration",
         "type": {
             "common": "Common",
@@ -747,7 +748,7 @@
             "title": "makes money"
         },
         "pumpUp": {
-            "description": "Choose and buy your Dragon to use it in battles and breeding, see what your offspring can look like.",
+            "description": "Get your Dragon to use it in battles and breeding. See what your offspring can look like and what achievements it can have among the Warriors on Arnea!",
             "header": "{0} you like, buy and start using it",
             "headerInner": "Find a Dragon",
             "title": "Get started"
@@ -813,9 +814,13 @@
             "allFilters": "All filters",
             "type": "Type filter"
         },
+        "firstborn": {
+            "description": "Find the Firstborns! These are those Dragons which hatched from the limited 10k collection of NFT Eggs and were not a result of breeding. Firstborns will always get some extra rewards in the Metaverse.",
+            "title": "Firstborn Dragons"
+        },
         "noResults": {
             "disclaimer": "No results found for this query.",
-            "title": "No Results"
+            "title": "No results"
         },
         "sort": {
             "likes": "Likes",
@@ -961,11 +966,11 @@
                     "title2": "Dragon Metaverse"
                 },
                 "step1": {
-                    "description": "CryptoDragons starts with 10k limited collection of one-of-a-kind NFT Eggs.",
+                    "description": "The CryptoDragons starts from 10K limited collection of unique NFT eggs.",
                     "title": "Get an Egg today"
                 },
                 "step2": {
-                    "description": "Own 2 NFTs at the same time - the Egg and the Dragon after the Hatch Day. This is the only rare chance.",
+                    "description": "Own 2 NFTs at the same time - the Egg and the Dragon after the hatching of the Egg. This is the only rare chance.",
                     "title1": "Hatch your Dragon"
                 },
                 "step3": {
@@ -1129,11 +1134,11 @@
             "eggPresentation": {
                 "NFTCount": "10K limited NFT eggs.",
                 "step1": {
-                    "description": "Buy your Egg to become a member of the unique Metaverse. An Egg is the first attribute in the CryptoDragons Metaverse from it a firstborn  hatches. All of the Eggs are unique with their genetic combinations and are generated using AI algorithms.",
+                    "description": "Mint your Egg to become a member of the unique Metaverse. An Egg is the first attribute in the CryptoDragons Metaverse from it a firstborn  hatches. All of the Eggs are unique with their genetic combinations and are generated using AI algorithms. ",
                     "title": "Egg"
                 },
                 "step2": {
-                    "description": "An Egg hatches a Firstborn Dragon that will always differ from other Dragons with their unique DNA, and the platform will give special airdrops to their owners.",
+                    "description": "Firstborn Dragons hatch from these Eggs and they will always differ from other Dragons with their unique DNA. The platform will give special rewards to their owners. Get your Firstborn today and enjoy extra benefits of the Dragons Metaverse!",
                     "title": "Dragon"
                 },
                 "text": {
@@ -1167,33 +1172,48 @@
                         "title": "May 2021"
                     },
                     "2": {
-                        "description": "Our team has developed a complex smart contract that guarantees the sustainability of the project beyond the initial minting of eggs and already includes sections as breeding and battles which will be launched in late December early January.",
-                        "subtitle": "Smart Contract",
-                        "title": "October 2021"
-                    },
-                    "3": {
-                        "description": "10 000 firstborn Dragon eggs will be minted on the official web page.",
-                        "subtitle": "Official Website",
-                        "title": "October 2021"
-                    },
-                    "4": {
-                        "description": "On December 25th the lucky owners of the Firstborn Dragon Eggs will be able to break them and get one-of-a-kind NFT Dragons. Future Dragons will breed and battle on the Arena. Legendary Dragons will generate income in ETH.",
+                        "description": "On December 25th the lucky owners of the Firstborn Dragon Eggs broke them and got one-of-a-kind NFT Dragons. These Dragons breed and are sold on the Marketplace. ",
                         "subtitle": "The Hatch Day and the Dragon Metaverse origin",
                         "title": "December 25th"
                     },
+                    "3": {
+                        "description": "The team will fix all the current bugs and will make UI/UX changes, as well as  improvements of the site functionality.",
+                        "subtitle": "Major technical improvements and bug fixes",
+                        "title": "January 2022"
+                    },
+                    "4": {
+                        "description": "All those who have reserved Eggs will get their airdrops of CDC on January 31st, 2022. ",
+                        "subtitle": "CDC Airdrop",
+                        "title": "January 31, 2022"
+                    },
                     "5": {
-                        "description": "We have already developed blockchain battles and the Arena section which can be seen in the Smart Contract.",
-                        "subtitle": "Start of launching stage of Arena and battles",
-                        "title": "December 2021"
+                        "description": "CD team will present all the mechanics, logic and value of the mutations functionality and draft pictures of the mutated Dragons.",
+                        "subtitle": "Presentation of Mutations functionality",
+                        "title": "February 2022"
                     },
                     "6": {
-                        "description": "We want everyone to enjoy our CryptoDragons Metaverse to the fullest, so we will move our platform to the Sidechain L2 or ETH L2 to optimize gas charges.",
-                        "subtitle": "Move to a Sidechain L2 or ETH L2",
-                        "title": "December 2021"
+                        "description": "The Arena section will be reopened with updates and technical improvements.",
+                        "subtitle": "Arena re-opening",
+                        "title": "February 2022"
                     },
                     "7": {
-                        "description": "A Dragon game? A token? NFT alphabet? Completely new income methods for players? Stay in the loop for major updates of 2022. P.S. The process is already running.",
-                        "subtitle": "New updates for CryptoDragons Metaverse",
+                        "description": "Tokenomics explaining the whole logic of the demand and supply of the CDC and interconnection with the Metaverse will be presented by the end of February.",
+                        "subtitle": "Tokenomics presentation",
+                        "title": "February 2022"
+                    },
+                    "8": {
+                        "description": "The logic and some demos of the fully-fledged game will be presented in February.",
+                        "subtitle": "Fully-fledged game presentation",
+                        "title": "February 2022"
+                    },
+                    "9": {
+                        "description": "The Smart Contract and the website design for the mutation functionality will be developed.",
+                        "subtitle": "🔥 Development of Mutation features",
+                        "title": "2022"
+                    },
+                    "10": {
+                        "description": "A fully-fledged game will be introduced that will be based on play-to-earn model.",
+                        "subtitle": "🔥 Fully-fledged game’s MVP release",
                         "title": "2022"
                     }
                 },
@@ -1406,7 +1426,7 @@
         "userBalance": "Your current balance"
     },
     "wrongNetwork": {
-        "subtitle": "Simply open your wallet and switch over to the",
+        "subtitle": "Open your wallet and switch over to the",
         "title": "Oops, you’re on the wrong network"
     }
 }
