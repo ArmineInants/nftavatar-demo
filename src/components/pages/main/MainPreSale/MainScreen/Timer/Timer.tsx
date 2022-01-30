@@ -22,7 +22,7 @@ const ShadowWrapper: React.FC = ({ children }) => {
 	return (
 		<div className={style.shadowWrapper}>
 			<div className={style.topShadow} />
-			{children}
+			<div className={style.shadowContent}>{children}</div>
 			<div className={style.bottomShadow} />
 		</div>
 	);
