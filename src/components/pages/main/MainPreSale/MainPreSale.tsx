@@ -13,6 +13,8 @@ import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
 import { ChooseAge } from './ChooseAge/ChooseAge';
 import { Gallery } from './ListScroller/Gallery';
+import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
+import { Twitter } from './Twitter/Twitter';
 // import { ReactComponent as Eclipse } from 'static/backgrounds/BG-main.svg';
 
 export const MainPreSale: React.FC = () => {
@@ -23,6 +25,7 @@ export const MainPreSale: React.FC = () => {
 
 			{/* </div> */}
 			<MainScreen />
+			<NovatarInBlue />
 			{/* <PressCarousel /> */}
 			<Advantages />
 			<ChooseAge />
@@ -30,6 +33,7 @@ export const MainPreSale: React.FC = () => {
 			{/* <Evolution /> */}
 			<Gens />
 			<Gallery />
+			<Twitter />
 			<AvatarReservation />
 			<Roadmap />
 			<JoinUs />

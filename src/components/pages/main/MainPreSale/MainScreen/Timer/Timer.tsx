@@ -77,23 +77,6 @@ export const Timer: React.FC<ITimer> = observer(
 							<div />
 						</div>
 					)}
-					{(theme === 'bobble' || theme === 'darkBobble' || theme === 'bigBobble') && (
-						<div
-							className={cx(
-								style.bobbleTitleWrapper,
-								showStage && style.bobbleTitleWrapper__stageBobbleWrapper
-							)}
-						>
-							<div
-								className={cx(
-									style.bobbleTitle,
-									showStage && style.bobbleTitle__stageBobble
-								)}
-							>
-								Febuary 28, 12:00 PM EST
-							</div>
-						</div>
-					)}
 					{showStage && (
 						<div className={cx(style.stageTitle, 'ravine-font-color')}>
 							<GradientText>Stage 3</GradientText>
@@ -142,6 +125,23 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 					</div>
+					{(theme === 'bobble' || theme === 'darkBobble' || theme === 'bigBobble') && (
+						<div
+							className={cx(
+								style.bobbleTitleWrapper,
+								showStage && style.bobbleTitleWrapper__stageBobbleWrapper
+							)}
+						>
+							<div
+								className={cx(
+									style.bobbleTitle,
+									showStage && style.bobbleTitle__stageBobble
+								)}
+							>
+								Febuary 28, 12:00 PM EST
+							</div>
+						</div>
+					)}
 				</div>
 				{isReminderVisible && (
 					<AddCalendarReminder classStyle={showStage ? style.calendarStageStyle : ''} />

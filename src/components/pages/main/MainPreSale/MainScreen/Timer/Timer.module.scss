@@ -32,7 +32,7 @@
         line-height: 28px;
         text-transform: uppercase;
         color: #56CCF2;
-        margin-bottom: 16px;
+        margin-bottom: 20px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -59,6 +59,7 @@
         }
         span {
             color: #fff;
+            margin-left: 4px;
         }
     }
 
@@ -113,13 +114,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-top: 44px;
-        @include respond-to($tablet) {
-            margin-top: 32px;
-        }
-        @include respond-to($mobile) {
-            margin-top: 0px;
-        }
 
         .number {
             display: flex;
@@ -153,6 +147,7 @@
             }
             @include respond-to($watch) {
                 font-size: 40px;
+                width: 58px;
             }
         }
 
@@ -242,16 +237,18 @@
             box-shadow: 0px 0px 10px 12px rgba(#2a2553, 1);
         }
     }
+    &.bobble {
+        .number {
 
-    &.gradient {
-        background: transparent;
-
-        .topShadow {
-            box-shadow: none;
-        }
-
-        .bottomShadow {
-            box-shadow: none;
+            @include respond-to($mobile) {
+                width: 60px;
+                margin-right: 16px;
+                // line-height: 40px;
+            }
+            @include respond-to($watch) {
+                width: 56px;
+                margin-right: 10px;
+            }
         }
     }
 

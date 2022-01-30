@@ -28,6 +28,7 @@ export class HomeController {
 	// timer: TimerController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+	isOpenedTwitterModal = false;
 
 	constructor(root: RootController) {
 		this.root = root;
@@ -95,5 +96,13 @@ export class HomeController {
 
 	setPresaleDate = (date: number) => {
 		this.presaleDate = date;
+	};
+
+	openTwitterModal = () => {
+		this.isOpenedTwitterModal = true;
+	};
+
+	closeTwitterModal = () => {
+		this.isOpenedTwitterModal = false;
 	};
 }
