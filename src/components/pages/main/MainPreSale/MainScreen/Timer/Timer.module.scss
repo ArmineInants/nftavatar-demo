@@ -240,13 +240,13 @@
         .number {
 
             @include respond-to($mobile) {
-                width: 60px;
+                width: 66px;
                 margin-right: 16px;
                 // line-height: 40px;
             }
             @include respond-to($watch) {
-                width: 56px;
-                margin-right: 10px;
+                width: 58px;
+                margin-right: 14px;
             }
         }
     }
