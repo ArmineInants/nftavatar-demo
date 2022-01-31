@@ -2,24 +2,14 @@ import React, { useState } from 'react';
 import cx from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
-// import playVideoSvg from 'static/icons/MainPage/preSaleMainScreen/play-video.svg';
-// import rightAvatar from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
-// import rightAvatarTablet from 'static/images/MainPage/preSaleMainScreen/right-avatar.png';
-// import leftAvatar from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
 import avatars from 'static/images/MainPage/evolution2.png';
-// import avatarsMob from 'static/images/MainPage/evolution-mob.png';
-// import leftAvatarTablet from 'static/images/MainPage/preSaleMainScreen/left-avatar.png';
-// import rightAvatarMobile from 'static/images/MainPage/preSaleMainScreen/right-dragon-mobile.png';
-// import rightAvatarWebp from 'static/images/MainPage/preSaleMainScreen/right-dragon.webp';
-// import outlineSvg from 'static/icons/MainPage/preSaleMainScreen/outline.svg';
-// import { GradientText } from 'components/common/GradientText/GradientText';
 import { Button } from 'components/common/buttons/Button/Button';
 // import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 // import { langService } from 'services/LangService';
 //import { DISCORD_LINK } from 'constants/socials';
 // import { ERoute } from 'enum/route';
-import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
-import { ReactComponent as TwitterIcon } from 'static/icons/Socials/white/twitter.svg';
+// import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
+// import { ReactComponent as TwitterIcon } from 'static/icons/Socials/white/twitter.svg';
 import { observer } from 'mobx-react-lite';
 // import { Button } from 'components/common/buttons/Button/Button';
 // import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
@@ -27,12 +17,16 @@ import { observer } from 'mobx-react-lite';
 // import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import { DISCORD_LINK } from 'constants/socials';
-import { TWITTER_LINK } from 'constants/socials';
+// import { DISCORD_LINK } from 'constants/socials';
+// import { TWITTER_LINK } from 'constants/socials';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { map, range } from 'lodash';
 import { mainVideoPath } from 'constants/static';
-// import { viewportScrollTo } from 'utils/viewport';
+import { controller } from 'controllers/RootController';
+import { Timer } from './Timer/Timer';
+import { viewportScrollTo } from 'utils/viewport';
+import { PRESALE_DATE } from 'constants/constants';
+import { Socials, socialTypes } from 'components/common/Socials/Socials';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 // import { isMobileOrTabletWidth } from 'utils/responsive';
 // import { ReactComponent as DiscorBracket } from './bracket.svg';
@@ -55,8 +49,12 @@ const imagesList = {
 export const MainScreen: React.FC = observer(() => {
 	const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
+	const onTimerClickHandler = () => {
+		viewportScrollTo('presale-stages');
+	};
 
-	// const { isPresaleDateNotExpired } = controller.home;
+	const { isPresaleDateNotExpired } = controller.home;
+	console.log(isPresaleDateNotExpired);
 	// const { presaleEggs /*reserve, userAvailableEggsToBuyCount, userReservedEggs*/ } =
 	// 	controller.home.reserveEggsController;
 	// const { width } = useWindowDimensions();
@@ -126,45 +124,43 @@ export const MainScreen: React.FC = observer(() => {
 					<div className={style.center}>
 						<h1 className={cx(style.title, 'headline-large-font')}>
 							<span className={cx(style.subtitle, 'headline-large-font')}>
-								baby to adult
+								NFT avatars that
 							</span>
-							<span>EVOLUTION</span>
+							<span>grow up</span>
 						</h1>
 						<p className={'body-font-20'}>
 							A limited collection of 25k NFT avatars which can age from a baby to an
-							adult
+							adult.
 						</p>
 						<div className={style.buttonWrapper}>
-							<a
-								href={DISCORD_LINK}
-								target={'_blank'}
-								rel="noreferrer"
-								id={'join discord'}
+							<Button
+								// buttonType="void"
+								size="small"
+								disabled={false}
+								onClick={() => viewportScrollTo('avatar-reservation')}
+								isLoading={false}
+								widht={264}
+								height={64}
+								brackets
 							>
-								<Button
-									// buttonType="void"
-									size="small"
-									disabled={false}
-									onClick={() => ''}
-									isLoading={false}
-									widht={361}
-									height={64}
-									// brackets
-								>
-									<>
-										<DiscordIcon className={style.btnIcon} />
-										<span>Join OUR discord</span>
-									</>
-								</Button>
-							</a>
+								Join pre sale
+								{/* <>
+									<DiscordIcon className={style.btnIcon} />
+									<span>Join OUR discord</span>
+								</> */}
+							</Button>
+							<Socials
+								listClass={style.socialLinks}
+								theme="bordered"
+								iconsList={[socialTypes.twitter, socialTypes.discord]}
+							/>
 						</div>
-						<a
+						{/* <a
 							href={TWITTER_LINK}
 							target={'_blank'}
 							rel="noreferrer"
 							className={cx(style.twitterWrapper, 'body-font-16')}
 						>
-							{/* <DiscorBracket className={style['bracket-left']} /> */}
 							<Button
 								// buttonType="void"
 								size="small"
@@ -177,21 +173,13 @@ export const MainScreen: React.FC = observer(() => {
 								heightToWidth={'thin'}
 								// brackets
 							>
-								{/* <span>
-									<TwitterIcon />
-									Follow us on Twitter
-								</span> */}
+
 								<>
 									<TwitterIcon className={style.btnIcon} />
 									<span>Follow us on Twitter</span>
 								</>
 							</Button>
-							{/* <span>
-								<TwitterIcon />
-								Follow us on Twitter
-							</span> */}
-							{/* <DiscorBracket className={style['bracket-right']} /> */}
-						</a>
+						</a> */}
 					</div>
 					<div>
 						<div className={style.avatarsContainer}>
@@ -210,9 +198,10 @@ export const MainScreen: React.FC = observer(() => {
 									autoPlay
 									muted={true}
 									loop
-									// controls
+									controls={false}
 									preload="auto"
 									poster="https://pin.it/5fZHwwX"
+									playsInline
 									// disablePictureInPicture
 								>
 									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
@@ -262,6 +251,19 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 				</ConstrainedBox>
+				<div className={style.timer}>
+					<Timer
+						title={
+							<>
+								Pre sale starts in<span>Febuary 28, 12:00 PM EST</span>
+							</>
+						}
+						deadlineDate={PRESALE_DATE}
+						theme={'default'}
+						onClick={onTimerClickHandler}
+						isReminderVisible={false}
+					/>
+				</div>
 			</div>
 		</section>
 	);

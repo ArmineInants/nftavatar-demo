@@ -12,7 +12,7 @@ export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
 
-export const PRESALE_DATE = 1638118800000;
+export const PRESALE_DATE = 1645992000000;
 
 export const PRESALE_AMOUNTS = {
 	epic: 1,

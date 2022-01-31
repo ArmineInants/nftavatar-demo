@@ -76,10 +76,10 @@
 		width: 100%;
 		// min-height: 660px;
 		// text-align: center;
-		padding: 44px 0 0 0;
+		padding: 28px 0 0 0;
 
 		@include respond-to($laptop) {
-			padding: 43px 0 0 0;
+			padding: 28px 0 0 0;
 		}
 		
 		@include respond-to($tablet) {
@@ -180,8 +180,8 @@
 		// }
 		.avatarsContainer {
 			position: relative;
-			width: 552px;
-			height: 560px;
+			width: 510px;
+			height: 500px;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
@@ -315,18 +315,19 @@
 			display: flex;
 			flex-direction: column;
 			// align-items: center;
-			margin-top: 27px;
+			// margin-top: 27px;
 			width: 45%;
 			// min-height: 100%;
 			z-index: 5;
 			position: relative;
 			@include respond-to($tablet) {
 				// margin-top: 275px;
+				margin-top: 24px;
 				width: 62%;
 				align-items: center;
 			}
 			@include respond-to($mobile) {
-				// margin-top: 150px;
+				margin-top: 0px;
 				width: 100%;
 			}
 			& * {
@@ -341,18 +342,27 @@
 				font-size: 20px;
 				line-height: 150%;
 				// text-align: center;
-				color: #ACDBFD;
-				margin: 0px 0px 24px;
+				color: white;
+				margin: 24px 0px 47px;
 				// z-index: 3;
 				max-width: 390px;
 				@include respond-to($tablet) {
 					max-width: unset;
 					text-align: center;
 				}
+				@include respond-to($mobile) {
+					margin: 8px 0px 47px;
+				}
 			}
 			.buttonWrapper {
 				padding: 15px 0 23px;
+				display: flex;
 				// z-index: 3;
+				@include respond-to($mobile) {
+					flex-direction: column;
+					align-items: center;
+					padding: 0;
+				}
 				button {
 					padding: 0;
 					font-weight: bold;
@@ -361,18 +371,27 @@
 					// letter-spacing: 0.02em;
 					text-transform: uppercase;
 					color: #221F5C;
+					margin-right: 35px;
 					@include respond-to($mobile) {
 						width: 328px !important;
-						height: 58px !important;
+						margin-bottom: 35px;
+						margin-right: 0;
+						// height: 58px !important;
 					}
 					@include respond-to($watch) {
 						width: 288px !important;
-						height: 51px !important;
+						// height: 51px !important;
 					}
 					.btnIcon {
 						path {
 							fill: #221F5C;
 						}
+					}
+				}
+				.socialLinks {
+					a {
+						height: 64px;
+						width: 64px;
 					}
 				}
 			}
@@ -472,6 +491,7 @@
 			z-index: 2;
 			display: flex;
 			justify-content: space-between;
+			align-items: center;
 			// flex-direction: column;
 			// align-items: center;
 			@include respond-to($tablet) {
@@ -486,162 +506,111 @@
 				// font-size: 96px;
 				// line-height: 104%;
 				text-align: left;
+				margin: 24px 0px;
+				font-weight: normal;
+				font-size: 116px;
+				line-height: 100px;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
-				color: #FFFFFF;
-				margin: 24px 0px;
-				font-size: 96px;
-				width: auto;
+				color: #56CCF2;
+				// width: auto;
 				span {
 					display: block;
 				}
 
 
-				&::after,
-				&::before {
-					content: '';
-					position: absolute;
-					background-image: url('../../../../../static/icons/Brackets.svg');
-					width: 62px;
-					height: 65px;
-				}
+				// &::after,
+				// &::before {
+				// 	content: '';
+				// 	position: absolute;
+				// 	background-image: url('../../../../../static/icons/Brackets.svg');
+				// 	width: 62px;
+				// 	height: 65px;
+				// }
 
-				&::after {
-					bottom: -15px;
-					right: -5px;
-					animation: move-right-down 2s ease-in-out infinite alternate;
-					// -webkit-animation: move-right-down 2s ease-in-out infinite alternate;
-					// -moz-animation: move-right-down 2s ease-in-out infinite alternate;
-				}
+				// &::after {
+				// 	bottom: -15px;
+				// 	right: -5px;
+				// 	animation: move-right-down 2s ease-in-out infinite alternate;
+				// 	// -webkit-animation: move-right-down 2s ease-in-out infinite alternate;
+				// 	// -moz-animation: move-right-down 2s ease-in-out infinite alternate;
+				// }
 
-				&::before {
-					left: -35px;
-					top: -35px;
-					transform: rotate(180deg);
-					animation: move-left-up 2s ease-in-out infinite alternate;
-					// -webkit-animation: move-left-up 2s ease-in-out infinite alternate;
-					// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
-				}
+				// &::before {
+				// 	left: -35px;
+				// 	top: -35px;
+				// 	transform: rotate(180deg);
+				// 	animation: move-left-up 2s ease-in-out infinite alternate;
+				// 	// -webkit-animation: move-left-up 2s ease-in-out infinite alternate;
+				// 	// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
+				// }
 				.subtitle {
-					font-size: 70px;
+					font-weight: normal;
+					font-size: 56px;
+					line-height: 72px;
+					color: #FFFFFF;
 					text-align: left;
-					@include respond-to($laptop) {
-						font-size: 64px;
-					}
-					@include respond-to($laptop) {
-						font-size: 70px;
-					}
+					// @include respond-to($laptop) {
+					// 	font-size: 64px;
+					// }
+					// @include respond-to($tablet) {
+					// 	font-size: 70px;
+					// }
 					@include respond-to($mobile) {
 						width: unset;
-						font-size: 41px;
-						line-height: 42px;
+						font-size: 38px;
+						line-height: 72px;
+					}
+					@include respond-to($watch) {
+						font-size: 32px;
 					}
 				}
 
-				@include respond-to($tablet) {
-					// width: 700px;
-					//font-size: 64px;
-					//line-height: 70px;
+				// @include respond-to($tablet) {
+				// 	// width: 700px;
+				// 	//font-size: 64px;
+				// 	//line-height: 70px;
 
-					&::after {
-						right: -16px;
-						bottom: -16px;
-					}
+				// 	&::after {
+				// 		right: -16px;
+				// 		bottom: -16px;
+				// 	}
 
-					&::before {
-						top: -16px;
-						left: -16px;
-					}
-				}
+				// 	&::before {
+				// 		top: -16px;
+				// 		left: -16px;
+				// 	}
+				// }
 
 				@include respond-to($mobile) {
 					width: unset;
-					font-size: 56px;
-					line-height: 58px;
-					max-width: 274px;
-					margin-top: 54px !important;
+					font-size: 82px;
+					line-height: 100px;
+					// max-width: 274px;
+					// margin-top: 54px !important;
 
 
-					&::after,
-					&::before {
-						background-image: url('../../../../../static/icons/BracketsMobile.svg');
-						width: 42px;
-						height: 44px;
-					}
+					// &::after,
+					// &::before {
+					// 	background-image: url('../../../../../static/icons/BracketsMobile.svg');
+					// 	width: 42px;
+					// 	height: 44px;
+					// }
 
-					&::after {
-						right: -20px;
-						bottom: -20px;
-					}
+					// &::after {
+					// 	right: -20px;
+					// 	bottom: -20px;
+					// }
 
-					&::before {
-						top: -20px;
-						left: -20px;
-					}
+					// &::before {
+					// 	top: -20px;
+					// 	left: -20px;
+					// }
 				}
-
-			}
-
-			.timerWrapper {
-				// margin-right: 16px;
-				margin-top: 44px;
-				padding: 0px 24px 0px 24px;
-				display: flex;
-				flex-direction: column;
-				justify-content: center;
-				align-items: center;
-
-				@include respond-to($laptop) {
-					padding: 0 24px 0 24px;
-					margin-top: 64px;
-				}
-
-				@include respond-to($tablet) {
-					margin-right: unset;
-				}
-
-				@include respond-to($mobile) {
-					// padding: 12px;
-					margin-top: 17px;
-				}
-
 				@include respond-to($watch) {
-					padding: 0;
+					font-size: 72px;
 				}
 
-				.timerButtonWrapper {
-					//margin-top: 23px;
-					width: 272px;
-				}
-
-				.timer {
-					//margin-top: 38px;
-					position: relative;
-
-					//.reminderArrow {
-					//	position: absolute;
-					//	width: 218px;
-					//	height: 172px;
-					//	top: -1px;
-					//	right: -226px;
-					//	background-image: url("../../../../../static/images/MainPage/preSaleMainScreen/reminder_arrow.png");
-					//	background-repeat: no-repeat;
-					//	background-size: contain;
-					//	@include respond-to($laptop) {
-					//		right: -206px;
-					//	}
-					//	@include respond-to($tablet) {
-					//		display: none;
-					//	}
-					//}
-				}
-
-				.timerTitle {
-					font-size: 12px;
-					line-height: 14px;
-					text-transform: uppercase;
-					margin-bottom: 16px;
-				}
 			}
 
 			.viewPromo {
@@ -672,6 +641,16 @@
 				}
 			}
 		}
+	}
+}
+
+.timer {
+	margin-top: 44px;
+	@include respond-to($tablet) {
+		margin-top: 32px;
+	}
+	@include respond-to($mobile) {
+		margin-top: 0px;
 	}
 }
 

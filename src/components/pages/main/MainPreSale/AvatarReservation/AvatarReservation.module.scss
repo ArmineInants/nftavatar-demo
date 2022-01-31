@@ -36,6 +36,7 @@
             }
 
             .description {
+                color: white;
                 max-width: 799px;
             }
         }
@@ -88,7 +89,10 @@
                 }
                 @include respond-to($mobile) {
                     // height: 60%;
-                    padding-bottom: 95px;
+                    padding-bottom: 122px;
+                }
+                @include respond-to($watch) {
+                    padding-bottom: 132px;
                 }
                 .title {
                     // font-style: italic;
@@ -104,24 +108,28 @@
                 }
         
                 .description {
-                    font-size: 48px;
-                    line-height: 50px;
+                    font-size: 96px;
+                    line-height: 100px;
                     text-align: center;
                     letter-spacing: 0.02em;
                     text-transform: uppercase;
-                    color: #ACDBFD;
-                    margin-bottom: 24px;
+                    margin-bottom: 16px;
+                    color: white;
                     .descriptionBold {
                         font-weight: bold;
                         color: $win_1;
                     }
                     @include respond-to($tablet) {
-                        font-size: 40px;
-                        line-height: 42px;
+                        font-size: 80px;
+                        line-height: 82px;
                     }
                     @include respond-to($mobile) {
-                        font-size: 28px;
-                        line-height: 36px;
+                        font-size: 56px;
+                        line-height: 58px;
+                    }
+                    @include respond-to($watch) {
+                        font-size: 52px;
+                        line-height: 54px;
                     }
                 }
                 .stageText {
@@ -138,7 +146,7 @@
                     div {
                         width: 10px;
                         height: 10px;
-                        background-color: #56CCF2;
+                        background-color: #F498FB;
                         transform: rotate(45deg);
                         margin: 0 10px;
                     }
@@ -196,17 +204,23 @@
                     }
         
                     .number {
-                        font-size: 88px;
-                        line-height: 120%;
+                        font-size: 104px;
+                        line-height: 104%;
                         color: #FFFFFF;
                         width: 52px;
                         display: flex;
                         justify-content: center;
                         align-items: center;
+                        @include respond-to($mobile) {
+                            font-size: 80px;
+                        }
                     }
         
                     .price {
                         @include respond-to($mobile) {
+                            margin-top: 24px;
+                        }
+                        @include respond-to($watch) {
                             margin-top: 24px;
                         }
         
@@ -265,11 +279,35 @@
                     // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
+                    width: 264px !important;
+                    height: 64px !important;
+                    min-height: 64px;
+                    @include respond-to($tablet) {
+                        margin-top: 47px;
+                    }
                     @include respond-to($mobile) {
-                        margin-top: 20px;
+                        margin-top: 39px;
                     }
                     @include respond-to($watch) {
-                        font-size: 17px;
+                        margin-top: 30px;
+                        width: 228px !important;
+                        // font-size: 37px;
+                    }
+                    // background: white;
+                    &::before {
+                        background: rgba(173, 147, 198, 1) !important;
+                        // box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+                        // backdrop-filter: blur(8px);
+                    }
+                }
+                .novatarsLeft {
+                    color: white;
+                    margin-top: 19px;
+                    @include respond-to($tablet) {
+                        margin-top: 27px;
+                    }
+                    @include respond-to($mobile) {
+                        margin-top: 23px;
                     }
                 }
         
@@ -297,3 +335,6 @@
     position: relative;
 }
 
+.pink {
+    color: #F498FB;
+}
