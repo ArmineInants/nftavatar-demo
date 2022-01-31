@@ -1,0 +1,68 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import cx from 'classnames';
+
+import style from './DropdownMenu.module.scss';
+import { controller } from 'controllers/RootController';
+// import LogoutIcon from 'static/icons/Header/LogoutIcon.svg';
+import { ReactComponent as DisconnectIcon } from 'static/icons/Header/DisconnectIcon.svg';
+// import { langService } from 'services/LangService';
+import { Notification } from 'components/layout/header/Notification/Notification';
+// import { ONLY_AUTH_PATHS } from 'utils/navigation';
+// import { ERoute } from 'enum/route';
+// import { getReplacedUrlById } from 'utils/url';
+
+interface MenuItemProps {
+	url: string;
+	icon?: string | React.ReactNode;
+	name: string;
+	counter?: number;
+	onClick?: (e: any) => void;
+}
+
+const LinkWrapper: React.FC<{ url: string; children: React.ReactNode }> = ({ url, children }) => {
+	if (url) {
+		return (
+			<Link className={style.dropdownMenu__list__item} to={url}>
+				{children}
+			</Link>
+		);
+	}
+	return <span className={style.dropdownMenu__list__item}>{children}</span>;
+};
+
+const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }) => {
+	return (
+		<li onClick={onClick}>
+			<LinkWrapper url={url}>
+				{icon}
+				<span className={style.dropdownMenu__list__item__text + ' body-medium-font'}>
+					{name}
+					{!!counter && (
+						<Notification
+							countOfNotifications={counter || 0}
+							className={style.dropdownMenu__list__item__badge}
+						/>
+					)}
+				</span>
+			</LinkWrapper>
+		</li>
+	);
+};
+
+export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
+	const { disableWallet } = controller.wallet;
+
+	return (
+		<div className={cx(style.dropdownMenu, isOpen && style[`dropdownMenu--active`])}>
+			<ul className={style.dropdownMenu__list}>
+				<MenuItem
+					onClick={disableWallet}
+					url={''}
+					icon={<DisconnectIcon />}
+					name={'Disconnect wallet'}
+				/>
+			</ul>
+		</div>
+	);
+};

@@ -211,6 +211,11 @@
 				background-color: #DDF5FC;
 			}
 		}
+		&.disabled {
+			&::before {
+				background: rgba(173, 147, 198, 1) !important;
+			}
+		}
 
 		color:black;
 		#{$buttonContext}__icon{

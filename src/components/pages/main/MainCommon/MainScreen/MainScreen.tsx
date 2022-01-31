@@ -46,7 +46,7 @@ export const MainScreen: React.FC = () => {
 								buttonType="void"
 								size="large"
 								fontSize="large"
-								onClick={controller.gameStartHandler}
+								onClick={() => controller.gameStartHandler()}
 								icon
 								elevation
 								fullWidth

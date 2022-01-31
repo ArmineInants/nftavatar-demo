@@ -17,6 +17,7 @@ export class UserProfileController extends PageController {
 	walletId: string | null = null;
 	nickname: string | null = null;
 	avatarId: number | null = null;
+	email: string | null = null;
 
 	isBlocked = false;
 
@@ -41,6 +42,7 @@ export class UserProfileController extends PageController {
 			loadingStatus: observable,
 			walletId: observable,
 			nickname: observable,
+			email: observable,
 			avatarId: observable,
 			isBlocked: observable,
 			getUserInfoStatus: observable,
@@ -165,5 +167,10 @@ export class UserProfileController extends PageController {
 		this.avatarId = null;
 		this.totalDragons = null;
 		this.isBlocked = false;
+		this.email = null;
+	};
+
+	setEmail = (email: string): void => {
+		this.email = email;
 	};
 }

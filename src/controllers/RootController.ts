@@ -73,6 +73,7 @@ export class RootController {
 
 	exampleTransactionState: EAsyncState = EAsyncState.IDLE;
 	isOpenedWalletSelectionModal = false;
+	preventRedirect = false;
 
 	appSettings: IAppSettings | null = null;
 
@@ -163,7 +164,10 @@ export class RootController {
 		}
 	};
 
-	gameStartHandler = async (): Promise<void> => {
+	gameStartHandler = async (preventRedirect: boolean | undefined = false): Promise<void> => {
+		if (preventRedirect) {
+			this.preventRedirect = preventRedirect;
+		}
 		if (web3Controller.isProviderSet) {
 			await web3Controller.resetControllerAndProvider();
 		}

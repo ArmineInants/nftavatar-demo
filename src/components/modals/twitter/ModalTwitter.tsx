@@ -14,6 +14,7 @@ import Avatar from './components/Avatar.png';
 import dna from './components/dna.png';
 import link from './components/link.png';
 import calendar from './components/calendar.png';
+import { TWITTER_LINK } from 'constants/socials';
 
 // const pointsCount = 5;
 export const ModalTwitter: React.FC = observer(() => {
@@ -40,7 +41,9 @@ export const ModalTwitter: React.FC = observer(() => {
 				<img src={BG} alt={'Meta Identity'} />
 			</picture>
 			<div className={style.content}>
-				<div className={style.follow}>Follow</div>
+				<a className={style.follow} href={TWITTER_LINK} target={'_blank'} rel="noreferrer">
+					Follow
+				</a>
 				<img src={Avatar} alt={'Meta Identity'} className={style.avatar} />
 				<p className={style.title}>Novatar</p>
 				<p className={style.greyText}>@thenovatar</p>
@@ -51,7 +54,9 @@ export const ModalTwitter: React.FC = observer(() => {
 					</span>
 					<span>
 						Join us{' '}
-						<a href={'http://discord.gg/thenovatar'}>http://discord.gg/thenovatar</a>
+						<a href={'http://discord.gg/thenovatar'} target={'_blank'} rel="noreferrer">
+							http://discord.gg/thenovatar
+						</a>
 					</span>
 				</p>
 				<p className={style.description}>
@@ -63,7 +68,9 @@ export const ModalTwitter: React.FC = observer(() => {
 							width={16}
 							height={17}
 						/>
-						<a href={'https://thenovatar.com/'}>thenovatar.com</a>
+						<a href={'https://thenovatar.com/'} target={'_blank'} rel="noreferrer">
+							thenovatar.com
+						</a>
 					</span>
 					<span className={style.greyText}>
 						<img

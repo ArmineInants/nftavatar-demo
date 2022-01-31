@@ -54,7 +54,6 @@ export const MainScreen: React.FC = observer(() => {
 	};
 
 	const { isPresaleDateNotExpired } = controller.home;
-	console.log(isPresaleDateNotExpired);
 	// const { presaleEggs /*reserve, userAvailableEggsToBuyCount, userReservedEggs*/ } =
 	// 	controller.home.reserveEggsController;
 	// const { width } = useWindowDimensions();
@@ -251,19 +250,21 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 				</ConstrainedBox>
-				<div className={style.timer}>
-					<Timer
-						title={
-							<>
-								Pre sale starts in<span>Febuary 28, 12:00 PM EST</span>
-							</>
-						}
-						deadlineDate={PRESALE_DATE}
-						theme={'default'}
-						onClick={onTimerClickHandler}
-						isReminderVisible={false}
-					/>
-				</div>
+				{!!isPresaleDateNotExpired && (
+					<div className={style.timer}>
+						<Timer
+							title={
+								<>
+									Pre sale starts in<span>Febuary 27, 2:00 PM EST</span>
+								</>
+							}
+							deadlineDate={PRESALE_DATE}
+							theme={'default'}
+							onClick={onTimerClickHandler}
+							isReminderVisible={false}
+						/>
+					</div>
+				)}
 			</div>
 		</section>
 	);

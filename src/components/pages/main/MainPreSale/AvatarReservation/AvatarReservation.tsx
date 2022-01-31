@@ -150,7 +150,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							{/* ) : (
 								<Button
 									classNames={[style.reserveButton]}
-									onClick={controller.gameStartHandler}
+									onClick={() => controller.gameStartHandler()}
 									widht={buttonWidth}
 									height={buttonHeight}
 									brackets
@@ -163,7 +163,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							{/* {!isRegistered && (
 								<Button
 									classNames={[style.reserveButton]}
-									onClick={controller.gameStartHandler}
+									onClick={() => controller.gameStartHandler()}
 									widht={buttonWidth}
 									height={buttonHeight}
 									brackets
