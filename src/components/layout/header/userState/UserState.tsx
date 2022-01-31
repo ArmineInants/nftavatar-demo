@@ -112,7 +112,7 @@ export const UserState: React.FC = observer(() => {
 				buttonType={'transparent'}
 				id={'header_start_button'}
 				classNames={[style.userState__startButton]}
-				onClick={controller.gameStartHandler}
+				onClick={() => controller.gameStartHandler()}
 				size="small"
 				fontSize="small"
 				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}

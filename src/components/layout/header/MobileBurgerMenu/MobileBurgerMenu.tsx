@@ -168,7 +168,7 @@ export const MobileBurgerMenu: React.FC<{
 						{!isRegistered() && (
 							<Button
 								classNames={[style.mobileBurgerMenu__body__connectButton]}
-								onClick={gameStartHandler}
+								onClick={() => gameStartHandler(true)}
 								size="large"
 								fontSize="large"
 								widht={264}

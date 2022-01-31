@@ -10,15 +10,19 @@
     // padding: 12px 0;
     // border-radius: 8px;
     box-shadow: $shadow_2;
-    min-width: 230px;
+    // min-width: 220px;
+    width: 220px;
     margin-top: 8px;
-    border: 1px solid $borderSecondary_2;
+    // border: 1px solid $borderSecondary_2;
     z-index: 10;
 
     visibility: hidden;
     opacity: 0;
 
     transition: 0.2s;
+    @include respond-to($watch) {
+        width: 205px;
+    }
 
     &:hover {
         box-shadow: $shadow_1;
@@ -47,7 +51,7 @@
             display: flex;
             align-items: center;
             width: 100%;
-            padding: 8px 16px;
+            padding: 17px 19px;
             z-index: 10;
 
             transition: 0.2s;

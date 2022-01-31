@@ -4,9 +4,9 @@ import cx from 'classnames';
 import style from 'components/pages/main/MainPreSale/WhitelistBlock/WhitelistBlock.module.scss';
 
 // import {ReactComponent as Border} from './components/whitelist-border.svg';
-import block from './components/whitelistBlock.png';
-import blockTablet from './components/Whitelist-tablet.png';
-import blockMob from './components/Whitelist-mob.png';
+import block from './components/wishlist.png';
+import blockTablet from './components/wishlist-tablet.png';
+import blockMob from './components/wishlist-mob.png';
 // import PlusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/components/images/plusIcon.svg';
 // import MinusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/components/images/minusIcon.svg';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
@@ -22,11 +22,15 @@ import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 // import {ReactComponent as Box} from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
+import { TextField } from 'components/common/inputs/TextField/TextField';
+import { UserState } from './components/userState/UserState';
 
 export const WhitelistBlock: React.FC = observer(() => {
 	// const [reservedEggsCount, setReservedEggsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
 	const isRegistered = controller.currentUser.isRegistered();
+	const { isInWishlist } = controller.currentUser;
+	const { email, setEmail } = controller.userProfile;
 	// const eggsLeft = 5;
 	// const maxCount = 5;
 
@@ -85,11 +89,11 @@ export const WhitelistBlock: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
-						<h1 className={cx(style.title, 'headline-semi-large-font')}>Wish List</h1>
+						<h1 className={cx(style.title, 'headline-semi-large-font')}>Wishlist</h1>
 						<p className={cx('body-font-20', style.description)}>
-							Connect your wallet and add your email address to be included in our
-							wishlist. Stay tuned! You will be contacted an hour before the start of
-							sales!
+							Connect your wallet and add your email to be included in our Wishlist,
+							so you can get early access to the Pre Sale stage! Stay tuned! You will
+							be contacted 15 minutes before the start of the sales!
 						</p>
 					</div>
 					<div className={style.content}>
@@ -105,10 +109,10 @@ export const WhitelistBlock: React.FC = observer(() => {
 							/>
 						</picture>
 						<div className={style.leftBlock}>
-							{!isRegistered && (
+							{/* {!isRegistered && (
 								<Button
 									classNames={[style.connectButton]}
-									onClick={controller.gameStartHandler}
+									onClick={() => controller.gameStartHandler()}
 									// widht={buttonWidth}
 									// height={buttonHeight}
 									// isLoading={isBuying || isLocked}
@@ -116,6 +120,46 @@ export const WhitelistBlock: React.FC = observer(() => {
 								>
 									Connect wallet
 								</Button>
+							)} */}
+							<UserState />
+							{isRegistered && isInWishlist ? (
+								<div className={style.inWishlistText}>
+									Your wallet is already on the wishlist
+								</div>
+							) : (
+								<>
+									<div className={style.emailWrap}>
+										<label htmlFor={'wishlist-email'}>E-mail</label>
+										<TextField
+											// inputLabel={{
+											// 	name: langService.getTranslationByPath('profile', 'settings', 'nickname'),
+											// 	isRequired: false,
+											// }}
+											required
+											// status={
+											// 	!formValidationState.nickname
+											// 		? EWrapperStatus.Error
+											// 		: EWrapperStatus.Default
+											// }
+											value={email || ''}
+											onChange={(e) => setEmail(e.target.value)}
+											placeholder={'example@gmail.com'}
+											theme="dark"
+											// fullWidth
+										/>
+									</div>
+									<Button
+										classNames={[style.addButton]}
+										onClick={() => controller.wallet.addWalletToWishlist()}
+										disabled={!isRegistered || !email}
+										// widht={buttonWidth}
+										// height={buttonHeight}
+										// isLoading={isBuying || isLocked}
+										// id={'Reserve ' + rarity}
+									>
+										Add me to wish list
+									</Button>
+								</>
 							)}
 						</div>
 					</div>

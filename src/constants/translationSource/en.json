@@ -802,6 +802,7 @@
             "maxWins": "Max.wins",
             "minPrice": "Min.price",
             "minWins": "Min.wins",
+            "onlyFirstborn": "Only Firstborn",
             "priceSelected": "{0} — {1} ETH",
             "search": "Search by name or ID",
             "searchById": "Search by ID",

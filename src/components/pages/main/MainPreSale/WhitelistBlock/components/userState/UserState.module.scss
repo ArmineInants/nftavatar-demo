@@ -2,6 +2,7 @@
 
 .userState {
     display: flex;
+    text-align: left;
 
     &__startButtonWrapper {
         display: flex;
@@ -60,11 +61,29 @@
         }
 
         &__info {
-            margin-left: 12px;
+            margin-left: 16px;
         }
 
         .rotatedAngleIcon {
             transform: rotate(180deg);
         }
+    }
+}
+.connectButton {
+    // margin: auto;
+    // margin-top: 31px;
+    width: 181px !important;
+    height: 48px !important;
+    white-space: nowrap;
+    @include respond-to($tablet) {
+        width: 224px !important;
+        height: 64px !important;
+    }
+    @include respond-to($mobile) {
+        width: 181px !important;
+        height: 48px !important;
+    }
+    @include respond-to($watch) {
+        font-size: 17px;
     }
 }

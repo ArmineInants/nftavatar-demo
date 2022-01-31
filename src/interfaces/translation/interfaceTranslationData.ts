@@ -810,6 +810,7 @@ export type ITranslationData = {
 			['maxWins']: () => React.ReactNode;
 			['minPrice']: () => React.ReactNode;
 			['minWins']: () => React.ReactNode;
+			['onlyFirstborn']: () => React.ReactNode;
 			['priceSelected']: (
 				param1: React.ReactNode,
 				param2: React.ReactNode

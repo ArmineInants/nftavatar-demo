@@ -23,6 +23,7 @@ export class CurrentUserController {
 	isAuthorized = false;
 	isBlocked = false;
 	nickname: string | null = null;
+	isInWishlist = false;
 	// email: string | null = null;
 	avatarId: number | null = null;
 	unreadTransactions = 0;
@@ -134,8 +135,10 @@ export class CurrentUserController {
 				// TODO: Uncomment when arena is ready
 				// this.root.chat.logoutAndAuth(chatLogin, chatPassword),
 			]);
+			const email = await apiController.getUserWishlistEmail();
 
 			this.isRegistrationComplete = true;
+			this.isInWishlist = !!email;
 			this.root.settings = new UserSettingsController(this.root);
 
 			// TODO: Uncomment when arena is ready
@@ -162,8 +165,9 @@ export class CurrentUserController {
 
 		await this.sign();
 		await this.init();
-
-		this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
+		if (!this.root.preventRedirect) {
+			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
+		}
 
 		return true;
 	};

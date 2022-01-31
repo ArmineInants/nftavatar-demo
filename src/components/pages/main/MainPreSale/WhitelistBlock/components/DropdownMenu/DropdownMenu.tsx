@@ -5,8 +5,8 @@ import cx from 'classnames';
 import style from './DropdownMenu.module.scss';
 import { controller } from 'controllers/RootController';
 // import LogoutIcon from 'static/icons/Header/LogoutIcon.svg';
-import { ReactComponent as LogoutIcon } from 'static/icons/Header/LogoutIcon.svg';
-import { langService } from 'services/LangService';
+import { ReactComponent as DisconnectIcon } from 'static/icons/Header/DisconnectIcon.svg';
+// import { langService } from 'services/LangService';
 import { Notification } from 'components/layout/header/Notification/Notification';
 // import { ONLY_AUTH_PATHS } from 'utils/navigation';
 // import { ERoute } from 'enum/route';
@@ -51,16 +51,16 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 };
 
 export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
-	const { logout } = controller.currentUser;
+	const { disableWallet } = controller.wallet;
 
 	return (
 		<div className={cx(style.dropdownMenu, isOpen && style[`dropdownMenu--active`])}>
 			<ul className={style.dropdownMenu__list}>
 				<MenuItem
-					onClick={logout}
+					onClick={disableWallet}
 					url={''}
-					icon={<LogoutIcon />}
-					name={langService.getTranslationByPath('common', 'logout')}
+					icon={<DisconnectIcon />}
+					name={'Disconnect wallet'}
 				/>
 			</ul>
 		</div>

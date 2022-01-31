@@ -12,7 +12,7 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
 import { EWindowEvent } from 'enum/windowEvents';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { getAvatarIconImageUrl } from 'utils/url';
-import { isMobileWidth } from 'utils/responsive';
+// import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
 
@@ -75,7 +75,7 @@ export const UserState: React.FC = observer(() => {
 						<div ref={dropdownRef}>
 							<DropdownMenu isOpen={isOpenedMenu} />
 						</div>
-						<HeaderAvatar url={getAvatarIconImageUrl(avatarId)} />
+						<HeaderAvatar url={getAvatarIconImageUrl(avatarId)} visibleMob />
 						{/* <img
 							className={cx(isOpenedMenu && style.rotatedAngleIcon, 'show-mobile')}
 							src={AngleBottomIcon}
@@ -109,23 +109,14 @@ export const UserState: React.FC = observer(() => {
 	return (
 		<div className={style.userState__startButtonWrapper}>
 			<Button
-				buttonType={'default'}
-				classNames={[style.userState__startButton]}
-				onClick={controller.gameStartHandler}
-				size="small"
-				fontSize="small"
-				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
-				widht={isMobileWidth() ? 120 : undefined}
+				classNames={[style.connectButton]}
+				onClick={() => controller.gameStartHandler(true)}
+				// widht={buttonWidth}
+				// height={buttonHeight}
+				// isLoading={isBuying || isLocked}
+				// id={'Reserve ' + rarity}
 			>
-				<div className="hidden-mobile">
-					{langService.getTranslationText(
-						(path) => path('common', 'connectWallet'),
-						(t) => t('Wallet')
-					)}
-				</div>
-				<div className="show-mobile">
-					{langService.getTranslationByPath('layout', 'startAction')}
-				</div>
+				Connect wallet
 			</Button>
 		</div>
 	);
