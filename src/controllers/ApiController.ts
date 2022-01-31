@@ -85,6 +85,11 @@ class ApiController {
 		return resp.data.result;
 	}
 
+	async getUserWishlistEmail() {
+		const resp = await axiosInstance.get('/user/wishlist/email');
+		return resp.data.result;
+	}
+
 	async getNonce(walletId: string) {
 		const resp = await axiosInstance.post(`/auth/${walletId}/nonce`);
 		return resp.data.nonce;
@@ -135,6 +140,14 @@ class ApiController {
 
 	async removeAccountInformation() {
 		return await axiosInstance.post('/user/wallet/remove-account');
+	}
+
+	async addToWishlist(email: string) {
+		return await axiosInstance.patch('/user/wishlist', { email });
+	}
+
+	async removeFromWishlist() {
+		return await axiosInstance.patch('/user/wishlist', { email: '' });
 	}
 
 	async getUserInfoByWalletId(walletId: string) {

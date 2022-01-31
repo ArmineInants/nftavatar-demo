@@ -11,11 +11,11 @@
     height: 40px;
     margin-bottom: 2px;
 
-    @include respond-to($mobile) {
-        display: none;
-        width: 32px;
-        height: 32px;
-    }
+    // @include respond-to($mobile) {
+    //     display: none;
+    //     width: 32px;
+    //     height: 32px;
+    // }
 
     &__image {
         width: 45%;

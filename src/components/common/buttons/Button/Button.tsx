@@ -125,6 +125,7 @@ export const Button: React.FC<ButtonProps> = ({
 				fullHeight && style[`button--full-height`],
 				icon && icon !== true && style[`button--${icon.side}`],
 				height === 48 ? 'button-small-font' : 'button-large-font',
+				disabled && style.disabled,
 				classNames.join(' ')
 			)}
 			disabled={disabled}
