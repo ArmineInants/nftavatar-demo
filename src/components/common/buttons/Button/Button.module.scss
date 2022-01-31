@@ -10,7 +10,7 @@
 	
 	color: #fff;
 
-	#{$context}__icon{
+	#{$context}__icon {
 		margin-left: 8px;
 
 		& > path {
@@ -18,21 +18,8 @@
 		}
 	}
 
-	// &--elevation{
-	// 	box-shadow: $shadow_1;
-
-	// 	&:hover:not(:disabled) {
-	// 		box-shadow: $shadow_2;
-	// 	}
-
-	// 	&:active:not(:disabled) {
-	// 		box-shadow: $shadow_3;
-	// 	}
-	// }
-
 	&--large {
 		padding: 17px 32px;
-		// border-radius: 16px;
 
 		#{$context}__icon{
 			width: 24px;
@@ -51,7 +38,6 @@
 
 	&--medium {
 		padding: 12px 16px;
-		// border-radius: 12px;
 
 		#{$context}__icon{
 			width: 16px;
@@ -71,7 +57,6 @@
 	&--small {
 		padding: 8px 12px;
 		border-radius: 0;
-		// border-radius: 12px;
 		button {
 			width: auto;
 
@@ -181,12 +166,6 @@
 			height: 100%;
 			background-color: white;
 			--notchSize: 10px;
-			// @include respond-to($tablet) {
-			//     --notchSize: 25px;
-			// }
-			// @include respond-to($mobile) {
-			//     --notchSize: 10px;
-			// }
 	
 			clip-path: 
 				polygon(
@@ -201,12 +180,6 @@
 			);
 		}
 		&:hover {
-			// background: #DDF5FC;
-			// #{$buttonContext}__background {
-			// 	path[id="button-background"] {
-			// 		fill: #DDF5FC;
-			// 	}
-			// }
 			&::before {
 				background-color: #DDF5FC;
 			}
@@ -225,55 +198,19 @@
 
 		#{$buttonContext}__custom-icon-wrapper {
 			display: flex;
-
-			// & > * {
-			// 	width: 16px;
-			// 	height: 16px;
-			// }
 		}
-
-		// &--elevation {
-		// 	box-shadow: $shadow_1;
-
-		// 	&:hover:not(:disabled) {
-		// 		box-shadow: $shadow_1_2;
-		// 	}
-	
-		// 	&:active:not(:disabled) {
-		// 		box-shadow: $shadow_1_3;
-		// 	}
-		// }
 
 		&--large {
 			padding: 17px 32px;
-			// border-radius: 12px;
 		}
 
 		&--medium {
 			padding: 12px 16px;
-			// border-radius: 12px;
 		}
 
 		&--small {
 			padding: 8px 12px;
-			// border-radius: 12px;
 		}
-
-		// &--flat {
-		// 	border: 2px solid $rain_300;
-
-		// 	&:hover:not(:disabled) {
-		// 		border-color: $rain_400;
-		// 	}
-
-		// 	&:active:not(:disabled) {
-		// 		background-color: $rain_100;
-		// 	}
-
-		// 	&:disabled {
-		// 		opacity: 0.9;
-		// 	}
-		// }
 
 		&:disabled {
 			cursor: not-allowed;
@@ -282,20 +219,9 @@
 	}
 
 	&-transparent {
-		// #{$buttonContext}__background {
-		// 	path[id="button-background"] {
-		// 		fill: rgba(72, 99, 219, 0.3);
-		// 	}
-
-		// 	path[id="button-border"] {
-		// 		fill: #4863DB;
-		// 	}
-		// }
-
 		&:hover {
 			#{$buttonContext}__background {
 				path[id="button-background"] {
-					// fill: rgba(152, 171, 255, 0.3);
 					fill: #98ABFF;
 				}
 
@@ -318,11 +244,6 @@
 
 		#{$buttonContext}__custom-icon-wrapper {
 			display: flex;
-
-			// & > * {
-			// 	width: 16px;
-			// 	height: 16px;
-			// }
 		}
 
 		&--elevation {
@@ -344,29 +265,12 @@
 
 		&--medium {
 			padding: 12px 16px;
-			// border-radius: 12px;
 		}
 
 		&--small {
 			padding: 8px 12px;
-			// border-radius: 12px;
 		}
 
-		// &--flat {
-		// 	border: 2px solid $rain_300;
-
-		// 	&:hover:not(:disabled) {
-		// 		border-color: $rain_400;
-		// 	}
-
-		// 	&:active:not(:disabled) {
-		// 		background-color: $rain_100;
-		// 	}
-
-		// 	&:disabled {
-		// 		opacity: 0.9;
-		// 	}
-		// }
 
 		&:disabled {
 			cursor: not-allowed;
@@ -376,7 +280,6 @@
 
 	&-dark {
 		background-color: $cosmos_2;
-		// border: 2px solid rgba(255, 255, 255, 0.1) !important;
 		color: #fff;
 
 		#{$buttonContext}__icon{
@@ -407,17 +310,14 @@
 
 		&--large {
 			padding: 17px 32px;
-			// border-radius: 12px;
 		}
 
 		&--medium {
 			padding: 12px 16px;
-			// border-radius: 12px;
 		}
 
 		&--small {
 			padding: 8px 12px;
-			// border-radius: 12px;
 		}
 
 		&:disabled {

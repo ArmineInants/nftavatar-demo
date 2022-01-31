@@ -4,7 +4,6 @@ import cx from 'classnames';
 
 import style from 'components/layout/header/DropdownMenu/DropdownMenu.module.scss';
 import { controller } from 'controllers/RootController';
-// import LogoutIcon from 'static/icons/Header/LogoutIcon.svg';
 import { ReactComponent as LogoutIcon } from 'static/icons/Header/LogoutIcon.svg';
 import { langService } from 'services/LangService';
 import { Notification } from 'components/layout/header/Notification/Notification';
@@ -76,7 +75,6 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
 						/>
 					);
 				})}
-				{/* <div className={style.dropdownMenu__line} /> */}
 				<MenuItem
 					onClick={logout}
 					url={''}

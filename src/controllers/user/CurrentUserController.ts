@@ -23,7 +23,6 @@ export class CurrentUserController {
 	isAuthorized = false;
 	isBlocked = false;
 	nickname: string | null = null;
-	// email: string | null = null;
 	avatarId: number | null = null;
 	unreadTransactions = 0;
 	balance: {
@@ -72,7 +71,6 @@ export class CurrentUserController {
 		this.isAuthorized = false;
 		this.isRegistrationComplete = false;
 		this.nickname = null;
-		// this.email = null;
 		this.walletId = null;
 	};
 
@@ -82,9 +80,6 @@ export class CurrentUserController {
 		await web3Controller.resetControllerAndProvider();
 
 		this.root.modal.closeAllModals();
-
-		// TODO: Uncomment when arena is ready
-		// this.root.chat.logoutAndAuthAsGuest();
 
 		await apiController.logoutUser();
 		await this.init();
@@ -121,25 +116,16 @@ export class CurrentUserController {
 				return false;
 			}
 
-			const { id, nickname /*, email*/, avatarId, unreadTransactions } = user;
+			const { id, nickname, avatarId, unreadTransactions } = user;
 			this.nickname = nickname;
-			// this.email = email;
 			this.avatarId = avatarId;
 			this.walletId = id;
 			this.unreadTransactions = unreadTransactions;
 
-			await Promise.all([
-				this.root.getCosts(),
-				this.root.withdrawal.getUserBalance(),
-				// TODO: Uncomment when arena is ready
-				// this.root.chat.logoutAndAuth(chatLogin, chatPassword),
-			]);
+			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 
 			this.isRegistrationComplete = true;
 			this.root.settings = new UserSettingsController(this.root);
-
-			// TODO: Uncomment when arena is ready
-			//this.root.battleRequests.initBattleRequestsSockets();
 
 			return true;
 		} catch (e) {

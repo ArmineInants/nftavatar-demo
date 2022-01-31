@@ -3,7 +3,6 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/layout/footer/Footer.module.scss';
 import { ERoute } from 'enum/route';
 import cx from 'classnames';
-// import Logo from 'static/icons/Header/Logo.png';
 import { Socials } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
 import { Link } from 'components/common/Link/Link';
@@ -25,18 +24,6 @@ export const Footer: React.FC = () => {
 					/>
 					<div className={style.usefulLinks}>
 						<ul className={style.usefulLinks__list}>
-							{/*
-							//TODO: LEGEND COMMENTED
-							<li className={style.usefulLinks__list__item}>
-								<a
-									href={legendPath}
-									target="_blank"
-									rel="noreferrer"
-									className="bodyl-font-18 sky-font-color"
-								>
-									{langService.getTranslationByPath('common', 'legend')}
-								</a>
-							</li>*/}
 							<li className={style.usefulLinks__list__item}>
 								<Link
 									to={ERoute.Main}
@@ -52,61 +39,13 @@ export const Footer: React.FC = () => {
 							</li>
 						</ul>
 						<ul className={style.usefulLinks__list}>
-							{/*							<li className={style.usefulLinks__list__item}>
-								<a
-									className="bodyl-font-18 sky-font-color"
-									target="_blank"
-									rel="noreferrer"
-									href={smartContractsPath}
-								>
-									{langService.getTranslationByPath('common', 'smartContracts')}
-								</a>
-							</li>*/}
 							<li className={style.usefulLinks__list__item}>
 								<Link href={avatarPaperPath}>Novatar Paper</Link>
 							</li>
-							{/* <li className={style.usefulLinks__list__item}>
-								<Link
-									className="bodyl-font-18 sky-font-color"
-									to={ERoute.LatestUpdates}
-								>
-									{langService.getTranslationByPath(
-										'pages',
-										'latestUpdates',
-										'title'
-									)}
-								</Link>
-							</li> */}
 						</ul>
 					</div>
 					<div className={style.contactUs}>
-						{/* <div className={style.contactUs__socials}>
-							<span className={cx('ghost-white-font-color', 'bodyl-font-18')}>
-								{langService.getTranslationByPath('common', 'contactUs')}
-							</span>
-							<a
-								href={
-									!isCoinbaseBrowser()
-										? `mailto:${langService.getTranslationByPath(
-												'variable',
-												'contactUsEmail'
-										  )}`
-										: undefined
-								}
-								onClick={controller.share.copyContactUsMail}
-								className={cx(
-									'body-semi-large-font',
-									'nipple-font-color',
-									style.contactUs__email
-								)}
-							>
-								{langService.getTranslationByPath('variable', 'contactUsEmail')}
-							</a>
-						</div> */}
 						<div className={style.contactUs__socials}>
-							{/* <span className={cx('ghost-white-font-color', 'bodyl-font-18')}>
-								{langService.getTranslationByPath('common', 'askQuestion')}
-							</span> */}
 							<a
 								href={
 									!isCoinbaseBrowser()

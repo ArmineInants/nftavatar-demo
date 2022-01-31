@@ -42,10 +42,6 @@
 			opacity: 0;
 			transition: 0.2s;
 		}
-
-		// &:hover::after {
-		//     background-color: $accentPrimary_600;
-		// }
 	}
 
 	&__input:checked + &__text::before {

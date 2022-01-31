@@ -9,7 +9,7 @@ export const createScrollStopListener = (element: any, callback: any, timeout: a
 		if (handle) {
 			clearTimeout(handle);
 		}
-		handle = setTimeout(callback, timeout || 200); // default 200 ms
+		handle = setTimeout(callback, timeout || 200);
 	};
 	element.addEventListener('scroll', onScroll);
 	return () => {

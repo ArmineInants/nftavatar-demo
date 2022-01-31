@@ -14,7 +14,6 @@ export const HeaderAvatar: React.FC<HeaderAvatarProps> = ({ url, size }) => {
 			<img
 				style={{ width: size, height: size }}
 				className={style.avatar__image}
-				// src={url}
 				src={defaultAvatar}
 				alt="Avatar"
 			/>

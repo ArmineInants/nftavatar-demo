@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, createRef, useState } from 'react';
+import React, { createRef, useLayoutEffect, useState } from 'react';
 
 import style from 'components/common/HoverTip/HoverTip.module.scss';
 import { TipIcon } from 'components/common/icons/TipICon';

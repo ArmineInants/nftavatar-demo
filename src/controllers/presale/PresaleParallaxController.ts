@@ -4,9 +4,9 @@ import { EBrowser } from '../../enum/browser';
 
 export class PresaleParallaxController {
 	parallaxEnabled = false;
-	initDragon1OffsetTop = 0;
-	initDragon2OffsetTop = 0;
-	initDragon3OffsetTop = 0;
+	initNovatar1OffsetTop = 0;
+	initNovatar2OffsetTop = 0;
+	initNovatar3OffsetTop = 0;
 	windowTop = 0;
 
 	constructor() {
@@ -17,7 +17,7 @@ export class PresaleParallaxController {
 		if (browserType() === EBrowser.Safari) {
 			return;
 		}
-		if (this.initDragon1OffsetTop) return;
+		if (this.initNovatar1OffsetTop) return;
 
 		this.defineParallax();
 		if (this.parallaxEnabled) {
@@ -37,32 +37,44 @@ export class PresaleParallaxController {
 	defineParallax = (): void => {
 		this.parallaxEnabled = window.innerWidth >= 1300;
 		if (!this.parallaxEnabled) {
-			this.resetParallax('egg-presentation-dragons');
-			this.resetParallax('egg-presentation-eggs');
+			this.resetParallax('novatar-presentation-Novatars');
+			this.resetParallax('novatar-presentation-novatars');
 			return;
 		}
-		const dragons = document.getElementById('egg-presentation-dragons');
-		const eggs = document.getElementById('egg-presentation-eggs');
-		if (dragons) {
-			this.initDragon1OffsetTop = dragons.getBoundingClientRect().top + window.scrollY;
+		const Novatars = document.getElementById('novatar-presentation-Novatars');
+		const novatars = document.getElementById('novatar-presentation-novatars');
+		if (Novatars) {
+			this.initNovatar1OffsetTop = Novatars.getBoundingClientRect().top + window.scrollY;
 		}
-		if (eggs) {
-			this.initDragon2OffsetTop = eggs.getBoundingClientRect().top + window.scrollY;
+		if (novatars) {
+			this.initNovatar2OffsetTop = novatars.getBoundingClientRect().top + window.scrollY;
 		}
 		this.renderParallax();
 	};
 
 	renderParallax = () => {
-		if (!this.initDragon1OffsetTop) return;
+		if (!this.initNovatar1OffsetTop) return;
 		window.requestAnimationFrame(() => {
 			if (this.parallaxEnabled) {
-				this.setParallax(this.initDragon1OffsetTop, 'egg-presentation-dragons', 0.7, 4, {
-					rotateRatio: 0,
-				});
-				this.setParallax(this.initDragon2OffsetTop, 'egg-presentation-eggs', 0.7, 9, {
-					rotateRatio: 0,
-					side: 'right',
-				});
+				this.setParallax(
+					this.initNovatar1OffsetTop,
+					'novatar-presentation-Novatars',
+					0.7,
+					4,
+					{
+						rotateRatio: 0,
+					}
+				);
+				this.setParallax(
+					this.initNovatar2OffsetTop,
+					'novatar-presentation-novatars',
+					0.7,
+					9,
+					{
+						rotateRatio: 0,
+						side: 'right',
+					}
+				);
 			}
 		});
 	};

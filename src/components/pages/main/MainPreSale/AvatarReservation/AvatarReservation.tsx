@@ -6,59 +6,49 @@ import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarRes
 import block from './components/reservation.png';
 import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
-// import PlusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/components/images/plusIcon.svg';
-// import MinusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/components/images/minusIcon.svg';
-// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
-
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
-
-// import { langService } from 'services/LangService';
-
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 import { isMobileWidth } from 'utils/responsive';
-// import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
-// import {ReactComponent as Box} from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 
 export const AvatarReservation: React.FC = observer(() => {
-	// const [reservedEggsCount, setReservedEggsCount] = useState(1);
+	// const [reservedNovatarsCount, setReservedNovatarsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
 	const isRegistered = controller.currentUser.isRegistered();
-	// const eggsLeft = 5;
+	// const novatarsLeft = 5;
 	// const maxCount = 5;
 
 	const buttonWidth = isMobileWidth() ? undefined : 264;
 	const buttonHeight = isMobileWidth() ? undefined : 64;
 
 	// const increaseAmount = () => {
-	// 	if (eggsLeft && reservedEggsCount + 1 > eggsLeft) {
+	// 	if (novatarsLeft && reservedNovatarsCount + 1 > novatarsLeft) {
 	// 		return;
 	// 	}
 	// 	if (isRegistered) {
-	// 		// reservedEggsCount < userAvailableEggsCount &&
-	// 		// 	reservedEggsCount < maxCount &&
-	// 		// 	setReservedEggsCount(reservedEggsCount + 1);
-	// 		reservedEggsCount < 5 &&
-	// 			setReservedEggsCount(reservedEggsCount + 1);
+	// 		// reservedNovatarsCount < userAvailableNovatarsCount &&
+	// 		// 	reservedNovatarsCount < maxCount &&
+	// 		// 	setReservedNovatarsCount(reservedNovatarsCount + 1);
+	// 		reservedNovatarsCount < 5 &&
+	// 			setReservedNovatarsCount(reservedNovatarsCount + 1);
 
-	// 		if (reservedEggsCount === 4) {
+	// 		if (reservedNovatarsCount === 4) {
 	// 			controller.toast.makeToast(
 	// 				`You cannot have more than ${5} avatars per wallet`,
 	// 				'error'
 	// 			);
 	// 		}
 	// 	} else {
-	// 		reservedEggsCount < 5 && setReservedEggsCount(reservedEggsCount + 1);
+	// 		reservedNovatarsCount < 5 && setReservedNovatarsCount(reservedNovatarsCount + 1);
 	// 	}
 	// };
 
 	// const decreaseAmount = () => {
-	// 	reservedEggsCount > 1 && setReservedEggsCount(reservedEggsCount - 1);
+	// 	reservedNovatarsCount > 1 && setReservedNovatarsCount(reservedNovatarsCount - 1);
 	// };
 
-	// const onEggReserve = async () => {
+	// const onNovatarReserve = async () => {
 	// 	controller.toast.makeToast(
 	// 		`Reservation is not available now`,
 	// 		'error'
@@ -67,11 +57,11 @@ export const AvatarReservation: React.FC = observer(() => {
 	// try {
 	// 	await onActionClick(
 	// 		rarity === 'random'
-	// 			? EDragonType.Unknown
+	// 			? ENovatarType.Unknown
 	// 			: rarity === 'epic'
-	// 			? EDragonType.Epic20
-	// 			: EDragonType.Legendary,
-	// 		reservedEggsCount
+	// 			? ENovatarType.Epic20
+	// 			: ENovatarType.Legendary,
+	// 		reservedNovatarsCount
 	// 	);
 	// } catch (e) {
 	// 	setIsBuying(false);
@@ -82,7 +72,6 @@ export const AvatarReservation: React.FC = observer(() => {
 		<section className={style.section} id={'avatar-reservation'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
 							BUY your novatar
@@ -113,64 +102,6 @@ export const AvatarReservation: React.FC = observer(() => {
 								<span>Coming soon</span>
 								<div />
 							</div>
-							{/* <div className={style.counter}>
-								<button
-									onClick={decreaseAmount}
-									className={style.controlButton}
-									disabled={reservedEggsCount <= 1}
-									title={
-										reservedEggsCount <= 1
-											? 'You cannot select less than 1 Avatar'
-											: undefined
-									}
-								>
-									<Box className={style.buttonBox} />
-									<img src={MinusIcon} alt={'-'} />
-								</button>
-								<div className={style.number}>
-									{reservedEggsCount}
-								</div>
-								<button
-									onClick={increaseAmount}
-									className={style.controlButton}
-									disabled={reservedEggsCount === maxCount}
-									title={
-										reservedEggsCount === maxCount
-											? `You cannot select more than ${maxCount} Avatars`
-											: undefined
-									}
-								>
-									<Box className={style.buttonBox} />
-									<img src={PlusIcon} alt={'+'} />
-								</button>
-							</div> */}
-							{/* <p className={cx('body-font-12', style.warning)}>
-								Maximum 5 Novatars can be reserved per wallet
-							</p> */}
-							{/* {isRegistered ? (
-								<Button
-									classNames={[style.reserveButton]}
-									buttonType="transparent"
-									onClick={onEggReserve}
-									widht={buttonWidth}
-									height={buttonHeight}
-									id={'reserve_avatar'}
-								>
-									Reserve avatar
-								</Button>
-							) : (
-								<Button
-									classNames={[style.reserveButton]}
-									onClick={controller.gameStartHandler}
-									widht={buttonWidth}
-									height={buttonHeight}
-									brackets
-									// isLoading={isBuying || isLocked}
-									// id={'Reserve ' + rarity}
-								>
-									Connect wallet
-								</Button>
-							)} */}
 							{!isRegistered && (
 								<Button
 									classNames={[style.reserveButton]}
@@ -178,8 +109,6 @@ export const AvatarReservation: React.FC = observer(() => {
 									widht={buttonWidth}
 									height={buttonHeight}
 									brackets
-									// isLoading={isBuying || isLocked}
-									// id={'Reserve ' + rarity}
 								>
 									Connect wallet
 								</Button>

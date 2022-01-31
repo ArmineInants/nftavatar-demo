@@ -51,10 +51,6 @@
 		height: 100%;
 		top: 0px;
 		position: absolute;
-		//background-size: 100% 100%;
-		//background-position: top;
-		//background-repeat: no-repeat;
-		// opacity: 0.3;
 
 		@include respond-to($laptop) {
 			background-size: 1500px 678px;
@@ -64,18 +60,11 @@
 			box-shadow: unset;
 			background-size: 1246px 562px;
 		}
-
-		@include respond-to($mobile) {
-			// background-image: url("../../../../../static/backgrounds/main-screen-dots-bg.svg");
-			// background-size: 832px 602px;
-		}
 	}
 
 	.sectionInner {
 		position: relative;
 		width: 100%;
-		// min-height: 660px;
-		// text-align: center;
 		padding: 44px 0 0 0;
 
 		@include respond-to($laptop) {
@@ -83,101 +72,8 @@
 		}
 		
 		@include respond-to($tablet) {
-			// min-height: 880px;
 			padding: 31px 0 0 0;
 		}
-
-		@include respond-to($mobile) {
-			// padding: 135px 0 0 0;
-			// min-height: 600px;
-		}
-
-		// .avatarsContainer {
-		// 	display: flex;
-		// 	justify-content: space-between;
-		// 	// position: relative;
-		// 	width: 127%;
-		// 	// height: 1px;
-		// 	.avatarWrapper {
-		// 		width: auto;
-		// 		height: 696px;
-		// 		img {
-		// 			height: 100%;
-		// 		}
-				
-		// 	}
-			
-		// 	.leftAvatar, .rightAvatar {
-		// 		// position: relative;
-		// 		z-index: 2;
-		// 		// bottom: -30px;
-
-		// 		@include respond-to($tablet) {
-		// 			bottom: -10px;
-		// 		}
-
-		// 		@include respond-to($mobile) {
-		// 			z-index: -1;
-		// 			//box-shadow: inset 0 -30px 10px -10px #000000;
-		// 		}
-		// 	}
-
-		// 	.leftAvatar {
-		// 		// height: 797px;
-		// 		// left: 0;
-		// 		// top: 194px;
-		// 		// bottom: -792px;
-		// 		z-index: 4;
-
-		// 		// @include respond-to($laptop) {
-		// 		// 	height: 621px;
-		// 		// 	left: -772px;
-		// 		// 	bottom: -585px;
-		// 		// }
-
-		// 		// @include respond-to($tablet) {
-		// 		// 	height: 427px;
-		// 		// 	left: -529px;
-		// 		// 	bottom: -499px;
-		// 		// }
-
-		// 		// @include respond-to($mobile) {
-		// 		// 	min-height: unset;
-		// 		// 	bottom: -82px;
-		// 		// 	height: 245px;
-		// 		// 	left: -155px;
-		// 		// 	z-index: -1;
-		// 		// }
-		// 	}
-
-		// 	.rightAvatar {
-		// 		// height: 800px;
-		// 		right: 0;
-		// 		// top: 194px;
-		// 		// bottom: -791px;
-		// 		z-index: 4;
-
-		// 		// @include respond-to($laptop) {
-		// 		// 	height: 604px;
-		// 		// 	right: -717px;
-		// 		// 	bottom: -570px;
-		// 		// }
-
-		// 		// @include respond-to($tablet) {
-		// 		// 	height: 429px;
-		// 		// 	right: -501px;
-		// 		// 	bottom: -489px;
-		// 		// }
-
-		// 		// @include respond-to($mobile) {
-		// 		// 	min-height: unset;
-		// 		// 	bottom: -84px;
-		// 		// 	height: 245px;
-		// 		// 	right: -152px;
-		// 		// 	z-index: -1;
-		// 		// }
-		// 	}
-		// }
 		.avatarsContainer {
 			position: relative;
 			width: 552px;
@@ -185,15 +81,10 @@
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
-			// height: 1px;
 
 			@include respond-to($tablet) {
-				// display: flex;
-				// justify-content: center;
-				// width: 100%;
 				width: 503.7px;
 				height: 511px;
-				// 115 / 83
 			}
 			@include respond-to($mobile) {
 				width: 328.24px;
@@ -206,19 +97,12 @@
 
 			.avatarWrapper {
 				position: absolute;
-				//bottom: -30px;
-				// top: 0;
-				//height: 100%;
 				width: 770px;
 				left: -22%;
 
 				@include respond-to($tablet) {
 					left: -17%;
-					// margin-top: -115px;
-					//bottom: -10px;
 					width: 140%;
-					// height: 501px;
-					//left: -270px;
 				}
 
 				@include respond-to($mobile) {
@@ -226,89 +110,6 @@
 					left: -7%;
 				}
 			}
-
-			// .leftAvatar, .rightAvatar {
-			// 	position: absolute;
-			// 	z-index: 2;
-			// 	bottom: -30px;
-			// 	height: 548px;
-			// 	top: 64px;
-			// 	picture, img {
-			// 		height: 100%;
-			// 	}
-
-			// 	@include respond-to($tablet) {
-			// 		bottom: -10px;
-			// 		z-index: -1;
-			// 	}
-
-			// 	@include respond-to($mobile) {
-			// 		z-index: -1;
-			// 		//box-shadow: inset 0 -30px 10px -10px #000000;
-			// 	}
-			// }
-
-			// .leftAvatar {
-			// 	// height: 797px;
-			// 	left: -732px;
-			// 	z-index: 4;
-
-			// 	@include respond-to($laptop) {
-			// 		// height: 621px;
-			// 		left: -650px;
-			// 		bottom: -585px;
-			// 	}
-
-			// 	@include respond-to($tablet) {
-			// 		height: 462px;
-			// 		left: -270px;
-			// 		z-index: -1;
-			// 		// bottom: -499px;
-			// 		bottom: unset;
-			// 		top: 0px;
-			// 		transform: rotate(-5deg);
-			// 	}
-
-			// 	@include respond-to($mobile) {
-			// 		height: 247px;
-			// 		// min-height: unset;
-			// 		// bottom: -82px;
-			// 		// height: 245px;
-			// 		left: -120px;
-			// 		// z-index: -1;
-			// 	}
-			// }
-
-			// .rightAvatar {
-			// 	// height: 800px;
-			// 	right: -732px;
-			// 	z-index: 4;
-
-			// 	@include respond-to($laptop) {
-			// 		// height: 604px;
-			// 		right: -650px;
-			// 		bottom: -570px;
-			// 	}
-
-			// 	@include respond-to($tablet) {
-			// 		height: 462px;
-			// 		right: -270px;
-			// 		z-index: -1;
-			// 		// bottom: -489px;
-			// 		bottom: unset;
-			// 		top: 0px;
-			// 		transform: rotate(5deg);
-			// 	}
-
-			// 	@include respond-to($mobile) {
-			// 		height: 247px;
-			// 		// min-height: unset;
-			// 		// bottom: -84px;
-			// 		// height: 245px;
-			// 		right: -120px;
-			// 		// z-index: -1;
-			// 	}
-			// }
 		}
 		.center {
 			// text-align: center;

@@ -2,6 +2,7 @@ import { getWeb3Type } from 'interfaces/web3';
 import { EProviders } from 'enum/web3';
 import { isProd } from 'utils/url';
 import Web3 from 'web3';
+
 export const NETWORK_NAME = isProd() ? 'mainnet' : 'ropsten';
 export const NETWORK_ID = isProd() ? 1 : 3;
 

@@ -2,8 +2,6 @@ import { makeAutoObservable } from 'mobx';
 import { elementInViewport } from 'utils/viewport';
 import styleHowItWorks from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.module.scss';
 import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
-// import { browserType } from '../../utils/browser';
-// import { EBrowser } from '../../enum/browser';
 
 export class HomeAppearController {
 	animationEnabled = true;
@@ -12,9 +10,6 @@ export class HomeAppearController {
 	}
 
 	init = (): void => {
-		// if (browserType() === EBrowser.Safari) {
-		// 	return;
-		// }
 		this.definePresentation();
 		if (this.animationEnabled) {
 			window.addEventListener('scroll', () => this.definePresentation());
