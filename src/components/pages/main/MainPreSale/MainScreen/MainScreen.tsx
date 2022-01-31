@@ -128,7 +128,7 @@ export const MainScreen: React.FC = observer(() => {
 							<span>grow up</span>
 						</h1>
 						<p className={'body-font-20'}>
-							A limited collection of 25k NFT avatars which can age from a baby to an
+							A limited collection of NFT avatars which can age from a baby to an
 							adult.
 						</p>
 						<div className={style.buttonWrapper}>
@@ -186,26 +186,26 @@ export const MainScreen: React.FC = observer(() => {
 								<source srcSet={avatarsMob} media="(min-width: 767px)" />
 								<img src={avatars} className={style.avatarWrapper} alt="babyAndWoman" />
 							</picture> */}
-							{currentImage === 1 ? (
-								<img
-									src={(imagesList as any)[currentImage] as string}
-									className={style.avatarWrapper}
-									alt="baby and woman Novatars"
-								/>
-							) : (
-								<video
-									autoPlay
-									muted={true}
-									loop
-									controls={false}
-									preload="auto"
-									poster="https://pin.it/5fZHwwX"
-									playsInline
-									// disablePictureInPicture
-								>
-									<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
-								</video>
-							)}
+							<img
+								src={(imagesList as any)[currentImage] as string}
+								className={style.avatarWrapper}
+								alt="baby and woman Novatars"
+								style={{ display: currentImage === 1 ? 'block' : 'none' }}
+								loading={'lazy'}
+							/>
+							<video
+								autoPlay
+								muted={true}
+								loop
+								controls={false}
+								preload="metadata"
+								poster="https://pin.it/5fZHwwX"
+								playsInline
+								style={{ display: currentImage === 2 ? 'block' : 'none' }}
+								// disablePictureInPicture
+							>
+								<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
+							</video>
 						</div>
 						<div className={style.navigationWrapper}>
 							<div

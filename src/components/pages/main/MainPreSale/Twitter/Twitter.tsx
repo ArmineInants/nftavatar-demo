@@ -25,7 +25,7 @@ export const Twitter: React.FC = observer(() => {
 	const { openTwitterModal } = controller.home;
 
 	return (
-		<section className={style.section} id={'avatar-reservation'}>
+		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>

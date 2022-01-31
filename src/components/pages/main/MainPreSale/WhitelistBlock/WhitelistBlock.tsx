@@ -84,7 +84,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 	// setIsBuying(false);
 	// };
 	return (
-		<section className={style.section} id={'avatar-reservation'}>
+		<section className={style.section} id={'wishlist-block'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
@@ -93,7 +93,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 						<p className={cx('body-font-20', style.description)}>
 							Connect your wallet and add your email to be included in our Wishlist,
 							so you can get early access to the Pre Sale stage! Stay tuned! You will
-							be contacted 15 minutes before the start of the sales!
+							be contacted 15 minutes before the start of the sales!
 						</p>
 					</div>
 					<div className={style.content}>

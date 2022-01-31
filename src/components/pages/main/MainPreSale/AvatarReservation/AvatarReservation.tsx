@@ -80,7 +80,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							Novatar <span className={style.pink}>Pre sale</span>
 						</h1>
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre Sale stage and reserve your NFT for
+							Get your Novatar during the Pre Sale stage and secure your spot for
 							further minting. You will be able to mint your Novatar later on with
 							your preferred gas charge.
 						</p>

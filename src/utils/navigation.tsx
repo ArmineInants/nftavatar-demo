@@ -44,6 +44,13 @@ export const COMMON_PATHS: ICommonPath[] = [
 		// isTargetBlank: true,
 		// isExternalUrl: true,
 	},
+	{
+		url: ERoute.Main,
+		name: 'Wishlist',
+		blockId: 'wishlist-block',
+		// isTargetBlank: true,
+		// isExternalUrl: true,
+	},
 	// {
 	// 	url: ERoute.Arena,
 	// 	name: 'FAQ',

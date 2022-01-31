@@ -31,9 +31,6 @@ export const Navigation: React.FC = observer(() => {
 						})}
 						{...(path.id && { id: path.id })}
 					>
-						{/* <div className={styles.activeWrapper}>
-							<div className={styles.activeLine} />
-						</div> */}
 						<div className={cx(styles.icon)}>{path.icon}</div>
 						<NavLink
 							className={cx(
@@ -51,12 +48,6 @@ export const Navigation: React.FC = observer(() => {
 							onClick={() => (path.blockId ? viewportScrollTo(path.blockId) : '')}
 						>
 							{path.name}
-							{/*{path.url === ERoute.Arena && !!getCountOfMessages && (
-								<Notification
-									className={styles.notification}
-									countOfNotifications={getCountOfMessages}
-								/>
-							)}*/}
 						</NavLink>
 					</div>
 				);
