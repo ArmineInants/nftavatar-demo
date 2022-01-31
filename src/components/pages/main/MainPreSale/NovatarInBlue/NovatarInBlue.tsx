@@ -4,7 +4,7 @@ import React from 'react';
 import style from 'components/pages/main/MainPreSale/NovatarInBlue/NovatarInBlue.module.scss';
 
 import blue from './components/blue.png';
-// import blockTab from './components/doctor-tablet.png';
+import block from './components/avatars.png';
 // import blockMob from './components/join-mobile.png';
 // import blockTablet from './components/white-block-tablet.png';
 // import blockMobile from './components/white-block-mobile.png';
@@ -47,16 +47,17 @@ export const NovatarInBlue: React.FC = () => {
 						</div>
 					</div>
 					<div className={style.rightBlock}>
-						{/* <picture>
-							<source srcSet={blockMob} media="(max-width: 767px)" />
-							<source srcSet={blockTab} media="(max-width: 1279px)" />
+						<picture>
+							{/* <source srcSet={blockMob} media="(max-width: 767px)" />
+							<source srcSet={blockTab} media="(max-width: 1279px)" /> */}
 							<img
 								src={block}
 								alt="woman Novatar"
 								className={style.avatar}
 								loading={'lazy'}
+								id={'inBlue-avatars'}
 							/>
-						</picture> */}
+						</picture>
 					</div>
 					{/* <picture className={style.block}>
 						<source srcSet={blockMobile} media="(max-width: 767px)" />

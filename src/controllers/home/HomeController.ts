@@ -1,7 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
-// import { PresaleParallaxController } from 'controllers/presale/PresaleParallaxController';
+import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
 // import { TimerController } from 'controllers/home/TimerController';
 import { HomeAppearController } from 'controllers/home/AppearController';
 import { langService } from 'services/LangService';
@@ -22,7 +22,7 @@ export class HomeController {
 	congratsTransactionHash: string | null = null;
 
 	appearing: HomeAppearController;
-	// parallax: PresaleParallaxController;
+	parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
 	// timer: TimerController;
@@ -34,7 +34,7 @@ export class HomeController {
 		this.root = root;
 
 		// this.parallax = new HomeParallaxController();
-		// this.parallax = new PresaleParallaxController();
+		this.parallax = new PresaleLandingParallaxController();
 		this.appearing = new HomeAppearController();
 
 		this.video = new HomeVideoController();
@@ -50,7 +50,7 @@ export class HomeController {
 
 	onArrive(): void {
 		this.appearing.init();
-		// this.parallax.init();
+		this.parallax.init();
 		// const checkPresaleDateInterval = setInterval(() => {
 		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 		// }, 1000);
