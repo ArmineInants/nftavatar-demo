@@ -10,7 +10,7 @@ export class TestController {
 	}
 
 	// eslint-disable-next-line
-	runTestBattle = async (dragonA: string, dragonB: string): Promise<void> => {
+	runTestBattle = async (NovatarA: string, NovatarB: string): Promise<void> => {
 		try {
 			this.exampleTransactionState = EAsyncState.PENDING;
 			this.exampleTransactionState = EAsyncState.SUCCESS;
@@ -21,9 +21,9 @@ export class TestController {
 		}
 	};
 
-	runDragonPickExample = async (): Promise<void> => {
+	runNovatarPickExample = async (): Promise<void> => {
 		try {
-			//const pickedDragonId = await this.dragonInventory.pickDragon({});
+			//const pickedNovatarId = await this.NovatarInventory.pickNovatar({});
 		} catch (e) {}
 	};
 }

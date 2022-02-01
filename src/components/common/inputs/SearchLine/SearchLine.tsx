@@ -17,10 +17,6 @@ export const SearchLine: React.FC<TextFieldProps> = ({ ...props }) => {
 			/>
 			<TextField
 				classNames={[style.searchLine__field]}
-				// icon={{
-				// 	component: <CrossIcon />,
-				// 	side: 'right',
-				// }}
 				onFocus={() => setIsFocused(true)}
 				onBlur={() => setIsFocused(false)}
 				theme="dark"

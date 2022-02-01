@@ -1,0 +1,152 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+.modalBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    // max-height: 88% !important;
+    background: #FFFFFF !important;
+    width: 744px !important;
+    height: auto;
+    // height: 444px;
+    & > div:nth-child(2) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        // justify-content: center;
+        padding: 0 !important;
+        height: 100%;
+        max-height: 100%;
+        width: auto !important;
+        // overflow: unset !important;
+        // height: calc(85vh + 70px) !important;
+        // max-height: calc(936px + 70px) !important;
+
+    }
+    // width: auto;
+    // height: 88%;
+    // height: 960px;
+    @include respond-to($tablet){
+        // max-height: unset !important;
+        width: 504px !important;
+        // height: 472px;
+    }
+    @include respond-to($mobile){
+        width: 328px !important;
+        // height: auto;
+        // height: 533px;
+    }
+    @include respond-to($watch){
+        width: 288px !important;
+        // height: 533px;
+    }
+    // & * {
+    //     padding: 0 !important;
+    // }
+}
+.backgroundPicture {
+    width: 100%;
+    height: 196px;
+    img {
+        width: 100%;
+    }
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    padding: 84px 58px 32px 89px;
+    @include respond-to($tablet){
+        padding: 84px 58px 32px 50px;
+    }
+    @include respond-to($mobile){
+        padding: 82px 58px 24px 20px;
+    }
+    .avatar {
+        position: absolute;
+        width: 136px;
+        height: 134px;
+        top: -67px;
+        left: 93px;
+        animation: resizeAvatar 2s ease-in-out both infinite;
+        @include respond-to($tablet){
+            left: 50px;
+        }
+        @include respond-to($mobile){
+            left: 20px;
+        }
+    }
+    .follow {
+        position: absolute;
+        width: 80px;
+        height: 36px;
+        background: #0F1418;
+        border-radius: 50px;
+        top: 12px;
+        right: 89px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 28px;
+        color: #fff;
+        @include respond-to($tablet){
+            right: 40px;
+        }
+        @include respond-to($mobile){
+            right: 20px;
+        }
+    }
+    .title {
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 28px;
+        color: #000;
+    }
+    .greyText {
+        font-size: 14px;
+        line-height: 28px;
+        color: #55636E;
+    }
+    .description {
+        margin-top: 10px;
+        display: flex;
+        font-size: 14px;
+        line-height: 28px;
+        color: #000;
+        @include respond-to($tablet){
+            flex-direction: column;
+        }
+        .dna {
+            margin: auto 8px;
+        }
+        .link {
+            margin-right: 9px;
+        }
+        .calendar {
+            margin-right: 8px;
+        }
+        img {
+            position: relative;
+            top: 5px;
+        }
+        span {
+            // display: flex;
+            // align-items: center;
+            vertical-align: middle;
+            a {
+                // margin-left: 4px;
+                margin-right: 10px;
+            }
+        }
+        a {
+            color: #1E9CF1;
+        }
+    }
+}
+
+

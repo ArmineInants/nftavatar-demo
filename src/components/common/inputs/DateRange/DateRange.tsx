@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
-import { formatDate } from 'utils/formatDate';
+import { formatDate, formatSecToDate } from 'utils/formatDate';
 
 import style from 'components/common/inputs/DateRange/DateRange.module.scss';
 
@@ -9,8 +9,7 @@ import { Modal } from 'components/common/modal/Modal';
 import { RangeCalendar } from 'components/common/Calendar/RangeCalendar/RangeCalendar';
 import { Button } from 'components/common/buttons/Button/Button';
 
-import { isMobileWidth, isMobileOrTablet } from 'utils/responsive';
-import { formatSecToDate } from 'utils/formatDate';
+import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 
 type TDateRangeProps = {

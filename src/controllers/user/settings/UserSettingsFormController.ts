@@ -1,5 +1,5 @@
 import { makeAutoObservable } from 'mobx';
-import { /*emailRegexp,*/ userNameRegexp } from 'constants/validation';
+import { userNameRegexp } from 'constants/validation';
 
 interface IUserControllerSettings {
 	nickname: string;
@@ -27,24 +27,11 @@ export class UserSettingsFormController {
 		this.setDefaultForm(settings);
 
 		makeAutoObservable(this);
-
-		/*		reaction(
-			() => this.draftEmail,
-			() => (this.formValidationState.email = this.isEmailValid())
-		);*/
 	}
 
 	get isValid(): boolean {
-		return this.isNicknameValid() /*&& this.isEmailValid()*/;
+		return this.isNicknameValid();
 	}
-
-	/*	isEmailValid = (): boolean => {
-		return (
-			emailRegexp.test(String(this.draftEmail).toLowerCase()) &&
-			this.draftEmail.length < this.emailMaxLength
-		);
-	};*/
-
 	isNicknameValid = (): boolean => {
 		return (
 			userNameRegexp.test(this.draftNickname) &&
@@ -59,10 +46,6 @@ export class UserSettingsFormController {
 
 		this.formValidationState.nickname = this.isNicknameValid();
 	};
-
-	/*	changeEmail = (newEmail: string): void => {
-		this.draftEmail = newEmail;
-	};*/
 
 	changeAvatarId = (newAvatarId: number): void => {
 		this.draftAvatarId = newAvatarId;

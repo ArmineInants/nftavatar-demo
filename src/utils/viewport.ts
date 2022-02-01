@@ -25,7 +25,7 @@ export const viewportScrollTo = (elementId: string) => {
 	const coordinates = el.getBoundingClientRect();
 
 	window.scrollTo({
-		top: coordinates.top - bodyCoordinates.top - 150,
+		top: coordinates.top - bodyCoordinates.top - 100,
 		behavior: 'smooth',
 	});
 };

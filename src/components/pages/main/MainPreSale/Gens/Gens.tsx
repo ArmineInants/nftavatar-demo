@@ -5,8 +5,6 @@ import style from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 
 import avatar from './components/Avatar.png';
 import avatarMob from './components/Avatar-mob.png';
-// import left from './components/bracket-left.svg';
-// import right from './components/bracket-right.svg';
 import line1 from './components/line-1.svg';
 import line2 from './components/line-2.svg';
 import line3 from './components/line-3.svg';
@@ -52,30 +50,24 @@ import lineMob12 from './components/mobile/12.svg';
 import lineMob13 from './components/mobile/13.svg';
 import lineMob14 from './components/mobile/14.svg';
 
-import part1 from './components/parts/part1-min.png';
-import part2 from './components/parts/part2-min.png';
-import part3 from './components/parts/part3-min.png';
-import part4 from './components/parts/part4-min.png';
-import part5 from './components/parts/part5-min.png';
-import part6 from './components/parts/part6-min.png';
-import part7 from './components/parts/part7-min.png';
-import part8 from './components/parts/part8-min.png';
-import part9 from './components/parts/part9-min.png';
-import part10 from './components/parts/part10-min.png';
-import part11 from './components/parts/part11-min.png';
-import part12 from './components/parts/part12-min.png';
-import part13 from './components/parts/part13-min.png';
-import part14 from './components/parts/part14-min.png';
-// import numbers from './components/numbers.svg';
-
-// import { ReactComponent as Border } from './components/Border.svg';
-
-// import { langService } from 'services/LangService';
-
+import part1 from './components/parts/part1.jpg';
+import part2 from './components/parts/part2.jpg';
+import part3 from './components/parts/part3.jpg';
+import part4 from './components/parts/part4.jpg';
+import part5 from './components/parts/part5.jpg';
+import part6 from './components/parts/part6.jpg';
+import part7 from './components/parts/part7.jpg';
+import part8 from './components/parts/part8.jpg';
+import part9 from './components/parts/part9.jpg';
+import part10 from './components/parts/part10.jpg';
+import part11 from './components/parts/part11.jpg';
+import part12 from './components/parts/part12.jpg';
+import part13 from './components/parts/part13.jpg';
+import part14 from './components/parts/part14.jpg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 import { createScrollStopListener } from 'utils/scrollStop';
+
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle',
@@ -191,7 +183,7 @@ const gensInfo: any = {
 	},
 };
 
-const mobileBlockWidth = 242;
+const mobileBlockWidth = 255;
 const mobileGap = 24;
 
 export const Gens: React.FC = () => {
@@ -250,7 +242,6 @@ export const Gens: React.FC = () => {
 			{!isMobileWidth() ? (
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.wrapper} id={'genes-wrapper'}>
-						{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
 							Large number of genes
 						</h1>
@@ -274,7 +265,6 @@ export const Gens: React.FC = () => {
 															style[`block${genId}`]
 														)}
 													>
-														{/* <img src={left} alt={''} /> */}
 														<img
 															className={style.miniImg}
 															src={gensInfo[genId].part}
@@ -288,7 +278,6 @@ export const Gens: React.FC = () => {
 																{gensInfo[genId].text}
 															</p>
 														</div>
-														{/* <img src={right} alt={''} /> */}
 													</div>
 													<img
 														className={cx(
@@ -306,10 +295,7 @@ export const Gens: React.FC = () => {
 											))}
 									</div>
 									<picture>
-										{/* <source srcSet={avatar} media="(min-width: 768px)" /> */}
 										<img src={avatar} alt="gens" loading={'lazy'} />
-										{/* <Border className={style.border} /> */}
-										{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 									</picture>
 									<div className={style.genBlockRight} id={'gens-right'}>
 										{Object.keys(gensInfo)
@@ -340,7 +326,6 @@ export const Gens: React.FC = () => {
 															style[`block${genId}`]
 														)}
 													>
-														{/* <img src={left} alt={''} /> */}
 														<img
 															className={style.miniImg}
 															src={gensInfo[genId].part}
@@ -354,7 +339,6 @@ export const Gens: React.FC = () => {
 																{gensInfo[genId].text}
 															</p>
 														</div>
-														{/* <img src={right} alt={''} /> */}
 													</div>
 												</div>
 											))}
@@ -377,7 +361,6 @@ export const Gens: React.FC = () => {
 														style[`block${genId}`]
 													)}
 												>
-													{/* <img src={left} alt={''} /> */}
 													<img
 														className={style.miniImg}
 														src={gensInfo[genId].part}
@@ -391,7 +374,6 @@ export const Gens: React.FC = () => {
 															{gensInfo[genId].text}
 														</p>
 													</div>
-													{/* <img src={right} alt={''} /> */}
 												</div>
 												<img
 													className={cx(
@@ -416,7 +398,6 @@ export const Gens: React.FC = () => {
 				<>
 					<ConstrainedBox boxClass={style.box}>
 						<div className={style.wrapper} id={'genes-wrapper'}>
-							{/* <BlurredFigure className={style.eclipse} figure="ellipse" /> */}
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
 								Large number of genes
 							</h1>
@@ -424,8 +405,6 @@ export const Gens: React.FC = () => {
 								<picture>
 									<source srcSet={avatarMob} media="(max-width: 767px)" />
 									<img src={avatarMob} alt="gens" loading={'lazy'} />
-									{/* <Border className={style.border} /> */}
-									{/* {isMobileWidth() && <img className={style.numbers} src={numbers} alt={''} />} */}
 								</picture>
 							</div>
 						</div>
@@ -470,7 +449,6 @@ export const Gens: React.FC = () => {
 													{gensInfo[genId].text}
 												</p>
 											</div>
-											{/* <img src={right} alt={''} /> */}
 										</div>
 									</div>
 								))}

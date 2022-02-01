@@ -59,9 +59,6 @@
     }
 
     &__userButtons {
-        // display: grid;
-        // grid-template-columns: auto auto;
-        // column-gap: 20px;
         display: flex;
         &>*:first-child {
             margin-right: 20px;
@@ -71,7 +68,6 @@
             margin-top: 24px;
         }
         @include respond-to($watch) {
-            // display: block;
             flex-direction: column;
             &>*:first-child {
                 margin-right: 0px;
@@ -106,7 +102,6 @@
         height: 168px;
 
         @include respond-to($mobile) {
-            // margin: auto;
             margin-bottom: 24px;
         }
     }
@@ -149,13 +144,13 @@
     }
 }
 
-.noEgg {
+.noNovatar {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    .eggIcon {
+    .novatarIcon {
         width: 40px;
         height: 51px;
         fill: #414379;
@@ -168,13 +163,12 @@
 
     &Text {
         margin-top: 16px;
-        // color: $darkTheme_rain;
         color: #FFFFFF;
     }
 
 }
 
-.reservedEggs {
+.reservedNovatars {
     position: relative;
     z-index: 2;
 
@@ -207,7 +201,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    // border-radius: 30px;
     position: relative;
     height: 358px;
 
@@ -217,12 +210,10 @@
     @include respond-to($mobile) {
         height: 710px;
     }
-    
-    // svg {
-    //     height: 100%;
-    //     height: 420px;
-    //     width: auto;
-    // }
+    @include respond-to($watch) {
+        height: 670px;
+    }
+
     .discordBtn {
         svg {
             margin-right: 13px;
@@ -231,11 +222,15 @@
             }
         }
         @include respond-to($mobile) {
-            // width: 100% !important;
            button {
                width: 100% !important;
            }
 
+        }
+        @include respond-to($watch) {
+            button {
+                font-size: 18px;
+            }
         }
     }
     h1 {
@@ -251,11 +246,11 @@
             font-size: 48px;
         }
         @include respond-to($mobile) {
-            font-size: 34px;
+            font-size: 32px;
             line-height: 36px;
         }
         @include respond-to($watch) {
-            font-size: 30px;
+            font-size: 28px;
             line-height: 32px;
         }
     }
@@ -267,26 +262,33 @@
     }
     img {
         position: absolute;
-        height: calc(100% + 30px);
+        height: 100%;
         bottom: 0;
         left: 0;
         @include respond-to($tablet) {
             height: auto;
-            width: 61%;
-            bottom: 53%;
-            // top: -50px;
+            width: 59%;
+            bottom: 50%;
         }
         @include respond-to($mobile) {
-            width: calc(100% + 90px);
-            left: -45px;
-            top: -40px;
+            width: calc(100% + 66px);
+            left: -35px;
+            top: -17px;
             bottom: unset;
+        
+        }
+        @include respond-to($watch) {
+            top: -6px;
+        
         }
         
     }
     .right {
         right: 0;
         left: unset;
+        @include respond-to($tablet) {
+            right: 10px;
+        }
         @include respond-to($mobile) {
             display: none;
         }

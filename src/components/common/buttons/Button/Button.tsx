@@ -11,11 +11,13 @@ import { ReactComponent as transparentXThin } from './images/transparent-xthin.s
 import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
 import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
 
-import { ReactComponent as white } from './images/white-thin.svg'; //replace when will have in design
-import { ReactComponent as whiteThin } from './images/white-thin.svg';
+import {
+	ReactComponent as white,
+	ReactComponent as whiteThin,
+	ReactComponent as whiteXHigh,
+} from './images/white-thin.svg'; //replace when will have in design //replace when will have in design
 import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
 import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
-import { ReactComponent as whiteXHigh } from './images/white-thin.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -86,7 +88,6 @@ export const Button: React.FC<ButtonProps> = ({
 	};
 
 	let Background;
-	// const getBoxSrc = () => {
 	switch (heightToWidth) {
 		case 'xthin': {
 			Background = buttonType === 'transparent' ? transparentXThin : whiteXThin;
@@ -109,8 +110,6 @@ export const Button: React.FC<ButtonProps> = ({
 		}
 	}
 
-	// }
-
 	return wrapper(
 		<button
 			style={{ width: `${widht}px`, height: `${height}px` }}
@@ -120,11 +119,11 @@ export const Button: React.FC<ButtonProps> = ({
 				elevation && style[`button-${buttonType}--elevation`],
 				!elevation && buttonType === 'default' && style[`button-${buttonType}--flat`],
 				style[`button-${buttonType}--${size}`],
-				// `button-${fontSize}-font`,
 				fullWidth && style[`button--full-width`],
 				fullHeight && style[`button--full-height`],
 				icon && icon !== true && style[`button--${icon.side}`],
 				height === 48 ? 'button-small-font' : 'button-large-font',
+				disabled && style.disabled,
 				classNames.join(' ')
 			)}
 			disabled={disabled}
@@ -182,8 +181,8 @@ export const Button: React.FC<ButtonProps> = ({
 			</div>
 			{brackets && (
 				<>
-					<BracketsIcon className={style['button__brackets-left-top']} />
-					<BracketsIcon className={style['button__brackets-right-bottom']} />
+					<BracketsIcon className={style['brackets-left-top']} />
+					<BracketsIcon className={style['brackets-right-bottom']} />
 				</>
 			)}
 		</button>

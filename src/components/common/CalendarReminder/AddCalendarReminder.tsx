@@ -8,13 +8,6 @@ type TRangeCalendarProps = {
 };
 
 export const AddCalendarReminder: React.FC<TRangeCalendarProps> = ({ classStyle }) => {
-	//const { presaleDate } = controller.home;
-
-	// const googlePresaleDate = new Date(presaleDate).toISOString().replace(/[.:-]+/g, '');
-	// const googlePresaleDatePlus10 = new Date(presaleDate + 600000)
-	// .toISOString()
-	// .replace(/[.:-]+/g, '');
-
 	const reminderUrl = ``;
 
 	const addToCalendar = () => {

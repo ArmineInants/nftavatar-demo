@@ -1,1 +1,1 @@
-export const dragonsLimit = 20;
+export const novatarsLimit = 20;

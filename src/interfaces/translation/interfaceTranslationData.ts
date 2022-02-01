@@ -240,6 +240,7 @@ export type ITranslationData = {
 			['title']: () => React.ReactNode;
 		};
 		['findPair']: () => React.ReactNode;
+		['firstborn']: () => React.ReactNode;
 		['isInTheArena']: () => React.ReactNode;
 		['name']: () => React.ReactNode;
 		['parentType']: {
@@ -809,6 +810,7 @@ export type ITranslationData = {
 			['maxWins']: () => React.ReactNode;
 			['minPrice']: () => React.ReactNode;
 			['minWins']: () => React.ReactNode;
+			['onlyFirstborn']: () => React.ReactNode;
 			['priceSelected']: (
 				param1: React.ReactNode,
 				param2: React.ReactNode
@@ -826,6 +828,10 @@ export type ITranslationData = {
 		['filters']: {
 			['allFilters']: () => React.ReactNode;
 			['type']: () => React.ReactNode;
+		};
+		['firstborn']: {
+			['description']: () => React.ReactNode;
+			['title']: () => React.ReactNode;
 		};
 		['noResults']: {
 			['disclaimer']: () => React.ReactNode;
@@ -1206,6 +1212,21 @@ export type ITranslationData = {
 						['title']: () => React.ReactNode;
 					};
 					['7']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['8']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['9']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['10']: {
 						['description']: () => React.ReactNode;
 						['subtitle']: () => React.ReactNode;
 						['title']: () => React.ReactNode;

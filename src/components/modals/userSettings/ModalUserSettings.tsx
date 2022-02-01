@@ -47,7 +47,6 @@ export const ModalUserSettings: React.FC = observer(() => {
 						heightToWidth="xthin"
 						height={48}
 						widht={350}
-						// disabled={!isValidForm}
 					>
 						Disconnect wallet
 					</Button>

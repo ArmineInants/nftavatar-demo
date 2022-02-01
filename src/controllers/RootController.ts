@@ -1,5 +1,4 @@
 import { configure, makeAutoObservable } from 'mobx';
-// import { getAccessToken } from 'axios-jwt';
 import { apiController } from 'controllers/ApiController';
 import { RouterController } from 'controllers/RouterController';
 
@@ -73,6 +72,7 @@ export class RootController {
 
 	exampleTransactionState: EAsyncState = EAsyncState.IDLE;
 	isOpenedWalletSelectionModal = false;
+	preventRedirect = false;
 
 	appSettings: IAppSettings | null = null;
 
@@ -144,10 +144,10 @@ export class RootController {
 
 			await this.triggerGameStartIfNeeded();
 
-			// const eggsExpDate = await apiController.getEggsExpDate();
-			// const eggsCounts = await apiController.getEggsSupply();
-			// this.eggsBreakTime = eggsExpDate.data.Result.legendary * 1000;
-			// this.eggsCounts = eggsCounts.data;
+			// const novatarsExpDate = await apiController.getNovatarsExpDate();
+			// const novatarsCounts = await apiController.getNovatarsSupply();
+			// this.novatarsBreakTime = novatarsExpDate.data.Result.legendary * 1000;
+			// this.novatarsCounts = novatarsCounts.data;
 			this.isGlobalLoading = false;
 		} catch (error) {
 			console.error(error);
@@ -163,7 +163,10 @@ export class RootController {
 		}
 	};
 
-	gameStartHandler = async (): Promise<void> => {
+	gameStartHandler = async (preventRedirect: boolean | undefined = false): Promise<void> => {
+		if (preventRedirect) {
+			this.preventRedirect = preventRedirect;
+		}
 		if (web3Controller.isProviderSet) {
 			await web3Controller.resetControllerAndProvider();
 		}
