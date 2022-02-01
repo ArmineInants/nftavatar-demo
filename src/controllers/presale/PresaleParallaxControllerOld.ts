@@ -4,9 +4,9 @@ import { EBrowser } from '../../enum/browser';
 
 export class PresaleParallaxController {
 	parallaxEnabled = false;
-	initDragon1OffsetTop = 0;
-	initDragon2OffsetTop = 0;
-	initDragon3OffsetTop = 0;
+	initNovatar1OffsetTop = 0;
+	initNovatar2OffsetTop = 0;
+	initNovatar3OffsetTop = 0;
 	windowTop = 0;
 
 	constructor() {
@@ -17,7 +17,7 @@ export class PresaleParallaxController {
 		if (browserType() === EBrowser.Safari) {
 			return;
 		}
-		if (this.initDragon1OffsetTop) return;
+		if (this.initNovatar1OffsetTop) return;
 
 		this.defineParallax();
 		if (this.parallaxEnabled) {
@@ -37,38 +37,38 @@ export class PresaleParallaxController {
 	defineParallax = (): void => {
 		this.parallaxEnabled = window.innerWidth >= 1300;
 		if (!this.parallaxEnabled) {
-			this.resetParallax('parallax-dragon-1');
-			this.resetParallax('parallax-dragon-2');
-			this.resetParallax('parallax-dragon-3');
+			this.resetParallax('parallax-novatar-1');
+			this.resetParallax('parallax-novatar-2');
+			this.resetParallax('parallax-Novatar-3');
 			return;
 		}
-		const dragon1 = document.getElementById('parallax-dragon-1');
-		const dragon2 = document.getElementById('parallax-dragon-2');
-		const dragon3 = document.getElementById('parallax-dragon-3');
-		if (dragon1) {
-			this.initDragon1OffsetTop = dragon1.getBoundingClientRect().top + window.scrollY;
+		const Novatar1 = document.getElementById('parallax-Novatar-1');
+		const Novatar2 = document.getElementById('parallax-Novatar-2');
+		const Novatar3 = document.getElementById('parallax-Novatar-3');
+		if (Novatar1) {
+			this.initNovatar1OffsetTop = Novatar1.getBoundingClientRect().top + window.scrollY;
 		}
-		if (dragon2) {
-			this.initDragon2OffsetTop = dragon2.getBoundingClientRect().top + window.scrollY;
+		if (Novatar2) {
+			this.initNovatar2OffsetTop = Novatar2.getBoundingClientRect().top + window.scrollY;
 		}
-		if (dragon3) {
-			this.initDragon3OffsetTop = dragon3.getBoundingClientRect().top + window.scrollY;
+		if (Novatar3) {
+			this.initNovatar3OffsetTop = Novatar3.getBoundingClientRect().top + window.scrollY;
 		}
 		this.renderParallax();
 	};
 
 	renderParallax = () => {
-		if (!this.initDragon1OffsetTop) return;
+		if (!this.initNovatar1OffsetTop) return;
 		window.requestAnimationFrame(() => {
 			if (this.parallaxEnabled) {
-				this.setParallax(this.initDragon1OffsetTop, 'parallax-dragon-1', 0.7, 4, {
+				this.setParallax(this.initNovatar1OffsetTop, 'parallax-Novatar-1', 0.7, 4, {
 					rotateRatio: 0,
 				});
-				this.setParallax(this.initDragon2OffsetTop, 'parallax-dragon-2', 0.9, 8, {
+				this.setParallax(this.initNovatar2OffsetTop, 'parallax-Novatar-2', 0.9, 8, {
 					rotateRatio: 0,
 					side: 'right',
 				});
-				this.setParallax(this.initDragon3OffsetTop, 'parallax-dragon-3', 0.7, 5, {
+				this.setParallax(this.initNovatar3OffsetTop, 'parallax-Novatar-3', 0.7, 5, {
 					rotateRatio: 0,
 					side: 'left',
 				});

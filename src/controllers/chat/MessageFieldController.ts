@@ -1,7 +1,5 @@
 import { RootController } from 'controllers/RootController';
 import { makeAutoObservable } from 'mobx';
-// import { chat } from 'chat';
-// import { getAvatarIconImageUrl } from 'utils/url';
 import { langService } from 'services/LangService';
 
 export class MessageFieldController {

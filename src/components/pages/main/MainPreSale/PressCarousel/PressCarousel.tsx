@@ -47,7 +47,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.theguardian.com/football/blog/2021/nov/18/here-be-cryptodragons-what-is-paul-pogba-selling-and-should-we-be-wary'
+			'https://www.theguardian.com/football/blog/2021/nov/18/here-be-cryptoNovatars-what-is-paul-pogba-selling-and-should-we-be-wary'
 		}
 		rel="noreferrer"
 	>
@@ -59,7 +59,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.bloomberg.com/press-releases/2021-11-07/cryptodragons-legendary-egg-sold-for-35-eth-in-seconds-during-primary-sale'
+			'https://www.bloomberg.com/press-releases/2021-11-07/cryptoNovatars-legendary-novatar-sold-for-35-eth-in-seconds-during-primary-sale'
 		}
 		rel="noreferrer"
 	>
@@ -68,7 +68,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://cointelegraph.com/news/nifty-news-2-5m-virtual-land-sale-metasoccer-raises-2-2m-cryptodragons-get-egg-cited'
+			'https://cointelegraph.com/news/nifty-news-2-5m-virtual-land-sale-metasoccer-raises-2-2m-cryptoNovatars-get-novatar-cited'
 		}
 		rel="noreferrer"
 	>
@@ -77,7 +77,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://finance.yahoo.com/news/cryptodragons-legendary-dragon-egg-sold-160000886.html'
+			'https://finance.yahoo.com/news/cryptoNovatars-legendary-Novatar-novatar-sold-160000886.html'
 		}
 		rel="noreferrer"
 	>
@@ -93,7 +93,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://markets.businessinsider.com/news/stocks/cryptodragons-creates-history-35-eth-worth-nft-legendary-egg-sold-out-in-a-flash-1030945088'
+			'https://markets.businessinsider.com/news/stocks/cryptoNovatars-creates-history-35-eth-worth-nft-legendary-novatar-sold-out-in-a-flash-1030945088'
 		}
 		rel="noreferrer"
 	>
@@ -102,7 +102,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.investing.com/news/cryptocurrency-news/nft-world-records-cryptodragons-sold-out-500-eggs-in-its-primary-presale-in-he-winkling-of-n-ye-2672008'
+			'https://www.investing.com/news/cryptocurrency-news/nft-world-records-cryptoNovatars-sold-out-500-novatars-in-its-primary-presale-in-he-winkling-of-n-ye-2672008'
 		}
 		rel="noreferrer"
 	>
@@ -110,7 +110,7 @@ const logoLinks = [
 	</a>,
 	<a
 		target={'_blank'}
-		href={'https://beincrypto.com/cryptodragons-eggs-come-first-what-will-be-next/'}
+		href={'https://beincrypto.com/cryptoNovatars-novatars-come-first-what-will-be-next/'}
 		rel="noreferrer"
 	>
 		<img src={beInCryptoSvg} alt={'Be In Crypto logo'} />
@@ -118,7 +118,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://ambcrypto.com/cryptodragons-a-unique-ethereum-blockchain-based-nft-metaverse/'
+			'https://ambcrypto.com/cryptoNovatars-a-unique-ethereum-blockchain-based-nft-metaverse/'
 		}
 		rel="noreferrer"
 	>
@@ -127,7 +127,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.newsbtc.com/news/company/legendary-dragons-and-499-more-nft-eggs-sold-out-in-no-time/'
+			'https://www.newsbtc.com/news/company/legendary-Novatars-and-499-more-nft-novatars-sold-out-in-no-time/'
 		}
 		rel="noreferrer"
 	>
@@ -136,7 +136,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://news.bitcoin.com/cryptodragons-introduces-a-world-class-blockchain-dna-project/'
+			'https://news.bitcoin.com/cryptoNovatars-introduces-a-world-class-blockchain-dna-project/'
 		}
 		rel="noreferrer"
 	>
@@ -144,7 +144,7 @@ const logoLinks = [
 	</a>,
 	<a
 		target={'_blank'}
-		href={'https://cryptodaily.co.uk/2021/11/cryptodragons-successfully-sold-out'}
+		href={'https://cryptodaily.co.uk/2021/11/cryptoNovatars-successfully-sold-out'}
 		rel="noreferrer"
 	>
 		<img src={cryptoDailySvg} alt={'crypto daily logo'} />
@@ -152,7 +152,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://bitcoinist.com/legendary-dragon-nft-egg-sold-out-in-10-seconds-during-primary-sale/'
+			'https://bitcoinist.com/legendary-Novatar-nft-novatar-sold-out-in-10-seconds-during-primary-sale/'
 		}
 		rel="noreferrer"
 	>
@@ -160,7 +160,7 @@ const logoLinks = [
 	</a>,
 	<a
 		target={'_blank'}
-		href={'https://coingape.com/cryptodragons-users-can-earn-by-holding-an-nft-dragon/'}
+		href={'https://coingape.com/cryptoNovatars-users-can-earn-by-holding-an-nft-Novatar/'}
 		rel="noreferrer"
 	>
 		<img src={coingapeSvg} alt={'Coingape logo'} />
@@ -168,7 +168,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://u.today/cryptodragons-nft-ecosystem-introduces-its-ai-generated-collections-details-2'
+			'https://u.today/cryptoNovatars-nft-ecosystem-introduces-its-ai-generated-collections-details-2'
 		}
 		rel="noreferrer"
 	>
@@ -176,7 +176,9 @@ const logoLinks = [
 	</a>,
 	<a
 		target={'_blank'}
-		href={'https://money.yahoo.com/news/cryptodragons-legendary-egg-sold-35-214500406.html'}
+		href={
+			'https://money.yahoo.com/news/cryptoNovatars-legendary-novatar-sold-35-214500406.html'
+		}
 		rel="noreferrer"
 	>
 		<img src={yahooMoneySvg} alt={'Yahoo Money'} />
@@ -184,7 +186,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.nasdaq.com/press-release/cryptodragons-legendary-egg-sold-for-35-eth-in-seconds-during-primary-sale-2021-11-07'
+			'https://www.nasdaq.com/press-release/cryptoNovatars-legendary-novatar-sold-for-35-eth-in-seconds-during-primary-sale-2021-11-07'
 		}
 		rel="noreferrer"
 	>
@@ -193,7 +195,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.benzinga.com/pressreleases/21/11/23944009/cryptodragons-legendary-egg-sold-for-35-eth-in-seconds-during-primary-sale'
+			'https://www.benzinga.com/pressreleases/21/11/23944009/cryptoNovatars-legendary-novatar-sold-for-35-eth-in-seconds-during-primary-sale'
 		}
 		rel="noreferrer"
 	>
@@ -202,7 +204,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://www.digitaljournal.com/pr/cryptodragons-legendary-egg-sold-for-35-eth-in-seconds-during-primary-sale'
+			'https://www.digitaljournal.com/pr/cryptoNovatars-legendary-novatar-sold-for-35-eth-in-seconds-during-primary-sale'
 		}
 		rel="noreferrer"
 	>
@@ -211,7 +213,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://cryptocurrency.com.tr/here-be-cryptodragons-what-is-paul-pogba-selling-and-should-we-be-wary-22988'
+			'https://cryptocurrency.com.tr/here-be-cryptoNovatars-what-is-paul-pogba-selling-and-should-we-be-wary-22988'
 		}
 		rel="noreferrer"
 	>
@@ -220,7 +222,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://uk.sports.yahoo.com/news/cryptodragons-paul-pogba-selling-wary-200014771.html'
+			'https://uk.sports.yahoo.com/news/cryptoNovatars-paul-pogba-selling-wary-200014771.html'
 		}
 		rel="noreferrer"
 	>
@@ -229,7 +231,7 @@ const logoLinks = [
 	<a
 		target={'_blank'}
 		href={
-			'https://sydneynewstoday.com/cryptodragonsden-what-does-paul-pogba-sell-soccer/430191/'
+			'https://sydneynewstoday.com/cryptoNovatarsden-what-does-paul-pogba-sell-soccer/430191/'
 		}
 		rel="noreferrer"
 	>

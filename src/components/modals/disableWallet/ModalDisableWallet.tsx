@@ -50,7 +50,7 @@ export const ModalDisableWallet: React.FC = observer(() => {
 					{langService.getTranslationByPath(
 						'profile',
 						'settings',
-						'disconnectWalletDragonLostDescription'
+						'disconnectWalletNovatarLostDescription'
 					)}
 				</p>
 				<div className={style.disableWallet__buttons}>

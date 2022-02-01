@@ -6,13 +6,10 @@ import style from 'components/modals/gallery/ModalGallery.module.scss';
 import cx from 'classnames';
 import { map, range } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
-// import { ReactComponent as Box } from 'static/images/AvatarBox.svg';
 
-// const pointsCount = 5;
 export const ModalGallery: React.FC = observer(() => {
 	const { isOpenedGalleryModal, closeGalleryModal, currentImage, imagesList, setCurrentImage } =
 		controller.home.gallery;
-	// const imageRef = useRef(null);
 	const imageRef = useRef<HTMLDivElement>(null);
 	const [modalWidth, setModalWidth] = useState<number>(936);
 
@@ -43,7 +40,6 @@ export const ModalGallery: React.FC = observer(() => {
 		} else if (side === 'right' && currentImage !== Object.keys(imagesList).length) {
 			setCurrentImage(currentImage + 1);
 			if (bar && currentImage > 3 && currentImage < Object.keys(imagesList).length - 1) {
-				// bar.scrollTo({ left: bar.scrollLeft + 32, behavior: 'smooth' });
 				const translate: number =
 					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
 				if ((currentImage * 32 + translate) / 32 > 3) {
@@ -84,7 +80,6 @@ export const ModalGallery: React.FC = observer(() => {
 					alt="novatar"
 					onLoad={setWidth}
 				/>
-				{/* <Box className={style.avatarBox} /> */}
 			</div>
 			<div className={style.navigationWrapper}>
 				<div

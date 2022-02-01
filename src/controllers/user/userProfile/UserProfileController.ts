@@ -21,10 +21,10 @@ export class UserProfileController extends PageController {
 
 	isBlocked = false;
 
-	totalDragons: number | null = null;
+	totalNovatars: number | null = null;
 
 	getUserInfoStatus: EAsyncState = EAsyncState.IDLE;
-	getDragonsStatus: EAsyncState = EAsyncState.IDLE;
+	getNovatarsStatus: EAsyncState = EAsyncState.IDLE;
 
 	form: UserProfileReportFormController;
 
@@ -46,13 +46,13 @@ export class UserProfileController extends PageController {
 			avatarId: observable,
 			isBlocked: observable,
 			getUserInfoStatus: observable,
-			getDragonsStatus: observable,
+			getNovatarsStatus: observable,
 			isOpenedReportModal: observable,
 			isOpenedSettingsModal: observable,
-			totalDragons: observable,
+			totalNovatars: observable,
 			getUserInfoByWalletId: action,
 			isProfileWalletEqualCurrentUserWallet: computed,
-			// getDragonsByPaginate: action,
+			// getNovatarsByPaginate: action,
 		});
 	}
 
@@ -165,7 +165,7 @@ export class UserProfileController extends PageController {
 		this.walletId = null;
 		this.nickname = null;
 		this.avatarId = null;
-		this.totalDragons = null;
+		this.totalNovatars = null;
 		this.isBlocked = false;
 		this.email = null;
 	};

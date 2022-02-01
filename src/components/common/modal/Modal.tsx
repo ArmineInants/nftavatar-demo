@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, createRef } from 'react';
+import React, { createRef, useEffect, useRef } from 'react';
 import cx from 'classnames';
 import style from 'components/common/modal/Modal.module.scss';
 import { Button } from 'components/common/buttons/Button/Button';
@@ -8,7 +8,7 @@ import { ExitIcon } from 'components/common/icons/ExitIcon';
 import { langService } from 'services/LangService';
 import { controller } from 'controllers/RootController';
 import { isMobileWidth } from 'utils/responsive';
-import { disableBodyScroll, clearAllBodyScrollLocks } from 'body-scroll-lock';
+import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 
 interface IModalProps {
 	isOpened: boolean;
@@ -165,7 +165,7 @@ export const Modal: React.FC<IModalProps> = ({
 											className={style.modalHeaderImage}
 											style={{ top: header.imageOffset || '0' }}
 										>
-											<img src={String(header.content)} alt="Dragons" />
+											<img src={String(header.content)} alt="Novatars" />
 										</div>
 									)}
 								</div>

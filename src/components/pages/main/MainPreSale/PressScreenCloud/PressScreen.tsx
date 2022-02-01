@@ -68,7 +68,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://cointelegraph.com/news/nifty-news-madworld-partners-with-xtreme-pong-for-nft-drop-cryptodragons-nfts-sell-out-in-10-seconds-and-beeple-collector-buys-rare-pepe-meme-nft-for-500k'
+								'https://cointelegraph.com/news/nifty-news-madworld-partners-with-xtreme-pong-for-nft-drop-cryptoNovatars-nfts-sell-out-in-10-seconds-and-beeple-collector-buys-rare-pepe-meme-nft-for-500k'
 							}
 							rel="noreferrer"
 							className={style.coinTelegraphSvg}
@@ -82,7 +82,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://money.yahoo.com/news/cryptodragons-legendary-egg-sold-35-214500406.html'
+								'https://money.yahoo.com/news/cryptoNovatars-legendary-novatar-sold-35-214500406.html'
 							}
 							rel="noreferrer"
 							className={style.yahooMoneySvg}
@@ -92,7 +92,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://coincodex.com/article/12657/fresh-nft-cryptodragons-project-is-here-with-their-own-blockchain-dna/'
+								'https://coincodex.com/article/12657/fresh-nft-cryptoNovatars-project-is-here-with-their-own-blockchain-dna/'
 							}
 							rel="noreferrer"
 							className={style.coinCodexSvg}
@@ -102,7 +102,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://thenewscrypto.com/cryptodragons-when-technology-meets-art/'
+								'https://thenewscrypto.com/cryptoNovatars-when-technology-meets-art/'
 							}
 							rel="noreferrer"
 							className={style.thenewscryptoSvg}
@@ -116,7 +116,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://www.investing.com/news/cryptocurrency-news/nft-world-records-cryptodragons-sold-out-500-eggs-in-its-primary-presale-in-he-winkling-of-n-ye-2672008'
+								'https://www.investing.com/news/cryptocurrency-news/nft-world-records-cryptoNovatars-sold-out-500-novatars-in-its-primary-presale-in-he-winkling-of-n-ye-2672008'
 							}
 							rel="noreferrer"
 							className={style.investingSvg}
@@ -126,7 +126,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://www.bloomberg.com/press-releases/2021-11-07/cryptodragons-legendary-egg-sold-for-35-eth-in-seconds-during-primary-sale'
+								'https://www.bloomberg.com/press-releases/2021-11-07/cryptoNovatars-legendary-novatar-sold-for-35-eth-in-seconds-during-primary-sale'
 							}
 							rel="noreferrer"
 							className={style.bloombergSvg}
@@ -136,7 +136,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://cryptodaily.co.uk/2021/11/cryptodragons-successfully-sold-out'
+								'https://cryptodaily.co.uk/2021/11/cryptoNovatars-successfully-sold-out'
 							}
 							rel="noreferrer"
 							className={style.cryptoDailySvg}
@@ -146,7 +146,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://markets.businessinsider.com/news/stocks/cryptodragons-creates-history-35-eth-worth-nft-legendary-egg-sold-out-in-a-flash-1030945088'
+								'https://markets.businessinsider.com/news/stocks/cryptoNovatars-creates-history-35-eth-worth-nft-legendary-novatar-sold-out-in-a-flash-1030945088'
 							}
 							rel="noreferrer"
 							className={style.marketsSvg}
@@ -156,7 +156,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://markets.businessinsider.com/news/stocks/cryptodragons-launches-its-metaverse-on-the-ethereum-blockchain-1030889212'
+								'https://markets.businessinsider.com/news/stocks/cryptoNovatars-launches-its-metaverse-on-the-ethereum-blockchain-1030889212'
 							}
 							rel="noreferrer"
 							className={style.coinspeakerSvg}
@@ -166,7 +166,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://style.yahoo.com/cryptodragons-next-gen-nft-project-011400352.html'
+								'https://style.yahoo.com/cryptoNovatars-next-gen-nft-project-011400352.html'
 							}
 							rel="noreferrer"
 							className={style.yahooLifestyleSvg}
@@ -180,7 +180,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://www.newsbtc.com/news/company/legendary-dragons-and-499-more-nft-eggs-sold-out-in-no-time/'
+								'https://www.newsbtc.com/news/company/legendary-Novatars-and-499-more-nft-novatars-sold-out-in-no-time/'
 							}
 							rel="noreferrer"
 							className={style.newsBtcSvg}
@@ -190,7 +190,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://ihodl.com/press-releases/2021-10-21/cryptodragons-why-new-dragon-metaverse-going-disrupt-ethereum-blockchain/'
+								'https://ihodl.com/press-releases/2021-10-21/cryptoNovatars-why-new-Novatar-metaverse-going-disrupt-ethereum-blockchain/'
 							}
 							rel="noreferrer"
 							className={style.hodlSvg}
@@ -210,7 +210,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://finance.yahoo.com/news/cryptodragons-legendary-egg-sold-35-214500406.html'
+								'https://finance.yahoo.com/news/cryptoNovatars-legendary-novatar-sold-35-214500406.html'
 							}
 							rel="noreferrer"
 							className={style.yahooFinanceSvg}
@@ -232,7 +232,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://ambcrypto.com/cryptodragons-a-unique-ethereum-blockchain-based-nft-metaverse/'
+								'https://ambcrypto.com/cryptoNovatars-a-unique-ethereum-blockchain-based-nft-metaverse/'
 							}
 							rel="noreferrer"
 							className={style.ambcryptoSvg}
@@ -250,7 +250,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://coingape.com/cryptodragons-users-can-earn-by-holding-an-nft-dragon/'
+								'https://coingape.com/cryptoNovatars-users-can-earn-by-holding-an-nft-Novatar/'
 							}
 							rel="noreferrer"
 							className={style.coingapeSvg}
@@ -260,7 +260,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://news.bitcoin.com/cryptodragons-introduces-a-world-class-blockchain-dna-project/'
+								'https://news.bitcoin.com/cryptoNovatars-introduces-a-world-class-blockchain-dna-project/'
 							}
 							rel="noreferrer"
 							className={style.bitcoinSvg}
@@ -270,7 +270,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://news.yahoo.com/cryptodragons-next-gen-nft-project-011400352.html'
+								'https://news.yahoo.com/cryptoNovatars-next-gen-nft-project-011400352.html'
 							}
 							rel="noreferrer"
 							className={style.yahooNewsSvg}
@@ -280,7 +280,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://bitcoinist.com/legendary-dragon-nft-egg-sold-out-in-10-seconds-during-primary-sale/'
+								'https://bitcoinist.com/legendary-Novatar-nft-novatar-sold-out-in-10-seconds-during-primary-sale/'
 							}
 							rel="noreferrer"
 							className={style.bitcoinistSvg}
@@ -290,7 +290,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://beincrypto.com/cryptodragons-eggs-come-first-what-will-be-next/'
+								'https://beincrypto.com/cryptoNovatars-novatars-come-first-what-will-be-next/'
 							}
 							rel="noreferrer"
 							className={style.beInCryptoSvg}
@@ -300,7 +300,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://coinquora.com/cryptodragons-the-real-dragons-of-the-nft-world/'
+								'https://coinquora.com/cryptoNovatars-the-real-Novatars-of-the-nft-world/'
 							}
 							rel="noreferrer"
 							className={style.coinquoraSvg}
@@ -310,7 +310,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://dailycryptopost.com/cryptodragons-offers-10000-limited-unique-egg-nft-collection//'
+								'https://dailycryptopost.com/cryptoNovatars-offers-10000-limited-unique-novatar-nft-collection//'
 							}
 							rel="noreferrer"
 							className={style.dailycryptopostSvg}
@@ -324,7 +324,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://btcmanager.com/cryptodragons-nft-project-blockchain-dna/'
+								'https://btcmanager.com/cryptoNovatars-nft-project-blockchain-dna/'
 							}
 							rel="noreferrer"
 							className={style.btcmanagerSvg}
@@ -334,7 +334,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://thecapital.io/article/cryptodragons-the-idea-behind-the-blockchain-dna-and-the-dragon-battles-MnXBO6MU3FaboScjL73'
+								'https://thecapital.io/article/cryptoNovatars-the-idea-behind-the-blockchain-dna-and-the-Novatar-battles-MnXBO6MU3FaboScjL73'
 							}
 							rel="noreferrer"
 							className={style.thecapitalSvg}
@@ -344,7 +344,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://coinpedia.org/news/nft-dragon-metaverse-interview-with-cryptodragons/'
+								'https://coinpedia.org/news/nft-Novatar-metaverse-interview-with-cryptoNovatars/'
 							}
 							rel="noreferrer"
 							className={style.coinpediaSvg}
@@ -354,7 +354,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://u.today/press-releases/cryptodragons-new-nft-dragons-metaverse-has-the-potential-to-become-a-new-nft-star'
+								'https://u.today/press-releases/cryptoNovatars-new-nft-Novatars-metaverse-has-the-potential-to-become-a-new-nft-star'
 							}
 							rel="noreferrer"
 							className={style.uTodaySvg}
@@ -364,7 +364,7 @@ export const PressScreenCloud: React.FC = () => {
 						<a
 							target={'_blank'}
 							href={
-								'https://thebitcoinnews.com/will-cryptodragons-become-nft-game-changers/'
+								'https://thebitcoinnews.com/will-cryptoNovatars-become-nft-game-changers/'
 							}
 							rel="noreferrer"
 							className={style.thebitcoinnewsSvg}

@@ -8,27 +8,27 @@ import SwordWithError from 'static/icons/Transactions/SwordWithError.svg';
 import Ticket from 'static/icons/Transactions/Ticket.svg';
 import TicketWithError from 'static/icons/Transactions/TicketWithError.svg';
 import Transaction from 'static/icons/Transactions/Transaction.svg';
-import EggReservation from 'static/icons/Transactions/EggReservation.svg';
+import NovatarReservation from 'static/icons/Transactions/NovatarReservation.svg';
 
 export const transactionIcons = {
 	sendGift: Present,
 	receiveGift: Present,
-	sellDragon: Ticket,
-	withdrawDragonFromSale: TicketWithError,
-	buyDragon: Ticket,
-	buyDragonFromPlatform: Ticket,
-	successfulDragonSale: Ticket,
+	sellNovatar: Ticket,
+	withdrawNovatarFromSale: TicketWithError,
+	buyNovatar: Ticket,
+	buyNovatarFromPlatform: Ticket,
+	successfulNovatarSale: Ticket,
 	transferredBalanceFromSiring: Transaction,
-	putDragonInArena: Sword,
-	withdrawDragonFromArena: SwordWithError,
+	putNovatarInArena: Sword,
+	withdrawNovatarFromArena: SwordWithError,
 	winArena: Cup,
 	loseArena: Bones,
-	siringDragon: Lock,
-	withdrawDragonFromSiring: LockWithError,
-	siringWithOthersDragon: Lock,
-	siringWithMyDragon: Lock,
-	siringOwnDragons: Lock,
-	eggPresold: EggReservation,
-	eggBought: Ticket,
-	openEgg: EggReservation,
+	siringNovatar: Lock,
+	withdrawNovatarFromSiring: LockWithError,
+	siringWithOthersNovatar: Lock,
+	siringWithMyNovatar: Lock,
+	siringOwnNovatars: Lock,
+	novatarPresold: NovatarReservation,
+	novatarBought: Ticket,
+	openNovatar: NovatarReservation,
 };

@@ -59,9 +59,6 @@
     }
 
     &__userButtons {
-        // display: grid;
-        // grid-template-columns: auto auto;
-        // column-gap: 20px;
         display: flex;
         &>*:first-child {
             margin-right: 20px;
@@ -71,7 +68,6 @@
             margin-top: 24px;
         }
         @include respond-to($watch) {
-            // display: block;
             flex-direction: column;
             &>*:first-child {
                 margin-right: 0px;
@@ -106,7 +102,6 @@
         height: 168px;
 
         @include respond-to($mobile) {
-            // margin: auto;
             margin-bottom: 24px;
         }
     }
@@ -149,13 +144,13 @@
     }
 }
 
-.noEgg {
+.noNovatar {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    .eggIcon {
+    .novatarIcon {
         width: 40px;
         height: 51px;
         fill: #414379;
@@ -168,13 +163,12 @@
 
     &Text {
         margin-top: 16px;
-        // color: $darkTheme_rain;
         color: #FFFFFF;
     }
 
 }
 
-.reservedEggs {
+.reservedNovatars {
     position: relative;
     z-index: 2;
 
@@ -207,7 +201,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    // border-radius: 30px;
     position: relative;
     height: 358px;
 
@@ -220,12 +213,7 @@
     @include respond-to($watch) {
         height: 670px;
     }
-    
-    // svg {
-    //     height: 100%;
-    //     height: 420px;
-    //     width: auto;
-    // }
+
     .discordBtn {
         svg {
             margin-right: 13px;
@@ -234,7 +222,6 @@
             }
         }
         @include respond-to($mobile) {
-            // width: 100% !important;
            button {
                width: 100% !important;
            }
@@ -282,7 +269,6 @@
             height: auto;
             width: 59%;
             bottom: 50%;
-            // top: -50px;
         }
         @include respond-to($mobile) {
             width: calc(100% + 66px);

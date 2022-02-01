@@ -24,32 +24,6 @@ export const UserAuthForm: React.FC<IUserAuthProps> = ({
 }) => {
 	return (
 		<div>
-			{/*<TextField
-				inputLabel={{
-					name: langService.getTranslationByPath('profile', 'settings', 'email'),
-					isRequired: false,
-				}}
-				required
-				status={
-					!formValidationState.email && email !== ''
-						? EWrapperStatus.Error
-						: EWrapperStatus.Default
-				}
-				value={email || ''}
-				onChange={(e) => onChangeEmail(e.target.value)}
-				placeholder={langService.getTranslationByPath(
-					'profile',
-					'settings',
-					'emailPlaceholder'
-				)}
-				icon={{ component: <CrossIcon />, side: 'right' }}
-				onIconClick={() => {
-					onChangeEmail('');
-				}}
-				isHiddenIcon={email === ''}
-				fullWidth
-			/>
-			<br />*/}
 			<TextField
 				inputLabel={{
 					name: langService.getTranslationByPath('profile', 'settings', 'nickname'),

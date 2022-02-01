@@ -4,7 +4,6 @@ import { RootController } from 'controllers/RootController';
 import { ERoute } from 'enum/route';
 import { match, matchPath } from 'react-router-dom';
 import { makeAutoObservable } from 'mobx';
-// import { getAccessToken } from 'axios-jwt';
 import { IParamsResult } from 'interfaces/Navigation';
 
 enum EPageListenerTypes {
@@ -12,7 +11,7 @@ enum EPageListenerTypes {
 	OnLeave = 'onPageLeave',
 }
 
-type IMatchResult = match<{ id: string; dragonId?: string }> | null;
+type IMatchResult = match<{ id: string; NovatarId?: string }> | null;
 
 type IPageListener = (match: IMatchResult, params: IParamsResult) => void;
 
