@@ -26,7 +26,7 @@ export class HomeAppearController {
 			this.removeClass('gens-bottom', styleGens);
 			return;
 		}
-		const sectionHowItWorks = document.getElementById('how-it-works');
+		const sectionHowItWorks = document.getElementById('how-it-works-section');
 		const sectionGenes = document.getElementById('genes');
 		if (sectionHowItWorks && elementInViewport(sectionHowItWorks)) {
 			this.setClass('how-it-works-1', styleHowItWorks);

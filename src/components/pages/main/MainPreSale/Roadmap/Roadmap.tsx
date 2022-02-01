@@ -74,9 +74,9 @@ const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => ({
 
 export const Roadmap: React.FC = () => {
 	return (
-		<section className={styles.section} id={'roadmap'}>
+		<section className={styles.section}>
 			<ConstrainedBox>
-				<div className={styles.header}>
+				<div className={styles.header} id={'roadmap'}>
 					<h1 className={cx(styles.title, 'headline-semi-large-font')}>
 						{langService.getTranslationByPath(
 							'preSale',
