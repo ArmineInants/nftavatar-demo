@@ -19,11 +19,11 @@ export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
 	const isRegistered = controller.currentUser.isRegistered();
-	const eggsLeft = 5;
+	const avatarsLeft = 5;
 	const maxCount = 5;
 
 	const increaseAmount = () => {
-		if (eggsLeft && reservedAvatarsCount + 1 > eggsLeft) {
+		if (avatarsLeft && reservedAvatarsCount + 1 > avatarsLeft) {
 			return;
 		}
 		if (isRegistered) {

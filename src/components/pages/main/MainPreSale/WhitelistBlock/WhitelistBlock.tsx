@@ -20,68 +20,15 @@ import { TextField } from 'components/common/inputs/TextField/TextField';
 import { UserState } from './components/userState/UserState';
 
 export const WhitelistBlock: React.FC = observer(() => {
-	// const [reservedEggsCount, setReservedEggsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
 	const isRegistered = controller.currentUser.isRegistered();
 	const { isInWishlist } = controller.currentUser;
 	const { email, setEmail } = controller.userProfile;
-	// const eggsLeft = 5;
-	// const maxCount = 5;
 
-	// const buttonWidth = !isMobileWidth() && isMobileOrTabletWidth() ? 224 : 181;
-	// const buttonHeight = !isMobileWidth() && isMobileOrTabletWidth()  ? 64 : 48;
-
-	// const increaseAmount = () => {
-	// 	if (eggsLeft && reservedEggsCount + 1 > eggsLeft) {
-	// 		return;
-	// 	}
-	// 	if (isRegistered) {
-	// 		// reservedEggsCount < userAvailableEggsCount &&
-	// 		// 	reservedEggsCount < maxCount &&
-	// 		// 	setReservedEggsCount(reservedEggsCount + 1);
-	// 		reservedEggsCount < 5 &&
-	// 			setReservedEggsCount(reservedEggsCount + 1);
-
-	// 		if (reservedEggsCount === 4) {
-	// 			controller.toast.makeToast(
-	// 				`You cannot have more than ${5} avatars per wallet`,
-	// 				'error'
-	// 			);
-	// 		}
-	// 	} else {
-	// 		reservedEggsCount < 5 && setReservedEggsCount(reservedEggsCount + 1);
-	// 	}
-	// };
-
-	// const decreaseAmount = () => {
-	// 	reservedEggsCount > 1 && setReservedEggsCount(reservedEggsCount - 1);
-	// };
-
-	// const onEggReserve = async () => {
-	// 	controller.toast.makeToast(
-	// 		`Reservation is not available now`,
-	// 		'error'
-	// 	);
-	// setIsBuying(true);
-	// try {
-	// 	await onActionClick(
-	// 		rarity === 'random'
-	// 			? EDragonType.Unknown
-	// 			: rarity === 'epic'
-	// 			? EDragonType.Epic20
-	// 			: EDragonType.Legendary,
-	// 		reservedEggsCount
-	// 	);
-	// } catch (e) {
-	// 	setIsBuying(false);
-	// }
-	// setIsBuying(false);
-	// };
 	return (
 		<section className={style.section} id={'wishlist-block'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>Wishlist</h1>
 						<p className={cx('body-font-20', style.description)}>
@@ -91,7 +38,6 @@ export const WhitelistBlock: React.FC = observer(() => {
 						</p>
 					</div>
 					<div className={style.content}>
-						{/* <Border className={style.borderSvg} /> */}
 						<picture>
 							<source srcSet={blockMob} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
@@ -103,18 +49,6 @@ export const WhitelistBlock: React.FC = observer(() => {
 							/>
 						</picture>
 						<div className={style.leftBlock}>
-							{/* {!isRegistered && (
-								<Button
-									classNames={[style.connectButton]}
-									onClick={() => controller.gameStartHandler()}
-									// widht={buttonWidth}
-									// height={buttonHeight}
-									// isLoading={isBuying || isLocked}
-									// id={'Reserve ' + rarity}
-								>
-									Connect wallet
-								</Button>
-							)} */}
 							<UserState />
 							{isRegistered && isInWishlist ? (
 								<div className={style.inWishlistText}>
@@ -125,31 +59,16 @@ export const WhitelistBlock: React.FC = observer(() => {
 									<div className={style.emailWrap}>
 										<label htmlFor={'wishlist-email'}>E-mail</label>
 										<TextField
-											// inputLabel={{
-											// 	name: langService.getTranslationByPath('profile', 'settings', 'nickname'),
-											// 	isRequired: false,
-											// }}
-											required
-											// status={
-											// 	!formValidationState.nickname
-											// 		? EWrapperStatus.Error
-											// 		: EWrapperStatus.Default
-											// }
 											value={email || ''}
 											onChange={(e) => setEmail(e.target.value)}
 											placeholder={'example@gmail.com'}
 											theme="dark"
-											// fullWidth
 										/>
 									</div>
 									<Button
 										classNames={[style.addButton]}
 										onClick={() => controller.wallet.addWalletToWishlist()}
 										disabled={!isRegistered || !email}
-										// widht={buttonWidth}
-										// height={buttonHeight}
-										// isLoading={isBuying || isLocked}
-										// id={'Reserve ' + rarity}
 									>
 										Add me to wish list
 									</Button>
