@@ -1,7 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
-import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
+// import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
 import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
@@ -14,7 +14,7 @@ export class HomeController {
 	congratsTransactionHash: string | null = null;
 
 	appearing: HomeAppearController;
-	parallax: PresaleLandingParallaxController;
+	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
 	presaleDate = PRESALE_DATE;
@@ -23,7 +23,7 @@ export class HomeController {
 
 	constructor(root: RootController) {
 		this.root = root;
-		this.parallax = new PresaleLandingParallaxController();
+		// this.parallax = new PresaleLandingParallaxController();
 		this.appearing = new HomeAppearController();
 
 		this.video = new HomeVideoController();
@@ -33,7 +33,7 @@ export class HomeController {
 
 	onArrive(): void {
 		this.appearing.init();
-		this.parallax.init();
+		// this.parallax.init();
 	}
 
 	openCongratsBuyNovatar = (transactionHash: string): void => {
