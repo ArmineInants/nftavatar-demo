@@ -1,6 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { browserType } from '../../utils/browser';
 import { EBrowser } from '../../enum/browser';
+import { throttle } from 'lodash';
 
 export class PresaleLandingParallaxController {
 	parallaxEnabled = false;
@@ -19,14 +20,14 @@ export class PresaleLandingParallaxController {
 
 		this.defineParallax();
 		if (this.parallaxEnabled) {
-			const rerender = () => {
+			const rerender = throttle(() => {
 				const scrollTop = window.scrollY;
 				if (scrollTop !== this.windowTop) {
 					this.windowTop = scrollTop;
 					this.renderParallax();
 				}
 				window.requestAnimationFrame(rerender);
-			};
+			}, 50);
 			rerender();
 			window.addEventListener('resize', () => this.defineParallax());
 		}
@@ -84,7 +85,7 @@ export class PresaleLandingParallaxController {
 	resetParallax = (nodeId: string) => {
 		const node = document.getElementById(nodeId);
 		if (node) {
-			node.style.transform = `translateY(30%)`;
+			node.style.transform = `translateY(0%)`;
 		}
 	};
 }
