@@ -15,7 +15,7 @@ export class PresaleLandingParallaxController {
 		if (browserType() === EBrowser.Safari || window.innerWidth < 1300) {
 			return;
 		}
-		if (this.initAvatarsOffsetTop) return;
+		// if (this.initAvatarsOffsetTop) return;
 
 		this.defineParallax();
 		if (this.parallaxEnabled) {

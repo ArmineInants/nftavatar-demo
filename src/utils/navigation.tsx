@@ -1,7 +1,14 @@
 import { ERoute } from 'enum/route';
 import { ReactComponent as TransactionsIcon } from 'static/icons/Header/TransactionsIcon.svg';
+// import SettingsIcon from 'static/icons/Header/SettingsIcon.svg';
 import { ReactComponent as ProfileIcon } from 'static/icons/Profile-icon.svg';
+// import { langService } from 'services/LangService';
+
 import { avatarPaperPath } from 'constants/static';
+// import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
+// import { getGitBookUrl } from './url';
+// import { dragonLanguage } from 'constants/static';
+// import { legendPath } from 'constants/static';
 
 interface ICommonPath {
 	url: ERoute;
