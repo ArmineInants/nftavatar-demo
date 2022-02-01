@@ -22,6 +22,7 @@ export class UserSettingsWalletController {
 			await apiController.removeAccountInformation();
 
 			await this.root.currentUser.logout();
+			this.root.userProfile.email = null;
 		} catch (_) {
 			this.root.toast.makeToast(
 				langService.getTranslationByPath('errors', 'disconnectWalletError'),
