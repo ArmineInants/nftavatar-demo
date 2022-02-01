@@ -6,8 +6,8 @@ import { Button } from 'components/common/buttons/Button/Button';
 
 import styles from 'components/pages/main/MainPreSale/FollowUs/FollowUs.module.scss';
 
-import DragonAndStars from './components/images/dragon.jpg';
-import DragonAndStarsMobile from './components/images/dragon_mobile.png';
+import NovatarAndStars from './components/images/Novatar.jpg';
+import NovatarAndStarsMobile from './components/images/Novatar_mobile.png';
 import DiscordLogo from './components/images/discord_logo.svg';
 import FlowerEllipse from 'static/icons/MainPage/preSaleMainScreen/flower-ellipse.svg';
 
@@ -78,13 +78,13 @@ export const FollowUs: React.FC = () => {
 							</div>
 							<img
 								className={cx(styles.card, 'hidden-mobile')}
-								src={DragonAndStars}
-								alt="cryptodragon"
+								src={NovatarAndStars}
+								alt="cryptoNovatar"
 							/>
 							<img
 								className={cx(styles.card, 'show-mobile')}
-								src={DragonAndStarsMobile}
-								alt="cryptodragon"
+								src={NovatarAndStarsMobile}
+								alt="cryptoNovatar"
 								loading={'lazy'}
 							/>
 							<div

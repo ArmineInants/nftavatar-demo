@@ -13,9 +13,6 @@
         align-items: center;
         height: 100%;
         padding: 0 20px;
-        // @media (min-width: 1600px) {
-        //     padding: 0 12px;
-        // }
         @include respond-to($laptop) {
             padding: 0 8px;
         }
@@ -77,17 +74,6 @@
         &:hover {
             color: $nipple_1;
         }
-
-        //@media (min-width: 1600px) {
-        //    font-size: 18px;
-        //    line-height: 150%;
-        //}
-        //@include respond-to($laptop) {
-        //    font-size: 13px;
-        //}
-        //@include respond-to($tablet) {
-        //    font-size: 16px;
-        //}
 
         &--highlighted {
             &:after{

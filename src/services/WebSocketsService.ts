@@ -1,6 +1,6 @@
 import { WSMsgTypes } from 'enum/websockets';
 import { PLACEHOLDER_JWT } from 'constants/constants';
-import { IWSSendDataShape, IWSHeartbeatMsgProps } from 'interfaces/WS';
+import { IWSHeartbeatMsgProps, IWSSendDataShape } from 'interfaces/WS';
 import { WebSocketConnection } from 'controllers/util/WebSocketsController';
 
 /**

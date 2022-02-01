@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-// import { Link } from 'components/common/Link/Link';
 import cx from 'classnames';
 import styles from 'components/layout/header/Navigation/Navigation.module.scss';
 import { COMMON_PATHS } from 'utils/navigation';
 import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 import { viewportScrollTo } from 'utils/viewport';
-// import { ERoute } from 'enum/route';
-// import { Notification } from 'components/layout/header/Notification/Notification';
 
 export const Navigation: React.FC = observer(() => {
 	const location = useLocation();
 	const [currentRoute, setCurrentRoute] = useState<string>(location.pathname);
 	const { highlightedPages } = controller.router;
-	// const { getCountOfMessages } = controller.chat;
 
 	useEffect(() => {
 		setCurrentRoute(location.pathname);

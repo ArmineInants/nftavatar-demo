@@ -16,7 +16,6 @@ export const HeaderAvatar: React.FC<HeaderAvatarProps> = ({ url, size, visibleMo
 			<img
 				style={{ width: size, height: size }}
 				className={cx(style.avatar__image, !visibleMob && 'hidden-mobile')}
-				// src={url}
 				src={defaultAvatar}
 				alt="Avatar"
 			/>

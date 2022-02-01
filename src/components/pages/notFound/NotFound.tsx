@@ -3,24 +3,11 @@ import cx from 'classnames';
 
 import { Button } from 'components/common/buttons/Button/Button';
 import styles from 'components/pages/notFound/NotFound.module.scss';
-// import illustrationMob from './illustrationMobile.png';
-// import illustrationTablet from './illustrationTablet.png';
-// import illustration from './illustration.png';
 import avatar404 from './avatar404.svg';
 
 export const NotFound: React.FC = () => {
 	return (
 		<div className={styles.pageNotFound}>
-			{/* <picture className={styles.pageNotFound__illustration}>
-				<source srcSet={illustrationMob} media="(max-width: 767px)" />
-				<source srcSet={illustrationTablet} media="(max-width: 1279px)" />
-				<img
-					src={illustration}
-					alt="reservation"
-					className={styles.pageNotFound__illustration__image}
-					loading={'lazy'}
-				/>
-			</picture> */}
 			<img
 				src={avatar404}
 				alt="Novatar"

@@ -19,7 +19,7 @@ export const handleWeb3Error = (e: { code: number; message: string } | any) => {
 
 	if (e.message.search('per user') !== -1) {
 		controller.toast.makeToast(
-			'We are sorry, this transaction cannot be completed, you reached your limit of 5 Eggs per wallet',
+			'We are sorry, this transaction cannot be completed, you reached your limit of 5 Novatars per wallet',
 			'error'
 		);
 		return;
@@ -27,7 +27,7 @@ export const handleWeb3Error = (e: { code: number; message: string } | any) => {
 
 	if (e.message.search('exceed total allowed presale count') !== -1) {
 		controller.toast.makeToast(
-			'We are sorry, there are no Eggs left in this reservation round',
+			'We are sorry, there are no Novatars left in this reservation round',
 			'error'
 		);
 		return;

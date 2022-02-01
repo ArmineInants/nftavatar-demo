@@ -1,19 +1,12 @@
 import React from 'react';
-// import cx from 'classnames';
-
 import style from 'components/pages/main/MainPreSale/Partner/Partner.module.scss';
 
 import pogba from './components/pogba.jpg';
 import pogbaMob from './components/pogba-mobile.jpg';
 import insta from './components/insta.svg';
 import twitter from './components/twitter.svg';
-
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
-
-// import { langService } from 'services/LangService';
-
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import UnderlineImg from '../DragonsUniverse/components/underline.svg';
+import UnderlineImg from '../NovatarsUniverse/components/underline.svg';
 import { GradientText } from 'components/common/GradientText/GradientText';
 
 export const Partner: React.FC = () => {
@@ -26,7 +19,7 @@ export const Partner: React.FC = () => {
 							Partnering with <GradientText>Paul Pogba</GradientText>
 						</h1>
 						<h1 className={style.subtitle}>
-							<span>"Father of Dragons"</span>
+							<span>"Father of Novatars"</span>
 							<img src={UnderlineImg} alt="" />
 						</h1>
 					</div>

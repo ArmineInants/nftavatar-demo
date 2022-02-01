@@ -6,9 +6,7 @@ import styles from 'components/common/Socials/Socials.module.scss';
 import { ReactComponent as Instagram } from 'static/icons/Socials/box/instagram.svg';
 import { ReactComponent as Discord } from 'static/icons/Socials/box/discord.svg';
 import { ReactComponent as Twitter } from 'static/icons/Socials/box/twitter.svg';
-// import { ReactComponent as Bordered } from 'static/icons/Socials/box/bordered.svg';
-
-import { INSTAGRAM_LINK, TWITTER_LINK, DISCORD_LINK } from 'constants/socials';
+import { DISCORD_LINK, INSTAGRAM_LINK, TWITTER_LINK } from 'constants/socials';
 
 export enum socialTypes {
 	discord = 'discord',
@@ -71,9 +69,6 @@ export const Socials: React.FC<SocialsProps> = ({
 							id={`${name}_${theme}`}
 							href={item.link}
 						>
-							{/* {
-							theme === 'bordered' && <Bordered className={styles.socials__link__border} />
-						} */}
 							<item.icon />
 						</a>
 					</li>

@@ -10,7 +10,7 @@ export const TestPage = observer(() => {
 			<button onClick={() => testController.runTestBattle('444', '666')}>
 				Запустить моковый бой [test]
 			</button>
-			<button onClick={testController.runDragonPickExample}>Выбор дракона [test]</button>
+			<button onClick={testController.runNovatarPickExample}>Выбор дракона [test]</button>
 		</ConstrainedBox>
 	);
 });

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import cx from 'clsx';
 
 import style from 'components/common/inputs/Range/Range.module.scss';

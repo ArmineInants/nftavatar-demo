@@ -7,8 +7,6 @@
     right: -28px;
     transform: translate(0%, 100%);
     background-color: #221F5C;
-    // padding: 12px 0;
-    // border-radius: 8px;
     box-shadow: $shadow_2;
     min-width: 230px;
     margin-top: 8px;
@@ -23,21 +21,6 @@
     &:hover {
         box-shadow: $shadow_1;
     }
-
-    // &:after {
-    //     content: "";
-    //     position: absolute;
-    //     top: -9px;
-    //     right: 20px;
-    //     background-color: #221F5C;
-    //     border-left: 1px solid $borderSecondary_2;
-    //     border-top: 1px solid $borderSecondary_2;
-    //     width: 16px;
-    //     height: 16px;
-    //     border-radius: 4px;
-    //     transform: rotate(45deg);
-    //     z-index: 9;
-    // }
 
     &__list {
         &__item {
@@ -70,7 +53,6 @@
 
             svg {
                 margin-right: 13px;
-                // opacity: 0.5;
 
                 transition: 0.2s;
 
