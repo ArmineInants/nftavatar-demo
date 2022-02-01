@@ -123,7 +123,8 @@ export const AvatarReservation: React.FC = observer(() => {
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={style.pink}>10 000 </span>Novatars left
+								<span className={style.pink}>10 000 </span>Novatars are available
+								for Pre Sale
 							</p>
 						</div>
 					</div>

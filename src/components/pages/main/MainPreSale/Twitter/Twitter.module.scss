@@ -62,8 +62,9 @@
             @include respond-to($mobile) {
                 margin: 0 2px;
                 width: calc(100% - 0px);
-                height: 570px;
-                padding: 6.5px;
+                // height: 570px;
+                height: auto;
+                padding: 39px 6.5px;
                 background-image: url('./components/background-mob.png');
             }
 

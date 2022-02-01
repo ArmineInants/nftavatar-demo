@@ -314,7 +314,6 @@
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				color: #56CCF2;
-				// width: auto;
 				span {
 					display: block;
 				}
@@ -358,12 +357,12 @@
 					// 	font-size: 70px;
 					// }
 					@include respond-to($mobile) {
-						width: unset;
-						font-size: 38px;
+						width: auto;
+						font-size: 34px;
 						line-height: 72px;
 					}
 					@include respond-to($watch) {
-						font-size: 32px;
+						font-size: 32px !important;
 					}
 				}
 
@@ -384,9 +383,9 @@
 				// }
 
 				@include respond-to($mobile) {
-					width: unset;
-					font-size: 82px;
+					font-size: 70px !important;
 					line-height: 100px;
+					width: auto;
 					// max-width: 274px;
 					// margin-top: 54px !important;
 
@@ -409,7 +408,7 @@
 					// }
 				}
 				@include respond-to($watch) {
-					font-size: 72px;
+					font-size: 72px !important;
 				}
 
 			}
