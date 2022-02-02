@@ -20,6 +20,7 @@ export type ITranslationData = {
 		['installationDone']: () => React.ReactNode;
 		['mathwalletDescription']: () => React.ReactNode;
 		['metamaskDescription']: () => React.ReactNode;
+		['onlyChromeOrFirefox']: () => React.ReactNode;
 		['openWithCoinbase']: () => React.ReactNode;
 		['playWithCoinbase']: () => React.ReactNode;
 		['wannaPlay']: () => React.ReactNode;
