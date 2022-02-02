@@ -6,6 +6,7 @@
         "weAreInSocial": "We are on social media"
     },
     "auth": {
+        "coinbaseDescription": "You will need a secure place to store your Novatars. We recommend Coinbase wallet.",
         "createAccount": "Create Account",
         "createAccountDisclaimer": "I agree to {0} and {1}",
         "downloadChrome": "Download Chrome",
@@ -525,6 +526,7 @@
             },
             "Whitelist": {
                 "availabilityTip": "Available starting December 24",
+                "cartTitle": "Reserve Novatar",
                 "title1": "Reserve",
                 "title3": "right now"
             },
@@ -606,6 +608,7 @@
             "disconnectWallet": "Disconnect wallet",
             "disconnectWalletDescription": "If you want to erase your user data or if you no longer agree to the Terms of Use or Privacy Policy, you can disconnect your wallet {0} from Novatars which means that you will no longer be able to access the website’s features.",
             "disconnectWalletErasionDescription": "Your nickname and IP address will be removed from our databases.",
+            "disconnectWalletLostDescription": "Your Avatars will not be lost. They will still be held in your wallet and you will be able to reconnect this wallet to Baby in the future as you know your seed phrases.",
             "email": "Email",
             "emailDisclaimer": "We require your email to send you product and account-related updates.",
             "emailPlaceholder": "E.g. index@mail.com",

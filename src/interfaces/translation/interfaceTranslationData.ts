@@ -8,6 +8,7 @@ export type ITranslationData = {
 		['weAreInSocial']: () => React.ReactNode;
 	};
 	['auth']: {
+		['coinbaseDescription']: () => React.ReactNode;
 		['createAccount']: () => React.ReactNode;
 		['createAccountDisclaimer']: (
 			param1: React.ReactNode,
@@ -539,6 +540,7 @@ export type ITranslationData = {
 			};
 			['Whitelist']: {
 				['availabilityTip']: () => React.ReactNode;
+				['cartTitle']: () => React.ReactNode;
 				['title1']: () => React.ReactNode;
 				['title3']: () => React.ReactNode;
 			};
@@ -620,6 +622,7 @@ export type ITranslationData = {
 			['disconnectWallet']: () => React.ReactNode;
 			['disconnectWalletDescription']: (param1: React.ReactNode) => React.ReactNode;
 			['disconnectWalletErasionDescription']: () => React.ReactNode;
+			['disconnectWalletLostDescription']: () => React.ReactNode;
 			['email']: () => React.ReactNode;
 			['emailDisclaimer']: () => React.ReactNode;
 			['emailPlaceholder']: () => React.ReactNode;
