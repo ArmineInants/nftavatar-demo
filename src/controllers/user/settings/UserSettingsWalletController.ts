@@ -43,7 +43,7 @@ export class UserSettingsWalletController {
 			this.openCongratsWishlistModal();
 			this.root.currentUser.isInWishlist = true;
 		} catch (_) {
-			this.root.toast.makeToast('Failed to add email. Try again', 'error');
+			this.root.toast.makeToast('Incorrect email, please try again', 'error');
 			return;
 		}
 		this.root.isGlobalLoading = false;
