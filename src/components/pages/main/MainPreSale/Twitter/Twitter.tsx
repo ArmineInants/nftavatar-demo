@@ -73,7 +73,7 @@ export const Twitter: React.FC = observer(() => {
 						<div className={style.center}>
 							<h1 className={cx(style.title, 'headline-large-font')}> </h1>
 							<div className={style.stageText}>
-								<span className={style.pink}>Pre sale</span>
+								<span className={style.pink}>Pre-sale</span>
 							</div>
 							<div className={style.description}>10 000</div>
 							<div className={style.stageText}>

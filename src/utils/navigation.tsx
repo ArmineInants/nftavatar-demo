@@ -5,10 +5,6 @@ import { ReactComponent as ProfileIcon } from 'static/icons/Profile-icon.svg';
 // import { langService } from 'services/LangService';
 
 import { avatarPaperPath } from 'constants/static';
-// import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
-// import { getGitBookUrl } from './url';
-// import { dragonLanguage } from 'constants/static';
-// import { legendPath } from 'constants/static';
 
 interface ICommonPath {
 	url: ERoute;
@@ -33,10 +29,6 @@ export const COMMON_PATHS: ICommonPath[] = [
 		blockId: 'how-it-works',
 		// icon: <MarketIcon />,
 	},
-	// {
-	// 	url: ERoute.Arena,
-	// 	name: 'How it works',
-	// },
 	{
 		url: ERoute.Main,
 		name: 'Roadmap',
@@ -51,12 +43,6 @@ export const COMMON_PATHS: ICommonPath[] = [
 		// isTargetBlank: true,
 		// isExternalUrl: true,
 	},
-	// {
-	// 	url: ERoute.Arena,
-	// 	name: 'FAQ',
-	// 	// isTargetBlank: true,
-	// 	// isExternalUrl: true,
-	// },
 	{
 		url: avatarPaperPath as ERoute,
 		name: 'Novatar Paper',

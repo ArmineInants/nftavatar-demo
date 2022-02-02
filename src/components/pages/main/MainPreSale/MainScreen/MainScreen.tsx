@@ -17,8 +17,8 @@ import { PRESALE_DATE } from 'constants/constants';
 import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
 const imagesList = {
-	1: avatars,
-	2: '',
+	1: '',
+	2: avatars,
 };
 
 export const MainScreen: React.FC = observer(() => {
@@ -64,7 +64,7 @@ export const MainScreen: React.FC = observer(() => {
 								height={64}
 								brackets
 							>
-								Join pre sale
+								Join pre-sale
 							</Button>
 							<Socials
 								listClass={style.socialLinks}
@@ -75,13 +75,6 @@ export const MainScreen: React.FC = observer(() => {
 					</div>
 					<div>
 						<div className={style.avatarsContainer}>
-							<img
-								src={(imagesList as any)[currentImage] as string}
-								className={style.avatarWrapper}
-								alt="baby and woman Novatars"
-								style={{ display: currentImage === 1 ? 'block' : 'none' }}
-								loading={'lazy'}
-							/>
 							<video
 								autoPlay
 								muted={true}
@@ -90,11 +83,18 @@ export const MainScreen: React.FC = observer(() => {
 								preload="metadata"
 								poster="https://pin.it/5fZHwwX"
 								playsInline
-								style={{ display: currentImage === 2 ? 'block' : 'none' }}
+								style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
 							>
 								<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
 							</video>
+							<img
+								src={(imagesList as any)[currentImage] as string}
+								className={style.avatarWrapper}
+								alt="baby and woman Novatars"
+								style={{ display: currentImage === 2 ? 'block' : 'none' }}
+								loading={'lazy'}
+							/>
 						</div>
 						<div className={style.navigationWrapper}>
 							<div
@@ -141,7 +141,7 @@ export const MainScreen: React.FC = observer(() => {
 						<Timer
 							title={
 								<>
-									Pre sale starts in<span>Febuary 27, 2:00 PM EST</span>
+									Pre-sale starts on<span>February 27, 2:00 PM EST</span>
 								</>
 							}
 							deadlineDate={PRESALE_DATE}

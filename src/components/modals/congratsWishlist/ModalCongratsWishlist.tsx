@@ -26,7 +26,9 @@ export const ModalCongratsWishlist: React.FC = observer(() => {
 			showExitIcon={false}
 		>
 			<div className={style.content}>
-				<img src={avatar} alt={''} />
+				<div className={style.imgWrapper}>
+					<img src={avatar} alt={''} />
+				</div>
 				<h3>Congratulations!</h3>
 				<p>You will be contacted 15 minutes before the start of sales!</p>
 				<div className={style.disableWallet__buttons}>
