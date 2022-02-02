@@ -163,12 +163,13 @@
                    justify-content: center;
                    padding-top: 0;
                 }
-                // @include respond-to($mobile) {
-                //     // height: 60%;
-                //     padding-bottom: 122px;
-                // }
+                @include respond-to($mobile) {
+                    height: auto;
+                    padding-bottom: 48px;
+                }
                 @include respond-to($watch) {
                     padding-top: 13px;
+                    padding-bottom: 28px;
                 }
         
                 .description {

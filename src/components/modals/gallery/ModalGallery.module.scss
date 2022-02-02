@@ -29,7 +29,7 @@
 .image {
     position: relative;
     width: auto;
-    height: calc(100% - 70px);
+    height: calc(100% - 80px);
     max-height: 934px;
     @include respond-to($tablet){
         width: 504px;
