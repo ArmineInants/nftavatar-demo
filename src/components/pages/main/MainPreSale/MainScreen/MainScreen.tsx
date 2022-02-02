@@ -141,7 +141,7 @@ export const MainScreen: React.FC = observer(() => {
 						<Timer
 							title={
 								<>
-									Pre sale starts in<span>Febuary 27, 2:00 PM EST</span>
+									Pre sale starts on<span>February 27, 2:00 PM EST</span>
 								</>
 							}
 							deadlineDate={PRESALE_DATE}

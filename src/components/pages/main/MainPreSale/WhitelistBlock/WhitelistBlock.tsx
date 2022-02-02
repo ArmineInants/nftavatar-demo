@@ -70,7 +70,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 										onClick={() => controller.wallet.addWalletToWishlist()}
 										disabled={!isRegistered || !email}
 									>
-										Add me to wish list
+										Add me to wishlist
 									</Button>
 								</>
 							)}

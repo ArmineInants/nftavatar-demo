@@ -138,7 +138,7 @@ export const Timer: React.FC<ITimer> = observer(
 									showStage && style.bobbleTitle__stageBobble
 								)}
 							>
-								Febuary 27, 2:00 PM EST
+								February 27, 2:00 PM EST
 							</div>
 						</div>
 					)}
