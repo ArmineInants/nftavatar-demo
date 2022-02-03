@@ -3,60 +3,81 @@ import cx from 'classnames';
 
 import styles from 'components/novatar/NovatarStubCardScroller/AvatarCard.module.scss';
 
-import Type1 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar1.png';
-import Type2 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar2.png';
-import Type3 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar3.png';
-import Type4 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar4.png';
-import Type5 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar5.png';
-import Type6 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar6.png';
-import Type7 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar7.png';
-import Type8 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar8.png';
-import Type9 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar9.png';
-import Type10 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar10.png';
-import Type11 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar11.png';
-import Type12 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar12.png';
-import Type13 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar13.png';
-import Type14 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar14.png';
-import Type15 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar15.png';
-import Type16 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar16.png';
-import Type17 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar17.png';
-import Type18 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar18.png';
-import Type19 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar19.png';
-import Type20 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar20.png';
-import Type21 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar21.png';
-import Type22 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar22.png';
-import Type23 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar23.png';
-import Type24 from 'components/novatar/NovatarStubCardScroller/novatarsImages/Avatar24.png';
+import Child1 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child1.png';
+import Child2 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child2.png';
+import Child3 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child3.png';
+import Child4 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child4.png';
+import Child5 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child5.png';
+import Child6 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child6.png';
+import Child7 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child7.png';
+import Child8 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child8.png';
+import Child9 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child9.png';
+import Child10 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child10.png';
+import Child11 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child11.png';
+import Child12 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child12.png';
+import Child13 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child13.png';
+import Child14 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child14.png';
+import Child15 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child15.png';
+import Child16 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child16.png';
+import Child17 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child17.png';
+
+import Adult1 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult1.png';
+import Adult2 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult2.png';
+import Adult3 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult3.png';
+import Adult4 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult4.png';
+import Adult5 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult5.png';
+import Adult6 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult6.png';
+import Adult7 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult7.png';
+import Adult8 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult8.png';
+import Adult9 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult9.png';
+import Adult10 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult10.png';
+import Adult11 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult11.png';
+import Adult12 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult12.png';
+import Adult13 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult13.png';
+import Adult14 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult14.png';
+import Adult15 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult15.png';
+import Adult16 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult16.png';
+import Adult17 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult17.png';
 import { controller } from 'controllers/RootController';
 
 const childrenUrls = {
-	1: Type1,
-	2: Type2,
-	3: Type3,
-	4: Type4,
-	5: Type5,
-	6: Type6,
-	7: Type7,
-	8: Type8,
-	9: Type9,
-	10: Type10,
-	11: Type11,
-	12: Type12,
+	1: Child17,
+	2: Child1,
+	3: Child2,
+	4: Child3,
+	5: Child4,
+	6: Child5,
+	7: Child6,
+	8: Child7,
+	9: Child8,
+	10: Child9,
+	11: Child10,
+	12: Child11,
+	13: Child12,
+	14: Child13,
+	15: Child14,
+	16: Child15,
+	17: Child16,
 };
 
 const imageUrls = {
-	1: Type13,
-	2: Type14,
-	3: Type15,
-	4: Type16,
-	5: Type17,
-	6: Type18,
-	7: Type19,
-	8: Type20,
-	9: Type21,
-	10: Type22,
-	11: Type23,
-	12: Type24,
+	1: Adult1,
+	2: Adult2,
+	3: Adult3,
+	4: Adult4,
+	5: Adult5,
+	6: Adult6,
+	7: Adult7,
+	8: Adult8,
+	9: Adult9,
+	10: Adult10,
+	11: Adult11,
+	12: Adult12,
+	13: Adult13,
+	14: Adult14,
+	15: Adult15,
+	16: Adult16,
+	17: Adult17,
 };
 
 // const backgrooundUrls = {
