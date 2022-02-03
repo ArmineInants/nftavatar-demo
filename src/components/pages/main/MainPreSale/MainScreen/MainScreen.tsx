@@ -80,7 +80,7 @@ export const MainScreen: React.FC = observer(() => {
 								muted={true}
 								loop
 								controls={false}
-								preload="metadata"
+								preload="none"
 								poster="https://pin.it/5fZHwwX"
 								playsInline
 								style={{ display: currentImage === 1 ? 'block' : 'none' }}
