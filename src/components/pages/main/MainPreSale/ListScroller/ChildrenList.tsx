@@ -8,7 +8,7 @@ import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const cardCount = 17;
+const cardCount = 16;
 const pointsCount = 5;
 const cardPercentWidth = 1;
 

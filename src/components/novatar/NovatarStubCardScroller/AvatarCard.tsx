@@ -11,7 +11,7 @@ import Child5 from 'components/novatar/NovatarStubCardScroller/novatarsImages/ch
 import Child6 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child6.png';
 import Child7 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child7.png';
 import Child8 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child8.png';
-import Child9 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child9.png';
+// import Child9 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child9.png';
 import Child10 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child10.png';
 import Child11 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child11.png';
 import Child12 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child12.png';
@@ -30,7 +30,7 @@ import Adult6 from 'components/novatar/NovatarStubCardScroller/novatarsImages/ad
 import Adult7 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult7.png';
 import Adult8 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult8.png';
 import Adult9 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult9.png';
-import Adult10 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult10.png';
+// import Adult10 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult10.png';
 import Adult11 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult11.png';
 import Adult12 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult12.png';
 import Adult13 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult13.png';
@@ -50,14 +50,14 @@ const childrenUrls = {
 	7: Child6,
 	8: Child7,
 	9: Child8,
-	10: Child9,
-	11: Child10,
-	12: Child11,
-	13: Child12,
-	14: Child13,
-	15: Child14,
-	16: Child15,
-	17: Child16,
+	// 10: Child9,
+	10: Child10,
+	11: Child11,
+	12: Child12,
+	13: Child13,
+	14: Child14,
+	15: Child15,
+	16: Child16,
 };
 
 const imageUrls = {
@@ -70,14 +70,14 @@ const imageUrls = {
 	7: Adult7,
 	8: Adult8,
 	9: Adult9,
-	10: Adult10,
-	11: Adult11,
-	12: Adult12,
-	13: Adult13,
-	14: Adult14,
-	15: Adult15,
-	16: Adult16,
-	17: Adult17,
+	// 10: Adult10,
+	10: Adult11,
+	11: Adult12,
+	12: Adult13,
+	13: Adult14,
+	14: Adult15,
+	15: Adult16,
+	16: Adult17,
 };
 
 // const backgrooundUrls = {
