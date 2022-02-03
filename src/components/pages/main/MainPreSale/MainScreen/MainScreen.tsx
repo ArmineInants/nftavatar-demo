@@ -162,7 +162,7 @@ export const MainScreen: React.FC = observer(() => {
 								widht={216}
 								height={48}
 							>
-								subscribe to wishlist
+								go to wishlist
 							</Button>
 						</div>
 					</div>
