@@ -11,10 +11,11 @@ import BG from './components/BG.png';
 import BGTablet from './components/BG-tablet.png';
 import BGMob from './components/BG-mob.png';
 import Avatar from './components/Avatar.png';
-import dna from './components/dna.png';
-import link from './components/link.png';
+// import dna from './components/dna.png';
+// import link from './components/link.png';
 import calendar from './components/calendar.png';
 import { TWITTER_LINK } from 'constants/socials';
+import arrow from './components/Arrow.svg';
 
 // const pointsCount = 5;
 export const ModalTwitter: React.FC = observer(() => {
@@ -41,26 +42,32 @@ export const ModalTwitter: React.FC = observer(() => {
 				<img src={BG} alt={'Meta Identity'} />
 			</picture>
 			<div className={style.content}>
+				<div className={style.commentBlock}>
+					<div className={style.commentBox}>
+						Your NFT avatar <span>will be here</span>
+					</div>
+					<img src={arrow} alt={'Meta Identity'} />
+				</div>
 				<a className={style.follow} href={TWITTER_LINK} target={'_blank'} rel="noreferrer">
 					Follow
 				</a>
 				<img src={Avatar} alt={'Meta Identity'} className={style.avatar} />
-				<p className={style.title}>Novatar</p>
-				<p className={style.greyText}>@thenovatar</p>
+				<p className={style.title}>CaseyNFT</p>
+				<p className={style.greyText}>@сasey_nft</p>
 				<p className={style.description}>
 					<span>
-						25K Novatars ready to become your new Meta Identity
-						<img src={dna} alt={'dna'} className={style.dna} width={18} height={18} />
+						NFT Art Collector & Enthusiast
+						{/* <img src={dna} alt={'dna'} className={style.dna} width={18} height={18} /> */}
 					</span>
-					<span>
+					{/* <span>
 						Join us{' '}
 						<a href={'http://discord.gg/thenovatar'} target={'_blank'} rel="noreferrer">
 							http://discord.gg/thenovatar
 						</a>
-					</span>
+					</span> */}
 				</p>
 				<p className={style.description}>
-					<span>
+					{/* <span>
 						<img
 							src={link}
 							alt={'Novatar'}
@@ -71,8 +78,8 @@ export const ModalTwitter: React.FC = observer(() => {
 						<a href={'https://thenovatar.com/'} target={'_blank'} rel="noreferrer">
 							thenovatar.com
 						</a>
-					</span>
-					<span className={style.greyText}>
+					</span> */}
+					<span className={style.date}>
 						<img
 							src={calendar}
 							alt={''}
