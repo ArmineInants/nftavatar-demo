@@ -8,7 +8,7 @@ import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const cardCount = 12;
+const cardCount = 17;
 const pointsCount = 5;
 const cardPercentWidth = 1;
 
@@ -22,7 +22,7 @@ export const AdultList: React.FC = observer(() => {
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 24;
+		const scrollWidth = slideContentWidth?.current * (100 / 4 / 100) - 24;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({

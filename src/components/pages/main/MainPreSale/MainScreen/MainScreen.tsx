@@ -53,6 +53,9 @@ export const MainScreen: React.FC = observer(() => {
 							A limited collection of NFT avatars which can age from a baby to an
 							adult.
 						</p>
+						<div className={style.priceBlock}>
+							for an avatar:<span>0.1 ETH</span>
+						</div>
 						<div className={style.buttonWrapper}>
 							<Button
 								// buttonType="void"
@@ -80,7 +83,7 @@ export const MainScreen: React.FC = observer(() => {
 								muted={true}
 								loop
 								controls={false}
-								preload="metadata"
+								preload="none"
 								poster="https://pin.it/5fZHwwX"
 								playsInline
 								style={{ display: currentImage === 1 ? 'block' : 'none' }}
@@ -149,6 +152,19 @@ export const MainScreen: React.FC = observer(() => {
 							onClick={onTimerClickHandler}
 							isReminderVisible={false}
 						/>
+						<div className={style.wishlistBtn}>
+							<Button
+								// buttonType="void"
+								size="small"
+								disabled={false}
+								onClick={() => viewportScrollTo('wishlist-block')}
+								isLoading={false}
+								widht={216}
+								height={48}
+							>
+								subscribe to wishlist
+							</Button>
+						</div>
 					</div>
 				)}
 			</div>
