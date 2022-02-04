@@ -29,9 +29,12 @@ export const WhitelistBlock: React.FC = observer(() => {
 	const [warningShown, setWarningShown] = useState(false);
 
 	const checkWarning = () => {
-		if (isRegistered) {controller.wallet.addWalletToWishlist()}
-		else {setWarningShown(true)}
-	}
+		if (isRegistered) {
+			controller.wallet.addWalletToWishlist();
+		} else {
+			setWarningShown(true);
+		}
+	};
 
 	return (
 		<section className={style.section} id={'wishlist-block'}>
@@ -57,7 +60,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 							/>
 						</picture>
 						<div className={style.leftBlock}>
-							<UserState warning={warningShown}/>
+							<UserState warning={warningShown && !!email} />
 							{isRegistered && isInWishlist ? (
 								<div className={style.inWishlistText}>
 									Your wallet is already on the wishlist
@@ -84,16 +87,16 @@ export const WhitelistBlock: React.FC = observer(() => {
 										>
 											Add me to wishlist
 										</Button>
-										{warningShown &&
+										{warningShown && !isRegistered && !!email && (
 											<div className={style.emailWarning}>
 												{/*<img src={warnIcon} alt="warning"/>*/}
 												<WarnIcon />
 												<p>
-													Connect your wallet first, so we can add you to the Wishlist!
+													Connect your wallet first, so we can add you to
+													the Wishlist!
 												</p>
 											</div>
-
-										}
+										)}
 									</div>
 								</>
 							)}
