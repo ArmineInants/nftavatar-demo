@@ -27,7 +27,7 @@
         background-size: 843px;
     }
     @include respond-to($tablet) {
-        background-attachment: unsetq;
+        background-attachment: unset;
         margin-bottom: 90px;
         margin-top: 39px;
         background-size: 639px;
