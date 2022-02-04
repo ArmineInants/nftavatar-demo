@@ -16,7 +16,11 @@ import { getAvatarIconImageUrl } from 'utils/url';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
 
-export const UserState: React.FC = observer(() => {
+interface UserStateProps {
+	warning?: boolean;
+}
+
+export const UserState: React.FC<UserStateProps> = observer(({warning}) => {
 	const [isOpenedMenu, setIsOpenedMenu] = useState<boolean>(false);
 	const { walletId } = controller.currentUser;
 	const dropdownRef = useRef(null);
@@ -115,6 +119,7 @@ export const UserState: React.FC = observer(() => {
 				// height={buttonHeight}
 				// isLoading={isBuying || isLocked}
 				// id={'Reserve ' + rarity}
+				bordered={!!warning}
 			>
 				Connect wallet
 			</Button>
