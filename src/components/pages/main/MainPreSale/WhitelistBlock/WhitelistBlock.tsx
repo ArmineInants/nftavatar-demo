@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/WhitelistBlock/WhitelistBlock.module.scss';
@@ -7,6 +7,7 @@ import style from 'components/pages/main/MainPreSale/WhitelistBlock/WhitelistBlo
 import block from './components/wishlist.png';
 import blockTablet from './components/wishlist-tablet.png';
 import blockMob from './components/wishlist-mob.png';
+import { ReactComponent as WarnIcon } from 'static/icons/WarnIcon.svg';
 // import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
@@ -24,6 +25,16 @@ export const WhitelistBlock: React.FC = observer(() => {
 	const isRegistered = controller.currentUser.isRegistered();
 	const { isInWishlist } = controller.currentUser;
 	const { email, setEmail } = controller.userProfile;
+
+	const [warningShown, setWarningShown] = useState(false);
+
+	const checkWarning = () => {
+		if (isRegistered) {
+			controller.wallet.addWalletToWishlist();
+		} else {
+			setWarningShown(true);
+		}
+	};
 
 	return (
 		<section className={style.section} id={'wishlist-block'}>
@@ -49,7 +60,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 							/>
 						</picture>
 						<div className={style.leftBlock}>
-							<UserState />
+							<UserState warning={warningShown && !!email} />
 							{isRegistered && isInWishlist ? (
 								<div className={style.inWishlistText}>
 									Your wallet is already on the wishlist
@@ -60,18 +71,33 @@ export const WhitelistBlock: React.FC = observer(() => {
 										<label htmlFor={'wishlist-email'}>E-mail</label>
 										<TextField
 											value={email || ''}
-											onChange={(e) => setEmail(e.target.value)}
+											onChange={(e) => {
+												setEmail(e.target.value);
+												if (warningShown) setWarningShown(false);
+											}}
 											placeholder={'example@gmail.com'}
 											theme="dark"
 										/>
 									</div>
-									<Button
-										classNames={[style.addButton]}
-										onClick={() => controller.wallet.addWalletToWishlist()}
-										disabled={!isRegistered || !email}
-									>
-										Add me to wishlist
-									</Button>
+									<div className={style.buttonWrapper}>
+										<Button
+											classNames={[style.addButton]}
+											onClick={() => checkWarning()}
+											disabled={!email}
+										>
+											Add me to wishlist
+										</Button>
+										{warningShown && !isRegistered && !!email && (
+											<div className={style.emailWarning}>
+												{/*<img src={warnIcon} alt="warning"/>*/}
+												<WarnIcon />
+												<p>
+													Connect your wallet first, so we can add you to
+													the Wishlist!
+												</p>
+											</div>
+										)}
+									</div>
 								</>
 							)}
 						</div>

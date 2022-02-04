@@ -155,7 +155,31 @@
 			transition: 0.2s fill;
 		}
 	}
-	
+	&-bordered {
+		&::after {
+			content: '';
+			--borderSize: 2px;
+			position: absolute;
+			top: -var(--borderSize);
+			left: -var(--borderSize);
+			width: calc(100% + var(--borderSize));
+			height: calc(100% + var(--borderSize));
+			background-color: $accentWarning;
+			--notchSize: 10px;
+			z-index: -1;
+			clip-path: 
+				polygon(
+					0% var(--notchSize), 
+					var(--notchSize) 0%, 
+					100% 0%, 
+					100% 0%, 
+					100% calc(100% - var(--notchSize)), 
+					calc(100% - var(--notchSize)) 100%, 
+					0% 100%, 
+					0% 100%
+			);
+		}
+	}
 	&-default {
 		&::before {
 			content: '';

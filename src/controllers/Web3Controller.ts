@@ -107,7 +107,6 @@ class Web3Controller {
 		try {
 			await this.init();
 			await controller.currentUser.startAction();
-			controller.isGlobalLoading = false;
 		} catch (error: any) {
 			if (error?.message === 'Unlock MathWallet First!') {
 				controller.toast.makeToast(
@@ -116,8 +115,8 @@ class Web3Controller {
 			}
 			console.info('rejected auth in wallet');
 			this.resetControllerAndProvider();
-			controller.isGlobalLoading = false;
 		}
+		controller.isGlobalLoading = false;
 	};
 
 	resetControllerAndProvider = async (): Promise<void> => {

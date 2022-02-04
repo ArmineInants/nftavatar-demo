@@ -33,6 +33,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	elevation?: boolean;
 	fullWidth?: boolean;
 	fullHeight?: boolean;
+	bordered?: boolean;
 	size?: 'large' | 'medium' | 'small';
 	heightToWidth?: 'default' | 'thin' | 'xthin' | 'high' | 'xhigh';
 	fontSize?: 'large' | 'small';
@@ -61,6 +62,7 @@ export const Button: React.FC<ButtonProps> = ({
 	to,
 	classNames = [],
 	isLoading = false,
+	bordered = false,
 	disabled = false,
 	onClick,
 	loadingSettings,
@@ -116,6 +118,7 @@ export const Button: React.FC<ButtonProps> = ({
 			className={cx(
 				style['button'],
 				style[`button-${buttonType}`],
+				bordered === true && !disabled && style[`button-bordered`],
 				elevation && style[`button-${buttonType}--elevation`],
 				!elevation && buttonType === 'default' && style[`button-${buttonType}--flat`],
 				style[`button-${buttonType}--${size}`],
