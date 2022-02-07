@@ -12,6 +12,7 @@ interface ICommonPath {
 	icon?: React.ReactNode;
 	isTargetBlank?: boolean;
 	isExternalUrl?: boolean;
+	isWithMark?: boolean;
 	id?: string;
 	blockId?: string;
 }
@@ -40,6 +41,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 		url: ERoute.Main,
 		name: 'Wishlist',
 		blockId: 'wishlist-block',
+		isWithMark: true,
 		// isTargetBlank: true,
 		// isExternalUrl: true,
 	},

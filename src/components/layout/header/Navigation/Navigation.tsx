@@ -28,6 +28,7 @@ export const Navigation: React.FC = observer(() => {
 						{...(path.id && { id: path.id })}
 					>
 						<div className={cx(styles.icon)}>{path.icon}</div>
+						{!!path.isWithMark && <div className={styles.mark} />}
 						<NavLink
 							className={cx(
 								styles.linkEntity,

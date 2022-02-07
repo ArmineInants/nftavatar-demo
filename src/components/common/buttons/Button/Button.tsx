@@ -21,7 +21,7 @@ import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-	buttonType?: 'default' | 'transparent' | 'void' | 'mars' | 'dark' | 'sea';
+	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'sea';
 	icon?:
 		| {
 				component: React.ReactNode;
