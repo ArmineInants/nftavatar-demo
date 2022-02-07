@@ -16,6 +16,9 @@ export type ITranslationData = {
 			['putToArena']: {
 				['confirmButton']: () => React.ReactNode;
 				['title']: () => React.ReactNode;
+				['userDragons']: {
+					['addDragon']: () => React.ReactNode;
+				};
 			};
 			['removeFromArena']: {
 				['confirmButton']: () => React.ReactNode;
@@ -234,6 +237,7 @@ export type ITranslationData = {
 			['title']: () => React.ReactNode;
 		};
 		['findPair']: () => React.ReactNode;
+		['firstborn']: () => React.ReactNode;
 		['isInTheArena']: () => React.ReactNode;
 		['name']: () => React.ReactNode;
 		['parentType']: {
@@ -627,7 +631,9 @@ export type ITranslationData = {
 		};
 	};
 	['fight']: {
+		['dragonIsBusyError']: () => React.ReactNode;
 		['fightFee']: () => React.ReactNode;
+		['paymentSuccessful']: () => React.ReactNode;
 		['prepareToFight']: () => React.ReactNode;
 		['sendRequest']: () => React.ReactNode;
 		['startFight']: () => React.ReactNode;
@@ -635,8 +641,10 @@ export type ITranslationData = {
 			['attackerIsPaying']: (param1: React.ReactNode) => React.ReactNode;
 			['defenderIsPaying']: (param1: React.ReactNode) => React.ReactNode;
 			['pendingAccept']: (param1: React.ReactNode) => React.ReactNode;
+			['technicalDefeat']: (param1: React.ReactNode) => React.ReactNode;
 			['waitingForPayment']: () => React.ReactNode;
 		};
+		['techicalDefeatDisclaimer']: () => React.ReactNode;
 		['transactionFee']: () => React.ReactNode;
 	};
 	['fightPreparing']: {
@@ -666,7 +674,10 @@ export type ITranslationData = {
 	};
 	['landing']: {
 		['about']: {
-			['description']: () => React.ReactNode;
+			['description']: {
+				['1']: () => React.ReactNode;
+				['2']: () => React.ReactNode;
+			};
 			['header']: (param1: React.ReactNode) => React.ReactNode;
 			['headerInner']: () => React.ReactNode;
 			['title']: () => React.ReactNode;
@@ -793,6 +804,7 @@ export type ITranslationData = {
 			['maxWins']: () => React.ReactNode;
 			['minPrice']: () => React.ReactNode;
 			['minWins']: () => React.ReactNode;
+			['onlyFirstborn']: () => React.ReactNode;
 			['priceSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
 			['search']: () => React.ReactNode;
 			['searchById']: () => React.ReactNode;
@@ -804,6 +816,10 @@ export type ITranslationData = {
 		['filters']: {
 			['allFilters']: () => React.ReactNode;
 			['type']: () => React.ReactNode;
+		};
+		['firstborn']: {
+			['description']: () => React.ReactNode;
+			['title']: () => React.ReactNode;
 		};
 		['noResults']: {
 			['disclaimer']: () => React.ReactNode;
@@ -818,6 +834,12 @@ export type ITranslationData = {
 		['viewFilters']: () => React.ReactNode;
 	};
 	['modal']: {
+		['arenaDeposit']: {
+			['addButton']: () => React.ReactNode;
+			['description']: () => React.ReactNode;
+			['title']: () => React.ReactNode;
+			['withdrawButton']: () => React.ReactNode;
+		};
 		['dragonProfile']: {
 			['removeFromArenaButton']: () => React.ReactNode;
 		};
@@ -959,7 +981,6 @@ export type ITranslationData = {
 				['step2']: {
 					['description']: () => React.ReactNode;
 					['title1']: () => React.ReactNode;
-					['title2']: () => React.ReactNode;
 				};
 				['step3']: {
 					['title']: () => React.ReactNode;
@@ -990,6 +1011,10 @@ export type ITranslationData = {
 						['title']: () => React.ReactNode;
 					};
 					['3']: {
+						['description']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['4']: {
 						['description']: () => React.ReactNode;
 						['title']: () => React.ReactNode;
 					};
@@ -1181,6 +1206,21 @@ export type ITranslationData = {
 						['title']: () => React.ReactNode;
 					};
 					['7']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['8']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['9']: {
+						['description']: () => React.ReactNode;
+						['subtitle']: () => React.ReactNode;
+						['title']: () => React.ReactNode;
+					};
+					['10']: {
 						['description']: () => React.ReactNode;
 						['subtitle']: () => React.ReactNode;
 						['title']: () => React.ReactNode;

@@ -13,7 +13,10 @@
         "dragon": {
             "putToArena": {
                 "confirmButton": "Add Dragon",
-                "title": "Add fighter"
+                "title": "Add fighter",
+                "userDragons": {
+                    "addDragon": "Add a Dragon"
+                }
             },
             "removeFromArena": {
                 "confirmButton": "Remove Dragon",
@@ -55,9 +58,9 @@
     },
     "breed": {
         "action": "OK, give them some privacy",
-        "birthingFee": "Birthing fee",
+        "birthingFee": "Breeding fee",
         "findBreedDragon": {
-            "description": "Parents and siblings can't be selected on this dating website",
+            "description": "Parents and siblings can't be bred together",
             "title": "Select a Dragon to breed"
         },
         "title": "Breed Dragons",
@@ -113,7 +116,7 @@
         "gasFee": "Gas fee",
         "goMarket": "Go to Market",
         "goToArena": "Go to Arena",
-        "hide": "Hide",
+        "hide": "Deny",
         "hours": "hours",
         "join": "Join",
         "legend": "Legend",
@@ -133,7 +136,7 @@
         "other": "Other",
         "pending": "Pending",
         "press": "Press",
-        "prev": "Prev",
+        "prev": "Back",
         "reject": "Reject",
         "reload": "Reload",
         "reset": "Reset",
@@ -165,36 +168,36 @@
     "dragon": {
         "addedToArena": "Dragon is sent to the Arena",
         "arena": {
-            "putConfirm": "Are you sure that you want to put this dragon to the arena?",
-            "putDisclaimer": "Are you sure you want to put the dragon into the arena? You will receive requests for a fight.",
-            "withdrawDisclaimer": "You definitely want to remove the dragon from the arena, otherwise you will have to pay again"
+            "putConfirm": "Are you sure that you want to put this dragon to the Arena?",
+            "putDisclaimer": "Are you sure you want to put the dragon into the Arena? You will receive requests for a fight.",
+            "withdrawDisclaimer": "If you remove your Dragon, it will not be able to battle and you will need to pay gas for that transaction."
         },
         "attribute": {
             "1": "Head",
-            "2": "Spikes on arms, legs and claw",
-            "3": "Eyebrows",
-            "4": "Belly's pattern",
-            "5": "Eyes",
-            "6": "Eyes color",
-            "7": "Ears",
-            "8": "Nose",
-            "9": "Dragon color",
-            "10": "Mouth and teeth",
-            "11": "Wings (simple)",
-            "12": "Tail and wings color",
-            "13": "Tail (simple)",
-            "14": "Head scalp",
+            "2": "Eyebrows",
+            "3": "Eyes",
+            "4": "Eyes color",
+            "5": "Ears",
+            "6": "Nose",
+            "7": "Dragon color",
+            "8": "Mouth, teeth",
+            "9": "Tail (simple)",
+            "10": "Hands and feet (simple)",
+            "11": "Belly (simple)",
+            "12": "Upper side of the head",
+            "13": "Tail and wings color",
+            "14": "Wings (simple)",
             "15": "Horns",
-            "16": "Comb on head",
-            "17": "Crown",
-            "18": "Environment (simple)",
-            "19": "Environment (complex)",
-            "20": "Element",
-            "21": "Tail (simple)",
-            "22": "Hands and feet (simple)",
-            "23": "Wings texture",
-            "24": "Belly (simple)",
-            "25": "Secret gene"
+            "16": "Belly/ belly's texture",
+            "17": "Arms/legs/claw  with spikes",
+            "18": "Tail with spikes",
+            "19": "Wings with texture",
+            "20": "Secret gene",
+            "21": "Comb on head",
+            "22": "Environment 1",
+            "23": "Environment 2",
+            "24": "Element",
+            "25": "Alphabet letter"
         },
         "attributes": "Attributes",
         "auctionIssue": "Auction issue",
@@ -204,11 +207,11 @@
         "breakingDay": "Breaking day",
         "breed": {
             "selectDragon": "Select a Dragon to breed",
-            "siblingsErrorDisclaimer": "Parents and siblings can't be selected on this dating website."
+            "siblingsErrorDisclaimer": "Parents and siblings can't be bred together"
         },
         "breedNowPrice": "Breed now price",
-        "breeds": "Total Breed",
-        "buyNowPrice": "Buy now price",
+        "breeds": "Number of breeding",
+        "buyNowPrice": "Current price",
         "cancelBreed": "Cancel breed",
         "cancelSell": "Cancel sell",
         "challengeOpponent": "Challenge your opponent to battle",
@@ -224,14 +227,15 @@
         "fight": {
             "selectDragon": "Select a Dragon to Fight",
             "selectMyDragon": "My fighters",
-            "selectMyFightersDescription": "Parents and siblings can't be selected on this dating website.",
-            "selectOpponenDescription": "Parents and siblings can't be selected on this dating website."
+            "selectMyFightersDescription": "Select a Dragon for this battle",
+            "selectOpponenDescription": "Select a Dragon for this battle"
         },
         "findAPair": {
-            "description": "Parents and siblings can't be selected on this dating website",
+            "description": "Parents and siblings can't be bred together",
             "title": "Select a Dragon to breed"
         },
         "findPair": "Find a pair",
+        "firstborn": "Firstborn",
         "isInTheArena": "Dragon is in the Arena",
         "name": "Name",
         "parentType": {
@@ -242,7 +246,7 @@
         },
         "parents": "Parents",
         "priceEnded": "Price goes to",
-        "priceStarted": "Started at",
+        "priceStarted": "Starting price",
         "report": {
             "notLoggedInError": "You have to be logged in to report a dragon",
             "reportDescription": "What's wrong with this dragon profile? Let us know and we’ll act accordingly.",
@@ -250,8 +254,8 @@
         },
         "reportDragon": "Report Dragon",
         "selectOpponent": "Select an opponent",
-        "sireHeader": "Sire to the public",
-        "timeLeft": "Time left",
+        "sireHeader": "Rent for breeding",
+        "timeLeft": "Duration",
         "type": {
             "common": "Common",
             "epic": "Epic",
@@ -259,10 +263,10 @@
             "rare": "Rare"
         },
         "willBePreggers": "This Dragon will be preggers",
-        "wins": "Total Wins Arena"
+        "wins": "Victories"
     },
     "egg": {
-        "hatched": "You hatched an Egg [[NEED_REVIEW]]",
+        "hatched": "You hatched an Egg",
         "type": {
             "common": "Common",
             "epic": "Epic",
@@ -293,8 +297,8 @@
         },
         "commonError": "Something went wrong",
         "disconnectWalletError": "Wallet disconnection error",
-        "dragonRequiredForArena": "To participate in battles, you need a Dragon! [[NEED_REVIEW]]",
-        "dragonRequiredForArenaHeader": "Impossible to add a Dragon [[NEED_REVIEW]]",
+        "dragonRequiredForArena": "To participate in battles, you need a Dragon!",
+        "dragonRequiredForArenaHeader": "It's impossible to add a Dragon",
         "dragonSelectionError": "Cannot select the dragon",
         "dragonSetArenaError": "Cannot send the dragon to the Arena",
         "dragonSetArenaError_copy": "Cannot send the dragon to the Arena",
@@ -625,16 +629,20 @@
         }
     },
     "fight": {
+        "dragonIsBusyError": "This Dragon cannot be selected, it is already in a battle. Please choose another one.",
         "fightFee": "Battling fee",
+        "paymentSuccessful": "Successful payment",
         "prepareToFight": "These two dragons will fight soon",
         "sendRequest": "Send request",
         "startFight": "Start the fight",
         "state": {
-            "attackerIsPaying": "2/3 Attacker dragon {0} is paying [[NEED_REVIEW]]",
-            "defenderIsPaying": "2/3 Defender dragon {0} is paying [[NEED_REVIEW]]",
+            "attackerIsPaying": "2/3 Dragon-attacker {0} is paying",
+            "defenderIsPaying": "2/3 Dragon-defender {0} is paying",
             "pendingAccept": "Awaiting confirmation from {0}...",
-            "waitingForPayment": "3/3 Waiting for payment [[NEED_REVIEW]]"
+            "technicalDefeat": "Dragon {0} lost due to technical defeat",
+            "waitingForPayment": "3/3 Waiting for payment"
         },
+        "techicalDefeatDisclaimer": "As soon as the opponent accepts the request, you will definitely need to pay, otherwise there will be a technical defeat.",
         "transactionFee": "Transaction gas cost"
     },
     "fightPreparing": {
@@ -650,7 +658,7 @@
             "title": "Winning"
         },
         "defender": {
-            "payBtn": "Сonfirm and pay"
+            "payBtn": "Confirm and pay"
         }
     },
     "giftDragon": {
@@ -664,20 +672,23 @@
     },
     "landing": {
         "about": {
-            "description": "CryptoDragons is a game centered around breedable, collectible, and oh-so-adorable creatures we call CryptoDragons! Each dragon is one-of-a-kind and 100% owned by you; it cannot be replicated, taken away, or destroyed.",
+            "description": {
+                "1": "CryptoDragons is a unique project built around the Ethereum blockchain. It's a Metaverse where dragons can breed, battle on Arena, earn Ethereum, and more.",
+                "2": "In CryptoDragons Metaverse advanced art and high-end technology meet each other. For these dragon creations, 25 genes with 16 variations each using 30 layers of colors are used. DNA of each dragon consists of 12,000 attributes. The result is billions of unique dragons."
+            },
             "header": "What is {0}",
             "headerInner": "CryptoDragons?",
-            "title": "Who are we"
+            "title": "Who are we?"
         },
         "belovedDragons": {
-            "description": "Collect dragons and fight with your friends.",
+            "description": "Dragon which have the largest number of likes.",
             "header": "The most {0} dragons",
             "headerInner": "beloved"
         },
         "buyDragon": {
-            "description": "Collect dragons and fight with your friends.",
-            "header": "{0} a dragon",
-            "headerInner": "Buy yourself"
+            "description": "Get your favorite NFT Dragons, collect them, breed and battle with other Dragons on the Arena.",
+            "header": "{0} a Dragon",
+            "headerInner": "Buy"
         },
         "earnTogether": {
             "description": "Breed a dragon with the Y or Z gene and earn from each mating of its relatives.",
@@ -685,42 +696,42 @@
             "headerInner": "Earn together"
         },
         "expensiveDragons": {
-            "description": "Collect dragons and fight with your friends.",
-            "header": "The most {0} dragons",
+            "description": "The Dragons with the highest selling price on the Marketplace. Choose one and start your adventure.",
+            "header": "The most {0} Dragons",
             "headerInner": "expensive"
         },
         "features": {
-            "description": "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+            "description": "Dragons in the Metaverse can breed and get offspring, battle with other Dragons on Arena and much more.",
             "header": "Use all {0} of CryptoDragons",
             "headerInner": "the features",
             "items": {
                 "1": {
-                    "description": "A small description of how this happens and why it is needed",
-                    "title": "1. Earn"
+                    "description": "Rent out your Dragon for siring purposes or battle with other Dragons to get rewards. ",
+                    "title": "1. Rewards"
                 },
                 "2": {
-                    "description": "A small description of how this happens and why it is needed",
-                    "title": "2. Fight"
+                    "description": "Battle with other Dragons on Arena and have a chance to win your opponent’s Dragon.",
+                    "title": "2. Battle"
                 },
                 "3": {
-                    "description": "A small description of how this happens and why it is needed",
+                    "description": "Sell your Dragon on our Marketplace and use variety of sorting features offered there.",
                     "title": "3. Sell"
                 },
                 "4": {
-                    "description": "A small description of how this happens and why it is needed",
+                    "description": "Find a Dragon you like on the Marketplace ",
                     "title": "4. Buy"
                 }
             },
             "title": "Be sure to try"
         },
         "fighting": {
-            "description": "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
-            "header": "Fighting {0}",
+            "description": "Warriors are on Arena! Have a look at the current battles and try yourself.",
+            "header": "Battling {0}",
             "headerInner": "right now"
         },
         "joinToUs": {
             "description": "Become one of the first and success awaits you!",
-            "disclaimer": "To do this, you must already have created a {0}",
+            "disclaimer": "To do this, you need to connect {0} first",
             "header": "Join {0}",
             "headerInner": "CryptoDragons!"
         },
@@ -737,14 +748,14 @@
             "title": "makes money"
         },
         "pumpUp": {
-            "description": "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
-            "header": "You are {0} away from making money",
-            "headerInner": "one step",
-            "title": "Pump up"
+            "description": "Get your Dragon to use it in battles and breeding. See what your offspring can look like and what achievements it can have among the Warriors on Arnea!",
+            "header": "{0} you like, buy and start using it",
+            "headerInner": "Find a Dragon",
+            "title": "Get started"
         },
         "rarestDragons": {
-            "description": "Collect dragons and fight with your friends.",
-            "header": "{0} dragons",
+            "description": "Dragons which have the rarest gene combinations. Get one that will fit best in your unique collection.",
+            "header": "{0} Dragons",
             "headerInner": "The rarest"
         }
     },
@@ -771,7 +782,7 @@
     },
     "marketplace": {
         "attributes": {
-            "gen": "Gen",
+            "gen": "Genes",
             "moreThen15": "More than 15 attributes are not allowed for filtering",
             "nonZero": "Any attribute from {0} must not be zero",
             "notAvailable": "Not available",
@@ -791,6 +802,7 @@
             "maxWins": "Max.wins",
             "minPrice": "Min.price",
             "minWins": "Min.wins",
+            "onlyFirstborn": "Only Firstborn",
             "priceSelected": "{0} — {1} ETH",
             "search": "Search by name or ID",
             "searchById": "Search by ID",
@@ -803,9 +815,13 @@
             "allFilters": "All filters",
             "type": "Type filter"
         },
+        "firstborn": {
+            "description": "Find the Firstborns! These are those Dragons which hatched from the limited 10k collection of NFT Eggs and were not a result of breeding. Firstborns will always get some extra rewards in the Metaverse.",
+            "title": "Firstborn Dragons"
+        },
         "noResults": {
             "disclaimer": "No results found for this query.",
-            "title": "No Results"
+            "title": "No results"
         },
         "sort": {
             "likes": "Likes",
@@ -816,6 +832,12 @@
         "viewFilters": "View Filters"
     },
     "modal": {
+        "arenaDeposit": {
+            "addButton": "Deposit",
+            "description": "Your deposit to participate in arena battles",
+            "title": "Arena Deposit",
+            "withdrawButton": "Withdraw"
+        },
         "dragonProfile": {
             "removeFromArenaButton": "Remove fighter"
         }
@@ -848,7 +870,7 @@
         },
         "arena": {
             "activeBattles": "Active battles",
-            "addFirstDragon": "Add the first dragon to the arena",
+            "addFirstDragon": "Add the first dragon to the Arena",
             "battleInviteDetails": "More detail",
             "battleRequests": "Battle Requests",
             "closeInvite": "Close invite",
@@ -931,7 +953,7 @@
                     "title2": "Kassis"
                 },
                 "owner": {
-                    "subtitle": "CryptoDragons is governed by 9 smart contracts interconnected with each through the logic of NFT creation.",
+                    "subtitle": "CryptoDragons is governed by 9 smart contracts interconnected with each other through the logic of NFT creation.",
                     "title1": "9 smart",
                     "title2": "contracts"
                 }
@@ -947,20 +969,19 @@
                     "title": "Battle on the Arena with other Dragons"
                 },
                 "options": {
-                    "title1": "Use your dragon in the",
+                    "title1": "Use your Dragon in the",
                     "title2": "Dragon Metaverse"
                 },
                 "step1": {
-                    "description": "CryptoDragons starts with 10k limited collection of one-of-a-kind NFT Eggs.",
+                    "description": "The CryptoDragons starts from 10K limited collection of unique NFT eggs.",
                     "title": "Get an Egg today"
                 },
                 "step2": {
-                    "description": "Own 2 NFTs at the same time - the Egg and the Dragon after the Hatch Day. This is the only rare chance.",
-                    "title1": "Hatch your Dragon on",
-                    "title2": "December 25th"
+                    "description": "Own 2 NFTs at the same time - the Egg and the Dragon after the hatching of the Egg. This is the only rare chance.",
+                    "title1": "Hatch your Dragon"
                 },
                 "step3": {
-                    "title": "There are 4 classes of the Dragons"
+                    "title": "There are 4 classes of Dragons"
                 },
                 "title": {
                     "1": "How the CryptoDragons",
@@ -980,15 +1001,19 @@
             "MainScreen": {
                 "advantagesBlock": {
                     "1": {
-                        "description": "DNA of each dragon consists of 12000 attributes. The result is billions of unique dragons",
+                        "description": "A complex DNA with hundreds of genes variations and various color layers.",
                         "title": "Art & Technology"
                     },
                     "2": {
-                        "description": "CryptoDragons shares 50% of all breeding earnings with Legendary Dragons’ owners ",
-                        "title": "50% to NFT owners forever"
+                        "description": "The token of CryptoDragons project and will be used in our Metaverse.",
+                        "title": "Dragon Coin"
                     },
                     "3": {
-                        "description": "Battle on Arena and win Ethereum or NFT dragon",
+                        "description": "Choose a couple for your Dragon, breed it and gain your unique offspring.",
+                        "title": "Breeding on blockchain"
+                    },
+                    "4": {
+                        "description": "Battle on the Arena, and win Ethereum or NFT Dragons.",
                         "title": "First NFT battles"
                     }
                 },
@@ -1061,7 +1086,7 @@
                 "title2": "Legendary dragon"
             },
             "VerifiedAddress": {
-                "description": "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
+                "description": "Dragons in the Metaverse can breed and get offsprings, battle with other Dragons on Arena as well as earn ETH for their owners.",
                 "goEtherscan": "Go Etherscan",
                 "title": "Audited smart contract addresses"
             },
@@ -1078,14 +1103,14 @@
                 "title": "What we do"
             },
             "Whitelist": {
-                "availabilityTip": "Available starting November 7",
+                "availabilityTip": "Available starting December 24",
                 "cartDescription": {
                     "epic": "An Epic Dragon will hatch from this Egg. There are 10 Epic Eggs available for sale.",
                     "legendary": "A Legendary Dragon will hatch from this Egg. There are 10 Legendary Eggs available for sale.",
                     "random": "Random Egg can contain a Legendary, Epic or Common Dragon inside."
                 },
                 "cartTitle": "Reserve an Egg",
-                "maximumEggsMsg": "Maximum 5 eggs can be reserved per wallet.",
+                "maximumEggsMsg": "Maximum 5 eggs can be minted per wallet.",
                 "pricePerEgg": "Price per Egg",
                 "reserveBtn": "Reserve an Egg",
                 "title1": "Reserve",
@@ -1116,11 +1141,11 @@
             "eggPresentation": {
                 "NFTCount": "10K limited NFT eggs.",
                 "step1": {
-                    "description": "An Egg is the first attribute in the CryptoDragons Metaverse from it a firstborn will hatch. All of the eggs are unique collectables with their genetic combinations and are generated using AI algorithms.",
+                    "description": "Mint your Egg to become a member of the unique Metaverse. An Egg is the first attribute in the CryptoDragons Metaverse from it a firstborn  hatches. All of the Eggs are unique with their genetic combinations and are generated using AI algorithms. ",
                     "title": "Egg"
                 },
                 "step2": {
-                    "description": "An Egg hatches a Firstborn Dragon on December 25th. The Firstborns will always differ from other Dragons with their unique DNA, and the platform will give special airdrops to their owners.",
+                    "description": "Firstborn Dragons hatch from these Eggs and they will always differ from other Dragons with their unique DNA. The platform will give special rewards to their owners. Get your Firstborn today and enjoy extra benefits of the Dragons Metaverse!",
                     "title": "Dragon"
                 },
                 "text": {
@@ -1154,33 +1179,48 @@
                         "title": "May 2021"
                     },
                     "2": {
-                        "description": "Our team has developed a complex smart contract that guarantees the sustainability of the project beyond the initial minting of eggs and already includes sections as breeding and battles which will be launched in late December early January.",
-                        "subtitle": "Smart Contract",
-                        "title": "October 2021"
-                    },
-                    "3": {
-                        "description": "10 000 firstborn Dragon eggs will be minted on the official web page.",
-                        "subtitle": "Official Website",
-                        "title": "October 2021"
-                    },
-                    "4": {
-                        "description": "On December 25th the lucky owners of the Firstborn Dragon Eggs will be able to break them and get one-of-a-kind NFT Dragons. Future Dragons will breed, battle on the Arena. Legendary Dragons will generate income in ETH.",
+                        "description": "On December 25th the lucky owners of the Firstborn Dragon Eggs broke them and got one-of-a-kind NFT Dragons. These Dragons breed and are sold on the Marketplace. ",
                         "subtitle": "The Hatch Day and the Dragon Metaverse origin",
                         "title": "December 25th"
                     },
+                    "3": {
+                        "description": "The team will fix all the current bugs and will make UI/UX changes, as well as  improvements of the site functionality.",
+                        "subtitle": "Major technical improvements and bug fixes",
+                        "title": "January 2022"
+                    },
+                    "4": {
+                        "description": "All those who have reserved Eggs will get their airdrops of CDC on January 31st, 2022. ",
+                        "subtitle": "CDC Airdrop",
+                        "title": "January 31, 2022"
+                    },
                     "5": {
-                        "description": "We have already developed blockchain battles and the Arena section which can be seen in the Smart Contract.",
-                        "subtitle": "Start of launching stage of Arena and battles",
-                        "title": "December 2021"
+                        "description": "CD team will present all the mechanics, logic and value of the mutations functionality and draft pictures of the mutated Dragons.",
+                        "subtitle": "Presentation of Mutations functionality",
+                        "title": "February 2022"
                     },
                     "6": {
-                        "description": "We want everyone to enjoy our CryptoDragons Metaverse to the fullest, so we will move our platform to the Sidechain L2 or ETH L2 to optimize gas charges.",
-                        "subtitle": "Move to a Sidechain L2 or ETH L2",
-                        "title": "December 2021"
+                        "description": "The Arena section will be reopened with updates and technical improvements.",
+                        "subtitle": "Arena re-opening",
+                        "title": "February 2022"
                     },
                     "7": {
-                        "description": "A Dragon game? A token? NFT alphabet? Completely new income methods for players? Stay in the loop for major updates of 2022. P.S. The process is already running.",
-                        "subtitle": "New updates for CryptoDragons Metaverse",
+                        "description": "Tokenomics explaining the whole logic of the demand and supply of the CDC and interconnection with the Metaverse will be presented by the end of February.",
+                        "subtitle": "Tokenomics presentation",
+                        "title": "February 2022"
+                    },
+                    "8": {
+                        "description": "The logic and some demos of the fully-fledged game will be presented in February.",
+                        "subtitle": "Fully-fledged game presentation",
+                        "title": "February 2022"
+                    },
+                    "9": {
+                        "description": "The Smart Contract and the website design for the mutation functionality will be developed.",
+                        "subtitle": "🔥 Development of Mutation features",
+                        "title": "2022"
+                    },
+                    "10": {
+                        "description": "A fully-fledged game will be introduced that will be based on play-to-earn model.",
+                        "subtitle": "🔥 Fully-fledged game’s MVP release",
                         "title": "2022"
                     }
                 },
@@ -1241,7 +1281,7 @@
         "dragonList": {
             "addAnotherDragon": "Make a friend for your Dragon",
             "addDragonCard": "Purchase the first dragon",
-            "breedCard": "Enter the breed that will bring you money"
+            "breedCard": "Enter a breed that will bring you money"
         },
         "settings": {
             "changeAvatar": "Change Avatar",
@@ -1323,7 +1363,7 @@
     },
     "share": {
         "orCopy": "or copy link",
-        "text": "Share this with your social Community",
+        "text": "Share this with your Community",
         "title": "Share"
     },
     "transaction": {
@@ -1337,7 +1377,7 @@
             "eggPresaleOne": "You reserved the Egg",
             "eggPresold": "You reserved {0} Eggs",
             "loseArena": "You were defeated by user {0} and lost your dragon {1}",
-            "openEgg": "You opened egg {0} and got dragon {1}",
+            "openEgg": "You hatched the {0} and got dragon {1}",
             "putDragonInArena": "Dragon {0} was sent to the Arena",
             "receiveGift": "User {0} gifted dragon {1} to you",
             "sellDragon": "You put dragon {0} up for sale",
@@ -1350,7 +1390,7 @@
             "transferredBalanceFromSiring": "You withdrew balance from crossbreeding",
             "winArena": "You defeated user {0} at the battle and received the dragon {1}",
             "withdrawDragonFromArena": "Dragon {0} was withdrawn from the Arena",
-            "withdrawDragonFromSale": "NEED REVIEW! Dragon {0} was withdrawn from sale",
+            "withdrawDragonFromSale": "Dragon {0} was withdrawn from sale",
             "withdrawDragonFromSiring": "Dragon {0} was withdrawn from siring"
         },
         "viewDetails": "View Details"
@@ -1362,9 +1402,9 @@
     "user": {
         "copyAddress": "Copy address",
         "dragons": {
-            "buyDragon": "Buy dragon",
-            "noDragons": "You have no dragons",
-            "noDragonsDescription": "Go to the market to buy a dragon",
+            "buyDragon": "Buy a Dragon",
+            "noDragons": "You have no Dragon",
+            "noDragonsDescription": "Go to the Marketplace to buy a Dragon",
             "noDragonsDetailed": "This user does not have dragons"
         },
         "report": {
@@ -1393,7 +1433,7 @@
         "userBalance": "Your current balance"
     },
     "wrongNetwork": {
-        "subtitle": "Simply open your wallet and switch over to the",
+        "subtitle": "Open your wallet and switch over to the",
         "title": "Oops, you’re on the wrong network"
     }
 }

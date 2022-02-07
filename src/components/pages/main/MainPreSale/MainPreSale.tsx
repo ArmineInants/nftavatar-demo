@@ -6,7 +6,7 @@ import { ChildrenList } from 'components/pages/main/MainPreSale/ListScroller/Chi
 import { Advantages } from 'components/pages/main/MainPreSale/Advantage/Advantages';
 
 import styles from 'components/pages/main/MainPreSale/MainPreSale.module.scss';
-// import { PressCarousel } from 'components/pages/main/MainPreSale/PressCarousel/PressCarousel';
+import { PressCarousel } from 'components/pages/main/MainPreSale/PressCarousel/PressCarousel';
 import { HowItWorks } from './HowItWorks/HowItWorks';
 // import { Evolution } from './Evolution/Evolution';
 import { AvatarReservation } from './AvatarReservation/AvatarReservation';
@@ -24,7 +24,7 @@ export const MainPreSale: React.FC = () => {
 
 			{/* </div> */}
 			<MainScreen />
-			{/* <PressCarousel /> */}
+		  <PressCarousel />
 			<Advantages />
 			<ChooseAge />
 			<HowItWorks />
