@@ -1,123 +1,155 @@
 @import 'src/styles/common/variables';
 @import 'src/styles/common/mixins';
 
-.carouselWrapper {
-    padding: 72px 0 0 0;
-    position: relative;
-
-    @include respond-to($tablet) {
-        padding: 40px 0 0 0;
-    }
-
-    @include respond-to($mobile) {
-        padding: 10px 0 0 0;
-    }
-
-    a {
-        cursor: pointer;
-        text-decoration: none;
-
-        transform: scale(1);
-        transition: all 0.1s ease;
-
-        &:hover {
-            transform: scale(1.05);
-        }
-
-        &:focus-visible {
-            outline: none;
-        }
-        & > * {
-            width: 100%;
-        }
-    }
-
-    .box {
-        position: relative;
+.pressCarousel {
+    margin-top: 36px;
+    //&:after {
+    //    content: "";
+    //    position: absolute;
+    //    margin-left: auto;
+    //    margin-right: auto;
+    //    left: 0;
+    //    right: 0;
+    //    background-color: red;
+    //    width: 10px;
+    //    height: 100px;
+    //}
+    &__swiper {
+        margin-top: 36px;
         display: flex;
+        align-items: center;
         justify-content: center;
-        max-width: 100%;
-        .innerBox {
-            width:100%;
-            justify-content: center;
-            padding: 0 0px;
-            max-width: 100%;
+        position: relative;
 
-            @include respond-to($mobile) {
-                width: 100%;
-                padding: 0 0px;
-            }
-            .pressWrapper {
+        &::after,
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2;
+            width: 200px;
+            pointer-events: none;
+        }
+
+        &::after {
+            right: 0;
+            background: linear-gradient(to left, #120C40 0%, rgba(18, 12, 64, 0) 100%);
+        }
+
+        &::before {
+            left: 0;
+            background: linear-gradient(to right, #120C40 0%, rgba(18, 12, 64, 0) 100%);
+        }
+
+        &__controlsBoxClass {
+            display: flex;
+            align-items: center;
+        }
+
+        &__controls {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+
+            &__buttonPrev,
+            &__buttonNext {
+                position: absolute;
+                cursor: pointer;
+                pointer-events: auto;
                 display: flex;
                 align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: rgba(255, 255, 255, 0.1);
+                box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+                backdrop-filter: blur(8px);
+
+                &::after {
+                    content: "";
+                    width: 24px;
+                    height: 24px;
+                    background-image: url('../../../../../static/icons/ArrowRight.svg') !important;
+                }
+            }
+
+            &__buttonPrev {
+                left: 156px;
+
+
+                &::after {
+                    transform: rotate(180deg);
+                }
+            }
+
+            &__buttonNext {
+                right: 156px;
             }
         }
     }
 
-    .logoWrapper {
-        margin-top: 24px;
+    //:global {
+    //    .swiper-button-prev,
+    //    .swiper-button-next {
+    //        display: flex;
+    //        align-items: center;
+    //        justify-content: center;
+    //        width: 40px;
+    //        height: 40px;
+    //        background: rgba(255, 255, 255, 0.1);
+    //        box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+    //        backdrop-filter: blur(8px);
+    //
+    //        &::after {
+    //            content: "";
+    //            width: 24px;
+    //            height: 24px;
+    //            background-image: url('../../../../../static/icons/ArrowRight.svg') !important;
+    //        }
+    //    }
+    //
+    //    .swiper-button-prev {
+    //        left: 156px;
+    //
+    //
+    //        &::after {
+    //            transform: rotate(180deg);
+    //        }
+    //    }
+    //
+    //    .swiper-button-next {
+    //        right: 156px;
+    //    }
+    //}
+
+    .swiperSlide {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        .pressLinkWrapper {
-            cursor: pointer;
-            transform: scale(1);
-            transition: all 0.1s ease;
+        align-items: center;
+        width: 168px;
+        height: 106px;
+        cursor: pointer;
+
+        &__content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            height: 88px;
+            padding: 0 8px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            backdrop-filter: blur(8px);
+            transition: transform 0.1s ease-in;
 
             &:hover {
-                transform: scale(1.05);
+                transform: scale(1.2);
             }
 
-            img {
-                max-width: 218px;
-            }
-            a {
-                min-height: 105px;
-                display: flex;
-                align-items: center;
-                img {
-                    height: 127px;
-                }
-            }
-        }
-
-        @include respond-to($tablet) {
-            width: 100%;
-            padding: 0 40px;
-            overflow: visible;
-
-            display: block !important;
-            overflow-x: scroll;
-            overflow-y: hidden;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
-
-            @include respond-to($mobile) {
-                overflow-x: auto !important;
-                margin-top: 0px;
-                padding: 0 16px;
-            }
-
-            &>* {
-                display: inline-block;
-                margin-bottom: 0 !important;
-
-                margin-right: 20px;
-
-                @include respond-to($tablet) {
-                    margin-right: 16px;
-                }
-
-                @include respond-to($mobile) {
-                    width: 244px !important;
-                    margin: 0 6px;
-                }
+            &__icon {
+                max-width: 100%;
             }
         }
     }

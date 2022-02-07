@@ -5,6 +5,7 @@ import { Roadmap } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
 import { Advantages } from 'components/pages/main/MainPreSale/Advantage/Advantages';
 
 import styles from 'components/pages/main/MainPreSale/MainPreSale.module.scss';
+import { PressCarousel } from 'components/pages/main/MainPreSale/PressCarousel/PressCarousel';
 import { HowItWorks } from './HowItWorks/HowItWorks';
 import { AvatarReservation } from './AvatarReservation/AvatarReservation';
 import { JoinUs } from './JoinUs/JoinUs';
@@ -20,6 +21,7 @@ export const MainPreSale: React.FC = () => {
 		<div className={styles.main}>
 			<MainScreen />
 			<NovatarInBlue />
+		  <PressCarousel />
 			<Advantages />
 			<ChooseAge />
 			<HowItWorks />
