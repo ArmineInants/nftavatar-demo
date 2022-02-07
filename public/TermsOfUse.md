@@ -1,18 +1,18 @@
 # Terms and Conditions
 
-Last updated: December 17, 2021
+Last updated: December 22, 2021
 
-Presented by **Novatar Technologies Ltd** (referred to as either "We", "Us" or "Our").
+Presented by **Novatar Technologies Ltd**, a company incorporated under the laws of Cayman Islands, registration number 384886, with the registered office at 5th Floor, Genesis Building, Genesis Close, PO Box 446, Grand Cayman, KY1-1106, Cayman Islands  (referred to as either "**We**", "**Us**" or "**Our**").
 
 Please read these Terms and Conditions carefully before using Our Service.
 
-# Interpretation and Definitions
+## Interpretation and Definitions
 
-## Interpretation
+### Interpretation
 
 The words of which the initial letter is capitalized have meanings defined under the subsequent conditions. The subsequent definitions shall have the identical meaning regardless of whether they appear in singular or in plural.
 
-## Definitions
+### Definitions
 
 For the purposes of these Terms and Conditions:
 
@@ -26,7 +26,7 @@ For the purposes of these Terms and Conditions:
 
 **Device** means any device that may access the Service like a computer, a cellphone, or a digital tablet.
 
-**Novatar Paper** means  the  novatar paper that describes general terms and conditions of the ecosystem of Novatars.
+**Novatar Paper** means  the  Novatar paper that describes general terms and conditions of the ecosystem of Novatars.
 
 **Feedback** means feedback, innovations or suggestions sent by You regarding the attributes, performance or features of our Service.
 
@@ -56,7 +56,7 @@ For the purposes of these Terms and Conditions:
 
 **You** mean the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.
 
-# Acknowledgment
+## Acknowledgment
 
 Please read these Terms along with **Novatar Paper** carefully before using the Service, the Smart Contract(s), or the Website. The Terms govern Your use of the Service, the Smart Contract(s), and therefore the Website, unless we have executed a separate written agreement (official document) with You for such purposes. We are only willing to make the Service, the Smart Contract(s), and the Website available to You if you accept all of these Terms.
 
@@ -72,7 +72,7 @@ The information on the Website, the Service and the Smart Contract(s) are not in
 
 Your access to and use of the Service is also conditioned on Your acceptance of and compliance with our **Privacy Policy**. The Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your personal information when You use the Website and tells You about Your privacy rights and how the law protects You. Please read Our Privacy Policy carefully before using Our Service.
 
-# Novatars and Our Service (Platform)
+## Novatars and Our Service (Platform)
 
 Novatar is unique collectable and digital piece of art in the form of NFT that allows you to create and develop your meta identity in a virtual reality.
 
@@ -105,7 +105,7 @@ Upgrades by Ethereum to the Ethereum platform, a hard fork in the Ethereum platf
 
 
 
-# Placing Orders for Goods, Transactions
+## Placing Orders for Goods, Transactions
 
 By placing an Order for Goods through the Service, You warrant that You are legally capable of entering into binding contracts.
 
@@ -113,13 +113,13 @@ To use the Service You may first install: (i) Internet Browser and an electronic
 
 Transactions occur on the Website are managed and confirmed via the Ethereum blockchain. You understand that your Ethereum public address is going to be made publicly visible whenever you engage in a transaction on the Service.
 
-## Your Information
+### Your Information
 
 If You wish to place an Order for Goods available on the Service, You may be asked to supply certain information relevant to Your Order.
 
 By submitting such information, You grant Us the right to provide the information to third parties for purposes of facilitating the completion of Your Order.
 
-## Order Cancellation
+### Order Cancellation
 
 We may not refuse or cancel Your Order at any time for any reason. Any potential Order is made solely and entirely through the Ethereum Network blockchain and cannot, whether in whole or in part, be cancelled or revised. Please read carefully any Order conditions before its execution.
 
@@ -127,17 +127,17 @@ We may not refuse or cancel Your Order at any time for any reason. Any potential
 
 We reserve the right to revise its prices at any time prior to accepting an Order.
 
-## Fees and Payments
+### Fees and Payments
 
 If You elect to purchase, sale Novatars on the Service, or with or from other users via the Service, any financial transactions that You engage in will be conducted solely through the Ethereum network. We will have no insight into or control over these payments or transactions, nor do we have the ability to reverse any transactions. In consideration of the above mentioned, We will have no liability to You or to any third party for any claims or damages that may arise as a result of any transactions that you engage in through the Service, or using the Smart Contract (s), or any other transactions that You conduct via the Ethereum network.
 
-Ethereum requires the payment of a transaction fee (a **“Gas Fee”**) for every transaction that occurs on the Ethereum network. The Gas Fee funds the network of computers that run the decentralized Ethereum network. This means that You will need to pay a Gas Fee for each transaction that occurs through the Service.
+Ethereum requires the payment of a transaction fee (a “**Gas Fee**”) for every transaction that occurs on the Ethereum network. The Gas Fee funds the network of computers that run the decentralized Ethereum network. This means that You will need to pay a Gas Fee for each transaction that occurs through the Service.
 
 You are solely responsible to pay any and all sales, use, goods and services (GST), value-added (VAT) and other taxes, duties, and assessments (except taxes on our net income) now or hereafter claimed or imposed by any governmental authority (collectively referred as the “Taxes”) related to Your use of the Website (including, without limitation, any Taxes that may become payable as the result of your ownership, transfer, or any other further transitions of any of your Novatars). Subject to the above, You: will pay or reimburse Us for all national, federal, state, local or other taxes and assessments of any jurisdiction, including value added taxes and taxes as required by international tax treaties, customs or other import or export taxes, and amounts levied in lieu thereof based on charges set, services performed or payments made hereunder, as are now or hereafter may be imposed under the authority of any national, state, local or any other taxing jurisdiction. And We shall be entitled to deduct the amount of any such taxes, duties or assessments from payments made to Us pursuant to the Terms.
 
 
 
-# User Accounts
+## User Accounts
 
 When You create an account with Us, You must provide Us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which can end in immediate termination of Your account on Our Service.
 
@@ -147,7 +147,7 @@ You must notify Us immediately upon becoming aware of any breach of security or 
 
 We neither own nor control any Wallet, any Internet Browser, the Ethereum network, or any other third party site, product, or service that You might access, visit, or use for the purpose of enabling You to use the various features of the Service. We will not be liable for the acts or omissions of any such third parties, no will We be liable for any damage that You may suffer as a result of your transactions or any other interaction with any such third parties.
 
-# User Obligations
+## User Obligations
 
 You agree that You are chargeable for your own conduct while accessing or using the Service, and for any consequences thereof. You agree to use the Service only for purposes that are legal, proper and in accordance with these Terms and any applicable laws or regulations.
 
@@ -182,7 +182,7 @@ If You engage in any of the activities prohibited by this Section, We may, at ou
 
 
 
-# Intellectual Property & Ownership
+## Intellectual Property & Ownership
 
 The Service and its original content, features and functionality are and will remain Our exclusive property and our licensors.
 
@@ -221,13 +221,13 @@ In all cases, according to the license granted You shall not: (a) decompile, rev
 
 
 
-# Your Feedback to Us
+## Your Feedback to Us
 
 You assign all rights, title and interest in any Feedback You provide to Us. If for any reason such assignment is ineffective, You agree to grant Us a non-exclusive, perpetual, irrevocable, royalty free, worldwide right and license to use, reproduce, disclose, sub-license, distribute, modify and exploit such Feedback without restriction.
 
 
 
-# Links to Other Websites
+## Links to Other Websites
 
 Our Service may contain links (hyperlinks) to third-party web sites or resources (services) that are neither owned nor controlled by Us (hereinafter the "External Websites"), which are made available solely for the convenience of Our users. We do not control any External Websites. Further, You hereby agree that We are not responsible for the accessibility of such External Websites and that We do not sponsor any advertising, products or other content on or available from any External Websites.
 
@@ -237,13 +237,13 @@ We strongly advise You to read the terms and conditions and privacy policies of 
 
 
 
-# Termination
+## Termination
 
 You may terminate these Terms at any time by cancelling your account on the Website and discontinuing your access to and use of the Service. You will not receive any refunds if You cancel Your account, or otherwise terminate the Terms. You agree that We, in our sole discretion and for any or no reason, may terminate these Terms and suspend and/or terminate your Account(s) for the Service. You agree that any suspension or termination of your access to the Service may be without prior notice, and that We will not be liable to you or to any third party for any such suspension or termination. If We terminate these Terms or suspend or terminate your access to or use of the Service due to your breach of the Terms or any suspected fraudulent, abusive, or illegal activity, then termination of the Terms will be in addition to any other remedies We may have at law or in equity. Upon any termination or expiration of these Terms, whether by You or Us, You may no longer have access to information that you have posted on the Service or that's associated with your account, and You acknowledge that We are going to haven't any obligation to take care of any such information in Our databases or to forward any such information to You or to any third party.
 
 
 
-# Limitation of Liability
+## Limitation of Liability
 
 Notwithstanding any damages that You might incur, Our entire liability and any of our suppliers under any provision of this Terms and Your exclusive remedy for all of the foregoing shall be limited to the amount actually paid by You through the Service or USD 100.00 (one hundred US Dollars) if You haven't purchased anything through the Service.
 
@@ -257,7 +257,7 @@ Novatars are NOT investment vehicles. Novatars are collectible digital art piece
 
 
 
-# "AS IS" and "AS AVAILABLE" Disclaimer
+## "AS IS" and "AS AVAILABLE" Disclaimer
 
 The Service is provided to You "AS IS" and "AS AVAILABLE" and with all faults and defects without warranty of any kind. To the maximum extent permitted under applicable law, We, on our own behalf and on behalf of our Affiliates and our and their respective licensors and service providers, expressly disclaim all warranties, whether express, implied, statutory or otherwise, with respect to the Service. Without limitation to the foregoing, We provide no warranty or undertaking, and makes no representation of any kind that the Service will meet Your requirements, achieve any intended results, be compatible or work with any other software, applications, systems or services, operate without interruption, meet any performance or reliability standards or be error free or that any errors or defects can or will be corrected.
 
@@ -267,13 +267,13 @@ Some jurisdictions do not allow the exclusion of certain types of warranties or 
 
 
 
-# Governing Law
+## Governing Law
 
 These Terms are drawn up, construed and subject to the exclusive jurisdiction of the Cayman Islands. The laws of the Cayman Islands, excluding its conflicts of law rules, shall govern this Terms and Your use of the Service.
 
 
 
-# Disputes Resolution
+## Disputes Resolution
 
 If You have any concern or dispute about the Service, You agree to first try to resolve the dispute informally by contacting Us and negotiate to clarify, identify and possibly resolve problems, disputes and deficiencies, if any have actually occurred. To do this you need to contact Us via the email address specified in these Terms by writing to Customer Service.
 
@@ -285,25 +285,25 @@ Opt-Out Procedure: You have the right to opt out and not be bound by the arbitra
 
 
 
-# Severability and Waiver
+## Severability and Waiver
 
-## Severability
+### Severability
 
 If any provision of these Terms is held to be unenforceable or invalid, such provision will be changed and interpreted to accomplish the objectives of such provision to the greatest extent possible under applicable law and the remaining provisions will continue in full force and effect.
 
-## Waiver
+### Waiver
 
 Except as provided herein, the failure to exercise a right or to require performance of an obligation under these Terms shall not effect a party's ability to exercise such right or require such performance at any time thereafter nor shall be the waiver of a breach constitute a waiver of any subsequent breach.
 
 
 
-# Translation Interpretation
+## Translation Interpretation
 
 These Terms and Conditions may have been translated if We have made them available to You on our Service. You agree that the original English text shall prevail in the case of a dispute.
 
 
 
-# Changes to These Terms and Conditions
+## Changes to These Terms and Conditions
 
 We reserve the right, at Our sole discretion, to modify or replace these Terms at any time. If a revision is material, We will make reasonable efforts to provide at least 15 (fifteen) days' notice prior to any new terms taking effect. What constitutes a material change will be determined at Our sole discretion. You agree that any above notice shall be executed in the form of publication of the new version of the Terms on our Website. Every time You use the Service You should acknowledge yourself about current conditions of these Terms.
 
@@ -311,8 +311,8 @@ By continuing to access or use Our Service after those revisions become effectiv
 
 
 
-# Contact Us
+## Contact Us
 
 If you have any questions about these Terms and Conditions, You can contact us:
 
-- By email: [suport@thenovatar.com](mailto:suport@thenovatar.com)
+- By email: [support@thenovatar.com](mailto:support@thenovatar.com)

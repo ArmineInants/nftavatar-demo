@@ -20,7 +20,7 @@ export const InstallOtherBrowser: React.FC = observer(() => {
 			onCancel={closeBrowserNotSupported}
 			header={{
 				type: 'text',
-				content: 'Safari doesn\'t support',
+				content: "Safari doesn't support",
 			}}
 			description={langService.getTranslationByPath('auth', 'onlyChromeOrFirefox')}
 		>
@@ -31,11 +31,7 @@ export const InstallOtherBrowser: React.FC = observer(() => {
 					rel="noreferrer"
 					href={chromeDownloadLink}
 				>
-					<Button
-						buttonType="transparent"
-						widht={buttonWidth}
-						heightToWidth="xthin"
-					>
+					<Button buttonType="transparent" widht={buttonWidth} heightToWidth="xthin">
 						{langService.getTranslationByPath('auth', 'downloadChrome')}
 					</Button>
 				</a>
@@ -45,11 +41,7 @@ export const InstallOtherBrowser: React.FC = observer(() => {
 					rel="noreferrer"
 					href={firefoxDownloadLink}
 				>
-					<Button
-						buttonType="transparent"
-						widht={buttonWidth}
-						heightToWidth="xthin"
-					>
+					<Button buttonType="transparent" widht={buttonWidth} heightToWidth="xthin">
 						{langService.getTranslationByPath('auth', 'downloadFirefox')}
 					</Button>
 				</a>

@@ -1,5 +1,4 @@
 import { configure, makeAutoObservable } from 'mobx';
-// import { getAccessToken } from 'axios-jwt';
 import { apiController } from 'controllers/ApiController';
 import { RouterController } from 'controllers/RouterController';
 
@@ -7,7 +6,7 @@ import { UserRegistrationController } from 'controllers/user/UserRegistrationCon
 import { UserSettingsController } from 'controllers/user/settings/UserSettingsController';
 import { CurrentUserController } from 'controllers/user/CurrentUserController';
 import { UserWithdrawalController } from 'controllers/user/UserWithdrawalController';
-// import { UserTransactionsController } from 'controllers/user/UserTransactionsController';
+import { UserTransactionsController } from 'controllers/user/UserTransactionsController';
 import { UserSettingsWalletController } from 'controllers/user/settings/UserSettingsWalletController';
 import { UserSettingsAvatarsController } from 'controllers/user/settings/UserSettingsAvatarsController';
 import { UserProfileController } from 'controllers/user/userProfile/UserProfileController';
@@ -57,7 +56,7 @@ export class RootController {
 	withdrawal: UserWithdrawalController;
 	share: ShareController;
 	toast: ToastController;
-	// transactions: UserTransactionsController;
+	transactions: UserTransactionsController;
 	wallet: UserSettingsWalletController;
 	avatars: UserSettingsAvatarsController;
 	//chat: ChatController;
@@ -73,6 +72,7 @@ export class RootController {
 
 	exampleTransactionState: EAsyncState = EAsyncState.IDLE;
 	isOpenedWalletSelectionModal = false;
+	preventRedirect = false;
 
 	appSettings: IAppSettings | null = null;
 
@@ -91,7 +91,7 @@ export class RootController {
 		this.userProfile = new UserProfileController(this);
 		this.settings = new UserSettingsController(this);
 		this.withdrawal = new UserWithdrawalController(this);
-		// this.transactions = new UserTransactionsController(this);
+		this.transactions = new UserTransactionsController(this);
 		this.wallet = new UserSettingsWalletController(this);
 		//this.chat = new ChatController(this);
 		this.home = new HomeController(this);
@@ -144,10 +144,10 @@ export class RootController {
 
 			await this.triggerGameStartIfNeeded();
 
-			// const eggsExpDate = await apiController.getEggsExpDate();
-			// const eggsCounts = await apiController.getEggsSupply();
-			// this.eggsBreakTime = eggsExpDate.data.Result.legendary * 1000;
-			// this.eggsCounts = eggsCounts.data;
+			// const novatarsExpDate = await apiController.getNovatarsExpDate();
+			// const novatarsCounts = await apiController.getNovatarsSupply();
+			// this.novatarsBreakTime = novatarsExpDate.data.Result.legendary * 1000;
+			// this.novatarsCounts = novatarsCounts.data;
 			this.isGlobalLoading = false;
 		} catch (error) {
 			console.error(error);
@@ -163,11 +163,14 @@ export class RootController {
 		}
 	};
 
-	gameStartHandler = async (): Promise<void> => {
+	gameStartHandler = async (preventRedirect: boolean | undefined = false): Promise<void> => {
+		if (preventRedirect) {
+			this.preventRedirect = preventRedirect;
+		}
 		if (web3Controller.isProviderSet) {
 			await web3Controller.resetControllerAndProvider();
 		}
-		
+
 		if (isCoinbaseBrowser()) {
 			await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
 		} else {

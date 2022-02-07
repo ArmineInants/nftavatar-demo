@@ -1,20 +1,20 @@
 # PRIVACY POLICY
 
-Last updated: December 17, 2021
+Last updated: December 22, 2021
 
 This Privacy Policy describes Novatar Technologies Ltd (referred to as either "We", "Us" or "Our") policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
 
 We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.
 
-# Interpretation and Definitions
+## Interpretation and Definitions
 
-## Interpretation
+### Interpretation
 
 The words of which the initial letter is capitalized have meanings defined under the following conditions.
 
 The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.
 
-## Definitions
+### Definitions
 
 For the purposes of this Privacy Policy:
 
@@ -52,11 +52,11 @@ For the purposes of this Privacy Policy:
 
     For the purpose of the GDPR, We act as the Data Controller.
 
-# Collecting and Using Your Personal Data
+## Collecting and Using Your Personal Data
 
-## Types of Data Collected
+### Types of Data Collected
 
-### Personal Data
+#### Personal Data
 
 While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:
 
@@ -67,7 +67,7 @@ While using Our Service, We may ask You to provide Us with certain personally id
 -   Device and Usage Data. We may collect data about your device and how You and your device interact with our Service (i.e. your location data, your IP address, browser type, operating system, and referring URLs, interactions on our Website and your interactions with Us);
 
 
-### Usage Data
+#### Usage Data
 
 Usage Data is collected automatically when using the Service.
 
@@ -77,7 +77,7 @@ When You access the Service by or through a mobile device, We may collect certai
 
 We may also collect information that Your browser sends whenever You visit our Service or when You access the Service by or through a mobile device.
 
-### Cookies
+#### Cookies
 
 You may refuse to accept cookies by activating the setting on your browser that allows you to refuse the setting of cookies. You can find information on popular browsers and how to adjust your cookie preferences at the following websites:
 
@@ -92,7 +92,7 @@ You may refuse to accept cookies by activating the setting on your browser that 
 
 However, if you choose to disable cookies, you may be unable to access certain parts of our site. A banner asking you to accept our cookies policy will be displayed upon the first visit to our website (or the first visit after you delete your cookies). Unless you have adjusted your browser setting so that it will refuse cookies and/or you have not accepted our cookies policy, our system will issue cookies when you log on to our site.
 
-### Use of Your Personal Data
+#### Use of Your Personal Data
 
 The Company may use Personal Data for and with the following purposes:
 
@@ -120,7 +120,7 @@ The Company may use Personal Data for and with the following purposes:
 -   **With business partners:** We may share Your information with Our business partners to offer You certain products, services or promotions.
 
 
-### Retention of Your Personal Data
+#### Retention of Your Personal Data
 
 We will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations (for example, if we are required to retain your data to comply with applicable laws), resolve disputes, and enforce our legal agreements and policies.
 
@@ -168,7 +168,7 @@ If you have any concerns as to how your Personal Data is processed or you would 
 
 ### Transfer of Your Personal Data
 
-Your information, including Personal Data, is processed at Our operating offices and in any other places where the parties involved in the processing are located. It means that Your Personal Data may be stored and processed in Canada or any other country by Us or Our affiliated companies. In all cases, it is Our choice as to where such data is stored. This is due to factors of efficiency, performance and others that might be necessary to protect your Personal Data in the event of system failure or other problems. Your Personal Data will be processed in accordance with the provisions of this Policy and the requirements of applicable law, wherever that data is located.
+Your information, including Personal Data, is processed at Our operating offices and in any other places where the parties involved in the processing are located. It means that Your Personal Data may be stored and processed in Japan or any other country by Us or Our affiliated companies. In all cases, it is Our choice as to where such data is stored. This is due to factors of efficiency, performance and others that might be necessary to protect your Personal Data in the event of system failure or other problems. Your Personal Data will be processed in accordance with the provisions of this Policy and the requirements of applicable law, wherever that data is located.
 
 Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to that transfer.
 
@@ -176,17 +176,17 @@ The Service is hosted on Amazon Web Services. AWS data centres feature a layered
 
 We will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of Your data and other personal information.
 
-### Disclosure of Your Personal Data
+#### Disclosure of Your Personal Data
 
-### Business Transactions
+#### Business Transactions
 
 If We is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.
 
-### Law enforcement
+#### Law enforcement
 
 Under certain circumstances, We may be required to disclose Your Personal Data if required to do so by applicable law or in response to valid requests by public authorities (e.g. a court or a government agency).
 
-### Other legal requirements
+#### Other legal requirements
 
 We may disclose Your Personal Data in the good faith belief that such action is necessary to:
 
@@ -201,23 +201,23 @@ We may disclose Your Personal Data in the good faith belief that such action is 
 -   Protect against legal liability.
 
 
-### Security of Your Personal Data
+#### Security of Your Personal Data
 
 The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, We cannot guarantee its absolute security.
 
-## Detailed Information on the Processing of Your Personal Data
+### Detailed Information on the Processing of Your Personal Data
 
 Service Providers have access to Your Personal Data only to perform their tasks on Our behalf and are obligated not to disclose or use it for any other purpose.
 
-### Email Marketing
+#### Email Marketing
 
 We may use Your Personal Data to contact You with newsletters, marketing or promotional materials and other information that may be of interest to You. You may opt-out of receiving any, or all, of these communications from Us by following the unsubscribe link or instructions provided in any email We send or by contacting Us.
 
 We may use Email Marketing Service Providers to manage and send emails to You.
 
-# GDPR Privacy
+## GDPR Privacy
 
-### Legal Basis for Processing Personal Data under GDPR
+#### Legal Basis for Processing Personal Data under GDPR
 
 We may process Personal Data under the following conditions:
 
@@ -236,7 +236,7 @@ We may process Personal Data under the following conditions:
 
 In any case, the Company will gladly help to clarify the specific legal basis that applies to the processing, and in particular whether the provision of Personal Data is a statutory or contractual requirement, or a requirement necessary to enter into a contract.
 
-### Your Rights under the GDPR
+#### Your Rights under the GDPR
 
 The Company undertakes to respect the confidentiality of Your Personal Data and to guarantee You can exercise Your rights.
 
@@ -255,19 +255,19 @@ You have the right under this Privacy Policy, and by law if You are within the E
 -   **Withdraw Your consent.** You have the right to withdraw Your consent on using your Personal Data. If You withdraw Your consent, We may not be able to provide You with access to certain specific functionalities of the Service.
 
 
-### Exercising of Your GDPR Data Protection Rights
+#### Exercising of Your GDPR Data Protection Rights
 
 You may exercise Your rights of access, rectification, cancellation and opposition by contacting Us. Please note that we may ask You to verify Your identity before responding to such requests. If You make a request, We will try our best to respond to You as soon as possible.
 
 You have the right to complain to a Data Protection Authority about Our collection and use of Your Personal Data. For more information, if You are in the European Economic Area (EEA), please contact Your local data protection authority in the EEA.
 
-# Links to Other Websites
+## Links to Other Websites
 
 Our Service may contain links to other websites that are not operated by Us. If You click on a third party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.
 
 We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.
 
-# Changes to this Privacy Policy
+## Changes to this Privacy Policy
 
 We may update our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.
 
@@ -275,7 +275,7 @@ We will let You know via email and/or a prominent notice on Our Service, prior t
 
 You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
 
-# Contact Us
+## Contact Us
 
 If you have any questions about this Privacy Policy, You can contact us by email: [privacy@thenovatar.com](mailto:privacy@thenovatar.com).
 

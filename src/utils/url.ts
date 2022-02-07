@@ -2,9 +2,9 @@ import { etherscanSubdomains } from 'constants/web3';
 import { controller } from 'controllers/RootController';
 import { EEntityType } from 'enum/entity';
 import { ERoute } from 'enum/route';
-import { GITBOOK_URL, PROD_HOSTNAME } from 'constants/constants';
+import { PROD_HOSTNAME } from 'constants/constants';
 
-import { eggAvatarsArray } from 'static/images/Avatars';
+import { avatarsArray } from 'static/images/Avatars';
 
 export const getApiHost = (protocol: 'wss' | 'https'): string => {
 	if (window.location.href.includes('localhost') || window.location.href.includes('192')) {
@@ -22,13 +22,6 @@ export const getApiHost = (protocol: 'wss' | 'https'): string => {
 	return `${protocol}://api.${hostname}`;
 };
 
-export const getGitBookUrl = (): string => {
-	if (isProd()) {
-		return GITBOOK_URL;
-	}
-	return process.env.REACT_APP_GITBOOK_URL || GITBOOK_URL;
-};
-
 export const isProd = (): boolean => {
 	return window.location.href.includes(PROD_HOSTNAME);
 };
@@ -43,11 +36,9 @@ export const getEntityUrl = (entityType: EEntityType, id: string): string => {
 };
 
 export const getAvatarIconImageUrl = (avatarId: number | null): string => {
-	if (!avatarId) return eggAvatarsArray[0];
+	if (!avatarId) return avatarsArray[0];
 
-	return eggAvatarsArray[avatarId];
-
-	// return `https://avatars.dicebear.com/api/female/${avatarId ? avatarId : ''}.svg`;
+	return avatarsArray[avatarId];
 };
 
 export const objectToGetParams = (object: {

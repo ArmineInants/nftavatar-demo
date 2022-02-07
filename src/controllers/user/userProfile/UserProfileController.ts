@@ -17,17 +17,19 @@ export class UserProfileController extends PageController {
 	walletId: string | null = null;
 	nickname: string | null = null;
 	avatarId: number | null = null;
+	email: string | null = null;
 
 	isBlocked = false;
 
-	totalDragons: number | null = null;
+	totalNovatars: number | null = null;
 
 	getUserInfoStatus: EAsyncState = EAsyncState.IDLE;
-	getDragonsStatus: EAsyncState = EAsyncState.IDLE;
+	getNovatarsStatus: EAsyncState = EAsyncState.IDLE;
 
 	form: UserProfileReportFormController;
 
 	isOpenedReportModal = false;
+	isOpenedSettingsModal = false;
 
 	constructor(root: RootController) {
 		super();
@@ -40,15 +42,17 @@ export class UserProfileController extends PageController {
 			loadingStatus: observable,
 			walletId: observable,
 			nickname: observable,
+			email: observable,
 			avatarId: observable,
 			isBlocked: observable,
 			getUserInfoStatus: observable,
-			getDragonsStatus: observable,
+			getNovatarsStatus: observable,
 			isOpenedReportModal: observable,
-			totalDragons: observable,
+			isOpenedSettingsModal: observable,
+			totalNovatars: observable,
 			getUserInfoByWalletId: action,
 			isProfileWalletEqualCurrentUserWallet: computed,
-			// getDragonsByPaginate: action,
+			// getNovatarsByPaginate: action,
 		});
 	}
 
@@ -141,6 +145,14 @@ export class UserProfileController extends PageController {
 		this.isOpenedReportModal = false;
 	};
 
+	openSettingsModal = async (): Promise<void> => {
+		this.isOpenedSettingsModal = true;
+	};
+
+	closeSettingsModal = (): void => {
+		this.isOpenedSettingsModal = false;
+	};
+
 	copyWalletToClipboard = async (): Promise<void> => {
 		if (!this.walletId) return;
 
@@ -153,7 +165,12 @@ export class UserProfileController extends PageController {
 		this.walletId = null;
 		this.nickname = null;
 		this.avatarId = null;
-		this.totalDragons = null;
+		this.totalNovatars = null;
 		this.isBlocked = false;
+		this.email = null;
+	};
+
+	setEmail = (email: string): void => {
+		this.email = email;
 	};
 }

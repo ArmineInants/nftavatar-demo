@@ -106,29 +106,29 @@
 	// 181 x 48
 	// 120 x 48
 
-	// min-width: 270px;
+
 	.headerSocials {
 		margin-right: 32px;
 	}
 
-	// .headerSocials a {
-	// 	position: relative;
-	// 	&:after {
-	// 		content: '';
-	// 		position: absolute;
-	// 		width: 8px;
-	// 		height: 8px;
-	// 		background-color: #FF0000;
-	// 		border-radius: 50%;
-	// 		top: -3px;
-	// 		right: -1px;
-	// 	}
-	// }
-	// .headerSocials li:nth-child(2) a {
-	// 	&:after {
-	// 		animation: shadow 3s ease-in-out both infinite;
-	// 	}
-	// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	@include respond-to($tablet) {
 		z-index: 2;

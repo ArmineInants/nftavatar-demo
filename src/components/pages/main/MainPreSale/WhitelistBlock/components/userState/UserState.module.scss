@@ -1,0 +1,89 @@
+@import 'src/styles/common/mixins';
+
+.userState {
+    display: flex;
+    text-align: left;
+
+    &__startButtonWrapper {
+        display: flex;
+        align-items: center;
+        min-width: 120px;
+
+        @include respond-to($watch) {
+            justify-content: flex-end;
+        }
+    }
+
+    &__startButton {
+        height: max-content;
+
+        @include respond-to($mobile) {
+            max-width: 120px;
+        }
+
+        @include respond-to($watch) {
+            svg {
+                display: none;
+            }
+        }
+    }
+
+    .totalEarned {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-right: 28px;
+
+        &__amount {
+            display: flex;
+            align-items: center;
+        }
+
+        @include respond-to($tablet) {
+            margin-right: 10px;
+        }
+    }
+
+    .userBar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        
+        &__nicknameWrapper {
+            display: flex;
+        }
+
+        &__nickname {
+            display: block;
+            max-width: 110px; 
+            margin-right: 4px;
+        }
+
+        &__info {
+            margin-left: 16px;
+        }
+
+        .rotatedAngleIcon {
+            transform: rotate(180deg);
+        }
+    }
+}
+.connectButton {
+    // margin: auto;
+    // margin-top: 31px;
+    width: 181px !important;
+    height: 48px !important;
+    white-space: nowrap;
+    @include respond-to($tablet) {
+        width: 224px !important;
+        height: 64px !important;
+    }
+    @include respond-to($mobile) {
+        width: 181px !important;
+        height: 48px !important;
+    }
+    @include respond-to($watch) {
+        font-size: 17px;
+    }
+}

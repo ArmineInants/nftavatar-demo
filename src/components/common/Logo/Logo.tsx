@@ -14,27 +14,15 @@ interface ILogoProps {
 	hiddenOnMobile?: boolean;
 }
 
-export const Logo: React.FC<ILogoProps> = ({
-	className,
-    onClick,
-    hiddenOnMobile = false,
-}) => (
+export const Logo: React.FC<ILogoProps> = ({ className, onClick, hiddenOnMobile = false }) => (
 	<Link
-	    to={ERoute.Main}
-	    onClick={onClick}
-	    className={cx(style.logoContainer, className, {
-			[style['logoContainer--hiddenOnMobile']]: hiddenOnMobile
+		to={ERoute.Main}
+		onClick={onClick}
+		className={cx(style.logoContainer, className, {
+			[style['logoContainer--hiddenOnMobile']]: hiddenOnMobile,
 		})}
 	>
-		<img
-			className={style.logo}
-			src={LogoIcon}
-			alt="Novatar logo"
-		/>
-		<img
-			className={style.logoText}
-			src={Novatar}
-			alt="Novatar logo"
-		/>
+		<img className={style.logo} src={LogoIcon} alt="Novatar logo" />
+		<img className={style.logoText} src={Novatar} alt="Novatar logo" />
 	</Link>
 );

@@ -136,8 +136,6 @@ export class ChatController {
 
 	logoutAndAuth = async (chatLogin: string, chatPassword: string): Promise<void> => {
 		await this.logoutUser();
-		/*if (this.chatConnectionStatus === EChatConnectionStatus.IDLE)
-			this.root.chat.initConnection(chatLogin, chatPassword);*/
 	};
 
 	popOldMessageIfNeed = () => {

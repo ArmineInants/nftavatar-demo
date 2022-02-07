@@ -7,7 +7,6 @@ import cx from 'classnames';
 import style from 'components/modals/share/ModalShare.module.scss';
 import { ESocial, ShareButton } from 'components/common/buttons/ShareButton/ShareButton';
 
-import BlackDragon from 'static/images/BlackDragon.png';
 import { LinkIcon } from 'components/common/icons/LinkIcon';
 import { GreenCheckIcon } from 'components/common/icons/GreenCheckIcon';
 import { EEntityType } from 'enum/entity';
@@ -37,7 +36,7 @@ export const ModalShare: React.FC = observer(() => {
 		<Modal
 			header={{
 				type: 'image',
-				content: shareController.entity?.type === EEntityType.DRAGON ? BlackDragon : '',
+				content: '',
 			}}
 			isOpened={!!entity}
 			onCancel={() => {
@@ -50,7 +49,7 @@ export const ModalShare: React.FC = observer(() => {
 			<div
 				className={cx(
 					style.modalContent,
-					shareController.entity?.type === EEntityType.DRAGON &&
+					shareController.entity?.type === EEntityType.ADULT &&
 						style['modalContent--bigMargin']
 				)}
 			>

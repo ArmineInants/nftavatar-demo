@@ -6,7 +6,7 @@ const axios = require('axios');
 const unzip = require('unzipper');
 
 const api_token = 'f08200bba572666c029d9d797543eb958c7c7dc8'
-const id = '91146475610cff31b4b689.88909811'
+const id = '6622875061f9281321e912.43895918'
 const type = 'json'
 
 const translationsFolderPath = 'src/constants/translationSource';

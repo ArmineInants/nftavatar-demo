@@ -10,24 +10,13 @@ export interface LinkProps {
 	className?: string;
 	onClick?: (e: any) => void;
 	children: React.ReactNode[] | any;
-	linkType?: 'underline',
+	linkType?: 'underline';
 }
 
-export const Link: React.FC<LinkProps> = ({
-	to,
-    href,
-    linkType,
-	children,
-    onClick,
-	className
-}) => {
-	const classNames = cx(
-		style.link,
-		className,
-		{
-			[style[`link--${linkType}`]]: linkType,
-		}
-	);
+export const Link: React.FC<LinkProps> = ({ to, href, linkType, children, onClick, className }) => {
+	const classNames = cx(style.link, className, {
+		[style[`link--${linkType}`]]: linkType,
+	});
 
 	if (to) {
 		return (

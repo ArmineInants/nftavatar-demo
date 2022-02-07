@@ -11,8 +11,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { ERoute } from 'enum/route';
 
 export const ModalUserRegistration: React.FC = observer(() => {
-	const { isRegistrationOpened } =
-		controller.registration;
+	const { isRegistrationOpened, closeRegistration } = controller.registration;
 
 	const buttonWidth = isMobileWidth() ? 328 : 350;
 
@@ -24,12 +23,13 @@ export const ModalUserRegistration: React.FC = observer(() => {
 			}}
 			isOpened={isRegistrationOpened}
 			onCancel={controller.registration.closeRegistration}
-			description={(
+			description={
 				<>
 					{'Confirm that you have read and agree to the '}
 					<Link
 						className={style.modalUserRegistration__link}
 						to={ERoute.TermsOfUse}
+						onClick={closeRegistration}
 					>
 						{langService.getTranslationByPath('pages', 'terms', 'title')}
 					</Link>
@@ -37,11 +37,12 @@ export const ModalUserRegistration: React.FC = observer(() => {
 					<Link
 						className={style.modalUserRegistration__link}
 						to={ERoute.PrivacyPolicy}
+						onClick={closeRegistration}
 					>
 						{langService.getTranslationByPath('pages', 'privacy', 'title')}
 					</Link>
 				</>
-			)}
+			}
 		>
 			<Button
 				classNames={[style.modalUserRegistration__button]}

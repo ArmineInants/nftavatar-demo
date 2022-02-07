@@ -5,7 +5,7 @@ import { Breadcrumbs, Crumb } from 'components/common/Breadcrumbs/Breadcrumbs';
 import styles from 'components/layout/contentLayout/ContentLayout.module.scss';
 
 export interface ContentLayoutProps {
-	title?: string;
+	title?: string | React.ReactNode;
 	breadcrumbs?: Crumb[];
 	sectionClass?: string;
 	wrapperClass?: string;

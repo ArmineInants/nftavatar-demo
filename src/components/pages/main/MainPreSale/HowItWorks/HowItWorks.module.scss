@@ -53,6 +53,12 @@
                     @include respond-to($tablet) {
                         width: 100%;
                     }
+                    @include respond-to($mobile) {
+                        width: calc(100% + 174px);
+                        position: relative;
+                        left: -87px;
+                        // min-width: 502px;
+                    }
                 }
             }
         }
@@ -119,6 +125,33 @@
                 padding: 11px 18px;
             }
         }
+        .how-it-works-1-appeared {
+            animation: appear 2s ease both 0s;
+            @include respond-to($tablet) {
+                animation: appearTab 2s ease both 0s;
+            }
+            @include respond-to($mobile) {
+                animation: appearMob 2s ease both 0s;
+            }
+        }
+        .how-it-works-2-appeared {
+            animation: appear 2s ease both 0.5s;
+            @include respond-to($tablet) {
+                animation: appearTab 2s ease both 0.5s;
+            }
+            @include respond-to($mobile) {
+                animation: appearMob 2s ease both 0.5s;
+            }
+        }
+        .how-it-works-3-appeared {
+            animation: appear 2s ease both 1s;
+            @include respond-to($tablet) {
+                animation: appearTab 2s ease both 1s;
+            }
+            @include respond-to($mobile) {
+                animation: appearMob 2s ease both 1s;
+            }
+        }
         .textBlock {
             margin-left: 24px;
         }
@@ -130,7 +163,7 @@
             letter-spacing: 0.02em;
             text-transform: uppercase;
             color: #FFFFFF;
-            text-shadow: -0.5px -0.5px 0px rgba(255, 0, 0, 0.65), 0.5px 0.5px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
+            // text-shadow: -0.5px -0.5px 0px rgba(255, 0, 0, 0.65), 0.5px 0.5px 0px rgba(2, 164, 255, 0.95), 0px 0px 32px rgba(255, 255, 255, 0.45);
             @include respond-to($mobile) {
                 font-size: 20px;
                 line-height: 22px;
@@ -139,6 +172,7 @@
 
         p {
             margin-top: 12px;
+            color: white;
             @include respond-to($mobile) {
                 font-size: 16px;
                 line-height: 24px;
@@ -169,5 +203,32 @@
 
 .box {
     position: relative;
+}
+
+@keyframes appear {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes appearTab {
+    0% {
+        transform: translateY(50%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes appearMob {
+    0% {
+        transform: translateY(28%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
 }
 

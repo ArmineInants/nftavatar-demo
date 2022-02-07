@@ -1,4 +1,4 @@
-import { INTERVALS, INCOMES } from 'constants/calculator';
+import { INCOMES, INTERVALS } from 'constants/calculator';
 
 export const sliderTransform = (
 	value: number

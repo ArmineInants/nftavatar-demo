@@ -5,8 +5,6 @@
     margin-top: 88px;
     margin-bottom: 96px;
     position: relative;
-    // overflow-x: hidden;
-    // overflow-y: visible;
 
     @include respond-to($tablet) {
         margin-top: 90px;
@@ -25,15 +23,42 @@
             width: 100%;
             display: flex;
             justify-content: center;
-            // background: rgba(255, 255, 255, 0.1);
-            // box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-            // backdrop-filter: blur(8px);
-            // overflow: hidden;
-            // background-image: url('../../../../../static/images/Box.png');
-            // background-repeat: no-repeat;
-            // background-size: 100%;
-            picture {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            backdrop-filter: blur(8px);
+            height: 560px;
+            @include respond-to($laptop) {
+                height: 516px;
+            }
+            @include respond-to($tablet) {
+                height: 984px;
+            }
+        
+            @include respond-to($mobile) {
+                height: 797px;
+            }
+            @include respond-to($watch) {
+                height: 700px;
+            }
+            .borderPicture {
                 width: 100%;
+            }
+            .imgPicture {
+                height: 100%;
+                width: 50%;
+                position: absolute;
+                top: 0px;
+                left: 0;
+                @include respond-to($tablet) {
+                    width: 100%;
+                    height: auto;
+                    top: -50px;
+                }
+
+                img {
+                    height: 100%;
+                    width: 100%;
+                }
             }
             .blockRight {
                 width: 50%;
@@ -52,7 +77,8 @@
                 }
             }
             .blockRight {
-                padding-left: 30px;
+                padding-left: 90px;
+                padding-right: 50px;
                 p {
                     text-align: left;
                     margin-top: 55px;
@@ -108,7 +134,7 @@
             @include respond-to($mobile) {
                 text-align: center;
                 .blockRight {
-                    height: 65%;
+                    height: 69%;
                 }
                 .socials {
                     flex-direction: column;
@@ -124,7 +150,7 @@
             @include respond-to($watch) {
                 text-align: center;
                 .blockRight {
-                    height: 60%;
+                    height: 70%;
                 }
             }
 

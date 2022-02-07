@@ -32,13 +32,23 @@ $headerHeight: 64px;
         width: 100%;
         flex-direction: column;
         min-height: 200px;
-        max-height: 82%;
+        max-height: 100%;
         background-color: $bgModalBox;
         padding: 40px;
 
         transform: translateY(-50px);
 
         transition: transform 0.2s;
+        @include respond-to($mobile) {
+            padding: 16px;
+            transform: translateY(0px);
+            height: 100%;
+            max-width: 360px;
+
+            max-height: unset;
+            min-height: unset;
+            border-radius: unset;
+        }
 
         &--center {
             justify-content: center;
@@ -46,10 +56,13 @@ $headerHeight: 64px;
 
         &--frameless {
             background: transparent;
+            padding: 0;
+            width: auto;
             
             @include respond-to($mobile) {
                 padding-left: 0 !important;
                 padding-right: 0 !important;
+                height: auto;
             }
         }
 
@@ -61,17 +74,6 @@ $headerHeight: 64px;
             @include respond-to($mobile) {
                 padding: 0 !important;
             }
-        }
-
-        @include respond-to($mobile) {
-            padding: 16px;
-            transform: translateY(0px);
-            height: 100%;
-            max-width: 360px;
-
-            max-height: unset;
-            min-height: unset;
-            border-radius: unset;
         }
     }
 
@@ -155,17 +157,30 @@ $headerHeight: 64px;
                 }
             }
 
-            &--frameless {
-                background: rgba(255, 255, 255, 0.2);
-                top: -24px;
-                right: -24px;
+            @include respond-to($mobile) {
+                right: 14px;
+                top: 16px;
+            }
 
-                &:hover {
-                    background: rgba(255, 255, 255, 0.3);
+            &--frameless {
+                background: none;
+                width: 19.41px;
+                height: 19.41px;
+                top: 0px;
+                right: -40px;
+                
+                svg {
+                    width: 19.4px;
+                    height: 19.4px;
+
+                    &--frameless > path {
+                        fill: #fff;
+                    }
                 }
 
-                @include respond-to($tablet) {
-                    right: 32px;
+                @include respond-to($mobile) {
+                    right: 0px;
+                    top: -50px;
                 }
             }
 
@@ -176,10 +191,6 @@ $headerHeight: 64px;
                 }
             }
 
-            @include respond-to($mobile) {
-                right: 14px;
-                top: 16px;
-            }
         }
 
         @include respond-to($mobile) {
@@ -216,13 +227,6 @@ $headerHeight: 64px;
             display: flex;
             align-items: center;
             height: 100%;
-            margin-top: 32px;
-
-            @include respond-to($mobile) {
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-                margin-top: unset !important;
-            }
         }
 
         &--removeMarginOnMobile {
@@ -304,7 +308,7 @@ $headerHeight: 64px;
 
     &--frameless {
         @include respond-to($mobile) {
-            background-color: $textPrimary_1000;
+            background-color: rgba(34, 27, 88, 0.92);
         }
     }
 }

@@ -12,12 +12,8 @@ import { langService } from 'services/LangService';
 import { EAsyncState } from 'enum/async';
 
 export const CabinetSettings: React.FC = observer(() => {
-	const {
-		draftNickname /*, draftEmail changeEmail, */,
-		changeNickname,
-		isValid,
-		formValidationState,
-	} = controller.settings.form;
+	const { draftNickname, changeNickname, isValid, formValidationState } =
+		controller.settings.form;
 	const { changeSettingsState } = controller.settings;
 	const { openDisableWalletModal } = controller.wallet;
 	const { walletId } = controller.currentUser;
@@ -52,10 +48,8 @@ export const CabinetSettings: React.FC = observer(() => {
 			<form onSubmit={handleSaveChanges}>
 				<div className={styles['edit-profile__form']}>
 					<UserSettingsForm
-						/*email={draftEmail}*/
 						nickname={draftNickname}
 						formValidationState={formValidationState}
-						/*onChangeEmail={changeEmail}*/
 						onChangeNickname={changeNickname}
 					/>
 				</div>

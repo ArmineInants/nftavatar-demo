@@ -43,7 +43,6 @@ export class UserRegistrationController {
 			await apiController.changeSettings(
 				this.root.currentUser.walletId,
 				this.form.draftNickname,
-				//this.form.draftEmail,
 				this.form.draftAvatarId
 			);
 			this.root.analytics.sendEvent('sign_up');
@@ -65,7 +64,6 @@ export class UserRegistrationController {
 
 	closeRegistration = (): void => {
 		this.isRegistrationOpened = false;
-		// this.form.draftEmail = '';
 		this.form.draftNickname = '';
 	};
 

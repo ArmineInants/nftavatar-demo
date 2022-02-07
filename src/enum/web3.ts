@@ -27,9 +27,3 @@ export enum EWalletName {
 	MathWallet = 'MathWallet',
 	Coinbase = 'Coinbase',
 }
-
-export enum EDragonType {
-	Unknown = 0,
-	Epic20 = 6,
-	Legendary = 11,
-}

@@ -20,11 +20,12 @@
 
     &__crumb {
         display: block;
-        color: #fff;
+        color: #494092;
         font-size: 14px;
+        text-transform: uppercase;
 
         &--not-link {
-            color: $darkTheme_rain;
+            color: #8079CB;
         }
 
         @include respond-to($mobile) {
@@ -33,9 +34,7 @@
     }
 
     &__dash {
-        min-width: 8px;
-        height: 1px;
-        background-color: $rain_800;
-        margin: 0 4px;
+        color: #221F5C;
+        margin: 0 11px;
     }
 }

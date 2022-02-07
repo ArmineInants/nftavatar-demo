@@ -19,7 +19,7 @@ export const WindowHead: React.FC = observer(() => {
 
 	const titles: TTitles = {
 		[ERoute.Main]: () => {
-			return 'Novatar: 25k avatars ready to become your new Meta Identity';
+			return 'Novatar: 25k NFT avatars ready to become your new Meta Identity';
 		},
 
 		[ERoute.User]: () => {
@@ -29,9 +29,9 @@ export const WindowHead: React.FC = observer(() => {
 
 			return isLoaded ? formatTitle(userName || 'Anonymous') : document.title;
 		},
-		// [ERoute.CabinetTransactions]: () => {
-		// 	return formatTitle(langService.getTranslationByPath('pages', 'transactions', 'title'));
-		// },
+		[ERoute.CabinetTransactions]: () => {
+			return formatTitle('Transactions');
+		},
 		[ERoute.CabinetSettings]: () => {
 			return formatTitle(langService.getTranslationByPath('pages', 'settings', 'title'));
 		},

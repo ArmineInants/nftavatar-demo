@@ -7,8 +7,6 @@ import {
 	setAuthTokens,
 	TokenRefreshRequest,
 } from 'utils/axiosjwt';
-// import { IDragonListParams } from 'interfaces/Dragon';
-// import { ArenaMessageTypes } from 'enum/arena';
 import { getApiHost } from 'utils/url';
 import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
@@ -85,6 +83,11 @@ class ApiController {
 		return resp.data.result;
 	}
 
+	async getUserWishlistEmail() {
+		const resp = await axiosInstance.get('/user/wishlist/email');
+		return resp.data.result;
+	}
+
 	async getNonce(walletId: string) {
 		const resp = await axiosInstance.post(`/auth/${walletId}/nonce`);
 		return resp.data.nonce;
@@ -137,6 +140,14 @@ class ApiController {
 		return await axiosInstance.post('/user/wallet/remove-account');
 	}
 
+	async addToWishlist(email: string) {
+		return await axiosInstance.patch('/user/wishlist', { email });
+	}
+
+	async removeFromWishlist() {
+		return await axiosInstance.patch('/user/wishlist', { email: '' });
+	}
+
 	async getUserInfoByWalletId(walletId: string) {
 		return await axiosInstance.get(`/user/${walletId}`);
 	}
@@ -173,9 +184,9 @@ class ApiController {
 		);
 	}
 
-	// async getDragonsByPage(params: IDragonListParams) {
+	// async getNovatarsByPage(params: INovatarListParams) {
 	// 	return await axiosInstance.get(
-	// 		`/dragons?${dragonListParamsToUrlParams(params).toString()}`
+	// 		`/Novatars?${NovatarListParamsToUrlParams(params).toString()}`
 	// 	);
 	// }
 
@@ -185,102 +196,102 @@ class ApiController {
 
 	// Дракон +++
 
-	async getDragonSelf(id: string) {
-		return axiosInstance.get(`/dragon/${id}`);
+	async getNovatarSelf(id: string) {
+		return axiosInstance.get(`/Novatar/${id}`);
 	}
 
-	async setDragonName(id: string, name: string) {
-		return axiosInstance.post(`/dragon/${id}/name`, {
+	async setNovatarName(id: string, name: string) {
+		return axiosInstance.post(`/Novatar/${id}/name`, {
 			value: name,
 		});
 	}
 
-	async setDragonBiography(id: string, biography: string) {
-		return axiosInstance.post(`/dragon/${id}/biography`, {
+	async setNovatarBiography(id: string, biography: string) {
+		return axiosInstance.post(`/Novatar/${id}/biography`, {
 			value: biography,
 		});
 	}
 
-	async setDragonLikeOrDislike(id: string, userId: string) {
-		const resp = await axiosInstance.post(`/dragon/${id}/like`);
+	async setNovatarLikeOrDislike(id: string, userId: string) {
+		const resp = await axiosInstance.post(`/Novatar/${id}/like`);
 		return resp.data;
 	}
 
-	async putDragonToArena(dragonId: string) {
-		return axiosInstance.post(`/arena/add/${dragonId}`);
+	async putNovatarToArena(NovatarId: string) {
+		return axiosInstance.post(`/arena/add/${NovatarId}`);
 	}
 
-	async withdrawDragonFromArena(dragonId: string) {
-		return axiosInstance.post(`/arena/remove/${dragonId}`);
+	async withdrawNovatarFromArena(NovatarId: string) {
+		return axiosInstance.post(`/arena/remove/${NovatarId}`);
 	}
 
-	async putDragonOnSale(
-		dragonId: string,
+	async putNovatarOnSale(
+		NovatarId: string,
 		startPrice: number,
 		endPrice: number,
 		duration: number
 	) {
-		return axiosInstance.post(`/dragon/putOnSale/${dragonId}`, {
+		return axiosInstance.post(`/Novatar/putOnSale/${NovatarId}`, {
 			startPrice,
 			endPrice,
 			duration,
 		});
 	}
 
-	async withdrawDragonFromSale(dragonId: string) {
-		return axiosInstance.post(`/dragon/withdrawFromSale/${dragonId}`);
+	async withdrawNovatarFromSale(NovatarId: string) {
+		return axiosInstance.post(`/Novatar/withdrawFromSale/${NovatarId}`);
 	}
 
-	async putDragonOnSiring(
-		dragonId: string,
+	async putNovatarOnSiring(
+		NovatarId: string,
 		startPrice: number,
 		endPrice: number,
 		duration: number
 	) {
-		return axiosInstance.post(`/dragon/putForSiring/${dragonId}`, {
+		return axiosInstance.post(`/Novatar/putForSiring/${NovatarId}`, {
 			startPrice,
 			endPrice,
 			duration,
 		});
 	}
 
-	async withdrawDragonFromSiring(dragonId: string) {
-		return axiosInstance.post(`/dragon/removeFromSiring/${dragonId}`);
+	async withdrawNovatarFromSiring(NovatarId: string) {
+		return axiosInstance.post(`/Novatar/removeFromSiring/${NovatarId}`);
 	}
 
-	async reportDragon(dragonId: string, text: string) {
-		return axiosInstance.post(`/dragon/${dragonId}/claim`, {
+	async reportNovatar(NovatarId: string, text: string) {
+		return axiosInstance.post(`/Novatar/${NovatarId}/claim`, {
 			description: text,
 		});
 	}
 
-	async getDragonBreedingCost(firstDragonId: string, secondDragonId: string) {
-		return axiosInstance.post(`/dragon/breed/costs`, {
-			sireId: firstDragonId,
-			dameId: secondDragonId,
+	async getNovatarBreedingCost(firstNovatarId: string, secondNovatarId: string) {
+		return axiosInstance.post(`/Novatar/breed/costs`, {
+			sireId: firstNovatarId,
+			dameId: secondNovatarId,
 		});
 	}
 
-	async breedDragons(firstDragonId: string, secondDragonId: string) {
-		const response = await axiosInstance.post(`/dragon/breed`, {
-			firstDragonId,
-			secondDragonId,
+	async breedNovatars(firstNovatarId: string, secondNovatarId: string) {
+		const response = await axiosInstance.post(`/Novatar/breed`, {
+			firstNovatarId,
+			secondNovatarId,
 		});
 
 		if (response.data.success) return true;
 	}
 
-	async buyDragon(dragonId: string, user: string) {
-		const response = await axiosInstance.post(`/dragon/buy`, {
-			dragonId,
+	async buyNovatar(NovatarId: string, user: string) {
+		const response = await axiosInstance.post(`/Novatar/buy`, {
+			NovatarId,
 			user,
 		});
 
 		if (response.data.success) return true;
 	}
 
-	async giftDragon(dragonId: string, walletId: string) {
-		return axiosInstance.post(`/dragon/gift/${dragonId}`, {
+	async giftNovatar(NovatarId: string, walletId: string) {
+		return axiosInstance.post(`/Novatar/gift/${NovatarId}`, {
 			walletId,
 		});
 	}
@@ -293,77 +304,40 @@ class ApiController {
 		});
 	}
 
-	// бои ---
-
-	async getFightCost(firstDragonId: string, secondDragonId: string) {
-		// return await axiosInstance.post(`/fight/cost`, {
-		// 	firstDragonId,
-		// 	secondDragonId,
-		// });
-		return {
-			data: {
-				fightFee: '0.005',
-			},
-		};
-	}
-
-	async getCurrentBattles(limit = 10) {
-		return await axiosInstance.get(`/arena/fights/?limit=${limit}`);
-	}
-
-	async initTestBattleRequest(userDragonId: string, opponentDragonId: string) {
-		return await axiosInstance.post('battle_requests/init_test', {
-			userDragonId: userDragonId,
-			opponentDragonId: opponentDragonId,
-		});
-	}
-
 	async transactionStarted(hash: string) {
 		return await axiosInstance.post('/transactionStarted', {
 			txHash: hash,
 		});
 	}
 
-	async rejectBattleInvite(fightId: string) {
-		return await axiosInstance.post('/fight/reject', {
-			fightId,
-		});
-	}
-
-	async acceptBattleInvite(fightId: string) {
-		return await axiosInstance.post('/fight/accept', {
-			fightId,
-		});
-	}
-
 	// яйцо +++
 
-	async getEgg(eggId: string) {
-		return await axiosInstance.get(`/egg/${eggId}`);
+	async getNovatar(novatarId: string) {
+		return await axiosInstance.get(`/novatar/${novatarId}`);
 	}
 
-	async setEggBio(eggId: string, value: string) {
-		return await axiosInstance.post(`/egg/${eggId}/biography`, {
+	async setNovatarBio(novatarId: string, value: string) {
+		return await axiosInstance.post(`/novatar/${novatarId}/biography`, {
 			value,
 		});
 	}
 
-	// async getEggsByPage(params: IDragonListParams) {
-	// 	return await axiosInstance.get(`/eggs?${dragonListParamsToUrlParams(params).toString()}`);
+	// async getNovatarsByPage(params: INovatarListParams) {
+	// 	return await axiosInstance.get(`/novatars?${NovatarListParamsToUrlParams(params).toString()}`);
 	// }
 
-	async getEggsExpDate() {
-		return await axiosInstance.get('/eggs/exp/date');
+	async getNovatarsExpDate() {
+		return await axiosInstance.get('/novatars/exp/date');
 	}
 
-	async getEggsSupply() {
-		const response = await axiosInstance.get('/eggs/supply');
+	async getNovatarsSupply() {
+		const response = await axiosInstance.get('/novatars/supply');
 
 		return response.data;
 	}
 
-	async getEggsUserSupply() {
-		const response = await axiosInstance.get('/eggs/user/supply');
+	async getNovatarsUserSupply() {
+		const response = await axiosInstance.get('/novatars/user/supply');
 
 		return response.data;
 	}

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, createRef } from 'react';
+import React, { createRef, useEffect, useRef } from 'react';
 import cx from 'classnames';
 import style from 'components/common/modal/Modal.module.scss';
 import { Button } from 'components/common/buttons/Button/Button';
@@ -8,6 +8,7 @@ import { ExitIcon } from 'components/common/icons/ExitIcon';
 import { langService } from 'services/LangService';
 import { controller } from 'controllers/RootController';
 import { isMobileWidth } from 'utils/responsive';
+import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 
 interface IModalProps {
 	isOpened: boolean;
@@ -48,7 +49,7 @@ export const Modal: React.FC<IModalProps> = ({
 	submitLabel,
 	cancelLabel,
 	isSubmitEnabled,
-    description,
+	description,
 	maxWidth = isMobileWidth() ? '360px' : '430px',
 	footer,
 	showSubmitButton = true,
@@ -80,8 +81,10 @@ export const Modal: React.FC<IModalProps> = ({
 
 		if (isOpened) {
 			body.classList.add('modal-open');
+			disableBodyScroll(modalContentRef.current as any);
 		} else {
 			body.classList.remove('modal-open');
+			clearAllBodyScrollLocks();
 		}
 
 		modalContentRef.current?.scrollTo({ top: 0 });
@@ -147,20 +150,13 @@ export const Modal: React.FC<IModalProps> = ({
 								>
 									{header.type === 'text' && (
 										<div
-											className={cx(
-												style.modalHeaderText,
-												header.classNames
-											)}
+											className={cx(style.modalHeaderText, header.classNames)}
 										>
 											{header.content}
 										</div>
 									)}
 									{header.mobileTitle && header.type === 'image' && (
-										<div
-											className={cx(
-												style.modalHeaderMobileText,
-											)}
-										>
+										<div className={cx(style.modalHeaderMobileText)}>
 											{header.mobileTitle}
 										</div>
 									)}
@@ -169,7 +165,7 @@ export const Modal: React.FC<IModalProps> = ({
 											className={style.modalHeaderImage}
 											style={{ top: header.imageOffset || '0' }}
 										>
-											<img src={String(header.content)} alt="Dragons" />
+											<img src={String(header.content)} alt="Novatars" />
 										</div>
 									)}
 								</div>
@@ -178,9 +174,7 @@ export const Modal: React.FC<IModalProps> = ({
 						</>
 					)}
 					{description && (
-						<p className={cx('desk-body-16', style.description)}>
-							{description}
-						</p>
+						<p className={cx('desk-body-16', style.description)}>{description}</p>
 					)}
 					<div
 						className={cx(
@@ -195,7 +189,7 @@ export const Modal: React.FC<IModalProps> = ({
 							<img
 								className={style.headerImageInContent}
 								src={String(header.content)}
-								alt="Dragons"
+								alt="Novatars"
 							/>
 						)}
 						{children}

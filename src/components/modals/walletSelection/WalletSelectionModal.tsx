@@ -107,21 +107,19 @@ export const WalletSelectionModal: React.FC = observer(() => {
 						</Button>
 					</a>
 				)}
-				{
-					wallets.map((wallet) => (
-						<Button
-							buttonType="transparent"
-							classNames={[style.button]}
-							onClick={wallet.onClick}
-							heightToWidth="xthin"
-							height={48}
-							widht={buttonWidth}
-						>
-							<img className={style.buttonIcon} src={wallet.icon} alt={wallet.iconAlt} />
-							{wallet.text}
-						</Button>
-					))
-				}
+				{wallets.map((wallet) => (
+					<Button
+						buttonType="transparent"
+						classNames={[style.button]}
+						onClick={wallet.onClick}
+						heightToWidth="xthin"
+						height={48}
+						widht={buttonWidth}
+					>
+						<img className={style.buttonIcon} src={wallet.icon} alt={wallet.iconAlt} />
+						{wallet.text}
+					</Button>
+				))}
 			</div>
 		</Modal>
 	);

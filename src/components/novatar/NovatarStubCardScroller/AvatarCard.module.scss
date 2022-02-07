@@ -1,0 +1,155 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.avatarCard {
+    display: inline;
+    height: unset !important;
+    width: 456px;
+    height: 456px;
+    position: relative;
+    text-align: center;
+    //mix-blend-mode: overlay;
+    //border-top: 1px solid #FFFFFF;
+    //background: #C4C4C4;
+    @include respond-to($tablet) {
+        width: 504px;
+        height: 504px;
+    }
+    @include respond-to($mobile) {
+        width: 288px;
+        height: 288px;
+    }
+
+    img {
+        z-index: 2;
+        bottom: 0;
+        position: absolute;
+        border: 3px solid #251f97;
+        //width: calc(100% - 34px);
+        //left: 16px;
+        //right: 16px;
+
+        width: 100%;
+        left: 10px;
+        right: 10px;
+        // --notchSize: 20px;
+        // @include respond-to($tablet) {
+        //     --notchSize: 25px;
+        // }
+        // @include respond-to($mobile) {
+        //     --notchSize: 15px;
+        // }
+  
+        // clip-path: 
+        //     polygon(
+        //     0% var(--notchSize), 
+        //     var(--notchSize) 0%, 
+        //     calc(100% - var(--notchSize)) 0%, 
+        //     100% var(--notchSize), 
+        //     100% calc(100% - var(--notchSize)), 
+        //     calc(100% - var(--notchSize)) 100%, 
+        //     var(--notchSize) 100%, 
+        //     0% calc(100% - var(--notchSize))
+        // );
+
+        // border-bottom-left-radius: 35px;
+        // border-bottom-right-radius: 35px;
+    }
+
+    &__background {
+        z-index: 1;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        object-fit: cover;
+        height: 100%;
+        // border-radius: 33px;
+        @include respond-to($tablet) {
+            // border-radius: 26px;
+        }
+    }
+
+    &__border {
+        z-index: 4;
+        position: absolute;
+        top: 0;
+        right: 0;
+        // width: 100%;
+        height: 100% !important;
+        width: auto !important;
+        // bottom: 0;
+        left: 10px;
+        // border-radius: 20px;
+        // background-color: rgba(255, 255, 255, 0.2);
+        mix-blend-mode: overlay;
+        // fill: white;
+        // border: 1px solid #FFFFFF;
+        // svg {
+        //     position: absolute;
+        //     top: 0;
+        //     left: 0;
+        //     // right: 10px;
+        //     // width: 100%;
+        //     height: 100% !important;
+        //     width: auto !important;
+        // }
+        // path {
+        //     fill: white;
+        // }
+        fill: none;
+        // stroke-width: 3;
+        stroke: white;
+        .triangle1, .triangle2, .triangle3, .triangle4 {
+            position: absolute;
+            top: -21px;
+            left: -22px;
+            z-index: 5;
+            transform: rotate(45deg);
+            background: $cosmos_2 !important;
+            height: 40px;
+            width: 40px;
+            opacity: 1;overflow: hidden;
+        }
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        z-index: 5;
+        //border-top: 15px solid red;
+        border-right: 15px solid transparent;
+    }
+
+    &__bracketLeft,
+    &__bracketRight {
+        position: absolute;
+        z-index: 4;
+        height: 100%;
+    }
+
+    &__bracketLeft {
+        left: 0;
+    }
+
+    &__bracketRight {
+        transform: rotate(180deg);
+        right: 0;
+    }
+}
+
+@keyframes cardFade {
+    0% {
+        background-size: 60%;
+    }
+    50% {
+        background-size: 95%;
+    }
+    100% {
+        background-size: 60%;
+    }
+}

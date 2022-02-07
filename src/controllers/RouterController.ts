@@ -1,10 +1,9 @@
 import { customHistory } from 'utils/history';
 import { Location } from 'history';
-import {  RootController } from 'controllers/RootController';
+import { RootController } from 'controllers/RootController';
 import { ERoute } from 'enum/route';
 import { match, matchPath } from 'react-router-dom';
 import { makeAutoObservable } from 'mobx';
-// import { getAccessToken } from 'axios-jwt';
 import { IParamsResult } from 'interfaces/Navigation';
 
 enum EPageListenerTypes {
@@ -12,7 +11,7 @@ enum EPageListenerTypes {
 	OnLeave = 'onPageLeave',
 }
 
-type IMatchResult = match<{ id: string; dragonId?: string }> | null;
+type IMatchResult = match<{ id: string; NovatarId?: string }> | null;
 
 type IPageListener = (match: IMatchResult, params: IParamsResult) => void;
 
@@ -23,15 +22,15 @@ type IPageListeners = {
 };
 
 const getPageListeners = (root: RootController): IPageListeners => ({
-	// [ERoute.CabinetTransactions]: {
-	// 	onPageArrive: async () => {
-	// 		await root.transactions.getTransactionsByPaginate(1);
-	// 		await root.transactions.clearTransactions();
-	// 	},
-	// 	// onPageLeave: () => {
-	// 	// 	root.onboarding.endTour();
-	// 	// },
-	// },
+	[ERoute.CabinetTransactions]: {
+		onPageArrive: async () => {
+			await root.transactions.getTransactionsByPaginate(1);
+			await root.transactions.clearTransactions();
+		},
+		// onPageLeave: () => {
+		// 	root.onboarding.endTour();
+		// },
+	},
 	[ERoute.CabinetSettings]: {
 		onPageLeave: () => {
 			root.settings.resetFormToDefault();
@@ -40,7 +39,7 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.User]: {
 		onPageArrive: async (match: IMatchResult) => {
-			root.router.changePage(ERoute.Main);
+			// root.router.changePage(ERoute.Main);
 			if (match?.params.id) {
 				await root.userProfile.getUserInfoByWalletId(match.params.id);
 			}
@@ -52,7 +51,6 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.Main]: {
 		onPageArrive: async () => {
-
 			root.home.onArrive();
 
 			root.getCosts();
