@@ -22,7 +22,7 @@ export const NotFound: React.FC = () => {
 					size="small"
 					disabled={false}
 					isLoading={false}
-					widht={199}
+					width={199}
 					height={64}
 					heightToWidth="high"
 					to="/"

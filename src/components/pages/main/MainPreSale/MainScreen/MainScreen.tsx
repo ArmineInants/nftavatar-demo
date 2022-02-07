@@ -58,22 +58,22 @@ export const MainScreen: React.FC = observer(() => {
 							adult.
 						</p>
 						<div className={style.buttonWrapper}>
-							<div className={cx(style.priceBlock, 'hidden-mobile')}>
-								<div className={style.blueText}>Febuary 27</div>
-								<div className={style.secondary}>2:00 PM EST</div>
-							</div>
 							<Button
-								buttonType="blue"
+								buttonType="battery"
 								size="small"
 								disabled={false}
 								onClick={() => viewportScrollTo('avatar-reservation')}
 								isLoading={false}
-								widht={265}
+								width={265}
 								height={80}
 								// brackets
 							>
 								go to phase 1
 							</Button>
+							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
+								<div className={style.blueText}>Febuary 27</div>
+								<div className={style.secondary}>2:00 PM EST</div>
+							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
 								<div>0.1 ETH</div>
 								<div className={style.secondary}>for an avatar</div>
@@ -178,7 +178,7 @@ export const MainScreen: React.FC = observer(() => {
 								disabled={false}
 								onClick={() => viewportScrollTo('wishlist-block')}
 								isLoading={false}
-								widht={216}
+								width={216}
 								height={48}
 							>
 								go to wishlist

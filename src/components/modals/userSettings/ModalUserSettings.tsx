@@ -46,7 +46,7 @@ export const ModalUserSettings: React.FC = observer(() => {
 						buttonType={'transparent'}
 						heightToWidth="xthin"
 						height={48}
-						widht={350}
+						width={350}
 					>
 						Disconnect wallet
 					</Button>

@@ -115,7 +115,7 @@ export const UserState: React.FC<UserStateProps> = observer(({ warning }) => {
 			<Button
 				classNames={[style.connectButton]}
 				onClick={() => controller.gameStartHandler(true)}
-				// widht={buttonWidth}
+				// width={buttonWidth}
 				// height={buttonHeight}
 				// isLoading={isBuying || isLocked}
 				// id={'Reserve ' + rarity}

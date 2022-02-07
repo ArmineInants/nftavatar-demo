@@ -147,11 +147,11 @@
 				line-height: 34px;
 				// text-align: center;
 				color: white;
-				margin: 24px 0px 32px;
+				margin: 0px 0px 40px;
 				// z-index: 3;
 				max-width: 484px;
 				@include respond-to($tablet) {
-					margin: 24px 17px 32px;
+					margin: 0px 17px 40px;
 					max-width: unset;
 					text-align: center;
 				}
@@ -195,7 +195,7 @@
 
 			}
 			.buttonWrapper {
-				padding-bottom: 70px;
+				padding-bottom: 45px;
 				display: flex;
 				align-items: center;
 				// z-index: 3;
@@ -216,17 +216,17 @@
 					// letter-spacing: 0.02em;
 					text-transform: uppercase;
 					color: #221F5C;
-					margin-right: 31.5px;
-					margin-left: 31.5px;
+					margin-right: 32px;
+					// margin-left: 31.5px;
 					@include respond-to($mobile) {
-						width: 328px !important;
+						// width: 328px !important;
 						margin-bottom: 25px;
 						margin-right: 0;
 						margin-left: 0;
 						// height: 58px !important;
 					}
 					@include respond-to($watch) {
-						width: 288px !important;
+						// width: 288px !important;
 						// height: 51px !important;
 					}
 					.btnIcon {
@@ -234,6 +234,9 @@
 							fill: #221F5C;
 						}
 					}
+				}
+				.dateBlock {
+					margin-right: 32px;
 				}
 				.socialLinks {
 					a {

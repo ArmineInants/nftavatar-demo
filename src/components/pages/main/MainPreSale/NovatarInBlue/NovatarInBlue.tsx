@@ -39,7 +39,7 @@ export const NovatarInBlue: React.FC = () => {
 								disabled={false}
 								onClick={openTwitterModal}
 								isLoading={false}
-								widht={168}
+								width={168}
 								height={48}
 							>
 								How it looks

@@ -61,7 +61,7 @@ export const JoinUs: React.FC = () => {
 											onClick={() => ''}
 											isLoading={false}
 											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
+											width={isMobileWidth() ? 248 : 168}
 											height={64}
 										>
 											<Twitter />
@@ -81,7 +81,7 @@ export const JoinUs: React.FC = () => {
 											onClick={() => ''}
 											isLoading={false}
 											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
+											width={isMobileWidth() ? 248 : 168}
 											height={64}
 										>
 											<Discord />

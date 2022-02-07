@@ -327,6 +327,29 @@
 			}
 		}
 	}
+	&-battery {
+		color: white !important;
+		svg {
+			top: -28px;
+			left: -11px;
+		}
+		&:after {
+			content: '';
+			position: absolute;
+			width: 405px;
+			height: 180px;
+			left: -90px;
+			top: -50px;
+			background-image: url('./images/lines.png');
+			background-size: cover;
+			background-repeat: no-repeat;
+		}
+		&:hover {
+			svg {
+				opacity: 0.8;
+			}
+		}
+	}
 
 	&-transparent {
 		&:hover {

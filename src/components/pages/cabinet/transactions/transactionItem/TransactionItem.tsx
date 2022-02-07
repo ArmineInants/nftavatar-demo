@@ -48,7 +48,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
 					target="_blank"
 					rel="noreferrer"
 				>
-					<Button size="medium" buttonType={'transparent'} widht={152} height={48}>
+					<Button size="medium" buttonType={'transparent'} width={152} height={48}>
 						{langService.getTranslationByPath('transaction', 'viewDetails')}
 					</Button>
 				</a>
