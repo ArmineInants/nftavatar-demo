@@ -1,0 +1,241 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    margin-top: 128px;
+    margin-bottom: 120px;
+    position: relative;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        text-align: center;
+        position: relative;
+
+        .titleBlock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .title {
+                max-width: 900px;
+                margin-bottom: 24px;
+                span {
+                    padding-left: 10px;
+                }
+                &__stage {
+                    text-transform: none;
+                }
+            }
+
+            .description {
+                color: white;
+                max-width: 799px;
+            }
+        }
+
+        .mediaCard {
+            &__container {
+                display: flex;
+                flex-direction: row;
+                gap: 24px;
+            }
+            &__wrapper {
+                display: flex;
+                flex-direction: column;
+                width: 360px;
+                justify-content: center;
+            }
+            &__socialIcon {
+                text-align: center;
+                margin: auto;
+            }
+            &__buttonWrapper {
+                margin: auto;
+                display: flex;
+                justify-content: center;
+            }
+            &__socialWindow {
+                height: 450px;
+                background-color: white;
+            }
+///twitter modal
+            &__title {
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 28px;
+                color: #000;
+            }
+            &__description {
+                margin-top: 10px;
+                display: flex;
+                font-size: 14px;
+                line-height: 28px;
+                color: #000;
+                @include respond-to($tablet){
+                    flex-direction: column;
+                }
+                .dna {
+                    margin: auto 8px;
+                }
+                .link {
+                    margin-right: 9px;
+                }
+                .calendar {
+                    margin-right: 8px;
+                }
+                img {
+                    position: relative;
+                    top: 5px;
+                }
+                span {
+                    vertical-align: middle;
+                    a {
+                        margin-right: 10px;
+                    }
+                }
+                a {
+                    color: #1E9CF1;
+                }
+            }
+            &__content {
+                position: relative;
+                width: 100%;
+                padding: 84px 58px 32px 89px;
+                @include respond-to($tablet){
+                    padding: 84px 58px 32px 50px;
+                }
+                @include respond-to($mobile){
+                    padding: 82px 58px 24px 20px;
+                }
+                .avatar {
+                    position: absolute;
+                    width: 204px;
+                    top: -102px;
+                    left: 59px;
+                    animation: resizeAvatar 2s ease-in-out both infinite;
+                    @include respond-to($tablet){
+                        left: 20px;
+                    }
+                    @include respond-to($mobile){
+                        left: -14px;
+                    }
+                }
+                .follow {
+                    position: absolute;
+                    width: 121px;
+                    height: 36px;
+                    border-radius: 50px;
+                    border: 1px solid #D0D0D0;
+                    top: 12px;
+                    right: 71px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 28px;
+                    color: #000000;
+                    @include respond-to($tablet){
+                        right: 48px;
+                    }
+                    @include respond-to($mobile){
+                        width: 80px;
+                        right: 20px;
+                    }
+                }
+                .greyText {
+                    font-size: 14px;
+                    line-height: 28px;
+                    color: #55636E;
+                }
+                .date {
+                    color: #546471;
+                }
+            }
+///
+
+
+        }
+        .content {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            position: relative;
+            margin-top: 60px;
+            margin-left: -32px;
+            margin-right: -32px;
+            width: calc(100% + 64px);
+
+            @include respond-to($tablet) {
+                align-items: flex-end;
+            }
+
+            @include respond-to($mobile) {
+                margin-top: 50px;
+            }
+
+            img {
+                width: 100%;
+            }
+
+
+        }
+
+    }
+}
+
+.stageText {
+    padding: 0 30px;
+    font-size: 18px;
+    line-height: 28px;
+    text-transform: uppercase;
+    color: #56CCF2;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    div {
+        width: 10px;
+        height: 10px;
+        background-color: $nipple_1;
+        transform: rotate(45deg);
+        margin: 0 10px;
+    }
+}
+
+.box {
+    position: relative;
+}
+
+.pink {
+    color: #F498FB;
+}
+
+.lightblue {
+    color: $nipple_1;
+}
+.outline {
+    &__wrapper {
+        position: relative;
+        width: 0;
+        height: 0;
+    }
+    &__image {
+        position: absolute;
+        display: inline;
+        left: -96px;
+        top: -130px;
+        
+        z-index: 1;
+    }
+
+}
+
+

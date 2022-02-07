@@ -11,9 +11,10 @@ import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
 import { ChooseAge } from './ChooseAge/ChooseAge';
 import { Gallery } from './ListScroller/Gallery';
+import { SocialMedia } from './SocialMedia/SocialMedia';
 import { WhitelistBlock } from './WhitelistBlock/WhitelistBlock';
 import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
-import { Twitter } from './Twitter/Twitter';
+//import { Twitter } from './Twitter/Twitter';
 
 export const MainPreSale: React.FC = () => {
 	return (
@@ -25,7 +26,10 @@ export const MainPreSale: React.FC = () => {
 			<HowItWorks />
 			<Gens />
 			<Gallery />
+			<SocialMedia />
+			{/*
 			<Twitter />
+			*/}
 			<AvatarReservation />
 			<WhitelistBlock />
 			<Roadmap />
