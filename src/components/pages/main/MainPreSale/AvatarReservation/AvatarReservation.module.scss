@@ -33,6 +33,12 @@
 
             .title {
                 margin-bottom: 24px;
+                span {
+                    padding-left: 10px;
+                }
+                &__stage {
+                    text-transform: none;
+                }
             }
 
             .description {
@@ -130,25 +136,6 @@
                     @include respond-to($watch) {
                         font-size: 52px;
                         line-height: 54px;
-                    }
-                }
-                .stageText {
-                    padding: 0 30px;
-                    font-size: 18px;
-                    line-height: 28px;
-                    text-transform: uppercase;
-                    color: #56CCF2;
-                    margin-bottom: 16px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    width: 100%;
-                    div {
-                        width: 10px;
-                        height: 10px;
-                        background-color: #F498FB;
-                        transform: rotate(45deg);
-                        margin: 0 10px;
                     }
                 }
                 .quantityLimitedText {
@@ -326,10 +313,50 @@
     }
 }
 
+.stageText {
+    padding: 0 30px;
+    font-size: 18px;
+    line-height: 28px;
+    text-transform: uppercase;
+    color: #56CCF2;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    div {
+        width: 10px;
+        height: 10px;
+        background-color: $nipple_1;
+        transform: rotate(45deg);
+        margin: 0 10px;
+    }
+}
+
 .box {
     position: relative;
 }
 
 .pink {
     color: #F498FB;
+}
+
+.lightblue {
+    color: $nipple_1;
+}
+.outline {
+    &__wrapper {
+        position: relative;
+        width: 0;
+        height: 0;
+    }
+    &__image {
+        position: absolute;
+        display: inline;
+        left: -96px;
+        top: -130px;
+        
+        z-index: 1;
+    }
+
 }
