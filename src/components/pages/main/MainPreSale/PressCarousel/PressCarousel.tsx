@@ -41,7 +41,12 @@ export const PressCarousel: React.FC = () => {
 				{
 					PRESS.map((link) => (
 						<SwiperSlide key={link.href} className={style.swiperSlide}>
-							<a className={style.swiperSlide__content} href={link.href} target={'_blank'}>
+							<a
+								className={style.swiperSlide__content}
+								href={link.href}
+								target={'_blank'}
+								rel="noreferrer"
+							>
 								<img
 									className={style.swiperSlide__content__icon}
 									alt=""
