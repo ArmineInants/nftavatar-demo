@@ -15,6 +15,8 @@ import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
+import { Timer } from '../MainScreen/Timer/Timer';
+import { PRESALE_DATE } from 'constants/constants';
 
 
 export const AvatarReservation: React.FC = observer(() => {
@@ -80,6 +82,37 @@ export const AvatarReservation: React.FC = observer(() => {
 							<span className={cx(style.title__stage, style.lightblue, 'body-font-20')}>Further sales will be conducted through a Dutch Auction.</span>
 							<div />
 						</div>
+
+
+						<div className={style.center}>
+							
+							<div className={style.leftBlock}>
+								<div className={cx('body-font-20', style.description)}>10 000</div>
+								<div>
+									<p className={cx(style.novatarsLeft)}>Novatars</p>
+									<p className={cx(style.novatarsLeft)}>out of 25 000</p>
+								</div>
+							</div>
+
+							<div className={style.rightBlock}>
+								<div className={style.deadline}>
+									<p><span className={style.lightblue}>Febuary 27</span> 2:00 PM EST</p>
+								</div>
+								<div className={style.timer}>
+									<Timer
+										title={''}
+										deadlineDate={PRESALE_DATE}
+										theme={'default'}
+										isReminderVisible={false}
+										showStage={false}
+										noBackground={true}
+										compact={true}
+									/>
+								</div>
+							</div>
+							
+						</div>
+
 					</div>
 					<div className={style.content}>
 						<picture>
