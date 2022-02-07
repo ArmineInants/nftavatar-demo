@@ -21,6 +21,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            margin-bottom: 48px;
+            @include respond-to($tablet) {
+                margin-bottom: 40px;
+            }
 
             .title {
                 max-width: 900px;
@@ -49,11 +53,13 @@
                 display: flex;
                 flex-direction: column;
                 width: 360px;
-                justify-content: center;
+                text-align: left;
+                // justify-content: center;
             }
             &__socialIcon {
                 text-align: center;
                 margin: auto;
+                margin-top: 32px;
             }
             &__buttonWrapper {
                 margin: auto;
@@ -63,6 +69,7 @@
             &__socialWindow {
                 height: 450px;
                 background-color: white;
+                text-align: center;
             }
 ///twitter modal
             &__title {
@@ -71,42 +78,43 @@
                 line-height: 28px;
                 color: #000;
             }
-            &__description {
-                margin-top: 10px;
-                display: flex;
-                font-size: 14px;
-                line-height: 28px;
-                color: #000;
-                @include respond-to($tablet){
-                    flex-direction: column;
-                }
-                .dna {
-                    margin: auto 8px;
-                }
-                .link {
-                    margin-right: 9px;
-                }
-                .calendar {
-                    margin-right: 8px;
-                }
-                img {
-                    position: relative;
-                    top: 5px;
-                }
-                span {
-                    vertical-align: middle;
-                    a {
-                        margin-right: 10px;
-                    }
-                }
-                a {
-                    color: #1E9CF1;
-                }
-            }
+            // &__description {
+            //     margin-top: 10px;
+            //     display: flex;
+            //     justify-content: center;
+            //     font-size: 14px;
+            //     line-height: 28px;
+            //     color: #000;
+            //     @include respond-to($tablet){
+            //         flex-direction: column;
+            //     }
+            //     .dna {
+            //         margin: auto 8px;
+            //     }
+            //     .link {
+            //         margin-right: 9px;
+            //     }
+            //     .calendar {
+            //         margin-right: 8px;
+            //     }
+            //     img {
+            //         position: relative;
+            //         top: 5px;
+            //     }
+            //     span {
+            //         vertical-align: middle;
+            //         a {
+            //             margin-right: 10px;
+            //         }
+            //     }
+            //     a {
+            //         color: #1E9CF1;
+            //     }
+            // }
             &__content {
                 position: relative;
                 width: 100%;
-                padding: 84px 58px 32px 89px;
+                padding: 84px 32px 23px 32px;
                 @include respond-to($tablet){
                     padding: 84px 58px 32px 50px;
                 }
@@ -156,6 +164,11 @@
                 }
                 .date {
                     color: #546471;
+                    display: flex;
+                    justify-content: center;
+                    img {
+                        margin-right: 8px;
+                    }
                 }
             }
 ///
@@ -236,6 +249,48 @@
         z-index: 1;
     }
 
+}
+
+.twitter {
+    text-align: left !important;
+    .avatar {
+        left: 0 !important;
+    }
+    .follow {
+        right: 32px !important;
+    }
+    .cardDescription {
+        justify-content: flex-start;
+        margin-top: 10px;
+        display: flex;
+        font-size: 14px;
+        line-height: 28px;
+        color: #000;
+        @include respond-to($tablet){
+            flex-direction: column;
+        }
+    }
+    .date {
+        justify-content: flex-start !important;
+    }
+    
+}
+.meta {
+    .avatar {
+        width: 234px !important;
+        top: -117px !important;
+    }
+    .cardDescription {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        color: #717171 !important;
+        font-size: 16px;
+        line-height: 28px;
+        @include respond-to($tablet){
+            flex-direction: column;
+        }
+    }
 }
 
 
