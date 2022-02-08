@@ -14,7 +14,7 @@
         margin-top: 32px;
     }
     .wrapper {
-        text-align: center;
+        //text-align: center;
         position: relative;
 
         .titleBlock {
@@ -35,7 +35,8 @@
 
             .description {
                 color: white;
-                max-width: 799px;
+                max-width: 700px;
+                text-align: center;
             }
         }
 
@@ -44,6 +45,7 @@
                 display: flex;
                 flex-direction: row;
                 gap: 24px;
+                margin-top: 48px;
             }
             &__wrapper {
                 display: flex;
@@ -54,6 +56,10 @@
             &__socialIcon {
                 text-align: center;
                 margin: auto;
+                width: 100%;
+                height: 50px;
+                margin-top: 32px;
+                margin-bottom: 20px;
             }
             &__buttonWrapper {
                 margin: auto;
@@ -63,14 +69,30 @@
             &__socialWindow {
                 height: 450px;
                 background-color: white;
+                border-radius: 6px;
+                position: relative;
+            }
+            &__socialTitle {
+                width: 100%;
+                margin-bottom: 32px;
+            }
+            &__backgroundPicture {
+                img {
+                    border-radius: 6px 6px 0 0;
+                }
+            }
+            &__activeBackground {
+                img {
+                    border-radius: 6px;
+                }
             }
 ///twitter modal
-            &__title {
-                font-weight: 500;
-                font-size: 20px;
-                line-height: 28px;
-                color: #000;
-            }
+            //&__title {
+            //    font-weight: 500;
+            //    font-size: 20px;
+            //    line-height: 28px;
+            //    color: #000;
+            //}
             &__description {
                 margin-top: 10px;
                 display: flex;
@@ -103,89 +125,241 @@
                     color: #1E9CF1;
                 }
             }
-            &__content {
-                position: relative;
-                width: 100%;
-                padding: 84px 58px 32px 89px;
-                @include respond-to($tablet){
-                    padding: 84px 58px 32px 50px;
-                }
-                @include respond-to($mobile){
-                    padding: 82px 58px 24px 20px;
-                }
-                .avatar {
-                    position: absolute;
-                    width: 204px;
-                    top: -102px;
-                    left: 59px;
-                    animation: resizeAvatar 2s ease-in-out both infinite;
-                    @include respond-to($tablet){
-                        left: 20px;
-                    }
-                    @include respond-to($mobile){
-                        left: -14px;
-                    }
-                }
-                .follow {
-                    position: absolute;
-                    width: 121px;
-                    height: 36px;
-                    border-radius: 50px;
-                    border: 1px solid #D0D0D0;
-                    top: 12px;
-                    right: 71px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    font-weight: 500;
-                    font-size: 16px;
-                    line-height: 28px;
-                    color: #000000;
-                    @include respond-to($tablet){
-                        right: 48px;
-                    }
-                    @include respond-to($mobile){
-                        width: 80px;
-                        right: 20px;
-                    }
-                }
-                .greyText {
-                    font-size: 14px;
-                    line-height: 28px;
-                    color: #55636E;
-                }
-                .date {
-                    color: #546471;
-                }
-            }
 ///
 
 
         }
-        .content {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            position: relative;
-            margin-top: 60px;
-            margin-left: -32px;
-            margin-right: -32px;
-            width: calc(100% + 64px);
-
-            @include respond-to($tablet) {
-                align-items: flex-end;
+        .mediaButton {
+            width: 130px;
+            height: 36px;
+            border-radius: 6px;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 28px;
+            border: none;
+            text-decoration: none;
+            &:hover{
+                cursor: pointer;
+                filter: brightness(90%) saturate(160%);
             }
-
-            @include respond-to($mobile) {
-                margin-top: 50px;
+            &__add {
+                background: #1B74E4;
+                color: white;
             }
-
-            img {
-                width: 100%;
+            &__message {
+                background: #E4E6EB;
             }
-
-
+            &__upload {
+                background: linear-gradient(180deg, #F12723 0%, #FF8319 100%);
+                border-radius: 35px;
+                font-style: normal;
+                font-weight: 900;
+                font-size: 16px;
+                line-height: 28px;
+                color: white;
+            }
         }
+        .twitter {
+            
+            text-align: left;
+            .bio {
+                padding-top: 86px;
+            }
+            .avatar {
+                top: 110px;
+                //left: calc((360px - 204px) / 2);
+                left: 0;
+            }
+            
+            .accountTitle {
+                text-align: left;
+                font-style: normal;
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 28px;
+            }
+            .greyText {
+                text-align: left;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 28px;
+                color: $greyText;
+                margin-bottom: 5px;
+            }
+            .cardDescription {
+                text-align: left;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 28px;
+                margin-bottom: 5px;
+            }
+            .description {
+                text-align: left;
+                color: $darkGreyText;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 28px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .content {
+                padding: 0 32px 23px 32px;
+            }
+        }
+        .meta {
+            text-align: center;
+            .bio {
+                padding-top: 96px;
+            }
+            .avatar {
+                top: 110px;
+                left: calc((360px - 204px) / 2);
+            }
+            .buttonWrapper {
+                margin-top: 8px;
+                display: flex;
+                flex-direction: row;
+                gap: 16px;
+            }
+            .accountTitle {
+                font-style: normal;
+                font-weight: 900;
+                font-size: 24px;
+                line-height: 28px;
+            }
+            .cardDescription {
+                margin-top: 8px;
+                color: #717171;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 16px;
+                line-height: 28px;
+            }
+            .content {
+                padding: 0 42px 32px 42px;
+            }
+            
+        }
+        .reddit {
+            .bio {
+                padding-top: 120px;
+            }
+            .avatar {
+                top: 110px;
+                left: calc((360px - 204px) / 2);
+            }
+            .accountTitle {
+                font-style: normal;
+                font-weight: 900;
+                font-size: 24px;
+                line-height: 28px;
+            }
+            .titleWrapper {
+                width: 100%;
+                margin-bottom: 20px;
+                display: flex;
+                gap: 10px;
+                flex-direction: row;
+                align-items: baseline;
+                
+                justify-content: center;
+            }
+            .content {
+                padding: 0 62px 32px 62px;
+            }
+            .mediaButton {
+                width: 236px;
+            }
+        }
+        .avatar {
+            position: absolute;
+            width: 204px;
+            top: -102px;
+            animation: resizeAvatar 2s ease-in-out both infinite;
+            @include respond-to($tablet){
+                left: 20px;
+            }
+            @include respond-to($mobile){
+                left: -14px;
+            }
+        }
+        .content {
+            position: relative;
+            width: 100%;
+            //padding: 84px 58px 32px 89px;
+            @include respond-to($tablet){
+                padding: 84px 58px 32px 50px;
+            }
+            @include respond-to($mobile){
+                padding: 82px 58px 24px 20px;
+            }
+            .icon {
+                display: inline;
+                max-height: 20px;
+            }
+        
+            .follow {
+                position: absolute;
+                width: 80px;
+                height: 36px;
+                border-radius: 50px;
+                border: 1px solid #D0D0D0;
+                top: 20px;
+                right: 32px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 28px;
+                color: #000000;
+                @include respond-to($tablet){
+                    right: 48px;
+                }
+                @include respond-to($mobile){
+                    width: 80px;
+                    right: 20px;
+                }
+            }
+            //.greyText {
+            //    font-size: 14px;
+            //    line-height: 28px;
+            //    color: #55636E;
+            //}
+            .date {
+                color: #546471;
+                //padding-left: 8px;
+            }
+        }
+        //.content {
+        //    display: flex;
+        //    align-items: baseline;
+        //    justify-content: center;
+        //    position: relative;
+        //    margin-top: 60px;
+        //    margin-left: -32px;
+        //    margin-right: -32px;
+        //    width: calc(100% + 64px);
+//
+        //    @include respond-to($tablet) {
+        //        align-items: flex-end;
+        //    }
+//
+        //    @include respond-to($mobile) {
+        //        margin-top: 50px;
+        //    }
+//
+        //    img {
+        //        width: 100%;
+        //    }
+//
+//
+        //}
 
     }
 }

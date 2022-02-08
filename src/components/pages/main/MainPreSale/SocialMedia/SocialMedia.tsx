@@ -16,7 +16,10 @@ import calendar from 'static/icons/Socials/calendar.png';
 //import arrow from 'static/icons/Socials/Arrow.svg';
 import AvatarHexagon from './components/Avatar-hexagon.png';
 import BG from './components/BG.png';
+import BGActive from './components/BGActive.png';
 import AvatarRound from './components/Avatar-round.png';
+import RedditMiniIcon from './components/reddit-mini-icon.svg';
+import ShieldMiniIcon from './components/shield-mini-icon.svg';
 
 export const SocialMedia: React.FC = () => {
 	return (
@@ -37,10 +40,16 @@ export const SocialMedia: React.FC = () => {
 					<div className={style.mediaCard__container}>
 						<MediaCard>
 							<div className={cx(style.mediaCard__socialWindow, style.twitter)}>
-								<picture className={style.backgroundPicture}>
+								<picture className={style.mediaCard__backgroundPicture}>
 									<img src={BG} alt={'Meta Identity'} />
 								</picture>
-								<div className={style.mediaCard__content}>
+
+								<img
+									src={AvatarHexagon}
+									alt={'Meta Identity'}
+									className={style.avatar}
+								/>
+								<div className={style.content}>
 									<a
 										className={style.follow}
 										href={''}
@@ -49,18 +58,14 @@ export const SocialMedia: React.FC = () => {
 									>
 										Follow
 									</a>
-									<img
-										src={AvatarHexagon}
-										alt={'Meta Identity'}
-										className={style.avatar}
-									/>
-									<p className={style.mediaCard__title}>CaseyNFT</p>
-									<p className={style.greyText}>@сasey_nft</p>
-									<p className={style.cardDescription}>
-										<span>NFT Art Collector & Enthusiast</span>
-									</p>
-									<p className={style.description}>
-										<span className={style.date}>
+									
+									<div className={style.bio}>
+										<p className={style.accountTitle}>CaseyNFT</p>
+										<p className={style.greyText}>@сasey_nft</p>
+										<p className={style.cardDescription}>
+											<span>NFT Art Collector & Enthusiast</span>
+										</p>
+										<p className={style.description}>
 											<img
 												src={calendar}
 												alt={''}
@@ -68,65 +73,97 @@ export const SocialMedia: React.FC = () => {
 												width={17}
 												height={17}
 											/>
-											Joined December 2021
-										</span>
-									</p>
+											<span className={style.date}>
+												
+												Joined December 2021
+											</span>
+										</p>
+									</div>
 								</div>
 							</div>
 
 							<TwitterIcon className={style.mediaCard__socialIcon} />
-							<h1 className={cx(style.title, 'headline-semi-large-font')}>Twitter</h1>
+							<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Twitter</h1>
 						</MediaCard>
 						<MediaCard>
 							<div className={cx(style.mediaCard__socialWindow, style.meta)}>
-								<picture className={style.backgroundPicture}>
-									<img src={BG} alt={'Meta Identity'} />
+								<picture className={cx(style.mediaCard__backgroundPicture, style.mediaCard__activeBackground)}>
+									<img src={BGActive} alt={'Meta Identity'} />
 								</picture>
-								<div className={style.mediaCard__content}>
-									<img
-										src={AvatarRound}
-										alt={'Meta Identity'}
-										className={style.avatar}
-									/>
-									<p className={style.mediaCard__title}>CaseyNFT</p>
-									<p className={style.greyText}>@сasey_nft</p>
-									<p className={style.cardDescription}>
-										<span>NFT Art Collector & Enthusiast</span>
-									</p>
-									<p className={style.description}>
-										<span className={style.date}>
-											<img
-												src={calendar}
-												alt={''}
-												className={style.calendar}
-												width={17}
-												height={17}
-											/>
-											Joined December 2021
-										</span>
-									</p>
+								
+								<img
+									src={AvatarRound}
+									alt={'Meta Identity'}
+									className={style.avatar}
+								/>
+								<div className={style.content}>
+									
+
+									<div className={style.bio}>
+										<p className={style.accountTitle}>CaseyNFT</p>
+										<p className={style.cardDescription}>
+											<span>NFT Art Collector & Enthusiast</span>
+										</p>
+
+										<div className={style.buttonWrapper}>
+											<button className={cx(style.mediaButton, style.mediaButton__add)}>
+												<p>Add Friend</p>
+											</button>
+											<button className={cx(style.mediaButton, style.mediaButton__message)}>
+												<p>Message</p>
+											</button>
+										</div>
+									</div>
 								</div>
 							</div>
 
 							<MetaIcon className={style.mediaCard__socialIcon} />
-							<h1 className={cx(style.title, 'headline-semi-large-font')}>Meta</h1>
+							<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Meta</h1>
 						</MediaCard>
 						<MediaCard>
 							<div className={cx(style.mediaCard__socialWindow, style.reddit)}>
-								<picture className={style.backgroundPicture}>
+								<picture className={style.mediaCard__backgroundPicture}>
 									<img src={BG} alt={'Meta Identity'} />
 								</picture>
-								<div className={style.mediaCard__content}>
-									<img
+
+								<img
 										src={AvatarRound}
 										alt={'Meta Identity'}
 										className={style.avatar}
-									/>
+								/>
+								<div className={style.content}>
+									
+
+									<div className={style.bio}>
+
+										<div className={style.titleWrapper}>
+											<p className={style.accountTitle}>CaseyNFT</p>
+											<img
+												src={RedditMiniIcon}
+												alt={'Meta Identity'}
+												className={style.icon}
+											/>
+											<img
+												src={ShieldMiniIcon}
+												alt={'Meta Identity'}
+												className={style.icon}
+											/>
+										</div>
+
+										<div className={style.buttonWrapper}>
+											<button className={cx(style.mediaButton, style.mediaButton__upload)}>
+												<p>Upload Your NFT</p>
+											</button>
+										</div>
+									</div>
+
 								</div>
+
+								
 							</div>
 
 							<RedditIcon className={style.mediaCard__socialIcon} />
-							<h1 className={cx(style.title, 'headline-semi-large-font')}>Reddit</h1>
+							<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Reddit</h1>
 						</MediaCard>
 					</div>
 				</div>
@@ -135,9 +172,9 @@ export const SocialMedia: React.FC = () => {
 	);
 };
 
-const MediaCard: React.FC = ({ children }) => {
+const MediaCard: React.FC<{classNames?: string[]}> = ({ children, classNames }) => {
 	return (
-		<div className={style.mediaCard__wrapper}>
+		<div className={cx(style.mediaCard__wrapper)}>
 			{children}
 			<div className={style.mediaCard__buttonWrapper}>
 				<Button
