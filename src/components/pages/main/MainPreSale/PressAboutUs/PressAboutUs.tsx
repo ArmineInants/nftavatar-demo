@@ -31,7 +31,6 @@ export const PressAboutUs: React.FC = () => {
 		<ConstrainedBox>
 			<div className={style.pressCarousel}>
 				<Swiper
-					loop
 					grid={grid}
 					slidesPerView={slidesPerView}
 					slidesPerGroup={slidesPerView}
