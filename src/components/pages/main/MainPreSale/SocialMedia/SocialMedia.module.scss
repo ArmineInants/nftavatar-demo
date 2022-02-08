@@ -37,6 +37,9 @@
                 color: white;
                 max-width: 700px;
                 text-align: center;
+                @include respond-to($mobile) {
+                    max-width: 325px;
+                }
             }
         }
 
@@ -46,6 +49,11 @@
                 flex-direction: row;
                 gap: 24px;
                 margin-top: 48px;
+                @include respond-to($tablet) {
+                    flex-wrap: wrap;
+                    margin-bottom: 48px;
+                    gap: 48px 24px;
+                }
             }
             &__wrapper {
                 display: flex;
@@ -75,16 +83,6 @@
             &__socialTitle {
                 width: 100%;
                 margin-bottom: 32px;
-            }
-            &__backgroundPicture {
-                img {
-                    border-radius: 6px 6px 0 0;
-                }
-            }
-            &__activeBackground {
-                img {
-                    border-radius: 6px;
-                }
             }
 ///twitter modal
             //&__title {
@@ -160,11 +158,33 @@
                 color: white;
             }
         }
+        .backgroundPicture {
+            img {
+                border-radius: 6px 6px 0 0;
+            }
+        }
+        .activeBackground {
+            img {
+                border-radius: 6px;
+            }
+        }
         .twitter {
             
             text-align: left;
+            
+            @include respond-to($tablet) {
+                width: 680px;
+            }
+            @include respond-to($mobile) {
+                width: 328px;
+            }
             .bio {
                 padding-top: 86px;
+            }
+            .backgroundPicture {
+                @include respond-to($mobile) {
+                    width: 328px;
+                }
             }
             .avatar {
                 top: 110px;
@@ -213,12 +233,29 @@
         }
         .meta {
             text-align: center;
+            @include respond-to($tablet) {
+                width: 328px;
+            }
+            @include respond-to($mobile) {
+                width: 328px;
+            }
             .bio {
                 padding-top: 96px;
+            }
+            .backgroundPicture {
+                @include respond-to($tablet) {
+                    width: 328px;
+                }
+                @include respond-to($mobile) {
+                    width: 328px;
+                }
             }
             .avatar {
                 top: 110px;
                 left: calc((360px - 204px) / 2);
+                @include respond-to($tablet) {
+                    left: calc((328px - 204px) / 2);
+                }
             }
             .buttonWrapper {
                 margin-top: 8px;
@@ -246,12 +283,30 @@
             
         }
         .reddit {
+            text-align: center;
+            @include respond-to($tablet) {
+                width: 328px;
+            }
+            @include respond-to($mobile) {
+                width: 328px;
+            }
             .bio {
                 padding-top: 120px;
+            }
+            .backgroundPicture {
+                @include respond-to($tablet) {
+                    width: 328px;
+                }
+                @include respond-to($mobile) {
+                    width: 328px;
+                }
             }
             .avatar {
                 top: 110px;
                 left: calc((360px - 204px) / 2);
+                @include respond-to($tablet) {
+                    left: calc((328px - 204px) / 2);
+                }
             }
             .accountTitle {
                 font-style: normal;
@@ -271,6 +326,10 @@
             }
             .content {
                 padding: 0 62px 32px 62px;
+                @include respond-to($tablet) {
+                    padding: 0 42px 32px 42px;
+                }
+                
             }
             .mediaButton {
                 width: 236px;

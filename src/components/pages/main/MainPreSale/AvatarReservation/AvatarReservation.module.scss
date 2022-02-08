@@ -35,6 +35,10 @@
                 margin-bottom: 24px;
                 span {
                     padding-left: 10px;
+                    @include respond-to($mobile) {
+                        display: block;
+                        white-space: nowrap;
+                     }
                 }
                 &__stage {
                     text-transform: none;
@@ -44,6 +48,9 @@
             .description {
                 color: white;
                 max-width: 799px;
+                @include respond-to($mobile) {
+                    max-width: 328px;
+                 }
             }
             ///timer
             .center {
@@ -61,14 +68,18 @@
                 margin-bottom: 50px;
                 @include respond-to($tablet) {
                    width: 100%;
+                   max-width: 680px;
                    top: unset;
                    bottom: 0;
                    justify-content: center;
                    padding-top: 0;
                 }
                 @include respond-to($mobile) {
-                    height: auto;
-                    padding-bottom: 48px;
+                    //padding-bottom: 140px;
+                    flex-direction: column;
+                    margin-bottom: 40px;
+                    margin-top: 70px;
+                    
                 }
                 @include respond-to($watch) {
                     padding-top: 13px;
@@ -138,20 +149,42 @@
                     min-width: 360px;
                     padding: 22px 24px;
                     gap: 18px;
+                    @include respond-to($mobile) {
+                        height: 117px;
+                        min-width: 0;
+                        max-width: 328px;
+                        padding: 6px;
+                        gap: 14px;
+                    }
+                    .description {
+                        @include respond-to($mobile) {
+                            font-style: normal;
+                            font-weight: bold;
+                            font-size: 64px;
+                            line-height: 68px;
+                            letter-spacing: 0em;
+                        }
+                    }
                     .novatarsLeft {
                         color: white;
                         text-align: left;
-                        @include respond-to($tablet) {
-                            //margin-top: 27px;
-                        }
                         @include respond-to($mobile) {
-                            //margin-top: 23px;
+                            font-style: normal;
+                            font-weight: normal;
+                            font-size: 18px;
+                            line-height: 30px;
+                            letter-spacing: 0.02em;
+                            margin: 0;
                         }
                     }
                 }
                 .rightBlock {
                     height: 100%;
                     width: 360px;
+                    @include respond-to($mobile) {
+                        height: 100px;
+                        max-width: 328px;
+                    }
                     .deadline {
                         color: white;
                         font-style: normal;
@@ -192,6 +225,11 @@
                         font-size: 36px;
                         line-height: 38px;
                         margin-bottom: 10px;
+                    }
+                }
+                .novatarsLeftWrap {
+                    @include respond-to($tablet) {
+                        margin-top: 12px;
                     }
                 }
         
@@ -480,13 +518,23 @@
     justify-content: center;
     align-items: center;
     width: 100%;
+    @include respond-to($mobile) {
+        //padding: 2px;
+        padding: 0;
+        max-width: 328px;
+    }
     div {
         width: 10px;
         height: 10px;
         background-color: $nipple_1;
         transform: rotate(45deg);
         margin: 0 10px;
+        flex-shrink: 0;
+        @include respond-to($mobile) {
+            margin: 0 10px;
+        }
     }
+
 }
 
 .box {
@@ -511,8 +559,16 @@
         display: inline;
         left: -96px;
         top: -130px;
-        
         z-index: 1;
+        @include respond-to($tablet) {
+            max-width: 415px;
+            top: -117px;
+        }
+        @include respond-to($mobile) {
+            max-width: 335px;
+            left: -166px;
+            top: -95px;
+        }
     }
 
 }

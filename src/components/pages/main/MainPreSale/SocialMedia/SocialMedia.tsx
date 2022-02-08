@@ -17,6 +17,9 @@ import calendar from 'static/icons/Socials/calendar.png';
 import AvatarHexagon from './components/Avatar-hexagon.png';
 import BG from './components/BG.png';
 import BGActive from './components/BGActive.png';
+import BGTablet from './components/BGTablet.png';
+import BGMobileActive from './components/BGMobileActive.png';
+import BGMobile from './components/BGMobile.png';
 import AvatarRound from './components/Avatar-round.png';
 import RedditMiniIcon from './components/reddit-mini-icon.svg';
 import ShieldMiniIcon from './components/shield-mini-icon.svg';
@@ -38,9 +41,12 @@ export const SocialMedia: React.FC = () => {
 					</div>
 
 					<div className={style.mediaCard__container}>
-						<MediaCard>
-							<div className={cx(style.mediaCard__socialWindow, style.twitter)}>
-								<picture className={style.mediaCard__backgroundPicture}>
+						<MediaCard classNames={cx(style.twitter)}>
+							<div className={style.mediaCard__socialWindow}>
+								<picture className={style.backgroundPicture}>
+									<source srcSet={BGMobile} media="(max-width: 767px)" />
+									<source srcSet={BGTablet} media="(max-width: 1279px)" />
+									
 									<img src={BG} alt={'Meta Identity'} />
 								</picture>
 
@@ -80,14 +86,16 @@ export const SocialMedia: React.FC = () => {
 										</p>
 									</div>
 								</div>
+							
 							</div>
-
 							<TwitterIcon className={style.mediaCard__socialIcon} />
 							<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Twitter</h1>
 						</MediaCard>
-						<MediaCard>
-							<div className={cx(style.mediaCard__socialWindow, style.meta)}>
-								<picture className={cx(style.mediaCard__backgroundPicture, style.mediaCard__activeBackground)}>
+						<MediaCard classNames={cx(style.meta)}>
+							<div className={style.mediaCard__socialWindow}>
+								<picture className={cx(style.backgroundPicture, style.activeBackground)}>
+									<source srcSet={BGMobileActive} media="(max-width: 1279px)" />
+									<source srcSet={BGMobileActive} media="(max-width: 767px)" />
 									<img src={BGActive} alt={'Meta Identity'} />
 								</picture>
 								
@@ -115,14 +123,18 @@ export const SocialMedia: React.FC = () => {
 										</div>
 									</div>
 								</div>
+							
 							</div>
-
 							<MetaIcon className={style.mediaCard__socialIcon} />
 							<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Meta</h1>
 						</MediaCard>
-						<MediaCard>
-							<div className={cx(style.mediaCard__socialWindow, style.reddit)}>
-								<picture className={style.mediaCard__backgroundPicture}>
+						<MediaCard classNames={cx(style.reddit)}>
+							<div className={style.mediaCard__socialWindow}>
+
+							
+								<picture className={style.backgroundPicture}>
+									<source srcSet={BGMobile} media="(max-width: 1279px)" />
+									<source srcSet={BGMobile} media="(max-width: 767px)" />
 									<img src={BG} alt={'Meta Identity'} />
 								</picture>
 
@@ -172,9 +184,9 @@ export const SocialMedia: React.FC = () => {
 	);
 };
 
-const MediaCard: React.FC<{classNames?: string[]}> = ({ children, classNames }) => {
+const MediaCard: React.FC<{classNames?: string[]|string}> = ({ children, classNames='' }) => {
 	return (
-		<div className={cx(style.mediaCard__wrapper)}>
+		<div className={cx(style.mediaCard__wrapper, classNames)}>
 			{children}
 			<div className={style.mediaCard__buttonWrapper}>
 				<Button
