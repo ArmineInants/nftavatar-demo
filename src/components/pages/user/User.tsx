@@ -143,7 +143,9 @@ export const User: React.FC = observer(() => {
 									<img src={avatar} className={style.avatar} loading={'lazy'} />
 									<div className={style.buyTopBlock}>
 										<div className={style.center}>
-											<h1>get YOUR avatar</h1>
+											<h1>
+												get YOUR <br /> avatar
+											</h1>
 											<p className={'body-font-18'}>
 												Buy your unique avatar and get your new meta
 												identity to represent you in virtual world. See how
