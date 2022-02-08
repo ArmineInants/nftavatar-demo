@@ -18,12 +18,24 @@ import { AddCalendarReminder } from 'components/common/CalendarReminder/AddCalen
 // 	);
 // };
 
-const ShadowWrapper: React.FC = ({ children }) => {
+const ShadowWrapper: React.FC<{ noBackground?: boolean; compact?: boolean }> = ({
+	children,
+	noBackground,
+	compact,
+}) => {
 	return (
-		<div className={style.shadowWrapper}>
-			<div className={style.topShadow} />
+		<div className={cx(style.shadowWrapper, compact ? style.shadowWrapper__compact : '')}>
+			{noBackground ? (
+				<div className={cx(style.topOpacity, compact ? style.opacityCompact : '')} />
+			) : (
+				<div className={style.topShadow} />
+			)}
 			<div className={style.shadowContent}>{children}</div>
-			<div className={style.bottomShadow} />
+			{noBackground ? (
+				<div className={cx(style.bottomOpacity, compact ? style.opacityCompact : '')} />
+			) : (
+				<div className={style.bottomShadow} />
+			)}
 		</div>
 	);
 };
@@ -50,10 +62,21 @@ interface ITimer {
 	onClick?: React.MouseEventHandler<HTMLDivElement>;
 	isReminderVisible?: boolean;
 	showStage?: boolean;
+	noBackground?: boolean;
+	compact?: boolean;
 }
 
 export const Timer: React.FC<ITimer> = observer(
-	({ title, deadlineDate, theme, onClick, isReminderVisible = true, showStage }) => {
+	({
+		title,
+		deadlineDate,
+		theme,
+		onClick,
+		isReminderVisible = true,
+		showStage,
+		noBackground = false,
+		compact = false,
+	}) => {
 		// const {
 		// 	date: { days, hours, minutes, seconds, isTimeOver },
 		// 	init,
@@ -64,6 +87,7 @@ export const Timer: React.FC<ITimer> = observer(
 				<div
 					className={cx(
 						style.timerWrapper,
+						compact ? style.timerWrapper__compact : '',
 						style[theme],
 						onClick && style.timerWrapper__pointerHover,
 						showStage && style.timerWrapper__stage
@@ -83,7 +107,14 @@ export const Timer: React.FC<ITimer> = observer(
 						</div>
 					)}
 					<div className={style.timer}>
-						<div className={cx(style.days, style.number)}>
+						<div
+							className={cx(
+								style.days,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							<span>{days}</span>
 							<span className={style.footnote}>
@@ -91,7 +122,14 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 						{/* <Dots /> */}
-						<div className={cx(style.hours, style.number)}>
+						<div
+							className={cx(
+								style.hours,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							<span>{hours}</span>
 							<span className={style.footnote}>
@@ -99,7 +137,14 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 						{/* <Dots /> */}
-						<div className={cx(style.minutes, style.number)}>
+						<div
+							className={cx(
+								style.minutes,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							<span>{minutes}</span>
 							<span className={style.footnote}>
@@ -107,12 +152,19 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 						{/* <Dots /> */}
-						<div className={cx(style.seconds, style.number)}>
+						<div
+							className={cx(
+								style.seconds,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							{isTimeOver ? (
 								<span>{seconds}</span>
 							) : (
-								<ShadowWrapper>
+								<ShadowWrapper noBackground={noBackground} compact={compact}>
 									<NumberAnimation
 										key={seconds}
 										number={+seconds}

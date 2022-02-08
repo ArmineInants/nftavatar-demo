@@ -1,0 +1,528 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+.section {
+    margin-top: 128px;
+    margin-bottom: 120px;
+    position: relative;
+    @include respond-to($tablet) {
+        margin-bottom: 48px;
+        margin-top: 40px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 48px;
+        margin-top: 32px;
+    }
+    .wrapper {
+        //text-align: center;
+        position: relative;
+
+        .titleBlock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 48px;
+            @include respond-to($tablet) {
+                margin-bottom: 40px;
+            }
+
+            .title {
+                max-width: 900px;
+                margin-bottom: 24px;
+                span {
+                    padding-left: 10px;
+                }
+                &__stage {
+                    text-transform: none;
+                }
+            }
+
+            .description {
+                color: white;
+                max-width: 700px;
+                text-align: center;
+                @include respond-to($mobile) {
+                    max-width: 325px;
+                }
+            }
+        }
+
+        .mediaCard {
+            &__container {
+                display: flex;
+                flex-direction: row;
+                gap: 24px;
+                margin-top: 48px;
+                @include respond-to($tablet) {
+                    flex-wrap: wrap;
+                    margin-bottom: 48px;
+                    gap: 48px 24px;
+                }
+            }
+            &__wrapper {
+                display: flex;
+                flex-direction: column;
+                width: 360px;
+                text-align: left;
+                // justify-content: center;
+            }
+            &__socialIcon {
+                text-align: center;
+                margin: auto;
+                width: 100%;
+                height: 50px;
+                margin-top: 32px;
+                margin-bottom: 20px;
+            }
+            &__buttonWrapper {
+                margin: auto;
+                display: flex;
+                justify-content: center;
+            }
+            &__socialWindow {
+                height: 450px;
+                background-color: white;
+                border-radius: 6px;
+                position: relative;
+            }
+            &__socialTitle {
+                width: 100%;
+                margin-bottom: 32px;
+            }
+///twitter modal
+            //&__title {
+            //    font-weight: 500;
+            //    font-size: 20px;
+            //    line-height: 28px;
+            //    color: #000;
+            //}
+            &__description {
+                margin-top: 10px;
+                display: flex;
+                font-size: 14px;
+                line-height: 28px;
+                color: #000;
+                @include respond-to($tablet){
+                    flex-direction: column;
+                }
+                .dna {
+                    margin: auto 8px;
+                }
+                .link {
+                    margin-right: 9px;
+                }
+                .calendar {
+                    margin-right: 8px;
+                }
+                img {
+                    position: relative;
+                    top: 5px;
+                }
+                span {
+                    vertical-align: middle;
+                    a {
+                        margin-right: 10px;
+                    }
+                }
+                a {
+                    color: #1E9CF1;
+                }
+            }
+///
+
+
+        }
+        .mediaButton {
+            width: 130px;
+            height: 36px;
+            border-radius: 6px;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 28px;
+            border: none;
+            text-decoration: none;
+            &:hover{
+                cursor: pointer;
+                filter: brightness(90%) saturate(160%);
+            }
+            &__add {
+                background: #1B74E4;
+                color: white;
+            }
+            &__message {
+                background: #E4E6EB;
+            }
+            &__upload {
+                background: linear-gradient(180deg, #F12723 0%, #FF8319 100%);
+                border-radius: 35px;
+                font-style: normal;
+                font-weight: 900;
+                font-size: 16px;
+                line-height: 28px;
+                color: white;
+            }
+        }
+        .backgroundPicture {
+            img {
+                border-radius: 6px 6px 0 0;
+            }
+        }
+        .activeBackground {
+            img {
+                border-radius: 6px;
+            }
+        }
+        .twitter {
+            
+            text-align: left;
+            
+            @include respond-to($tablet) {
+                width: 680px;
+            }
+            @include respond-to($mobile) {
+                width: 328px;
+            }
+            .bio {
+                padding-top: 86px;
+            }
+            .backgroundPicture {
+                @include respond-to($mobile) {
+                    width: 328px;
+                }
+            }
+            .avatar {
+                top: 110px;
+                //left: calc((360px - 204px) / 2);
+                left: 0;
+            }
+            
+            .accountTitle {
+                text-align: left;
+                font-style: normal;
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 28px;
+            }
+            .greyText {
+                text-align: left;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 28px;
+                color: $greyText;
+                margin-bottom: 5px;
+            }
+            .cardDescription {
+                text-align: left;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 28px;
+                margin-bottom: 5px;
+            }
+            .description {
+                text-align: left;
+                color: $darkGreyText;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 14px;
+                line-height: 28px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .content {
+                padding: 0 32px 23px 32px;
+            }
+        }
+        .meta {
+            text-align: center;
+            @include respond-to($tablet) {
+                width: 328px;
+            }
+            @include respond-to($mobile) {
+                width: 328px;
+            }
+            .bio {
+                padding-top: 96px;
+            }
+            .backgroundPicture {
+                @include respond-to($tablet) {
+                    width: 328px;
+                }
+                @include respond-to($mobile) {
+                    width: 328px;
+                }
+            }
+            .avatar {
+                top: 90px;
+                left: calc((360px - 204px) / 2);
+                @include respond-to($tablet) {
+                    left: calc((328px - 204px) / 2);
+                }
+            }
+            .buttonWrapper {
+                margin-top: 8px;
+                display: flex;
+                flex-direction: row;
+                gap: 16px;
+            }
+            .accountTitle {
+                font-style: normal;
+                font-weight: 900;
+                font-size: 24px;
+                line-height: 28px;
+            }
+            .cardDescription {
+                margin-top: 8px;
+                color: #717171;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 16px;
+                line-height: 28px;
+            }
+            .content {
+                padding: 0 42px 32px 42px;
+            }
+            
+        }
+        .reddit {
+            text-align: center;
+            @include respond-to($tablet) {
+                width: 328px;
+            }
+            @include respond-to($mobile) {
+                width: 328px;
+            }
+            .bio {
+                padding-top: 120px;
+            }
+            .backgroundPicture {
+                @include respond-to($tablet) {
+                    width: 328px;
+                }
+                @include respond-to($mobile) {
+                    width: 328px;
+                }
+            }
+            .avatar {
+                top: 110px;
+                left: calc((360px - 204px) / 2);
+                @include respond-to($tablet) {
+                    left: calc((328px - 204px) / 2);
+                }
+            }
+            .accountTitle {
+                font-style: normal;
+                font-weight: 900;
+                font-size: 24px;
+                line-height: 28px;
+            }
+            .titleWrapper {
+                width: 100%;
+                margin-bottom: 20px;
+                display: flex;
+                gap: 10px;
+                flex-direction: row;
+                align-items: baseline;
+                
+                justify-content: center;
+            }
+            .content {
+                padding: 0 62px 32px 62px;
+                @include respond-to($tablet) {
+                    padding: 0 42px 32px 42px;
+                }
+                
+            }
+            .mediaButton {
+                width: 236px;
+            }
+        }
+        .avatar {
+            position: absolute;
+            width: 204px;
+            //top: -102px;
+            @include respond-to($tablet){
+                left: 20px;
+            }
+            @include respond-to($mobile){
+                left: -14px;
+            }
+        }
+        .content {
+            position: relative;
+            width: 100%;
+            //padding: 84px 58px 32px 89px;
+            @include respond-to($tablet){
+                padding: 84px 58px 32px 50px;
+            }
+            @include respond-to($mobile){
+                padding: 82px 58px 24px 20px;
+            }
+            .icon {
+                display: inline;
+                max-height: 20px;
+            }
+        
+            .follow {
+                position: absolute;
+                width: 80px;
+                height: 36px;
+                border-radius: 50px;
+                border: 1px solid #D0D0D0;
+                top: 20px;
+                right: 32px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 28px;
+                color: #000000;
+                @include respond-to($tablet){
+                    right: 48px;
+                }
+                @include respond-to($mobile){
+                    width: 80px;
+                    right: 20px;
+                }
+            }
+            //.greyText {
+            //    font-size: 14px;
+            //    line-height: 28px;
+            //    color: #55636E;
+            //}
+            .date {
+                color: #546471;
+                //padding-left: 8px;
+            }
+        }
+        //.content {
+        //    display: flex;
+        //    align-items: baseline;
+        //    justify-content: center;
+        //    position: relative;
+        //    margin-top: 60px;
+        //    margin-left: -32px;
+        //    margin-right: -32px;
+        //    width: calc(100% + 64px);
+//
+        //    @include respond-to($tablet) {
+        //        align-items: flex-end;
+        //    }
+//
+        //    @include respond-to($mobile) {
+        //        margin-top: 50px;
+        //    }
+//
+        //    img {
+        //        width: 100%;
+        //    }
+//
+//
+        //}
+
+    }
+}
+
+.stageText {
+    padding: 0 30px;
+    font-size: 18px;
+    line-height: 28px;
+    text-transform: uppercase;
+    color: #56CCF2;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    div {
+        width: 10px;
+        height: 10px;
+        background-color: $nipple_1;
+        transform: rotate(45deg);
+        margin: 0 10px;
+    }
+}
+
+.box {
+    position: relative;
+}
+
+.pink {
+    color: #F498FB;
+}
+
+.lightblue {
+    color: $nipple_1;
+}
+.outline {
+    &__wrapper {
+        position: relative;
+        width: 0;
+        height: 0;
+    }
+    &__image {
+        position: absolute;
+        display: inline;
+        left: -96px;
+        top: -130px;
+        
+        z-index: 1;
+    }
+
+}
+
+.twitter {
+    text-align: left !important;
+    .avatar {
+        left: 0 !important;
+        animation: resizeAvatar 3s ease-in-out both infinite 0s;
+    }
+    .follow {
+        right: 32px !important;
+    }
+    .cardDescription {
+        justify-content: flex-start;
+        margin-top: 10px;
+        display: flex;
+        font-size: 14px;
+        line-height: 28px;
+        color: #000;
+        @include respond-to($tablet){
+            flex-direction: column;
+        }
+    }
+    .date {
+        justify-content: flex-start !important;
+    }
+    
+}
+.meta {
+    .avatar {
+        width: 234px !important;
+        animation: resizeAvatar 3s ease-in-out both infinite 1s;
+        //top: -117px !important;
+    }
+    //.cardDescription {
+    //    margin-top: 10px;
+    //    display: flex;
+    //    justify-content: center;
+    //    color: #717171 !important;
+    //    font-size: 16px;
+    //    line-height: 28px;
+    //    @include respond-to($tablet){
+    //        flex-direction: column;
+    //    }
+    //}
+}
+.reddit {
+    .avatar {
+        animation: resizeAvatar 3s ease-in-out both infinite 2s;
+    }
+}
+
+

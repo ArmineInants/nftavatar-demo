@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import cx from 'classnames';
-import { useSwiper } from "swiper/react/swiper-react";
+import { useSwiper } from 'swiper/react/swiper-react';
 import { range } from 'lodash';
 
 import style from './Controls.module.scss';
@@ -11,7 +11,11 @@ interface ControlsProps {
 	totalSlidesPerView: number;
 }
 
-export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerView, slidesPerView }) => {
+export const Controls: React.FC<ControlsProps> = ({
+	totalSlides,
+	totalSlidesPerView,
+	slidesPerView,
+}) => {
 	const swiper = useSwiper();
 	const [activeIndex, setActiveIndex] = useState(0);
 	const snapGrid = totalSlides / totalSlidesPerView;
@@ -53,5 +57,5 @@ export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerV
 				onClick={handleClickNext}
 			/>
 		</div>
-	)
+	);
 };
