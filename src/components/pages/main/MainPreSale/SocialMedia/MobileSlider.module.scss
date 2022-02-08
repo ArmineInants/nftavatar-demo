@@ -1,0 +1,241 @@
+@import 'src/styles/common/mixins';
+
+.section {
+	position: relative;
+	@include respond-to($mobile) {
+		padding-top: 10px;
+		padding-bottom: 0;
+	}
+
+	.sectionHeader {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+		.title {
+			position: relative;
+			z-index: 1;
+			text-align: left;
+			font-size: 64px;
+			line-height: 70px;
+			font-weight: 500;
+			@include respond-to($mobile) {
+				font-size: 34px;
+				line-height: 38px;
+			}
+		}
+	}
+
+	.novatarList {
+		margin: 56px 0 40px;
+		position: relative;
+
+		.eclipse {
+			position: absolute;
+			top: 50%;
+			left: 10%;
+			box-shadow: 0 0 200px 400px rgba(33, 199, 255, 0.2);
+		}
+
+		@include respond-to($mobile) {
+			margin: 12px 0 22px 0;
+		}
+	}
+
+	.buttonWrapper {
+		width: 270px;
+		margin: auto;
+		z-index: 99;
+
+		@include respond-to($mobile) {
+			width: 100%;
+		}
+	}
+
+	.purpleLight {
+		position: absolute;
+		left: -300px;
+		top: -200px;
+		width: 700px;
+		height: 700px;
+		background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+		background-size: cover;
+		pointer-events: none;
+
+		@include respond-to($tablet) {
+			width: 400px;
+			height: 400px;
+			left: -150px;
+			top: -50px;
+		}
+
+		@include respond-to($mobile) {
+			display: none;
+		}
+	}
+
+	.navigationWrapper {
+		display: flex;
+		justify-content: center;
+
+		.navigationButton {
+			display: flex;
+			position: relative;
+			width: 48px;
+			height: 48px;
+			align-items: center;
+			justify-content: center;
+			opacity: 0.3;
+			cursor: not-allowed;
+
+			svg {
+				transition: fill 0.2s ease-in;
+			}
+
+			&:hover {
+				svg {
+					fill: #56CCF2 !important;
+				}
+			}
+
+			&.navActive {
+				opacity: 1;
+				cursor: pointer;
+			}
+
+
+			&.navLeft {
+				transform: rotate(180deg);
+			}
+
+		}
+
+		.progressBar {
+			padding: 0px 24px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			.progressPoint {
+				width: 12px;
+				height: 12px;
+				transform: rotate(45deg);
+				background-color: rgba(69, 142, 201, 0.5);
+				margin: 0 10px;
+				transition: background-color 0.2s ease-in;
+
+				&:hover {
+					background-color: #458EC9;
+				}
+
+				&.activeProgressPoint {
+					width: 18px;
+					height: 18px;
+					max-width: 18px;
+					max-height: 18px;
+					background: #56CCF2;
+				}
+			}
+		}
+	}
+}
+
+.sliderList {
+
+	overflow: visible;
+
+	display: block !important;
+	padding: 20px 16px;
+	overflow-x: scroll;
+	overflow-y: hidden;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	@include respond-to($mobile) {
+		overflow-x: auto !important;
+	}
+
+
+	.sliderConstraintWrapper {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+
+		.sliderConstraintInner {
+			display: block;
+			width: 400px !important;
+			height: 400px !important;
+
+			.sliderItem {
+				transition: transform 0.2s ease-in;
+				cursor: pointer;
+
+				&:hover {
+					transform: scale(1.05);
+					@include respond-to($tablet) {
+						transform: scale(1.02);
+					}
+
+					@include respond-to($mobile) {
+						transform: none;
+					}
+				}
+			}
+
+			@include respond-to($mobile) {
+				padding: 0;
+			}
+
+			& > * {
+				display: inline-block;
+				margin-right: 24px;
+
+				width: 400px !important;
+				height: 400px !important;
+
+				svg {
+					height: 400px !important;
+					width: 71px;
+				}
+			}
+
+			@include respond-to($tablet) {
+				width: 504px !important;
+				height: 504px !important;
+
+				& > * {
+					width: 504px !important;
+					height: 504px !important;
+					margin: 0 6px;
+
+					svg {
+						height: 504px !important;
+						width: 91px;
+					}
+				}
+			}
+
+			@include respond-to($mobile) {
+				width: 288px !important;
+				height: 288px !important;
+
+				& > * {
+					width: 288px !important;
+					height: 288px !important;
+					margin: 0 6px;
+
+					svg {
+						height: 288px !important;
+						width: 52px;
+					}
+				}
+			}
+		}
+	}
+}
