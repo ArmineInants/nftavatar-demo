@@ -120,6 +120,7 @@ export const UserState: React.FC<UserStateProps> = observer(({ warning }) => {
 				// isLoading={isBuying || isLocked}
 				// id={'Reserve ' + rarity}
 				bordered={!!warning}
+				buttonType="dark"
 			>
 				Connect wallet
 			</Button>

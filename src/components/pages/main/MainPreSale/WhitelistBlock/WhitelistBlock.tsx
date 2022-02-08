@@ -84,6 +84,7 @@ export const WhitelistBlock: React.FC = observer(() => {
 											classNames={[style.addButton]}
 											onClick={() => checkWarning()}
 											disabled={!email}
+											id={'wishlist'}
 										>
 											Add me to wishlist
 										</Button>
