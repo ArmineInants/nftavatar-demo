@@ -94,7 +94,7 @@ export const User: React.FC = observer(() => {
 									size="small"
 									fontSize="small"
 									heightToWidth={'high'}
-									widht={123}
+									width={123}
 									height={48}
 								>
 									Settings
@@ -147,7 +147,7 @@ export const User: React.FC = observer(() => {
 												disabled={false}
 												onClick={() => ''}
 												isLoading={false}
-												widht={248}
+												width={248}
 												height={64}
 											>
 												<>

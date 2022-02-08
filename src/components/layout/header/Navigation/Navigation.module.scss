@@ -90,6 +90,13 @@
             }
         }
     }
+    .mark  {
+        width: 10px;
+        height: 10px;
+        background-color: #56CCF2;
+        transform: rotate(45deg);
+        margin: 0 10px;
+    }
 
     .hideLegendLink {
         @include respond-to('(max-width: 870px)') {

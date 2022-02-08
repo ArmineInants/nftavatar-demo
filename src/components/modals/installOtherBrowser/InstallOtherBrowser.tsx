@@ -31,7 +31,7 @@ export const InstallOtherBrowser: React.FC = observer(() => {
 					rel="noreferrer"
 					href={chromeDownloadLink}
 				>
-					<Button buttonType="transparent" widht={buttonWidth} heightToWidth="xthin">
+					<Button buttonType="transparent" width={buttonWidth} heightToWidth="xthin">
 						{langService.getTranslationByPath('auth', 'downloadChrome')}
 					</Button>
 				</a>
@@ -41,7 +41,7 @@ export const InstallOtherBrowser: React.FC = observer(() => {
 					rel="noreferrer"
 					href={firefoxDownloadLink}
 				>
-					<Button buttonType="transparent" widht={buttonWidth} heightToWidth="xthin">
+					<Button buttonType="transparent" width={buttonWidth} heightToWidth="xthin">
 						{langService.getTranslationByPath('auth', 'downloadFirefox')}
 					</Button>
 				</a>

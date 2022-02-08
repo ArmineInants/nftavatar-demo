@@ -74,7 +74,7 @@ export const CabinetTransactions: React.FC = observer(() => {
 							Start from the home page to find and buy a Novatar
 						</p>
 						<Link to={ERoute.Main}>
-							<Button onClick={() => ''} elevation={false} widht={183} height={48}>
+							<Button onClick={() => ''} elevation={false} width={183} height={48}>
 								go to home page
 							</Button>
 						</Link>

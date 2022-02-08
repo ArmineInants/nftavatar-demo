@@ -20,7 +20,7 @@ interface UserStateProps {
 	warning?: boolean;
 }
 
-export const UserState: React.FC<UserStateProps> = observer(({warning}) => {
+export const UserState: React.FC<UserStateProps> = observer(({ warning }) => {
 	const [isOpenedMenu, setIsOpenedMenu] = useState<boolean>(false);
 	const { walletId } = controller.currentUser;
 	const dropdownRef = useRef(null);
@@ -115,7 +115,7 @@ export const UserState: React.FC<UserStateProps> = observer(({warning}) => {
 			<Button
 				classNames={[style.connectButton]}
 				onClick={() => controller.gameStartHandler(true)}
-				// widht={buttonWidth}
+				// width={buttonWidth}
 				// height={buttonHeight}
 				// isLoading={isBuying || isLocked}
 				// id={'Reserve ' + rarity}

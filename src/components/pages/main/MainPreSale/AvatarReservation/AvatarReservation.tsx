@@ -166,7 +166,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<Button
 								classNames={[style.reserveButton]}
 								onClick={onAvatarReserve}
-								widht={264}
+								width={264}
 								height={64}
 								id={'reserve_avatar'}
 								brackets

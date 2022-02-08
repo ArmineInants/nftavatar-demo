@@ -76,8 +76,8 @@
 		}
 		.avatarsContainer {
 			position: relative;
-			width: 510px;
-			height: 500px;
+			width: 462.61px;
+			height: 456px;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
@@ -117,14 +117,14 @@
 			flex-direction: column;
 			// align-items: center;
 			// margin-top: 27px;
-			width: 45%;
+			width: 60%;
 			// min-height: 100%;
 			z-index: 5;
 			position: relative;
 			@include respond-to($tablet) {
 				// margin-top: 275px;
 				margin-top: 24px;
-				width: 62%;
+				width: 100%;
 				align-items: center;
 			}
 			@include respond-to($mobile) {
@@ -135,46 +135,73 @@
 				//position: relative;
 				z-index: 4;
 			}
-			h1 {
-				width: 110%;
-				// z-index: 3;
-			}
-			p {
-				font-size: 20px;
-				line-height: 150%;
+			// h1 {
+			// 	width: 110%;
+			// 	// z-index: 3;
+			// }
+			.description {
+				font-family: Futura PT;
+				font-style: normal;
+				font-weight: normal;
+				font-size: 28px;
+				line-height: 34px;
 				// text-align: center;
 				color: white;
-				margin: 24px 0px 32px;
+				margin: 0px 0px 40px;
 				// z-index: 3;
-				max-width: 390px;
+				max-width: 484px;
 				@include respond-to($tablet) {
+					margin: 0px 17px 40px;
 					max-width: unset;
 					text-align: center;
 				}
 				@include respond-to($mobile) {
-					margin: 8px 0px 47px;
+					margin: 4px 0px 47px;
+					font-size: 22px;
+					line-height: 30px;
 				}
 			}
 			.priceBlock {
+				font-weight: bold;
 				font-size: 24px;
-				line-height: 26px;
+				// line-height: 30px;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				color: #FFFFFF;
-				margin-bottom: 12px;
-				width: 100%;
+				// margin-bottom: 12px;
+				text-align: center;
+				// width: 100%;
 				@include respond-to($mobile) {
 					width: auto;
 				}
-				span {
-					color: #00E0FF;
-					margin-left: 20px;
+				.secondary {
+					font-weight: normal;
+					font-size: 16px;
+					margin-top: 12px;
 				}
 			}
-			.buttonWrapper {
-				padding: 15px 0 23px;
+			.inlineBlock {
 				display: flex;
+				align-items: center;
+				margin-bottom: 25px;
+				.priceBlock {
+					&:first-child {
+						margin-right: 12px;
+					}
+					&:last-child {
+						margin-left: 12px;
+					}
+				}
+
+			}
+			.buttonWrapper {
+				padding-bottom: 45px;
+				display: flex;
+				align-items: center;
 				// z-index: 3;
+				@include respond-to($tablet) {
+					padding-bottom: 40px;
+				}
 				@include respond-to($mobile) {
 					flex-direction: column;
 					align-items: center;
@@ -189,15 +216,17 @@
 					// letter-spacing: 0.02em;
 					text-transform: uppercase;
 					color: #221F5C;
-					margin-right: 35px;
+					margin-right: 32px;
+					// margin-left: 31.5px;
 					@include respond-to($mobile) {
-						width: 328px !important;
-						margin-bottom: 35px;
+						// width: 328px !important;
+						margin-bottom: 25px;
 						margin-right: 0;
+						margin-left: 0;
 						// height: 58px !important;
 					}
 					@include respond-to($watch) {
-						width: 288px !important;
+						// width: 288px !important;
 						// height: 51px !important;
 					}
 					.btnIcon {
@@ -205,6 +234,9 @@
 							fill: #221F5C;
 						}
 					}
+				}
+				.dateBlock {
+					margin-right: 32px;
 				}
 				.socialLinks {
 					a {
@@ -263,44 +295,6 @@
 					display: flex;
 					align-items: center;
 				}
-
-				// .bracket-left,
-				// .bracket-right {
-				// 	margin: 0;
-				// 	height: 100%;
-				// 	path {
-				// 		stroke: white;
-				// 	}
-				// }
-
-				// .bracket-left {
-				// 	transform: rotate(180deg);
-				// }
-				// &:hover {
-					// svg {
-					// 	path[id="button-background"] {
-					// 		fill: rgba(152, 171, 255, 0.3) !important;
-					// 	}
-		
-					// 	path[id="button-border"] {
-					// 		fill: #98ABFF !important;
-					// 	}
-					// }
-					// color: #B1ECFF;
-					// svg {
-					// 	path {
-					// 		fill: #B1ECFF;
-					// 	}
-					// }
-					// .bracket-left,
-					// .bracket-right {
-					// 	fill: #56CCF2;
-					// 	path {
-					// 		stroke: #56CCF2 !important;
-					// 		fill: #56CCF2;
-					// 	}
-					// }
-				// }
 			}
 		}
 
@@ -318,22 +312,43 @@
 				align-items: center;
 			}
 
+			.appear {
+				animation: appearBottom 2s ease both;
+				margin-left: 14px;
+				// transform: translateY(100%);
+			}
+			
 			.title {
-				font-weight: normal;
 				position: relative;
-				// font-size: 96px;
-				// line-height: 104%;
+				font-family: Futura PT !important;
+				font-style: normal;
+				font-weight: bold;
+				font-size: 95px;
+				line-height: 85px;
 				text-align: left;
 				margin: 24px 0px;
-				font-weight: normal;
-				font-size: 116px;
-				line-height: 100px;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
-				color: #56CCF2;
-				span {
-					display: block;
+				color: #FFFFFF;
+				@include respond-to($laptop) {
+					font-size: 82px;
 				}
+				@include respond-to($tablet) {
+					font-size: 96px;
+					text-align: center;
+				}
+
+				@include respond-to($mobile) {
+					font-size: 50px;
+					line-height: 52px;
+					width: auto;
+				}
+				@include respond-to($watch) {
+					font-size: 42px;
+				}
+				// span {
+				// 	display: block;
+				// }
 
 
 				// &::after,
@@ -362,24 +377,29 @@
 				// 	// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
 				// }
 				.subtitle {
-					font-weight: normal;
-					font-size: 56px;
-					line-height: 72px;
+					overflow-y: hidden;
+					font-family: Futura PT;
+					font-weight: bold;
+					font-size: 82px;
+					line-height: 85px;
 					color: #FFFFFF;
 					text-align: left;
-					// @include respond-to($laptop) {
-					// 	font-size: 64px;
-					// }
-					// @include respond-to($tablet) {
-					// 	font-size: 70px;
-					// }
+					height: 85px;
+					display: flex;
+					@include respond-to($laptop) {
+						font-size: 70px;
+					}
+					@include respond-to($tablet) {
+						font-size: 82px;
+						text-align: center;
+					}
 					@include respond-to($mobile) {
 						width: auto;
-						font-size: 34px;
-						line-height: 72px;
+						font-size: 42px;
+						line-height: 44px;
 					}
 					@include respond-to($watch) {
-						font-size: 32px !important;
+						font-size: 36px;
 					}
 				}
 
@@ -398,36 +418,9 @@
 				// 		left: -16px;
 				// 	}
 				// }
-
-				@include respond-to($mobile) {
-					font-size: 70px !important;
-					line-height: 100px;
-					width: auto;
-					// max-width: 274px;
-					// margin-top: 54px !important;
-
-
-					// &::after,
-					// &::before {
-					// 	background-image: url('../../../../../static/icons/BracketsMobile.svg');
-					// 	width: 42px;
-					// 	height: 44px;
-					// }
-
-					// &::after {
-					// 	right: -20px;
-					// 	bottom: -20px;
-					// }
-
-					// &::before {
-					// 	top: -20px;
-					// 	left: -20px;
-					// }
-				}
-				@include respond-to($watch) {
-					font-size: 72px !important;
-				}
-
+			}
+			.blueText {
+				color: #56CCF2;
 			}
 
 			.viewPromo {
@@ -589,5 +582,14 @@
     }
 	100% {
         transform: rotate(180deg) translate(0px, 0px);
+    }
+}
+
+@keyframes appearBottom {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0%);
     }
 }

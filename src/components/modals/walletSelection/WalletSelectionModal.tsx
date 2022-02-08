@@ -100,7 +100,7 @@ export const WalletSelectionModal: React.FC = observer(() => {
 							classNames={[style.button]}
 							heightToWidth="xthin"
 							height={48}
-							widht={buttonWidth}
+							width={buttonWidth}
 						>
 							<img className={style.buttonIcon} src={Coinbase} alt="Coinbase icon" />
 							{EWalletName.Coinbase}
@@ -114,7 +114,7 @@ export const WalletSelectionModal: React.FC = observer(() => {
 						onClick={wallet.onClick}
 						heightToWidth="xthin"
 						height={48}
-						widht={buttonWidth}
+						width={buttonWidth}
 					>
 						<img className={style.buttonIcon} src={wallet.icon} alt={wallet.iconAlt} />
 						{wallet.text}

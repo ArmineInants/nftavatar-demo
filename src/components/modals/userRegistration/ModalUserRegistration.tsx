@@ -48,7 +48,7 @@ export const ModalUserRegistration: React.FC = observer(() => {
 				classNames={[style.modalUserRegistration__button]}
 				heightToWidth="xthin"
 				height={48}
-				widht={buttonWidth}
+				width={buttonWidth}
 				onClick={controller.registration.register}
 			>
 				Confirm
