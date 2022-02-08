@@ -21,6 +21,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            margin-bottom: 48px;
+            @include respond-to($tablet) {
+                margin-bottom: 40px;
+            }
 
             .title {
                 max-width: 900px;
@@ -59,7 +63,8 @@
                 display: flex;
                 flex-direction: column;
                 width: 360px;
-                justify-content: center;
+                text-align: left;
+                // justify-content: center;
             }
             &__socialIcon {
                 text-align: center;
@@ -251,7 +256,7 @@
                 }
             }
             .avatar {
-                top: 110px;
+                top: 90px;
                 left: calc((360px - 204px) / 2);
                 @include respond-to($tablet) {
                     left: calc((328px - 204px) / 2);
@@ -338,7 +343,7 @@
         .avatar {
             position: absolute;
             width: 204px;
-            top: -102px;
+            //top: -102px;
             animation: resizeAvatar 2s ease-in-out both infinite;
             @include respond-to($tablet){
                 left: 20px;
@@ -469,6 +474,48 @@
         z-index: 1;
     }
 
+}
+
+.twitter {
+    text-align: left !important;
+    .avatar {
+        left: 0 !important;
+    }
+    .follow {
+        right: 32px !important;
+    }
+    .cardDescription {
+        justify-content: flex-start;
+        margin-top: 10px;
+        display: flex;
+        font-size: 14px;
+        line-height: 28px;
+        color: #000;
+        @include respond-to($tablet){
+            flex-direction: column;
+        }
+    }
+    .date {
+        justify-content: flex-start !important;
+    }
+    
+}
+.meta {
+    .avatar {
+        width: 234px !important;
+        //top: -117px !important;
+    }
+    //.cardDescription {
+    //    margin-top: 10px;
+    //    display: flex;
+    //    justify-content: center;
+    //    color: #717171 !important;
+    //    font-size: 16px;
+    //    line-height: 28px;
+    //    @include respond-to($tablet){
+    //        flex-direction: column;
+    //    }
+    //}
 }
 
 
