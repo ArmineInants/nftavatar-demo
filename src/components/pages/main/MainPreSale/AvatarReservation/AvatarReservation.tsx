@@ -18,7 +18,6 @@ import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
 import { PRESALE_DATE } from 'constants/constants';
 
-
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
@@ -70,21 +69,24 @@ export const AvatarReservation: React.FC = observer(() => {
 								/>
 							</picture>
 						</div>
-						
+
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre Sale stage and secure your spot for further minting.
-							You will be able to mint your Novatar later on with your preferred gas charge.
+							Get your Novatar during the Pre Sale stage and secure your spot for
+							further minting. You will be able to mint your Novatar later on with
+							your preferred gas charge.
 						</p>
 
 						<div className={style.stageText}>
 							<div />
-							<span className={cx(style.title__stage, style.lightblue, 'body-font-20')}>Further sales will be conducted through a Dutch Auction.</span>
+							<span
+								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
+							>
+								Further sales will be conducted through a Dutch Auction.
+							</span>
 							<div />
 						</div>
 
-
 						<div className={style.center}>
-							
 							<div className={style.leftBlock}>
 								<div className={cx('body-font-20', style.description)}>10 000</div>
 								<div className={cx(style.novatarsLeftWrap)}>
@@ -95,7 +97,10 @@ export const AvatarReservation: React.FC = observer(() => {
 
 							<div className={style.rightBlock}>
 								<div className={style.deadline}>
-									<p><span className={style.lightblue}>Febuary 27</span> 2:00 PM EST</p>
+									<p>
+										<span className={style.lightblue}>Febuary 27</span> 2:00 PM
+										EST
+									</p>
 								</div>
 								<div className={style.timer}>
 									<Timer
@@ -109,9 +114,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									/>
 								</div>
 							</div>
-							
 						</div>
-
 					</div>
 					<div className={style.content}>
 						<picture>
@@ -175,8 +178,8 @@ export const AvatarReservation: React.FC = observer(() => {
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={style.lightblue}>10 000 </span>Novatars are available
-								for Phase 1
+								<span className={style.lightblue}>10 000 </span>Novatars are
+								available for Phase 1
 							</p>
 						</div>
 					</div>

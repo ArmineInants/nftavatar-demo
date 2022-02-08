@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import cx from 'classnames';
-import { useSwiper } from "swiper/react/swiper-react";
+import { useSwiper } from 'swiper/react/swiper-react';
 import { range } from 'lodash';
 import { isMobileOrTabletWidth } from 'utils/responsive';
 
@@ -12,14 +12,20 @@ interface ControlsProps {
 	totalSlidesPerView: number;
 }
 
-export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerView, slidesPerView }) => {
+export const Controls: React.FC<ControlsProps> = ({
+	totalSlides,
+	totalSlidesPerView,
+	slidesPerView,
+}) => {
 	const swiper = useSwiper();
 	const [activeIndex, setActiveIndex] = useState(1);
 	const snapGrid = totalSlides / totalSlidesPerView;
 
 	useEffect(() => {
 		swiper.on('realIndexChange', () => {
-			const nextActiveIndex = swiper.activeIndex ? Math.ceil(swiper.activeIndex / slidesPerView) : snapGrid;
+			const nextActiveIndex = swiper.activeIndex
+				? Math.ceil(swiper.activeIndex / slidesPerView)
+				: snapGrid;
 			setActiveIndex(nextActiveIndex <= snapGrid ? nextActiveIndex : 1);
 		});
 	}, []);
@@ -52,5 +58,5 @@ export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerV
 			</div>
 			<div className={style.controls__buttonNext} onClick={handleClickNext} />
 		</div>
-	)
+	);
 };

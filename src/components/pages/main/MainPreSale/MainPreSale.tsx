@@ -23,7 +23,7 @@ export const MainPreSale: React.FC = () => {
 		<div className={styles.main}>
 			<MainScreen />
 			<NovatarInBlue />
-		  <PressCarousel />
+			<PressCarousel />
 			<Advantages />
 			<ChooseAge />
 			<HowItWorks />
