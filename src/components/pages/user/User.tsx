@@ -6,17 +6,20 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 import { getAvatarIconImageUrl } from 'utils/url';
 import { ERoute } from 'enum/route';
-import { Balance } from 'components/pages/user/Balance/Balance';
+// import { Balance } from 'components/pages/user/Balance/Balance';
 import { Avatar } from 'components/common/Avatar/Avatar';
 import { langService } from 'services/LangService';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { ContentLayout } from 'components/layout/contentLayout/ContentLayout';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import style from 'components/pages/user/User.module.scss';
-import avatarLeft from './components/Avatar-left.png';
-import avatarRight from './components/Avatar-right.png';
+import avatar from './components/Avatar.jpg';
+import avatarsBg from './components/Avatars-bg.png';
+import avatarsBgTab from './components/Avatars-bg-tablet.png';
+import avatarsBgMob from './components/Avatars-bg-mob.png';
 import { DISCORD_LINK } from 'constants/socials';
 import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
+import { WhitelistBlock } from './Wishlist/WhitelistBlock';
 
 export const User: React.FC = observer(() => {
 	const {
@@ -112,12 +115,13 @@ export const User: React.FC = observer(() => {
 							</div>
 						</div>
 					</div>
-					{isCurrentUserPage && false && (
+					{/* {isCurrentUserPage && false && (
 						<div className={style.userPage__balanceWrapper}>
 							<Balance />
 						</div>
-					)}
+					)} */}
 				</div>
+				<WhitelistBlock />
 
 				{isCurrentUserPage && (
 					<div className={style.reservedNovatars}>
@@ -125,41 +129,48 @@ export const User: React.FC = observer(() => {
 							MY NOVATARS
 						</h2>
 						{!userReservedNovatars && (
-							<div className={style.buyBlock}>
-								<img src={avatarLeft} className={style.left} />
-								<div className={style.buyTopBlock}>
-									<div className={style.center}>
-										<h1>find YOUR avatar</h1>
-										<p className={'body-font-18'}>
-											Find your unique avatar among thousands of unique
-											characters in the Novatar. See how your baby avatar ages
-											on the blockchain to an adult.
-										</p>
-										<a
-											href={DISCORD_LINK}
-											target={'_blank'}
-											rel="noreferrer"
-											id={'join discord'}
-											className={style.discordBtn}
-										>
-											<Button
-												size="small"
-												disabled={false}
-												onClick={() => ''}
-												isLoading={false}
-												width={248}
-												height={64}
+							<>
+								<picture className={style.avatarsBg}>
+									<source srcSet={avatarsBgMob} media="(max-width: 767px)" />
+									<source srcSet={avatarsBgTab} media="(max-width: 1279px)" />
+									<img src={avatarsBg} alt={'Novatars'} loading={'lazy'} />
+								</picture>
+								<div className={style.buyBlock}>
+									<img src={avatar} className={style.avatar} loading={'lazy'} />
+									<div className={style.buyTopBlock}>
+										<div className={style.center}>
+											<h1>get YOUR avatar</h1>
+											<p className={'body-font-18'}>
+												Buy your unique avatar and get your new meta
+												identity to represent you in virtual world. See how
+												your baby avatar ages on the blockchain to an adult
+												avatar.
+											</p>
+											<a
+												href={DISCORD_LINK}
+												target={'_blank'}
+												rel="noreferrer"
+												id={'join discord'}
+												className={style.discordBtn}
 											>
-												<>
-													<DiscordIcon className={style.btnIcon} />
-													<span>Join OUR discord</span>
-												</>
-											</Button>
-										</a>
+												<Button
+													size="small"
+													disabled={false}
+													onClick={() => ''}
+													isLoading={false}
+													width={248}
+													height={64}
+												>
+													<>
+														<DiscordIcon className={style.btnIcon} />
+														<span>Join OUR discord</span>
+													</>
+												</Button>
+											</a>
+										</div>
 									</div>
 								</div>
-								<img src={avatarRight} className={style.right} />
-							</div>
+							</>
 						)}
 					</div>
 				)}
