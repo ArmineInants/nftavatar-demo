@@ -1,5 +1,6 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import "src/styles/common/animations";
 
 .section {
     margin-top: 128px;
@@ -344,7 +345,6 @@
             position: absolute;
             width: 204px;
             //top: -102px;
-            animation: resizeAvatar 2s ease-in-out both infinite;
             @include respond-to($tablet){
                 left: 20px;
             }
@@ -480,6 +480,7 @@
     text-align: left !important;
     .avatar {
         left: 0 !important;
+        animation: resizeAvatar 3s ease-in-out both infinite 0s;
     }
     .follow {
         right: 32px !important;
@@ -503,6 +504,7 @@
 .meta {
     .avatar {
         width: 234px !important;
+        animation: resizeAvatar 3s ease-in-out both infinite 1s;
         //top: -117px !important;
     }
     //.cardDescription {
@@ -516,6 +518,11 @@
     //        flex-direction: column;
     //    }
     //}
+}
+.reddit {
+    .avatar {
+        animation: resizeAvatar 3s ease-in-out both infinite 2s;
+    }
 }
 
 
