@@ -143,10 +143,11 @@
             line-height: 28px;
             border: none;
             text-decoration: none;
-            &:hover{
-                cursor: pointer;
-                filter: brightness(90%) saturate(160%);
-            }
+            cursor: auto;
+            // &:hover{
+            //     cursor: pointer;
+            //     filter: brightness(90%) saturate(160%);
+            // }
             &__add {
                 background: #1B74E4;
                 color: white;

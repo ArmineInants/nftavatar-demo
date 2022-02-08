@@ -23,6 +23,7 @@ import BGMobile from './components/BGMobile.png';
 import AvatarRound from './components/Avatar-round.png';
 import RedditMiniIcon from './components/reddit-mini-icon.svg';
 import ShieldMiniIcon from './components/shield-mini-icon.svg';
+import { TWITTER_LINK } from 'constants/socials';
 
 const articles: any = {
 	twitter:
@@ -65,7 +66,7 @@ export const SocialMedia: React.FC = () => {
 								<div className={style.content}>
 									<a
 										className={style.follow}
-										href={''}
+										href={TWITTER_LINK}
 										target={'_blank'}
 										rel="noreferrer"
 									>
