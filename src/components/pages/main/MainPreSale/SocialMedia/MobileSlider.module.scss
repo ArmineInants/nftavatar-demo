@@ -52,27 +52,27 @@
 		}
 	}
 
-	.purpleLight {
-		position: absolute;
-		left: -300px;
-		top: -200px;
-		width: 700px;
-		height: 700px;
-		background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
-		background-size: cover;
-		pointer-events: none;
-
-		@include respond-to($tablet) {
-			width: 400px;
-			height: 400px;
-			left: -150px;
-			top: -50px;
-		}
-
-		@include respond-to($mobile) {
-			display: none;
-		}
-	}
+	//.purpleLight {
+	//	position: absolute;
+	//	left: -300px;
+	//	top: -200px;
+	//	width: 700px;
+	//	height: 700px;
+	//	background: url("../../../../../static/images/MainPage/pre-sale-eclipse/eclipse-medium-purple.png") no-repeat center;
+	//	background-size: cover;
+	//	pointer-events: none;
+//
+	//	@include respond-to($tablet) {
+	//		width: 400px;
+	//		height: 400px;
+	//		left: -150px;
+	//		top: -50px;
+	//	}
+//
+	//	@include respond-to($mobile) {
+	//		display: none;
+	//	}
+	//}
 
 	.navigationWrapper {
 		display: flex;
@@ -139,13 +139,23 @@
 		}
 	}
 }
-
+.constrainedBox {
+	@include respond-to($mobile) {
+		padding-left: 0 !important;
+		padding-right: 0;
+	}
+}
+.constrainedWrapper {
+	@include respond-to($mobile) {
+		max-width: 328px;
+	}
+}
 .sliderList {
 
 	overflow: visible;
 
 	display: block !important;
-	padding: 20px 16px;
+	//padding: 20px 16px;
 	overflow-x: scroll;
 	overflow-y: hidden;
 	white-space: nowrap;
@@ -169,8 +179,8 @@
 
 		.sliderConstraintInner {
 			display: block;
-			width: 400px !important;
-			height: 400px !important;
+			width: 328px;
+			height: 684px;
 
 			.sliderItem {
 				transition: transform 0.2s ease-in;
@@ -196,46 +206,42 @@
 				display: inline-block;
 				margin-right: 24px;
 
-				width: 400px !important;
-				height: 400px !important;
+				//width: 400px !important;
+				//height: 400px !important;
 
-				svg {
-					height: 400px !important;
-					width: 71px;
-				}
 			}
 
-			@include respond-to($tablet) {
-				width: 504px !important;
-				height: 504px !important;
-
-				& > * {
-					width: 504px !important;
-					height: 504px !important;
-					margin: 0 6px;
-
-					svg {
-						height: 504px !important;
-						width: 91px;
-					}
-				}
-			}
-
-			@include respond-to($mobile) {
-				width: 288px !important;
-				height: 288px !important;
-
-				& > * {
-					width: 288px !important;
-					height: 288px !important;
-					margin: 0 6px;
-
-					svg {
-						height: 288px !important;
-						width: 52px;
-					}
-				}
-			}
+			//@include respond-to($tablet) {
+			//	width: 504px !important;
+			//	height: 504px !important;
+//
+			//	& > * {
+			//		width: 504px !important;
+			//		height: 504px !important;
+			//		margin: 0 6px;
+//
+			//		svg {
+			//			height: 504px !important;
+			//			width: 91px;
+			//		}
+			//	}
+			//}
+//
+			//@include respond-to($mobile) {
+			//	width: 288px !important;
+			//	height: 288px !important;
+//
+			//	& > * {
+			//		width: 288px !important;
+			//		height: 288px !important;
+			//		margin: 0 6px;
+//
+			//		svg {
+			//			height: 288px !important;
+			//			width: 52px;
+			//		}
+			//	}
+			//}
 		}
 	}
 }

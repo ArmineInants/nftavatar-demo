@@ -6,14 +6,19 @@ import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-
 interface IMobileSlider {
 	cardCount?: number;
 	pointsCount?: number;
 	cardPercentWidth?: number;
+	gap?: number;
 }
 
-export const MobileSlider: React.FC<IMobileSlider> = observer(({children, cardCount = 3, pointsCount = 3, cardPercentWidth = 1}) => {
+export const MobileSlider: React.FC<IMobileSlider> = observer(({children, 
+	cardCount = 3, 
+	pointsCount = 3, 
+	cardPercentWidth = 1,
+	gap = 24
+	}) => {
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const slideContentWidth = useRef(0);
@@ -23,7 +28,7 @@ export const MobileSlider: React.FC<IMobileSlider> = observer(({children, cardCo
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = slideContentWidth?.current * (100 / 4 / 100) - 24;
+		const scrollWidth = slideContentWidth?.current * (100 / 3 / 100) - gap;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -51,7 +56,7 @@ export const MobileSlider: React.FC<IMobileSlider> = observer(({children, cardCo
 			const scrollableWidth =
 				cardContentWidth -
 				(sliderElement as any)?.current.getBoundingClientRect().width +
-				24 * cardCount;
+				gap * cardCount;
 			const percent = (scrollLeft / scrollableWidth) * 100;
 			const pointPercent = 100 / pointsCount;
 			const currentActivePoint = Math.floor(percent / pointPercent);
@@ -66,7 +71,7 @@ export const MobileSlider: React.FC<IMobileSlider> = observer(({children, cardCo
 		<section className={style.section}>
 			<div className={style.novatarList}>
 				<div className={style.sliderList} ref={sliderElement}>
-					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
+					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper} unstyled={true}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{children}
 						</div>
