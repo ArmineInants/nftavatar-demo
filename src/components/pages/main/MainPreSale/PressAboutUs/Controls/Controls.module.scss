@@ -1,0 +1,48 @@
+@import 'src/styles/common/mixins';
+
+.controls {
+	display: flex;
+	align-items: center;
+	position: absolute;
+	bottom: 0;
+	z-index: 2;
+
+	&__buttonPrev,
+	&__buttonNext {
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		background-image: url('../../../../../../static/icons/ArrowRight.svg');
+	}
+
+	&__buttonPrev {
+		transform: rotate(180deg);
+	}
+
+	&__progressBar {
+		padding: 0 24px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+		&__point {
+			width: 12px;
+			height: 12px;
+			transform: rotate(45deg);
+			background-color: rgba(69, 142, 201, 0.5);
+			margin: 0 10px;
+			transition: background-color 0.2s ease-in;
+
+			&_active {
+				width: 18px;
+				height: 18px;
+				max-width: 18px;
+				max-height: 18px;
+				background: #56CCF2;
+			}
+		}
+	}
+}

@@ -30,6 +30,14 @@
             z-index: 2;
             width: 200px;
             pointer-events: none;
+
+            @include respond-to($tablet) {
+                width: 88px;
+            }
+
+            @include respond-to($mobile) {
+                width: 16px;
+            }
         }
 
         &::after {
@@ -45,6 +53,7 @@
         &__controlsBoxClass {
             display: flex;
             align-items: center;
+            position: relative;
         }
 
         &__controls {
@@ -53,6 +62,10 @@
             position: absolute;
             pointer-events: none;
             z-index: 2;
+
+            @include respond-to($tablet) {
+                display: none;
+            }
 
             &__buttonPrev,
             &__buttonNext {
@@ -77,7 +90,7 @@
             }
 
             &__buttonPrev {
-                left: 156px;
+                left: 0;
 
 
                 &::after {
@@ -86,7 +99,7 @@
             }
 
             &__buttonNext {
-                right: 156px;
+                right: 0;
             }
         }
     }
