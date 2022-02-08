@@ -168,12 +168,13 @@ export const AvatarReservation: React.FC = observer(() => {
 							<Button
 								classNames={[style.reserveButton]}
 								onClick={onAvatarReserve}
-								width={264}
-								height={64}
+								// width={264}
+								// height={64}
 								id={'reserve_avatar'}
-								brackets
+								// brackets
 								disabled
-								heightToWidth={'high'}
+								// heightToWidth={'high'}
+								buttonType={'battery'}
 							>
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>

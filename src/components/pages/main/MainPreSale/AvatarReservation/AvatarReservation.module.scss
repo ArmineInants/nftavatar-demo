@@ -470,9 +470,9 @@
                     // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
-                    width: 264px !important;
-                    height: 64px !important;
-                    min-height: 64px;
+                    // width: 264px !important;
+                    // height: 64px !important;
+                    // min-height: 64px;
                     @include respond-to($tablet) {
                         margin-top: 47px;
                     }
@@ -481,7 +481,7 @@
                     }
                     @include respond-to($watch) {
                         margin-top: 30px;
-                        width: 228px !important;
+                        // width: 228px !important;
                         // font-size: 37px;
                     }
                     // background: white;
