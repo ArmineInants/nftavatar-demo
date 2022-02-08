@@ -18,16 +18,24 @@ import { AddCalendarReminder } from 'components/common/CalendarReminder/AddCalen
 // 	);
 // };
 
-const ShadowWrapper: React.FC<{ noBackground?: boolean, compact?: boolean }> = ({ children, noBackground, compact}) => {
+const ShadowWrapper: React.FC<{ noBackground?: boolean; compact?: boolean }> = ({
+	children,
+	noBackground,
+	compact,
+}) => {
 	return (
 		<div className={cx(style.shadowWrapper, compact ? style.shadowWrapper__compact : '')}>
-			{noBackground 
-				?<div className={cx(style.topOpacity, compact ? style.opacityCompact : '')} />
-				: <div className={style.topShadow} />}
+			{noBackground ? (
+				<div className={cx(style.topOpacity, compact ? style.opacityCompact : '')} />
+			) : (
+				<div className={style.topShadow} />
+			)}
 			<div className={style.shadowContent}>{children}</div>
-			{noBackground 
-				? <div className={cx(style.bottomOpacity, compact ? style.opacityCompact : '')} /> 
-				: <div className={style.bottomShadow} />}
+			{noBackground ? (
+				<div className={cx(style.bottomOpacity, compact ? style.opacityCompact : '')} />
+			) : (
+				<div className={style.bottomShadow} />
+			)}
 		</div>
 	);
 };
@@ -59,7 +67,16 @@ interface ITimer {
 }
 
 export const Timer: React.FC<ITimer> = observer(
-	({ title, deadlineDate, theme, onClick, isReminderVisible = true, showStage, noBackground = false, compact = false}) => {
+	({
+		title,
+		deadlineDate,
+		theme,
+		onClick,
+		isReminderVisible = true,
+		showStage,
+		noBackground = false,
+		compact = false,
+	}) => {
 		// const {
 		// 	date: { days, hours, minutes, seconds, isTimeOver },
 		// 	init,
@@ -90,10 +107,14 @@ export const Timer: React.FC<ITimer> = observer(
 						</div>
 					)}
 					<div className={style.timer}>
-						<div className={cx(style.days, style.number, 
-							noBackground ? style.transparentNumber : style.lightNumber,
-							compact ? style.number__compact : '',
-							)}>
+						<div
+							className={cx(
+								style.days,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							<span>{days}</span>
 							<span className={style.footnote}>
@@ -101,10 +122,14 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 						{/* <Dots /> */}
-						<div className={cx(style.hours, style.number, 
-							noBackground ? style.transparentNumber : style.lightNumber,
-							compact ? style.number__compact : '',
-							)}>
+						<div
+							className={cx(
+								style.hours,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							<span>{hours}</span>
 							<span className={style.footnote}>
@@ -112,10 +137,14 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 						{/* <Dots /> */}
-						<div className={cx(style.minutes, style.number,
-							noBackground ? style.transparentNumber : style.lightNumber,
-							compact ? style.number__compact : '',
-							)}>
+						<div
+							className={cx(
+								style.minutes,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							<span>{minutes}</span>
 							<span className={style.footnote}>
@@ -123,10 +152,14 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 						{/* <Dots /> */}
-						<div className={cx(style.seconds, style.number, 
-							noBackground ? style.transparentNumber : style.lightNumber,
-							compact ? style.number__compact : '',
-							)}>
+						<div
+							className={cx(
+								style.seconds,
+								style.number,
+								noBackground ? style.transparentNumber : style.lightNumber,
+								compact ? style.number__compact : ''
+							)}
+						>
 							{/*<span className={style.question} />*/}
 							{isTimeOver ? (
 								<span>{seconds}</span>

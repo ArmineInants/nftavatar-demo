@@ -1,10 +1,11 @@
-import React, {useRef} from 'react';
-import { Autoplay, Navigation } from "swiper";
-import { Swiper, SwiperSlide } from "swiper/react/swiper-react";
-import "swiper/swiper-bundle.min.css";
-import "swiper/swiper.min.css";
-import "swiper/modules/navigation/navigation.min.css";
+import React, { useRef } from 'react';
+import { Autoplay, Navigation } from 'swiper';
+import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
+import 'swiper/swiper-bundle.min.css';
+import 'swiper/swiper.min.css';
+import 'swiper/modules/navigation/navigation.min.css';
 
+import { isMobileWidth } from 'utils/responsive';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { PRESS } from 'constants/press';
 import style from 'components/pages/main/MainPreSale/PressCarousel/PressCarousel.module.scss';
@@ -13,11 +14,13 @@ export const PressCarousel: React.FC = () => {
 	const navigationPrevRef = useRef(null);
 	const navigationNextRef = useRef(null);
 
+	console.log('isMobileWidth()', isMobileWidth());
 	return (
 		<div className={style.pressCarousel}>
 			<Swiper
 				loop
-				centeredSlides
+				centeredSlides={!isMobileWidth()}
+				slidesPerView={isMobileWidth() ? 2 : 'auto'}
 				navigation={{
 					prevEl: navigationPrevRef.current,
 					nextEl: navigationNextRef.current,
@@ -28,7 +31,6 @@ export const PressCarousel: React.FC = () => {
 					// @ts-ignore
 					swiper.params.navigation.nextEl = navigationNextRef.current;
 				}}
-				slidesPerView="auto"
 				autoplay={{
 					delay: 2500,
 					disableOnInteraction: false,
@@ -38,30 +40,34 @@ export const PressCarousel: React.FC = () => {
 				spaceBetween={24}
 				modules={[Autoplay, Navigation]}
 			>
-				{
-					PRESS.map((link) => (
-						<SwiperSlide key={link.href} className={style.swiperSlide}>
-							<a
-								className={style.swiperSlide__content}
-								href={link.href}
-								target={'_blank'}
-								rel="noreferrer"
-							>
-								<img
-									className={style.swiperSlide__content__icon}
-									alt=""
-									src={link.icon}
-								/>
-							</a>
-						</SwiperSlide>
-					))
-				}
+				{PRESS.map((link) => (
+					<SwiperSlide key={link.href} className={style.swiperSlide}>
+						<a
+							className={style.swiperSlide__content}
+							href={link.href}
+							target={'_blank'}
+							rel="noreferrer"
+						>
+							<img
+								className={style.swiperSlide__content__icon}
+								alt=""
+								src={link.icon}
+							/>
+						</a>
+					</SwiperSlide>
+				))}
 				<ConstrainedBox
 					wrapperClass={style.pressCarousel__swiper__controls}
 					boxClass={style.pressCarousel__swiper__controlsBoxClass}
 				>
-					<div ref={navigationPrevRef} className={style.pressCarousel__swiper__controls__buttonPrev} />
-					<div ref={navigationNextRef} className={style.pressCarousel__swiper__controls__buttonNext} />
+					<div
+						ref={navigationPrevRef}
+						className={style.pressCarousel__swiper__controls__buttonPrev}
+					/>
+					<div
+						ref={navigationNextRef}
+						className={style.pressCarousel__swiper__controls__buttonNext}
+					/>
 				</ConstrainedBox>
 			</Swiper>
 		</div>

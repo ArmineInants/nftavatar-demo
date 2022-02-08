@@ -1,0 +1,109 @@
+import React from 'react';
+import cx from 'classnames';
+
+import style from './WhitelistBlock.module.scss';
+
+// import {ReactComponent as Border} from './components/whitelist-border.svg';
+import block from './components/wishlist.png';
+import blockTablet from './components/wishlist-tablet.png';
+import blockMob from './components/wishlist-mob.png';
+// import { ReactComponent as WarnIcon } from 'static/icons/WarnIcon.svg';
+// import { langService } from 'services/LangService';
+
+import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { controller } from 'controllers/RootController';
+// import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
+// import { langService } from 'services/LangService';
+import { Button } from 'components/common/buttons/Button/Button';
+// import {ReactComponent as Box} from './components/mini-box.svg';
+import { observer } from 'mobx-react-lite';
+import { TextField } from 'components/common/inputs/TextField/TextField';
+// import { UserState } from './components/userState/UserState';
+
+export const WhitelistBlock: React.FC = observer(() => {
+	// const [isBuying, setIsBuying] = useState(false);
+	// const isRegistered = controller.currentUser.isRegistered();
+	const { isInWishlist } = controller.currentUser;
+	const { email, setEmail } = controller.userProfile;
+
+	// const [warningShown, setWarningShown] = useState(false);
+
+	// const checkWarning = () => {
+	// 	if (isRegistered) {
+	// 		controller.wallet.addWalletToWishlist();
+	// 	} else {
+	// 		setWarningShown(true);
+	// 	}
+	// };
+
+	return (
+		<section className={style.section} id={'wishlist-block'}>
+			<ConstrainedBox boxClass={style.box}>
+				<div className={style.wrapper}>
+					<div className={style.titleBlock}>
+						<h1 className={cx(style.title, 'headline-semi-large-font')}>Wishlist</h1>
+						<p className={cx('body-font-20', style.description)}>
+							Join the Wishlist to get early access to the Phase 1 Sales and buy your
+							Novatar for 0.1 ETH. You are done with the first step! Now just add your
+							email to be included in the Wishlist.
+						</p>
+					</div>
+					<div className={style.content}>
+						<picture>
+							<source srcSet={blockMob} media="(max-width: 767px)" />
+							<source srcSet={blockTablet} media="(max-width: 1279px)" />
+							<img
+								src={block}
+								alt="man Novatar"
+								className={style.avatarBox}
+								loading={'lazy'}
+							/>
+						</picture>
+						<div className={style.leftBlock}>
+							{/* <UserState warning={warningShown && !!email} /> */}
+							{isInWishlist ? (
+								<div className={style.inWishlistText}>
+									Your wallet is already on the wishlist
+								</div>
+							) : (
+								<>
+									<div className={style.emailWrap}>
+										<label htmlFor={'wishlist-email'}>E-mail</label>
+										<TextField
+											value={email || ''}
+											onChange={(e) => {
+												setEmail(e.target.value);
+												// if (warningShown) setWarningShown(false);
+											}}
+											placeholder={'example@gmail.com'}
+											theme="dark"
+										/>
+									</div>
+									<div className={style.buttonWrapper}>
+										<Button
+											classNames={[style.addButton]}
+											onClick={controller.wallet.addWalletToWishlist}
+											disabled={!email}
+											id={'wishlist'}
+										>
+											Add me to wishlist
+										</Button>
+										{/* {warningShown && !isRegistered && !!email && (
+											<div className={style.emailWarning}>
+												<WarnIcon />
+												<p>
+													Connect your wallet first, so we can add you to
+													the Wishlist!
+												</p>
+											</div>
+										)} */}
+									</div>
+								</>
+							)}
+						</div>
+					</div>
+				</div>
+			</ConstrainedBox>
+		</section>
+	);
+});

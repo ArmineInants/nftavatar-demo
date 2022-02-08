@@ -25,6 +25,13 @@ import RedditMiniIcon from './components/reddit-mini-icon.svg';
 import ShieldMiniIcon from './components/shield-mini-icon.svg';
 import { MobileSlider } from 'components/pages/main/MainPreSale/SocialMedia/MobileSlider';
 
+const articles: any = {
+	twitter:
+		'https://twitter.com/TwitterBlue/status/1484226494708662273?s=20&t=ROiSN2dBFP3ETNE6vCJ8fg',
+	meta: 'https://cointelegraph.com/news/meta-reportedly-plans-to-integrate-nfts-on-facebook-and-instagram-profiles',
+	reddit: 'https://techcrunch.com/2022/01/26/reddit-tests-allowing-users-to-set-any-nft-as-their-profile-picture-similar-to-twitter/amp/?guccounter=1',
+};
+
 export const SocialMedia: React.FC = () => {
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
 	
@@ -41,7 +48,7 @@ export const SocialMedia: React.FC = () => {
 	});
 
 	const TwitterCard: React.FC = () => (
-		<MediaCard classNames={cx(style.twitter)}>
+		<MediaCard classNames={cx(style.twitter)} type={'twitter'}>
 			<div className={style.mediaCard__socialWindow}>
 				<picture className={style.backgroundPicture}>
 					<source srcSet={BGMobile} media="(max-width: 767px)" />
@@ -92,7 +99,7 @@ export const SocialMedia: React.FC = () => {
 	)
 
 	const MetaCard: React.FC = () => (
-		<MediaCard classNames={cx(style.meta)}>
+		<MediaCard classNames={cx(style.meta)} type={'meta'}>
 			<div className={style.mediaCard__socialWindow}>
 				<picture className={cx(style.backgroundPicture, style.activeBackground)}>
 					<source srcSet={BGMobileActive} media="(max-width: 1279px)" />
@@ -128,7 +135,7 @@ export const SocialMedia: React.FC = () => {
 	)
 
 const RedditCard: React.FC = () => (
-	<MediaCard classNames={cx(style.reddit)}>
+	<MediaCard classNames={cx(style.reddit)} type={'reddit'}>
 		<div className={style.mediaCard__socialWindow}>
 			<picture className={style.backgroundPicture}>
 				<source srcSet={BGMobile} media="(max-width: 1279px)" />
@@ -192,7 +199,7 @@ const RedditCard: React.FC = () => (
 						<div className={style.mediaCard__container}>
 							<TwitterCard />
 							<MetaCard />
-							<RedditCard />
+							<RedditCard/>
 						</div> 
 						) : (
 						
@@ -215,11 +222,20 @@ const RedditCard: React.FC = () => (
 	);
 };
 
-const MediaCard: React.FC<{classNames?: string[]|string}> = ({ children, classNames='' }) => {
+const MediaCard: React.FC<{ classNames?: string[] | string; type: string }> = ({
+	children,
+	classNames = '',
+	type,
+}) => {
 	return (
 		<div className={cx(style.mediaCard__wrapper, classNames)}>
 			{children}
-			<div className={style.mediaCard__buttonWrapper}>
+			<a
+				className={style.mediaCard__buttonWrapper}
+				href={articles[type]}
+				target={'_blank'}
+				rel="noreferrer"
+			>
 				<Button
 					buttonType="transparent"
 					size="small"
@@ -232,7 +248,7 @@ const MediaCard: React.FC<{classNames?: string[]|string}> = ({ children, classNa
 				>
 					<span>View the Article</span>
 				</Button>
-			</div>
+			</a>
 		</div>
 	);
 };
