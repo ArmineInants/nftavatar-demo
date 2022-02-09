@@ -155,7 +155,8 @@
                         min-width: 0;
                         max-width: 328px;
                         padding: 6px;
-                        gap: 14px;
+                        gap: unset;
+                        margin-bottom: 14px;
                     }
                     .description {
                         @include respond-to($mobile) {
