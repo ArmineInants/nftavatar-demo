@@ -77,7 +77,7 @@ export const MainScreen: React.FC = observer(() => {
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
 								<div>0.1 ETH</div>
-								<div className={style.secondary}>for an avatar</div>
+								<div className={style.secondary}>for a novatar</div>
 							</div>
 							{/* <Socials
 								listClass={style.socialLinks}
@@ -99,9 +99,8 @@ export const MainScreen: React.FC = observer(() => {
 						<div className={style.furtherSales}>
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
-								THE FINAL SALES WILL BE
-								{' \n'}
-								<span>A Dutch Auction</span>
+								THE FINAL SALES WILL BE A{' \n'}
+								<span>Dutch Auction</span>
 							</span>
 							<div className={style.furtherSales__square} />
 						</div>
