@@ -178,7 +178,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
 								<span className={style.lightblue}>10 000 </span>Novatars are
-								available for Phase 1
+								available for pre-sale
 							</p>
 						</div>
 					</div>

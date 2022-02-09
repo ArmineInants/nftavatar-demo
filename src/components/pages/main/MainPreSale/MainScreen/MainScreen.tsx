@@ -68,7 +68,7 @@ export const MainScreen: React.FC = observer(() => {
 								height={80}
 								// brackets
 							>
-								go to phase 1
+								go to pre-sale
 							</Button>
 							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
 								<div className={style.blueText}>February 27</div>
