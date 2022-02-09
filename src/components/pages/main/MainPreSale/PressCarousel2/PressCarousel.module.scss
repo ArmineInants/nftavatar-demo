@@ -1,0 +1,169 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.pressCarousel {
+    margin-top: 36px;
+    //&:after {
+    //    content: "";
+    //    position: absolute;
+    //    margin-left: auto;
+    //    margin-right: auto;
+    //    left: 0;
+    //    right: 0;
+    //    background-color: red;
+    //    width: 10px;
+    //    height: 100px;
+    //}
+    &__swiper {
+        margin-top: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+
+        &::after,
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2;
+            width: 200px;
+            pointer-events: none;
+
+            @include respond-to($tablet) {
+                width: 88px;
+            }
+
+            @include respond-to($mobile) {
+                width: 16px;
+            }
+        }
+
+        &::after {
+            right: 0;
+            background: linear-gradient(to left, #120C40 0%, rgba(18, 12, 64, 0) 100%);
+        }
+
+        &::before {
+            left: 0;
+            background: linear-gradient(to right, #120C40 0%, rgba(18, 12, 64, 0) 100%);
+        }
+
+        &__controlsBoxClass {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        &__controls {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+
+            @include respond-to($tablet) {
+                display: none;
+            }
+
+            &__buttonPrev,
+            &__buttonNext {
+                position: absolute;
+                cursor: pointer;
+                pointer-events: auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: rgba(255, 255, 255, 0.1);
+                box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+                backdrop-filter: blur(8px);
+
+                &::after {
+                    content: "";
+                    width: 24px;
+                    height: 24px;
+                    background-image: url('../../../../../static/icons/ArrowRight.svg') !important;
+                }
+            }
+
+            &__buttonPrev {
+                left: 0;
+
+
+                &::after {
+                    transform: rotate(180deg);
+                }
+            }
+
+            &__buttonNext {
+                right: 0;
+            }
+        }
+    }
+
+    //:global {
+    //    .swiper-button-prev,
+    //    .swiper-button-next {
+    //        display: flex;
+    //        align-items: center;
+    //        justify-content: center;
+    //        width: 40px;
+    //        height: 40px;
+    //        background: rgba(255, 255, 255, 0.1);
+    //        box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+    //        backdrop-filter: blur(8px);
+    //
+    //        &::after {
+    //            content: "";
+    //            width: 24px;
+    //            height: 24px;
+    //            background-image: url('../../../../../static/icons/ArrowRight.svg') !important;
+    //        }
+    //    }
+    //
+    //    .swiper-button-prev {
+    //        left: 156px;
+    //
+    //
+    //        &::after {
+    //            transform: rotate(180deg);
+    //        }
+    //    }
+    //
+    //    .swiper-button-next {
+    //        right: 156px;
+    //    }
+    //}
+
+    .swiperSlide {
+        display: flex;
+        align-items: center;
+        width: 168px;
+        height: 106px;
+        cursor: pointer;
+
+        &__content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            height: 88px;
+            padding: 0 8px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            backdrop-filter: blur(8px);
+            transition: transform 0.1s ease-in;
+
+            &:hover {
+                transform: scale(1.2);
+            }
+
+            &__icon {
+                max-width: 100%;
+            }
+        }
+    }
+}
