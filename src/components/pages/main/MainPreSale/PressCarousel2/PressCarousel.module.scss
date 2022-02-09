@@ -20,11 +20,6 @@
         align-items: center;
         justify-content: center;
         position: relative;
-        height: 160px;
-
-        @include respond-to($tablet) {
-            height: 150px;
-        }
 
         &::after,
         &::before {
@@ -58,7 +53,6 @@
         &__controlsBoxClass {
             display: flex;
             align-items: center;
-            justify-content: center;
             position: relative;
         }
 
@@ -66,12 +60,12 @@
             display: flex;
             align-items: center;
             position: absolute;
-            bottom: 0;
             pointer-events: none;
             z-index: 2;
 
             &__buttonPrev,
             &__buttonNext {
+                position: absolute;
                 cursor: pointer;
                 pointer-events: auto;
                 display: flex;
@@ -93,7 +87,6 @@
 
             &__buttonPrev {
                 left: 0;
-                margin-right: 24px;
 
                 &::after {
                     transform: rotate(180deg);
@@ -102,6 +95,25 @@
 
             &__buttonNext {
                 right: 0;
+            }
+        }
+
+        @include respond-to($tablet) {
+            height: 150px;
+
+            &__controlsBoxClass {
+                justify-content: center;
+            }
+
+            &__controls {
+                bottom: 0;
+
+                &__buttonPrev,
+                &__buttonNext {
+                    position: relative;
+
+                    margin: 0 12px;
+                }
             }
         }
     }
