@@ -23,7 +23,7 @@ import BGMobile from './components/BGMobile.png';
 //import AvatarRound from './components/Avatar-round.png';
 import RedditMiniIcon from './components/reddit-mini-icon.svg';
 import ShieldMiniIcon from './components/shield-mini-icon.svg';
-import { MobileSlider } from 'components/pages/main/MainPreSale/SocialMedia/MobileSlider';
+import { MobileSlider } from 'components/common/MobileSlider/MobileSlider';
 //import { TWITTER_LINK } from 'constants/socials';
 import AvatarRound from './components/Avatar-round.svg';
 import AvatarHexagon from './components/Avatar-hexagon.svg';
