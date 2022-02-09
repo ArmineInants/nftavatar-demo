@@ -27,6 +27,7 @@ import { MobileSlider } from 'components/pages/main/MainPreSale/SocialMedia/Mobi
 //import { TWITTER_LINK } from 'constants/socials';
 import AvatarRound from './components/Avatar-round.svg';
 import AvatarHexagon from './components/Avatar-hexagon.svg';
+import { TWITTER_LINK } from 'constants/socials';
 
 const articles: any = {
 	twitter:
@@ -60,18 +61,16 @@ export const SocialMedia: React.FC = () => {
 				</picture>
 				<img src={AvatarHexagon} alt={'Meta Identity'} className={style.avatar} />
 				<div className={style.content}>
-					{/* 
 					<a
 						className={style.follow}
-						href={''}
+						href={TWITTER_LINK}
 						target={'_blank'}
 						rel="noreferrer"
 					>
 						Follow
 					</a>
-					
-					*/}
-					<p className={style.follow}>Follow</p>
+
+					{/* <p className={style.follow}>Follow</p> */}
 
 					<div className={style.bio}>
 						<p className={style.accountTitle}>CaseyNFT</p>
@@ -202,8 +201,8 @@ export const SocialMedia: React.FC = () => {
 						</h1>
 
 						<p className={cx('body-font-20', style.description)}>
-							Social Media Giants actively integrate NFTs as avatars.
-							Use your Novatar as an NFT profile pic.
+							Social Media Giants actively integrate NFTs as avatars. Use your Novatar
+							as an NFT profile pic.
 						</p>
 					</div>
 					{

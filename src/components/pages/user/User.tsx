@@ -13,7 +13,7 @@ import { NotFound } from 'components/pages/notFound/NotFound';
 import { ContentLayout } from 'components/layout/contentLayout/ContentLayout';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import style from 'components/pages/user/User.module.scss';
-import avatar from './components/Avatar.jpg';
+// import avatar from './components/Avatar.jpg';
 import avatarsBg from './components/Avatars-bg.png';
 import avatarsBgTab from './components/Avatars-bg-tablet.png';
 import avatarsBgMob from './components/Avatars-bg-mob.png';
@@ -22,6 +22,7 @@ import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discor
 import { WhitelistBlock } from './Wishlist/WhitelistBlock';
 import ellipse1 from './components/Ellipse-left.svg';
 import ellipse2 from './components/Ellipse-right.svg';
+import { mainVideoPath } from 'constants/static';
 
 export const User: React.FC = observer(() => {
 	const {
@@ -140,7 +141,20 @@ export const User: React.FC = observer(() => {
 									<img src={avatarsBg} alt={'Novatars'} loading={'lazy'} />
 								</picture>
 								<div className={style.buyBlock}>
-									<img src={avatar} className={style.avatar} loading={'lazy'} />
+									<video
+										className={style.avatar}
+										autoPlay
+										muted={true}
+										loop
+										controls={false}
+										preload="none"
+										poster="https://pin.it/5fZHwwX"
+										playsInline
+										// disablePictureInPicture
+									>
+										<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
+									</video>
+									{/* <img src={avatar} className={style.avatar} loading={'lazy'} /> */}
 									<div className={style.buyTopBlock}>
 										<div className={style.center}>
 											<h1>

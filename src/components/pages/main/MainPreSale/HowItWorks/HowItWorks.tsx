@@ -23,10 +23,12 @@ export const HowItWorks: React.FC = () => {
 								<div className={style.textBlock}>
 									<h4>GET Your Novatar</h4>
 									<p className={'body-font-20'}>
-										Buy your Novatar to gain a unique passing ticket into virtual life.
+										Buy your Novatar to gain a unique passing ticket into
+										virtual life.
 									</p>
 									<p className={cx(style.secondP, 'body-font-20')}>
-										All 25K Novatars are newborn babies that are unique with different facial features, expressions and race.
+										All 25K Novatars are newborn babies that are unique with
+										different facial features, expressions and race.
 									</p>
 								</div>
 							</div>
@@ -35,7 +37,10 @@ export const HowItWorks: React.FC = () => {
 								<div className={style.textBlock}>
 									<h4>Grow up</h4>
 									<p className={'body-font-20'}>
-										Here on Novatar you are given the supernatural power to choose on either becoming an adult or staying a baby. The “aging” button will be available on the website 30 days after minting.
+										Here on Novatar you are given the supernatural power to
+										choose on either becoming an adult or staying a baby. The
+										“aging” button will be available on the website 30 days
+										after minting.
 									</p>
 								</div>
 							</div>
@@ -44,7 +49,10 @@ export const HowItWorks: React.FC = () => {
 								<div className={style.textBlock}>
 									<h4>BECOME an adult</h4>
 									<p className={'body-font-20'}>
-										If you decided to age your Novatar into an adult, you can now enjoy its exceptional genetic development. Eventually, the choice is only yours and you still have the option to leave your Novatar as a baby.
+										If you decided to age your Novatar into an adult, you can
+										now enjoy its exceptional genetic development. Eventually,
+										the choice is only yours and you still have the option to
+										leave your Novatar as a baby.
 									</p>
 								</div>
 							</div>

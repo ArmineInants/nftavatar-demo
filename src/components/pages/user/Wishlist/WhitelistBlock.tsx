@@ -43,8 +43,9 @@ export const WhitelistBlock: React.FC = observer(() => {
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>Wishlist</h1>
 						<p className={cx('body-font-20', style.description)}>
-							Connect your wallet and add your email to be included in our Wishlist so that you  get an early access to the Pre-sale! Stay tuned!
-							You will be contacted 15 minutes prior the start of the Pre-sale!
+							Connect your wallet and add your email to be included in our Wishlist so
+							that you get an early access to the Pre-sale! Stay tuned! You will be
+							contacted 15 minutes prior the start of the Pre-sale!
 						</p>
 					</div>
 					<div className={style.content}>
