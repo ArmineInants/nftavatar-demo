@@ -79,6 +79,7 @@
                     flex-direction: column;
                     margin-bottom: 40px;
                     margin-top: 70px;
+                    gap: unset;
                     
                 }
                 @include respond-to($watch) {
