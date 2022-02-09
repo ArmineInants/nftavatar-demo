@@ -14,16 +14,19 @@ import { ReactComponent as TwitterIcon } from 'static/icons/Socials/media/twitte
 import { ReactComponent as RedditIcon } from 'static/icons/Socials/media/reddit.svg';
 import calendar from 'static/icons/Socials/calendar.png';
 //import arrow from 'static/icons/Socials/Arrow.svg';
-import AvatarHexagon from './components/Avatar-hexagon.png';
+//import AvatarHexagon from './components/Avatar-hexagon.png';
 import BG from './components/BG.png';
 import BGActive from './components/BGActive.png';
 import BGTablet from './components/BGTablet.png';
 import BGMobileActive from './components/BGMobileActive.png';
 import BGMobile from './components/BGMobile.png';
-import AvatarRound from './components/Avatar-round.png';
+//import AvatarRound from './components/Avatar-round.png';
 import RedditMiniIcon from './components/reddit-mini-icon.svg';
 import ShieldMiniIcon from './components/shield-mini-icon.svg';
 import { MobileSlider } from 'components/pages/main/MainPreSale/SocialMedia/MobileSlider';
+//import { TWITTER_LINK } from 'constants/socials';
+import AvatarRound from './components/Avatar-round.svg';
+import AvatarHexagon from './components/Avatar-hexagon.svg';
 
 const articles: any = {
 	twitter:

@@ -140,7 +140,7 @@
 			// 	// z-index: 3;
 			// }
 			.description {
-				font-family: Futura PT;
+				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
 				font-style: normal;
 				font-weight: normal;
 				font-size: 28px;
@@ -313,14 +313,15 @@
 			}
 
 			.appear {
-				animation: appearBottom 2s ease both;
+				animation: appearBottom 1s ease both;
 				margin-left: 14px;
 				// transform: translateY(100%);
 			}
 			
 			.title {
 				position: relative;
-				font-family: Futura PT !important;
+				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
+				// font-family: 'Jost' !important;
 				font-style: normal;
 				font-weight: bold;
 				font-size: 95px;
@@ -378,7 +379,7 @@
 				// }
 				.subtitle {
 					overflow-y: hidden;
-					font-family: Futura PT;
+					font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
 					font-weight: bold;
 					font-size: 82px;
 					line-height: 85px;

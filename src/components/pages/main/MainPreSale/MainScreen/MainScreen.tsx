@@ -71,7 +71,7 @@ export const MainScreen: React.FC = observer(() => {
 								go to phase 1
 							</Button>
 							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
-								<div className={style.blueText}>Febuary 27</div>
+								<div className={style.blueText}>February 27</div>
 								<div className={style.secondary}>2:00 PM EST</div>
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
@@ -86,7 +86,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 						<div className={cx(style.inlineBlock)}>
 							<div className={cx(style.priceBlock, 'show-mobile')}>
-								<div className={style.blueText}>Febuary 27</div>
+								<div className={style.blueText}>February 27</div>
 								<div className={style.secondary}>2:00 PM EST</div>
 							</div>
 							<div className={cx(style.priceBlock, 'show-mobile')}>
