@@ -49,19 +49,19 @@ const steps = {
 	},
 	2: {
 		description:
-			'In the Meta reality your avatar can mature in seconds. Our Novatars now can transform from a baby to an adult by just one click. The technology is on the blockchain.',
+			'In the Meta reality your avatar can mature in seconds. 30 days after minting your Novatar it can transform from a baby into an adult by just one click. The technology is on the blockchain.',
 		subtitle: 'aging technology on the blockchain',
 		title: '',
 	},
 	3: {
 		description:
-			'25K Novatars - available for sale. Anyone can now get a digital identity for social and virtual life.',
+			'10K Novatars - available for sale. You can now secure your spot to mint your unique digital identity for social and virtual life.',
 		subtitle: 'PRE-SALE',
 		title: '',
 	},
 	4: {
 		description:
-			'These Novatars will represent you in virtual life and will act as an entrance ticket to the organized events.',
+			'These Novatars will not only represent you in virtual life but will also act as an entrance ticket to the organized events.',
 		subtitle: 'novatar utility and further expansion',
 		title: '',
 	},

@@ -108,8 +108,7 @@ export const ChooseAge: React.FC = () => {
 								CHOOSE YOUR AVATAR’S AGE
 							</h1>
 							<p className={'body-font-18'}>
-								30 days after minting your Novatar, make a choice to age it into a
-								mature adult or leave as a cute baby.
+								30 days after minting your Novatar, make a decision: age it into an adult or leave as a baby.
 							</p>
 						</div>
 						<div className={cx(style.commentWrapper)}>
