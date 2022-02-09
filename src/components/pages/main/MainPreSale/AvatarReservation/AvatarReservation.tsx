@@ -80,15 +80,21 @@ export const AvatarReservation: React.FC = observer(() => {
 							minting. You will be able to mint your Novatar later on with your
 							preferred gas fee.
 						</p>
-
+						{/*
 						<div className={style.stageText}>
 							<div />
 							<span
 								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
 							>
 								THE FINAL PHASE WILL BE A DUTCH AUCTION
+						*/}
+						<div className={style.furtherSales}>
+							<div className={style.furtherSales__square} />
+							<span className={style.furtherSales__text}>
+								THE FINAL PHASE WILL BE A
+								Dutch Auction
 							</span>
-							<div />
+							<div className={style.furtherSales__square} />
 						</div>
 
 						<div className={style.center}>
