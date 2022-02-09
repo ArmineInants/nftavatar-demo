@@ -85,6 +85,10 @@
                 background-color: white;
                 border-radius: 6px;
                 position: relative;
+                transition: all .2s ease-in-out;
+                &:hover {
+                    transform: scale(1.05);
+                }
             }
             &__socialTitle {
                 width: 100%;
@@ -389,6 +393,12 @@
                 @include respond-to($mobile){
                     width: 80px;
                     right: 20px;
+                }
+                p {
+                    font-style: normal;
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 28px;
                 }
             }
             //.greyText {

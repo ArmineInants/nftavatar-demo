@@ -65,6 +65,7 @@ export const SocialMedia: React.FC = () => {
 					className={style.avatar}
 				/>
 				<div className={style.content}>
+					{/* 
 					<a
 						className={style.follow}
 						href={''}
@@ -73,6 +74,11 @@ export const SocialMedia: React.FC = () => {
 					>
 						Follow
 					</a>
+					
+					*/}
+					<p className={style.follow}>
+						Follow
+					</p>
 					
 					<div className={style.bio}>
 						<p className={style.accountTitle}>CaseyNFT</p>
