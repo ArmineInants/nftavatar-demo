@@ -26,7 +26,7 @@ export const HowItWorks: React.FC = () => {
 										Buy your Novatar to gain a unique passing ticket into virtual life.
 									</p>
 									<p className={cx(style.secondP, 'body-font-20')}>
-										All <span>25K Novatars</span> are newborn babies that are unique with different facial features, expressions and race.
+										All 25K Novatars are newborn babies that are unique with different facial features, expressions and race.
 									</p>
 								</div>
 							</div>
