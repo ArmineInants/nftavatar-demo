@@ -158,12 +158,13 @@
                         padding: 6px;
                         gap: unset;
                         margin-bottom: 14px;
+                        justify-content: space-between;
                     }
                     .description {
                         @include respond-to($mobile) {
                             font-style: normal;
                             font-weight: bold;
-                            font-size: 64px;
+                            font-size: 63px;
                             line-height: 68px;
                             letter-spacing: 0em;
                         }
@@ -237,6 +238,9 @@
                 .novatarsLeftWrap {
                     @include respond-to($tablet) {
                         margin-top: 12px;
+                    }
+                    @include respond-to($mobile) {
+                        margin-left: 10px;
                     }
                 }
         
