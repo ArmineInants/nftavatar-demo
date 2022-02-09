@@ -172,7 +172,9 @@ export const Timer: React.FC<ITimer> = observer(
 									/>
 								</ShadowWrapper>
 							)}
-							<span className={cx(style.footnote, compact ? style.secondsCompact : '')}>
+							<span
+								className={cx(style.footnote, compact ? style.secondsCompact : '')}
+							>
 								{langService.getTranslationByPath('common', 'seconds')}
 							</span>
 						</div>

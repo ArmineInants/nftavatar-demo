@@ -146,6 +146,7 @@
                     flex-direction: row;
                     background-color: $bgOverlay;
                     height: 100%;
+                    width: 100%;
                     min-width: 360px;
                     padding: 22px 24px;
                     gap: 18px;
@@ -164,6 +165,9 @@
                             line-height: 68px;
                             letter-spacing: 0em;
                         }
+                        @include respond-to($watch) {
+                            font-size: 56px;
+                        }
                     }
                     .novatarsLeft {
                         color: white;
@@ -171,7 +175,7 @@
                         @include respond-to($mobile) {
                             font-style: normal;
                             font-weight: normal;
-                            font-size: 18px;
+                            font-size: 17px;
                             line-height: 30px;
                             letter-spacing: 0.02em;
                             margin: 0;
@@ -183,6 +187,7 @@
                     width: 360px;
                     @include respond-to($mobile) {
                         height: 100px;
+                        width: 100%;
                         max-width: 328px;
                     }
                     .deadline {
@@ -344,11 +349,15 @@
                     color: white;
                     text-align: left;
                     margin-top: 20px;
+                    // font-size: 17px;
                     @include respond-to($tablet) {
                         margin-top: 27px;
                     }
                     @include respond-to($mobile) {
                         margin-top: 23px;
+                    }
+                    @include respond-to($watch) {
+                        font-size: 16px;
                     }
                 }
                 .counter {
