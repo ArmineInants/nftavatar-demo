@@ -313,8 +313,12 @@
 			}
 
 			.appear {
-				animation: appearBottom 1s ease both;
+				animation: appearBottom 0.7s ease both;
 				margin-left: 14px;
+				white-space: nowrap;
+				@include respond-to($mobile) {
+					margin-left: 10px;
+				}
 				// transform: translateY(100%);
 			}
 			
@@ -342,7 +346,13 @@
 				@include respond-to($mobile) {
 					font-size: 50px;
 					line-height: 52px;
-					width: auto;
+					width: auto !important;
+					.inline {
+						display: flex;
+						span {
+							margin-right: 10px;
+						}
+					}
 				}
 				@include respond-to($watch) {
 					font-size: 42px;
@@ -395,7 +405,7 @@
 						text-align: center;
 					}
 					@include respond-to($mobile) {
-						width: auto;
+						width: auto !important;
 						font-size: 42px;
 						line-height: 44px;
 					}
@@ -422,6 +432,7 @@
 			}
 			.blueText {
 				color: #56CCF2;
+				display: inline;
 			}
 
 			.viewPromo {

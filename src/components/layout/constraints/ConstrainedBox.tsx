@@ -12,11 +12,13 @@ export const ConstrainedBox: React.FC<IConstrainedBoxProps> = ({
 	children,
 	wrapperClass,
 	boxClass,
-	unstyled
+	unstyled,
 }) => {
 	return (
 		<div className={cx(style.constrainedWrapper, wrapperClass, unstyled ? style.padless : '')}>
-			<div className={cx(style.constrainedBox, boxClass, unstyled ? style.padless : '')}>{children}</div>
+			<div className={cx(style.constrainedBox, boxClass, unstyled ? style.padless : '')}>
+				{children}
+			</div>
 		</div>
 	);
 };

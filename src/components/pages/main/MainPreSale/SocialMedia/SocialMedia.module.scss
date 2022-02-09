@@ -59,6 +59,10 @@
                     margin-bottom: 48px;
                     gap: 48px 24px;
                 }
+                @include respond-to($mobile) {
+                    gap: unset;
+                    // padding-bottom: 48px;
+                }
             }
             &__wrapper {
                 display: flex;
@@ -79,6 +83,9 @@
                 margin: auto;
                 display: flex;
                 justify-content: center;
+                @include respond-to($mobile) {
+                    padding-bottom: 48px;
+                }
             }
             &__socialWindow {
                 height: 450px;
