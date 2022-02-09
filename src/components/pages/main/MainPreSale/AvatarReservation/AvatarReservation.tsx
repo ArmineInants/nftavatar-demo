@@ -103,7 +103,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.rightBlock}>
 								<div className={style.deadline}>
 									<p>
-										<span className={style.lightblue}>Febuary 27</span> 2:00 PM
+										<span className={style.lightblue}>February 27</span> 2:00 PM
 										EST
 									</p>
 								</div>
