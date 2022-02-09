@@ -66,6 +66,7 @@ export const MainScreen: React.FC = observer(() => {
 								isLoading={false}
 								width={265}
 								height={80}
+								animated
 								// brackets
 							>
 								go to phase 1
