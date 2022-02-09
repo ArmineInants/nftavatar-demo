@@ -2,7 +2,7 @@
 @import "src/styles/common/variables";
 
 .section {
-    margin-top: 121px;
+    margin-top: 81px;
 
     @include respond-to($laptop) {
         padding-top: 50px;

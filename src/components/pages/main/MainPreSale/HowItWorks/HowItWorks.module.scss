@@ -4,11 +4,12 @@
 .section {
     margin-top: -40px;
     // padding-top: 64px;
-    padding-bottom: 120px;
+    padding-bottom: 40px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($tablet) {
+        margin-top: 0;
         padding-bottom: 90px;
         // padding-top: 39px;
     }
@@ -208,7 +209,7 @@
 
 @keyframes appear {
     0% {
-        transform: translateY(100%);
+        transform: translateY(60%);
     }
     100% {
         transform: translateY(0%);

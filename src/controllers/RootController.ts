@@ -104,7 +104,7 @@ export class RootController {
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
 		makeAutoObservable(this);
-		document.getElementById('warmupScreen')?.remove();
+		// document.getElementById('warmupScreen')?.remove();
 	}
 
 	triggerGameStartIfNeeded = async (): Promise<void> => {
@@ -128,6 +128,8 @@ export class RootController {
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
+		await document.fonts.ready.then(() => document.getElementById('warmupScreen')?.remove());
+		console.log('here');
 
 		this.reloadWindowIfNeeded();
 

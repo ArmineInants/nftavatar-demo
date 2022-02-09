@@ -3,7 +3,7 @@
 
 .section {
     margin-top: 64px;
-    margin-bottom: 120px;
+    margin-bottom: 80px;
     position: relative;
     @include respond-to($tablet) {
         margin-bottom: 39px;
@@ -16,7 +16,7 @@
         height: 1210px;
 	}
     @include respond-to($mobile) {
-        margin-bottom: 33px;
+        margin-bottom: 7px;
         margin-top: 0;
     }
     .wrapper {

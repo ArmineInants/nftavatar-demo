@@ -383,7 +383,7 @@
 			}
 
 			.appear {
-				animation: appearBottom 0.7s ease both;
+				animation: appearBottom 0.7s ease both 0.7s;
 				margin-left: 14px;
 				white-space: nowrap;
 				@include respond-to($mobile) {

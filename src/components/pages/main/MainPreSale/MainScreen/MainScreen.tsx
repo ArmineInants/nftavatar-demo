@@ -54,8 +54,8 @@ export const MainScreen: React.FC = observer(() => {
 							</span>
 						</h1>
 						<p className={style.description}>
-							A limited collection of 25K NFT avatars
-							that can age from a baby into an adult.
+							A limited collection of 25K NFT avatars that can age from a baby into an
+							adult.
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button
@@ -99,7 +99,7 @@ export const MainScreen: React.FC = observer(() => {
 						<div className={style.furtherSales}>
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
-								THE FINAL PHASE WILL BE
+								THE FINAL SALES WILL BE
 								{' \n'}
 								<span>A Dutch Auction</span>
 							</span>

@@ -84,8 +84,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.furtherSales}>
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
-								THE FINAL PHASE WILL BE A
-								Dutch Auction
+								THE FINAL SALES WILL BE A Dutch Auction
 							</span>
 							<div className={style.furtherSales__square} />
 						</div>
