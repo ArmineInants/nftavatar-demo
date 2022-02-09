@@ -71,7 +71,7 @@ import { createScrollStopListener } from 'utils/scrollStop';
 const gensInfo: any = {
 	1: {
 		title: 'Gene 1: Hairstyle',
-		text: 'Long hair without head unit',
+		text: 'Medium-length hair, wavy',
 		line: line1,
 		lineTablet: lineTablet1,
 		lineMob: lineMob1,
@@ -87,7 +87,7 @@ const gensInfo: any = {
 	},
 	3: {
 		title: 'Gene 3: Color of Eyes',
-		text: 'Brown eyes',
+		text: 'Light blue color of eyes',
 		line: line3,
 		lineTablet: lineTablet3,
 		lineMob: lineMob3,
@@ -95,7 +95,7 @@ const gensInfo: any = {
 	},
 	4: {
 		title: 'Gene 4: nose',
-		text: 'Pontic nose',
+		text: 'Pontic small nose',
 		line: line4,
 		lineTablet: lineTablet4,
 		lineMob: lineMob4,
@@ -103,7 +103,7 @@ const gensInfo: any = {
 	},
 	5: {
 		title: 'Gene 5: Mouth',
-		text: 'Full lips',
+		text: 'Full lips and white teeth',
 		line: line5,
 		lineTablet: lineTablet5,
 		lineMob: lineMob5,
@@ -111,7 +111,7 @@ const gensInfo: any = {
 	},
 	6: {
 		title: 'Gene 6: Head shape',
-		text: 'Oval head shape',
+		text: 'Oval type of head shape',
 		line: line6,
 		lineTablet: lineTablet6,
 		lineMob: lineMob6,
@@ -119,7 +119,7 @@ const gensInfo: any = {
 	},
 	7: {
 		title: 'Gene 7: Stubble and beard',
-		text: 'No beard or stubble',
+		text: 'Has no beard or stubble',
 		line: line7,
 		lineTablet: lineTablet7,
 		lineMob: lineMob7,
@@ -127,7 +127,7 @@ const gensInfo: any = {
 	},
 	8: {
 		title: 'Gene 8: Color of the skin',
-		text: 'Bronze skin',
+		text: 'Bronze smooth skin',
 		line: line8,
 		lineTablet: lineTablet8,
 		lineMob: lineMob8,
@@ -135,7 +135,7 @@ const gensInfo: any = {
 	},
 	9: {
 		title: 'Gene 9: Profession',
-		text: 'Developer',
+		text: 'Profession is Blogger',
 		line: line9,
 		lineTablet: lineTablet9,
 		lineMob: lineMob9,
@@ -143,7 +143,7 @@ const gensInfo: any = {
 	},
 	10: {
 		title: 'Gene 10: Clothing',
-		text: 'Quantum suit',
+		text: 'Grey and yellow quantum suit',
 		line: line10,
 		lineTablet: lineTablet10,
 		lineMob: lineMob10,
@@ -158,16 +158,16 @@ const gensInfo: any = {
 		part: part11,
 	},
 	12: {
-		title: 'Gene 12: Eyebrow and hair color',
-		text: 'Gray hair and black eyebrows',
+		title: 'Gene 12: hair color',
+		text: 'Pink hair and brown eyebrows',
 		line: line12,
 		lineTablet: lineTablet12,
 		lineMob: lineMob12,
 		part: part12,
 	},
 	13: {
-		title: 'Gene 13: Mutation',
-		text: 'Heterosexual',
+		title: 'Gene 13: Orientation',
+		text: 'Orientation is Heterosexual',
 		line: line13,
 		lineTablet: lineTablet13,
 		lineMob: lineMob13,
@@ -175,7 +175,7 @@ const gensInfo: any = {
 	},
 	14: {
 		title: 'Gene 14: gender',
-		text: 'Female',
+		text: 'Gender is Female',
 		line: line14,
 		lineTablet: lineTablet14,
 		lineMob: lineMob14,
