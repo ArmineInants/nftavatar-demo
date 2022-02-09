@@ -52,7 +52,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	};
 
 	const onAvatarReserve = async () => {
-		controller.toast.makeToast(`Reservation is not available now`, 'info');
+		controller.toast.makeToast(`Pre-sale start: Feb 27, 2:00 PM EST`, 'date');
 	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
@@ -76,9 +76,9 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre-sale and secure your spot for
-							further minting. You will be able to mint your Novatar later on with
-							your preferred gas fee.
+							Get your Novatar during the Pre-sale and secure your spot for further
+							minting. You will be able to mint your Novatar later on with your
+							preferred gas fee.
 						</p>
 
 						<div className={style.stageText}>
@@ -177,7 +177,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								// height={64}
 								id={'reserve_avatar'}
 								// brackets
-								disabled
+								// disabled
 								// heightToWidth={'high'}
 								buttonType={'battery'}
 							>
