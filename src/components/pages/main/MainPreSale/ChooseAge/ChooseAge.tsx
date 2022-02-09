@@ -113,7 +113,7 @@ export const ChooseAge: React.FC = () => {
 							</p>
 						</div>
 						<div className={cx(style.commentWrapper)}>
-							<span className={'headline-medium-font'}>25,000 Novatar</span>
+							<span className={'headline-medium-font'}>25,000 Novatars</span>
 							<div className={style.commentBlock}>
 								{isMobileWidth() ? (
 									<CommentLineRightMob className={style.commentLine} />
