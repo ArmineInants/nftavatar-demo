@@ -1,7 +1,7 @@
 import { ToastBody } from 'components/utils/ToastBody/ToastBody';
 import { toast, ToastOptions } from 'react-toastify';
 
-const getColorFromType = (type: 'success' | 'info' | 'warning' | 'error') => {
+const getColorFromType = (type: 'success' | 'date' | 'info' | 'warning' | 'error') => {
 	switch (type) {
 		case 'error':
 			return '#F44336';
@@ -14,7 +14,7 @@ const getColorFromType = (type: 'success' | 'info' | 'warning' | 'error') => {
 	}
 };
 
-const getBackgroundColorFromType = (type: 'success' | 'info' | 'warning' | 'error') => {
+const getBackgroundColorFromType = (type: 'success' | 'date' | 'info' | 'warning' | 'error') => {
 	switch (type) {
 		case 'error':
 			return '#1F133E';
@@ -27,7 +27,7 @@ const getBackgroundColorFromType = (type: 'success' | 'info' | 'warning' | 'erro
 	}
 };
 
-const getBodyColorFromType = (type: 'success' | 'info' | 'warning' | 'error') => {
+const getBodyColorFromType = (type: 'success' | 'date' | 'info' | 'warning' | 'error') => {
 	switch (type) {
 		case 'error':
 			return '#F4C7C7';
@@ -43,7 +43,7 @@ const getBodyColorFromType = (type: 'success' | 'info' | 'warning' | 'error') =>
 export class ToastController {
 	makeToast = (
 		text: any,
-		type: 'success' | 'info' | 'warning' | 'error' = 'success',
+		type: 'success' | 'date' | 'info' | 'warning' | 'error' = 'success',
 		toastOptions?: ToastOptions
 	): void => {
 		toast(ToastBody({ text, type }), {

@@ -297,11 +297,11 @@
                    padding-top: 0;
                 }
                 @include respond-to($mobile) {
-                    // height: 60%;
-                    padding-bottom: 122px;
+                    height: 60%;
+                    padding-bottom: 70px;
                 }
                 @include respond-to($watch) {
-                    padding-bottom: 132px;
+                    padding-bottom: 70px;
                 }
                 .title {
                     margin-bottom: 8px;
