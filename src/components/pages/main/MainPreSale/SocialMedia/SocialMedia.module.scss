@@ -59,7 +59,7 @@
                     margin-bottom: 48px;
                     gap: 48px 24px;
                 }
-                @include respond-to($mobile) {
+                @include respond-to($tablet) {
                     gap: unset;
                     // padding-bottom: 48px;
                 }
@@ -83,7 +83,7 @@
                 margin: auto;
                 display: flex;
                 justify-content: center;
-                @include respond-to($mobile) {
+                @include respond-to($tablet) {
                     padding-bottom: 48px;
                 }
             }
@@ -258,7 +258,8 @@
         .meta {
             text-align: center;
             @include respond-to($tablet) {
-                width: 328px;
+                width: calc(50% - 12px);
+                margin-right: 12px;
             }
             @include respond-to($mobile) {
                 width: 328px;
@@ -309,7 +310,8 @@
         .reddit {
             text-align: center;
             @include respond-to($tablet) {
-                width: 328px;
+                width: calc(50% - 12px);
+                margin-left: 12px;
             }
             @include respond-to($mobile) {
                 width: 328px;
