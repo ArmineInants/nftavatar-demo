@@ -557,17 +557,18 @@
     &__image {
         position: absolute;
         display: inline;
-        left: -96px;
-        top: -130px;
+        left: -21px;
+        top: -104px;
         z-index: 1;
         @include respond-to($tablet) {
-            max-width: 415px;
-            top: -117px;
+            max-width: 263px;
+            top: -93px;
+            left: -9px;
         }
         @include respond-to($mobile) {
-            max-width: 335px;
-            left: -166px;
-            top: -95px;
+            max-width: 238px;
+            left: -111px;
+            top: -84px;
         }
     }
 

@@ -43,8 +43,8 @@ export const SocialMedia: React.FC = () => {
 						</h1>
 
 						<p className={cx('body-font-20', style.description)}>
-							Social Media Giants actively integrate "NFT as an avatar" functionality.
-							Use your Novatar as a profile pic NFT.
+							Social Media Giants actively integrate NFTs as avatars.
+							Use your Novatar as an NFT profile pic.
 						</p>
 					</div>
 

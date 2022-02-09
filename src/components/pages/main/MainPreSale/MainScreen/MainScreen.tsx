@@ -54,8 +54,8 @@ export const MainScreen: React.FC = observer(() => {
 							</span>
 						</h1>
 						<p className={style.description}>
-							A limited collection of 25k NFT avatars which can age from a baby to an
-							adult.
+							A limited collection of 25K NFT avatars
+							that can age from a baby into an adult.
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button

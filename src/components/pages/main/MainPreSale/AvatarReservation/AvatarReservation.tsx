@@ -56,7 +56,7 @@ export const AvatarReservation: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Novatar <span className={style.lightblue}>Phase 1 Sales</span>
+							Novatar <span className={style.lightblue}>PRE-SALE</span>
 						</h1>
 
 						<div className={style.outline__wrapper}>
@@ -71,9 +71,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre Sale stage and secure your spot for
-							further minting. You will be able to mint your Novatar later on with
-							your preferred gas charge.
+							Get your Novatar during the Pre-sale and secure your spot for further minting. You will be able to mint your Novatar later on with your preferred gas fee.
 						</p>
 
 						<div className={style.stageText}>
@@ -132,7 +130,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.description}>0.1 ETH</div>
 							<div className={style.stageText}>
 								<div />
-								<span className={style.lightblue}>Phase 1 Sales</span>
+								<span className={style.lightblue}>PRE-SALE</span>
 								<div />
 							</div>
 							<div className={style.counter}>
