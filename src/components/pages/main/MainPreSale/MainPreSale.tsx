@@ -24,8 +24,8 @@ export const MainPreSale: React.FC = () => {
 			<MainScreen />
 			<NovatarInBlue />
 			<PressCarousel />
-			<Advantages />
 			<ChooseAge />
+			<Advantages />
 			<HowItWorks />
 			<Gens />
 			<Gallery />
