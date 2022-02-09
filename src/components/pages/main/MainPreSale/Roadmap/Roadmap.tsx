@@ -61,7 +61,13 @@ const steps = {
 	},
 	4: {
 		description:
-			'These Novatars will not only represent you in virtual life but will also act as an entrance ticket to the organized events.',
+			'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars.',
+		subtitle: 'DUTCH AUCTION',
+		title: '',
+	},
+	5: {
+		description:
+				'These Novatars will not only represent you in virtual life but will also act as an entrance ticket to the organized events.',
 		subtitle: 'novatar utility and further expansion',
 		title: '',
 	},
