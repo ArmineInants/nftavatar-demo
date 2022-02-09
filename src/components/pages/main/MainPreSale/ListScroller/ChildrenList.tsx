@@ -23,7 +23,7 @@ export const ChildrenList: React.FC = observer(() => {
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && slideContentWidth?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = slideContentWidth?.current * (100 / 4 / 100) - 24;
+		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 24;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({

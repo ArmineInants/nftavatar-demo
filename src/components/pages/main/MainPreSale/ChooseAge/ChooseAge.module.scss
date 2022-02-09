@@ -2,18 +2,18 @@
 @import "src/styles/common/variables";
 
 .section {
-    padding-top: 88px;
+    padding-top: 180px;
     padding-bottom: 36px;
     position: relative;
 
     @include respond-to($tablet) {
-        padding-top: 90px;
+        padding-top: 160px;
         padding-bottom: 37px;
     }
 
     @include respond-to($mobile) {
         padding-bottom:21px;
-        padding-top: 90px;
+        padding-top: 150px;
     }
 
     .wrapper {

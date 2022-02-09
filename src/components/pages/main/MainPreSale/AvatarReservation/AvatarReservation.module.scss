@@ -33,12 +33,221 @@
 
             .title {
                 margin-bottom: 24px;
+                span {
+                    padding-left: 10px;
+                    @include respond-to($mobile) {
+                        display: block;
+                        white-space: nowrap;
+                     }
+                }
+                &__stage {
+                    text-transform: none;
+                }
             }
 
             .description {
                 color: white;
                 max-width: 799px;
+                @include respond-to($mobile) {
+                    max-width: 328px;
+                 }
             }
+            ///timer
+            .center {
+                width: 50%;
+                position: relative;
+                top: 0px;
+                z-index: 2;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                height: 117px;
+                gap: 24px;
+                margin-top: 32px;
+                margin-bottom: 50px;
+                @include respond-to($tablet) {
+                   width: 100%;
+                   max-width: 680px;
+                   top: unset;
+                   bottom: 0;
+                   justify-content: center;
+                   padding-top: 0;
+                }
+                @include respond-to($mobile) {
+                    //padding-bottom: 140px;
+                    flex-direction: column;
+                    margin-bottom: 40px;
+                    margin-top: 70px;
+                    
+                }
+                @include respond-to($watch) {
+                    padding-top: 13px;
+                    padding-bottom: 28px;
+                }
+        
+                .description {
+                    font-size: 64px;
+                    line-height: 68px;
+                    text-align: center;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    margin: 8px 0px;
+                    font-family: $fontFamilyMain;
+                    font-style: normal;
+                    font-weight: bold;
+                    white-space: nowrap;
+                    .descriptionBold {
+                        font-weight: bold;
+                        color: $win_1;
+                    }
+                    @include respond-to($mobile) {
+                        font-size: 80px;
+                        line-height: 82px;
+                    }
+                }
+                .stageText {
+                    font-size: 24px;
+                    line-height: 26px;
+                    text-transform: uppercase;
+                    color: #56CCF2;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 100%;
+                    @include respond-to($watch) {
+                        font-size: 22px;
+                        line-height: 24px;
+                    }
+                }
+        
+                &__summary {
+                    margin-top: 20px;
+        
+                    @include respond-to($mobile) {
+                        margin-top: 32px;
+                    }
+        
+                    .totalRow {
+                        display: flex;
+                        justify-content: space-between;
+                        font-weight: 500;
+                        font-size: 20px;
+                        line-height: 22px;
+                        color: #fff;
+        
+                        @include respond-to($mobile) {
+                            margin-top: 16px;
+                        }
+                    }
+                }
+                .leftBlock {
+                    display: flex;
+                    flex-direction: row;
+                    background-color: $bgOverlay;
+                    height: 100%;
+                    min-width: 360px;
+                    padding: 22px 24px;
+                    gap: 18px;
+                    @include respond-to($mobile) {
+                        height: 117px;
+                        min-width: 0;
+                        max-width: 328px;
+                        padding: 6px;
+                        gap: 14px;
+                    }
+                    .description {
+                        @include respond-to($mobile) {
+                            font-style: normal;
+                            font-weight: bold;
+                            font-size: 64px;
+                            line-height: 68px;
+                            letter-spacing: 0em;
+                        }
+                    }
+                    .novatarsLeft {
+                        color: white;
+                        text-align: left;
+                        @include respond-to($mobile) {
+                            font-style: normal;
+                            font-weight: normal;
+                            font-size: 18px;
+                            line-height: 30px;
+                            letter-spacing: 0.02em;
+                            margin: 0;
+                        }
+                    }
+                }
+                .rightBlock {
+                    height: 100%;
+                    width: 360px;
+                    @include respond-to($mobile) {
+                        height: 100px;
+                        max-width: 328px;
+                    }
+                    .deadline {
+                        color: white;
+                        font-style: normal;
+                        font-size: 24px;
+                        font-weight: normal;
+                        line-height: 30px;
+                        text-align: center;
+                        letter-spacing: 0.02em;
+                        text-transform: uppercase;
+                        height: 46px;
+                        background-color: $bgOverlay;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        span {
+                            text-transform: uppercase;
+                            font-weight: 900;
+                        }
+                        p {
+                            height: 30px;
+                            display: block;
+                            font-weight: 100;
+                        }
+                    }
+                }
+                .novatarsLeft {
+                    color: white;
+                    font-size: 18px;
+                    line-height: 30px;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                    @include respond-to($mobile) {
+                        margin-top: 23px;
+                        margin-bottom: 23px;
+                    }
+                    @include respond-to($watch) {
+                        font-size: 36px;
+                        line-height: 38px;
+                        margin-bottom: 10px;
+                    }
+                }
+                .novatarsLeftWrap {
+                    @include respond-to($tablet) {
+                        margin-top: 12px;
+                    }
+                }
+        
+                .availabilityTip {
+                    font-size: 12px;
+                    line-height: 18px;
+                    text-align: center;
+                    color: rgba(255, 255, 255, 0.6);
+        
+                    padding: 16px;
+                    opacity: 0;
+                }
+
+                .warning {
+                    font-family: $fontFamilySecond;
+                }
+            }
+            ///
         }
 
         .content {
@@ -46,7 +255,7 @@
             align-items: baseline;
             justify-content: center;
             position: relative;
-            margin-top: 60px;
+            //margin-top: 60px;
             margin-left: -32px;
             margin-right: -32px;
             width: calc(100% + 64px);
@@ -95,15 +304,6 @@
                     padding-bottom: 132px;
                 }
                 .title {
-                    // font-style: italic;
-                    // font-weight: 600;
-                    // font-size: 74px;
-                    // line-height: 110%;
-                    // text-align: center;
-        
-                    // background: -webkit-linear-gradient(#FFFFFF, #FADDFF);
-                    // -webkit-background-clip: text;
-                    // -webkit-text-fill-color: transparent;
                     margin-bottom: 8px;
                 }
         
@@ -132,25 +332,6 @@
                         line-height: 54px;
                     }
                 }
-                .stageText {
-                    padding: 0 30px;
-                    font-size: 18px;
-                    line-height: 28px;
-                    text-transform: uppercase;
-                    color: #56CCF2;
-                    margin-bottom: 16px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    width: 100%;
-                    div {
-                        width: 10px;
-                        height: 10px;
-                        background-color: #F498FB;
-                        transform: rotate(45deg);
-                        margin: 0 10px;
-                    }
-                }
                 .quantityLimitedText {
                     position: relative;
                     margin-top: -30px;
@@ -159,7 +340,17 @@
                     font-weight: 600;
                     font-size: 14px;
                 }
-        
+                .novatarsLeft {
+                    color: white;
+                    text-align: left;
+                    margin-top: 20px;
+                    @include respond-to($tablet) {
+                        margin-top: 27px;
+                    }
+                    @include respond-to($mobile) {
+                        margin-top: 23px;
+                    }
+                }
                 .counter {
                     margin-top: 6px;
                     display: grid;
@@ -279,9 +470,9 @@
                     // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
-                    width: 264px !important;
-                    height: 64px !important;
-                    min-height: 64px;
+                    // width: 264px !important;
+                    // height: 64px !important;
+                    // min-height: 64px;
                     @include respond-to($tablet) {
                         margin-top: 47px;
                     }
@@ -290,20 +481,10 @@
                     }
                     @include respond-to($watch) {
                         margin-top: 30px;
-                        width: 228px !important;
+                        // width: 228px !important;
                         // font-size: 37px;
                     }
                     // background: white;
-                }
-                .novatarsLeft {
-                    color: white;
-                    margin-top: 19px;
-                    @include respond-to($tablet) {
-                        margin-top: 27px;
-                    }
-                    @include respond-to($mobile) {
-                        margin-top: 23px;
-                    }
                 }
         
                 .availabilityTip {
@@ -326,10 +507,68 @@
     }
 }
 
+.stageText {
+    padding: 0 30px;
+    font-size: 18px;
+    line-height: 28px;
+    text-transform: uppercase;
+    color: #56CCF2;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    @include respond-to($mobile) {
+        //padding: 2px;
+        padding: 0;
+        max-width: 328px;
+    }
+    div {
+        width: 10px;
+        height: 10px;
+        background-color: $nipple_1;
+        transform: rotate(45deg);
+        margin: 0 10px;
+        flex-shrink: 0;
+        @include respond-to($mobile) {
+            margin: 0 10px;
+        }
+    }
+
+}
+
 .box {
     position: relative;
 }
 
 .pink {
     color: #F498FB;
+}
+
+.lightblue {
+    color: $nipple_1;
+}
+.outline {
+    &__wrapper {
+        position: relative;
+        width: 0;
+        height: 0;
+    }
+    &__image {
+        position: absolute;
+        display: inline;
+        left: -96px;
+        top: -130px;
+        z-index: 1;
+        @include respond-to($tablet) {
+            max-width: 415px;
+            top: -117px;
+        }
+        @include respond-to($mobile) {
+            max-width: 335px;
+            left: -166px;
+            top: -95px;
+        }
+    }
+
 }

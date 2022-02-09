@@ -44,7 +44,7 @@ export class UserSettingsWalletController {
 			this.root.currentUser.isInWishlist = true;
 		} catch (_) {
 			this.root.toast.makeToast('Incorrect email, please try again', 'error');
-			return;
+			// return;
 		}
 		this.root.isGlobalLoading = false;
 	};

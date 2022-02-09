@@ -20,6 +20,8 @@ import avatarsBgMob from './components/Avatars-bg-mob.png';
 import { DISCORD_LINK } from 'constants/socials';
 import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discord.svg';
 import { WhitelistBlock } from './Wishlist/WhitelistBlock';
+import ellipse1 from './components/Ellipse-left.svg';
+import ellipse2 from './components/Ellipse-right.svg';
 
 export const User: React.FC = observer(() => {
 	const {
@@ -53,6 +55,8 @@ export const User: React.FC = observer(() => {
 				isBreadcrumbsVisible={true}
 			>
 				<div className={style.userPage__header}>
+					<img alt={''} src={ellipse1} className={style.ellipse1} />
+					<img alt={''} src={ellipse2} className={style.ellipse2} />
 					<div className={style.userPage__userInfo}>
 						<div className={style.userPage__avatarWrapper}>
 							<Avatar
@@ -121,7 +125,7 @@ export const User: React.FC = observer(() => {
 						</div>
 					)} */}
 				</div>
-				<WhitelistBlock />
+				{!!isCurrentUserPage && <WhitelistBlock />}
 
 				{isCurrentUserPage && (
 					<div className={style.reservedNovatars}>
@@ -139,7 +143,9 @@ export const User: React.FC = observer(() => {
 									<img src={avatar} className={style.avatar} loading={'lazy'} />
 									<div className={style.buyTopBlock}>
 										<div className={style.center}>
-											<h1>get YOUR avatar</h1>
+											<h1>
+												get YOUR <br /> avatar
+											</h1>
 											<p className={'body-font-18'}>
 												Buy your unique avatar and get your new meta
 												identity to represent you in virtual world. See how

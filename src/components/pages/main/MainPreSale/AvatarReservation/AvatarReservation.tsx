@@ -8,12 +8,15 @@ import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
 import PlusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
 import MinusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
+import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 // import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
+import { Timer } from '../MainScreen/Timer/Timer';
+import { PRESALE_DATE } from 'constants/constants';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -53,13 +56,65 @@ export const AvatarReservation: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Novatar <span className={style.pink}>Pre-sale</span>
+							Novatar <span className={style.lightblue}>Phase 1 Sales</span>
 						</h1>
+
+						<div className={style.outline__wrapper}>
+							<picture>
+								<img
+									src={Outline}
+									alt="outline"
+									className={style.outline__image}
+									loading={'lazy'}
+								/>
+							</picture>
+						</div>
+
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre-Sale stage and secure your spot for
+							Get your Novatar during the Pre Sale stage and secure your spot for
 							further minting. You will be able to mint your Novatar later on with
 							your preferred gas charge.
 						</p>
+
+						<div className={style.stageText}>
+							<div />
+							<span
+								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
+							>
+								Further sales will be conducted through a Dutch Auction.
+							</span>
+							<div />
+						</div>
+
+						<div className={style.center}>
+							<div className={style.leftBlock}>
+								<div className={cx('body-font-20', style.description)}>10 000</div>
+								<div className={cx(style.novatarsLeftWrap)}>
+									<p className={cx(style.novatarsLeft)}>Novatars</p>
+									<p className={cx(style.novatarsLeft)}>out of 25 000</p>
+								</div>
+							</div>
+
+							<div className={style.rightBlock}>
+								<div className={style.deadline}>
+									<p>
+										<span className={style.lightblue}>Febuary 27</span> 2:00 PM
+										EST
+									</p>
+								</div>
+								<div className={style.timer}>
+									<Timer
+										title={''}
+										deadlineDate={PRESALE_DATE}
+										theme={'default'}
+										isReminderVisible={false}
+										showStage={false}
+										noBackground={true}
+										compact={true}
+									/>
+								</div>
+							</div>
+						</div>
 					</div>
 					<div className={style.content}>
 						<picture>
@@ -77,7 +132,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.description}>0.1 ETH</div>
 							<div className={style.stageText}>
 								<div />
-								<span className={style.pink}>Pre-sale</span>
+								<span className={style.lightblue}>Phase 1 Sales</span>
 								<div />
 							</div>
 							<div className={style.counter}>
@@ -113,18 +168,19 @@ export const AvatarReservation: React.FC = observer(() => {
 							<Button
 								classNames={[style.reserveButton]}
 								onClick={onAvatarReserve}
-								width={264}
-								height={64}
+								// width={264}
+								// height={64}
 								id={'reserve_avatar'}
-								brackets
+								// brackets
 								disabled
-								heightToWidth={'high'}
+								// heightToWidth={'high'}
+								buttonType={'battery'}
 							>
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={style.pink}>10 000 </span>Novatars are available
-								for Pre-Sale
+								<span className={style.lightblue}>10 000 </span>Novatars are
+								available for Phase 1
 							</p>
 						</div>
 					</div>
