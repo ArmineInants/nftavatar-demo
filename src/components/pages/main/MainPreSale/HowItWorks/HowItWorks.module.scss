@@ -2,18 +2,20 @@
 @import "src/styles/common/variables";
 
 .section {
-    padding-top: 64px;
-    padding-bottom: 120px;
+    margin-top: -40px;
+    // padding-top: 64px;
+    padding-bottom: 40px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($tablet) {
+        margin-top: 0;
         padding-bottom: 90px;
-        padding-top: 39px;
+        // padding-top: 39px;
     }
     @include respond-to($mobile) {
         padding-bottom: 44px;
-        padding-top: 33px;
+        // padding-top: 33px;
     }
     // .outer {
     //     position: relative;
@@ -179,7 +181,7 @@
             }
             span {
                 color: #56CCF2;
-                border-bottom: 1px solid #56CCF2;
+                // border-bottom: 1px solid #56CCF2;
             }
             // position: relative;
             // z-index: 1;
@@ -207,7 +209,7 @@
 
 @keyframes appear {
     0% {
-        transform: translateY(100%);
+        transform: translateY(60%);
     }
     100% {
         transform: translateY(0%);

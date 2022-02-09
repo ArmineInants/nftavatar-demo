@@ -57,7 +57,7 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 					>
 						<Button
 							classNames={[style.instruction__button]}
-							widht={buttonWidth}
+							width={buttonWidth}
 							heightToWidth="xthin"
 						>
 							{browserType() === EBrowser.Firefox &&
@@ -70,7 +70,7 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 				{isMobileOrTablet() ? (
 					<a href={appSettings ? appSettings?.coinbase?.link : ''}>
 						<Button
-							widht={buttonWidth}
+							width={buttonWidth}
 							heightToWidth="xthin"
 							classNames={[
 								style.instruction__button,
@@ -84,7 +84,7 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 					<Button
 						onClick={metamaskInstalled}
 						buttonType="transparent"
-						widht={buttonWidth}
+						width={buttonWidth}
 						heightToWidth="xthin"
 						classNames={[style.instruction__button, style['instruction__button--last']]}
 					>

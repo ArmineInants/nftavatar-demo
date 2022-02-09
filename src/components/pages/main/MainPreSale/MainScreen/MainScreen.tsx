@@ -10,11 +10,11 @@ import 'slick-carousel/slick/slick-theme.css';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { map, range } from 'lodash';
 import { mainVideoPath } from 'constants/static';
-import { controller } from 'controllers/RootController';
-import { Timer } from './Timer/Timer';
+// import { controller } from 'controllers/RootController';
+// import { Timer } from './Timer/Timer';
 import { viewportScrollTo } from 'utils/viewport';
-import { PRESALE_DATE } from 'constants/constants';
-import { Socials, socialTypes } from 'components/common/Socials/Socials';
+// import { PRESALE_DATE } from 'constants/constants';
+// import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
 const imagesList = {
 	1: '',
@@ -24,11 +24,11 @@ const imagesList = {
 export const MainScreen: React.FC = observer(() => {
 	const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
-	const onTimerClickHandler = () => {
-		viewportScrollTo('presale-stages');
-	};
+	// const onTimerClickHandler = () => {
+	// 	viewportScrollTo('presale-stages');
+	// };
 
-	const { isPresaleDateNotExpired } = controller.home;
+	// const { isPresaleDateNotExpired } = controller.home;
 
 	const slide = (side: 'left' | 'right') => {
 		if (side === 'left' && currentImage !== 1) {
@@ -43,37 +43,67 @@ export const MainScreen: React.FC = observer(() => {
 			<div className={style.sectionInner}>
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.center}>
-						<h1 className={cx(style.title, 'headline-large-font')}>
-							<span className={cx(style.subtitle, 'headline-large-font')}>
-								NFT avatars that
+						<h1 className={cx(style.title)}>
+							<span className={style.inline}>
+								<span className={style.blueText}>NFT </span>avatars
 							</span>
-							<span>grow up</span>
+							<span className={cx(style.subtitle)}>
+								{' '}
+								that{' '}
+								<span className={cx(style.blueText, style.appear)}>grow up</span>
+							</span>
 						</h1>
-						<p className={'body-font-20'}>
-							A limited collection of NFT avatars which can age from a baby to an
+						<p className={style.description}>
+							A limited collection of 25K NFT avatars that can age from a baby into an
 							adult.
 						</p>
-						<div className={style.priceBlock}>
-							for an avatar:<span>0.1 ETH</span>
-						</div>
 						<div className={style.buttonWrapper}>
 							<Button
-								// buttonType="void"
+								buttonType="battery"
 								size="small"
 								disabled={false}
 								onClick={() => viewportScrollTo('avatar-reservation')}
 								isLoading={false}
-								widht={264}
-								height={64}
-								brackets
+								width={265}
+								height={80}
+								animated
+								// brackets
 							>
-								Join pre-sale
+								JOIN PRE-SALE <ArrowIcon className={style.buttonWrapper__icon} />
 							</Button>
-							<Socials
+							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
+								<div className={style.blueText}>February 27</div>
+								<div className={style.secondary}>2:00 PM EST</div>
+							</div>
+							<div className={cx(style.priceBlock, 'hidden-mobile')}>
+								<div>0.1 ETH</div>
+								<div className={style.secondary}>for an avatar</div>
+							</div>
+							{/* <Socials
 								listClass={style.socialLinks}
 								theme="bordered"
 								iconsList={[socialTypes.twitter, socialTypes.discord]}
-							/>
+							/> */}
+						</div>
+
+						<div className={cx(style.inlineBlock)}>
+							<div className={cx(style.priceBlock)}>
+								<div className={style.blueText}>February 27</div>
+								<div className={style.secondary}>2:00 PM EST</div>
+							</div>
+							<div className={cx(style.priceBlock)}>
+								<div>0.1 ETH</div>
+								<div className={style.secondary}>for an avatar</div>
+							</div>
+						</div>
+						<div className={style.furtherSales}>
+							<div className={style.furtherSales__square} />
+							<span className={style.furtherSales__text}>
+								THE FINAL SALES WILL BE
+								{' \n'}
+								<span>A Dutch Auction</span>
+							</span>
+							<div className={style.furtherSales__square} />
 						</div>
 					</div>
 					<div>
@@ -139,7 +169,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 				</ConstrainedBox>
-				{!!isPresaleDateNotExpired && (
+				{/* {!!isPresaleDateNotExpired && (
 					<div className={style.timer}>
 						<Timer
 							title={
@@ -159,14 +189,14 @@ export const MainScreen: React.FC = observer(() => {
 								disabled={false}
 								onClick={() => viewportScrollTo('wishlist-block')}
 								isLoading={false}
-								widht={216}
+								width={216}
 								height={48}
 							>
 								go to wishlist
 							</Button>
 						</div>
 					</div>
-				)}
+				)} */}
 			</div>
 		</section>
 	);

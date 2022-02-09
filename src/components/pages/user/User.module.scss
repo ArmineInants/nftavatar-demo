@@ -5,19 +5,58 @@
 .userPage {
     padding: 32px 0 96px 0;
     color: white;
+    background: #120C40;
 
     &__header {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        margin-bottom: 88px;
+        position: relative;
+        // display: grid;
+        // grid-template-columns: 1fr 1fr;
+        margin-bottom: 64px;
+        .ellipse1 {
+            position: absolute;
+            top: -300px;
+            left: -500px;
+            height: 861px;
+		}
+        .ellipse2 {
+            position: absolute;
+            bottom: -400px;
+            right: -500px;
+            height: 861px;
+		}
 
         @include respond-to($tablet) {
             display: flex;
             flex-direction: column;
+            margin-bottom: 40px;
+            .ellipse1 {
+                position: absolute;
+                top: -300px;
+                left: -500px;
+                height: 761px;
+            }
+            .ellipse2 {
+                position: absolute;
+                bottom: -400px;
+                right: -500px;
+                height: 761px;
+            }
         }
 
         @include respond-to($mobile) {
-            margin-bottom: 40px;
+            margin-bottom: 32px;
+            .ellipse1 {
+                position: absolute;
+                top: -300px;
+                left: -500px;
+                height: 761px;
+            }
+            .ellipse2 {
+                position: absolute;
+                bottom: -400px;
+                right: -500px;
+                height: 761px;
+            }
         }
     }
 
@@ -32,14 +71,14 @@
     &__userInfo {
         display: flex;
         margin-right: 8px;
+        flex-direction: column;
+        align-items: center;
 
         @include respond-to($tablet) {
             margin-bottom: unset;
         }
 
         @include respond-to($mobile) {
-            flex-direction: column;
-            align-items: flex-start;
         }
     }
 
@@ -64,11 +103,12 @@
             margin-right: 20px;
         }
 
-        @include respond-to($mobile) {
-            margin-top: 24px;
-        }
+        // @include respond-to($mobile) {
+        //     margin-top: 24px;
+        // }
         @include respond-to($watch) {
             flex-direction: column;
+            align-items: center;
             &>*:first-child {
                 margin-right: 0px;
                 margin-bottom: 20px;
@@ -80,9 +120,9 @@
         padding: 8px 16px;
         width: 100%;
 
-        @include respond-to($mobile) {
-            padding: 8px 14px;
-        }
+        // @include respond-to($mobile) {
+        //     padding: 8px 14px;
+        // }
     }
 
     &__reportButton {
@@ -90,9 +130,9 @@
         width: 176px;
         height: 48px;
 
-        @include respond-to($mobile) {
-            margin-top: 24px;
-        }
+        // @include respond-to($mobile) {
+        //     margin-top: 24px;
+        // }
     }
 
     &__avatarWrapper {
@@ -101,46 +141,48 @@
         width: 168px;
         height: 168px;
 
-        @include respond-to($mobile) {
-            margin-bottom: 24px;
-        }
+        // @include respond-to($mobile) {
+        //     margin-bottom: 24px;
+        // }
     }
 
     &__nameAndButtons {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 13px 0;
-        margin-left: 32px;
+        align-items: center;
+        padding: 32px 0;
+        // margin-left: 32px;
         color: white;
+        text-align: center;
         .myWallet {
             font-size: 24px;
             line-height: 26px;
             letter-spacing: 0.02em;
             text-transform: uppercase;
             margin-bottom: 8px;
-            @include respond-to($mobile) {
-                font-size: 34px;
-                line-height: 36px;
-                margin-bottom: 16px;
-            }
+            // @include respond-to($mobile) {
+            //     font-size: 34px;
+            //     line-height: 36px;
+            //     margin-bottom: 16px;
+            // }
         }
 
         .nickname {
-            max-width: 3150px;
-            text-align: left;
+            // max-width: 3150px;
+            margin-bottom: 32px;
 
-            @include respond-to($mobile) {
-                max-width: 100%;
-            }
+            // @include respond-to($mobile) {
+            //     max-width: 100%;
+            // }
         }
 
-        @include respond-to($mobile) {
-            margin-left: unset;
-            padding: unset;
-            text-align: center;
-            align-items: flex-start;
-        }
+        // @include respond-to($mobile) {
+        //     margin-left: unset;
+        //     padding: unset;
+        //     text-align: center;
+        //     align-items: flex-start;
+        // }
     }
 }
 
@@ -173,7 +215,13 @@
     z-index: 2;
 
     .title {
-        margin-bottom: 36px;
+        padding-bottom: 48px;
+        @include respond-to($tablet) {
+            padding-bottom: 38px;
+        }
+        @include respond-to($mobile) {
+            padding-bottom: 24px;
+        }
     }
 
     .reservationWrapper {
@@ -193,26 +241,39 @@
         }
     }
 }
+.avatarsBg {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    img {
+        width: 100%;
+    }
+}
 
 .buyBlock {
     width: 100%;
+    max-width: 456px;
     background: rgba(34, 27, 88, 0.92);
     overflow: hidden;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    margin: 127px auto 0;
+    // justify-content: space-between;
     align-items: center;
     position: relative;
-    height: 358px;
+    // height: 358px;
 
     @include respond-to($tablet) {
-        height: 730px;
+        margin-top: 387px;
     }
     @include respond-to($mobile) {
-        height: 710px;
+        margin-top: 264px;
+
     }
-    @include respond-to($watch) {
-        height: 670px;
-    }
+    // @include respond-to($watch) {
+    //     height: 670px;
+    // }
 
     .discordBtn {
         svg {
@@ -259,49 +320,51 @@
         line-height: 28px;
         margin-bottom: 24px;
         font-family: Inter;
+        color: white;
     }
-    img {
-        position: absolute;
-        height: 100%;
-        bottom: 0;
-        left: 0;
-        @include respond-to($tablet) {
-            height: auto;
-            width: 59%;
-            bottom: 50%;
-        }
-        @include respond-to($mobile) {
-            width: calc(100% + 66px);
-            left: -35px;
-            top: -17px;
-            bottom: unset;
+    .avatar {
+        // position: absolute;
+        width: 100%;
+        height: auto;
+        // @include respond-to($tablet) {
+        //     height: auto;
+        //     width: 59%;
+        //     bottom: 50%;
+        // }
+        // @include respond-to($mobile) {
+        //     width: calc(100% + 66px);
+        //     left: -35px;
+        //     top: -17px;
+        //     bottom: unset;
         
-        }
-        @include respond-to($watch) {
-            top: -6px;
+        // }
+        // @include respond-to($watch) {
+        //     top: -6px;
         
-        }
+        // }
         
     }
-    .right {
-        right: 0;
-        left: unset;
-        @include respond-to($tablet) {
-            right: 10px;
-        }
-        @include respond-to($mobile) {
-            display: none;
-        }
-    }
+    // .right {
+    //     right: 0;
+    //     left: unset;
+    //     @include respond-to($tablet) {
+    //         right: 10px;
+    //     }
+    //     @include respond-to($mobile) {
+    //         display: none;
+    //     }
+    // }
 }
 .buyTopBlock {
-    padding: 43px 0;
+    padding: 64px 50px;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     width: 100%;
     height: 100%;
-    
+    @include respond-to($mobile) {
+        padding: 50px 16px;
+    }
     .center {
         width: 406px;
         text-align: center;

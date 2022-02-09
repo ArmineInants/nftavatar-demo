@@ -2,18 +2,18 @@
 @import "src/styles/common/variables";
 
 .section {
-    padding-top: 88px;
+    padding-top: 180px;
     padding-bottom: 36px;
     position: relative;
 
     @include respond-to($tablet) {
-        padding-top: 90px;
+        padding-top: 160px;
         padding-bottom: 37px;
     }
 
     @include respond-to($mobile) {
         padding-bottom:21px;
-        padding-top: 90px;
+        padding-top: 150px;
     }
 
     .wrapper {
@@ -233,7 +233,7 @@
             text-shadow: none;
             position: absolute;
             bottom: calc(100% + 42px);
-            left: 0;
+            left: 0px;
             text-align: left;
             display: flex;
             align-items: flex-end;
@@ -360,16 +360,19 @@
         text-shadow: none;
         position: absolute;
         top: -101px;
-        right: -108px;
+        //right: -108px;
+        right: -88px;
         text-align: left;
         display: flex;
         align-items: flex-end;
         @include respond-to($laptop) {
-            right: -95px;
+            //right: -95px;
+            right: -75px;
         }
         @include respond-to($tablet) {
             top: -60px;
-            right: 45px;
+            //right: 45px;
+            right: 25px;
         }
         @include respond-to($mobile) {
             top: 56px;

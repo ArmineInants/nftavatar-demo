@@ -2,7 +2,7 @@
 @import "src/styles/common/variables";
 
 .section {
-    margin-top: 72px;
+    margin-top: 73px;
     margin-bottom: 85px;
     position: relative;
     height: 250px;
@@ -30,14 +30,14 @@
         background-attachment: unset;
         background-image: url("./components/avatars-tablet.png");
         margin-bottom: 90px;
-        margin-top: 39px;
+        margin-top: 56px;
         // background-size: cover;
         background-size: 791px;
         // background-position-y: top;
     }
     @include respond-to($mobile) {
         margin-bottom: 44px;
-        margin-top: 33px;
+        margin-top: 48px;
         height: 580px;
         position: relative;
         background-image: none;

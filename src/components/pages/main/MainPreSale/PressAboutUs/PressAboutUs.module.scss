@@ -1,0 +1,156 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.section {
+    margin-top: 96px;
+
+    &__header {
+        margin-bottom: 48px;
+
+        @include respond-to($mobile) {
+            margin-bottom: 32px;
+        }
+
+        &__title {
+            font-weight: 500;
+            font-size: 64px;
+            line-height: 70px;
+            margin-bottom: 24px;
+
+            @include respond-to($tablet) {
+                font-weight: 500;
+                font-size: 49px;
+                line-height: 54px;
+                margin-bottom: 20px;
+            }
+
+            @include respond-to($mobile) {
+                font-weight: 500;
+                font-size: 34px;
+                line-height: 38px;
+                margin-bottom: 16px;
+            }
+        }
+    }
+
+    .pressCarousel {
+        margin-top: 36px;
+        //&:after {
+        //    content: "";
+        //    position: absolute;
+        //    margin-left: auto;
+        //    margin-right: auto;
+        //    left: 0;
+        //    right: 0;
+        //    background-color: red;
+        //    width: 10px;
+        //    height: 100px;
+        //}
+
+        &__swiper {
+            margin-top: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 512px;
+
+            &__controlsBoxClass {
+                display: flex;
+                align-items: center;
+                position: relative;
+            }
+        }
+
+        .swiperSlide {
+            display: flex;
+            flex-direction: column;
+            width: 264px;
+            height: 456px;
+            cursor: pointer;
+
+            &__header {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 138px;
+                height: 138px;
+                padding: 0 8px;
+                background: rgba(255, 255, 255, 0.1);
+                box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+                backdrop-filter: blur(8px);
+
+                &__icon {
+                    min-height: 45px;
+                    max-height: 93px;
+                    min-width: 220px;
+                    max-width: 232px;
+                }
+            }
+
+            &__content {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                background: rgba(255, 255, 255, 0.1);
+                padding: 20px;
+                overflow: hidden;
+
+                &__text {
+                    font-family: $fontFamilySecond;
+                    font-size: 16px;
+                    line-height: 24px;
+                    text-align: center;
+                    color: #FFFFFF;
+                    overflow: hidden;
+
+                    @supports ((-webkit-background-clip:text)) {
+                        background: linear-gradient(180deg, #C4C4C4 59.9%, rgba(196, 196, 196, 0) 100%);
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                    }
+                }
+
+                &__button {
+                    margin-top: 14px;
+                    align-self: center;
+                }
+            }
+        }
+
+        @include respond-to($tablet) {
+            &__swiper {
+                height: 856px;
+            }
+
+            .swiperSlide {
+                height: 388px;
+
+                &__header {
+                    &__icon {
+                        min-height: unset;
+                        min-width: 90%;
+                        max-width: 100%;
+                    }
+                }
+
+                &__content {
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1;
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 20px;
+
+                    &__text {
+                        overflow: hidden;
+                        height: 144px;
+                    }
+
+                    &__button {
+                        margin-top: 18px;
+                    }
+                }
+            }
+        }
+    }
+}

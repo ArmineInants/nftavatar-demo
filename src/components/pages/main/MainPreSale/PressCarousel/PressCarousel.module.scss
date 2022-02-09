@@ -121,4 +121,33 @@
             }
         }
     }
+
+    .swiperSlide {
+        display: inline-block;
+        align-items: center;
+        width: 168px;
+        height: 106px;
+        cursor: pointer;
+
+        &__content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            height: 88px;
+            padding: 0 8px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            backdrop-filter: blur(8px);
+            transition: transform 0.1s ease-in;
+
+            &:hover {
+                transform: scale(1.2);
+            }
+
+            &__icon {
+                max-width: 100%;
+            }
+        }
+    }
 }

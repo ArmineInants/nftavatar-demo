@@ -8,12 +8,19 @@ import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
 import PlusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
 import MinusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
+//import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 // import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
+import { Timer } from '../MainScreen/Timer/Timer';
+import { PRESALE_DATE } from 'constants/constants';
+
+import outlineIconDesk from './components/outline-desktop.svg';
+import outlineIconTab from './components/outline-tablet.svg';
+import outlineIconMob from './components/outline-mobile.svg';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -29,12 +36,12 @@ export const AvatarReservation: React.FC = observer(() => {
 		if (isRegistered) {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 
-			if (reservedAvatarsCount === 4) {
-				controller.toast.makeToast(
-					`You cannot have more than ${5} avatars per wallet`,
-					'error'
-				);
-			}
+			// if (reservedAvatarsCount === 4) {
+			// 	controller.toast.makeToast(
+			// 		`You cannot have more than ${5} avatars per wallet`,
+			// 		'error'
+			// 	);
+			// }
 		} else {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 		}
@@ -45,7 +52,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	};
 
 	const onAvatarReserve = async () => {
-		controller.toast.makeToast(`Reservation is not available now`, 'info');
+		controller.toast.makeToast(`Pre-sale start: Feb 27, 2:00 PM EST`, 'date');
 	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
@@ -53,13 +60,71 @@ export const AvatarReservation: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Novatar <span className={style.pink}>Pre-sale</span>
+							Novatar <span className={style.lightblue}>PRE-SALE</span>
 						</h1>
+						<div className={style.outline__wrapper}>
+							<picture>
+								<source srcSet={outlineIconMob} media="(max-width: 767px)" />
+								<source srcSet={outlineIconTab} media="(max-width: 1279px)" />
+								<img
+									src={outlineIconDesk}
+									alt="outline"
+									className={style.outline__image}
+									loading={'lazy'}
+								/>
+							</picture>
+						</div>
+
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre-Sale stage and secure your spot for
-							further minting. You will be able to mint your Novatar later on with
-							your preferred gas charge.
+							Get your Novatar during the Pre-sale and secure your spot for further
+							minting. You will be able to mint your Novatar later on with your
+							preferred gas fee.
 						</p>
+						{/*
+						<div className={style.stageText}>
+							<div />
+							<span
+								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
+							>
+								THE FINAL PHASE WILL BE A DUTCH AUCTION
+						*/}
+						<div className={style.furtherSales}>
+							<div className={style.furtherSales__square} />
+							<span className={style.furtherSales__text}>
+								THE FINAL SALES WILL BE A Dutch Auction
+							</span>
+							<div className={style.furtherSales__square} />
+						</div>
+
+						<div className={style.center}>
+							<div className={style.leftBlock}>
+								<div className={cx('body-font-20', style.description)}>10 000</div>
+								<div className={cx(style.novatarsLeftWrap)}>
+									<p className={cx(style.novatarsLeft)}>Novatars</p>
+									<p className={cx(style.novatarsLeft)}>out of 25 000</p>
+								</div>
+							</div>
+
+							<div className={style.rightBlock}>
+								<div className={style.deadline}>
+									<p>
+										<span className={style.lightblue}>February 27</span> 2:00 PM
+										EST
+									</p>
+								</div>
+								<div className={style.timer}>
+									<Timer
+										title={''}
+										deadlineDate={PRESALE_DATE}
+										theme={'default'}
+										isReminderVisible={false}
+										showStage={false}
+										noBackground={true}
+										compact={true}
+									/>
+								</div>
+							</div>
+						</div>
 					</div>
 					<div className={style.content}>
 						<picture>
@@ -77,7 +142,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.description}>0.1 ETH</div>
 							<div className={style.stageText}>
 								<div />
-								<span className={style.pink}>Pre-sale</span>
+								<span className={style.lightblue}>PRE-SALE</span>
 								<div />
 							</div>
 							<div className={style.counter}>
@@ -113,18 +178,19 @@ export const AvatarReservation: React.FC = observer(() => {
 							<Button
 								classNames={[style.reserveButton]}
 								onClick={onAvatarReserve}
-								widht={264}
-								height={64}
+								// width={264}
+								// height={64}
 								id={'reserve_avatar'}
-								brackets
-								disabled
-								heightToWidth={'high'}
+								// brackets
+								// disabled
+								// heightToWidth={'high'}
+								buttonType={'battery'}
 							>
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={style.pink}>10 000 </span>Novatars are available
-								for Pre-Sale
+								<span className={style.lightblue}>10 000 </span>Novatars are
+								available for Pre-sale
 							</p>
 						</div>
 					</div>

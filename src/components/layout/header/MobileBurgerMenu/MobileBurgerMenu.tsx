@@ -136,7 +136,7 @@ export const MobileBurgerMenu: React.FC<{
 								onClick={() => gameStartHandler(true)}
 								size="large"
 								fontSize="large"
-								widht={264}
+								width={264}
 								height={64}
 								brackets
 							>
