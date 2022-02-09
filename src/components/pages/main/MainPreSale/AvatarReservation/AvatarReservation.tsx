@@ -86,7 +86,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<span
 								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
 							>
-								Further sales will be conducted through a Dutch Auction.
+								THE FINAL PHASE WILL BE A DUTCH AUCTION
 							</span>
 							<div />
 						</div>
