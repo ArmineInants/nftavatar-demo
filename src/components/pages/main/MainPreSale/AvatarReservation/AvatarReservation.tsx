@@ -32,12 +32,12 @@ export const AvatarReservation: React.FC = observer(() => {
 		if (isRegistered) {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 
-			if (reservedAvatarsCount === 4) {
-				controller.toast.makeToast(
-					`You cannot have more than ${5} avatars per wallet`,
-					'error'
-				);
-			}
+			// if (reservedAvatarsCount === 4) {
+			// 	controller.toast.makeToast(
+			// 		`You cannot have more than ${5} avatars per wallet`,
+			// 		'error'
+			// 	);
+			// }
 		} else {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 		}
