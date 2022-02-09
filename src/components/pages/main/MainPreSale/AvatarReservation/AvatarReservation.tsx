@@ -8,7 +8,7 @@ import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
 import PlusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
 import MinusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
-import Outline from 'static/images/MainPage/Elements.svg';
+//import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 // import { langService } from 'services/LangService';
@@ -17,6 +17,10 @@ import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
 import { PRESALE_DATE } from 'constants/constants';
+
+import outlineIconDesk from './components/outline-desktop.svg';
+import outlineIconTab from './components/outline-tablet.svg';
+import outlineIconMob from './components/outline-mobile.svg';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -56,13 +60,14 @@ export const AvatarReservation: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Novatar <span className={style.lightblue}>Phase 1 Sales</span>
+							Novatar <span className={style.lightblue}>PRE-SALE</span>
 						</h1>
-
 						<div className={style.outline__wrapper}>
 							<picture>
+								<source srcSet={outlineIconMob} media="(max-width: 767px)" />
+								<source srcSet={outlineIconTab} media="(max-width: 1279px)" />
 								<img
-									src={Outline}
+									src={outlineIconDesk}
 									alt="outline"
 									className={style.outline__image}
 									loading={'lazy'}
@@ -71,9 +76,9 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre Sale stage and secure your spot for
+							Get your Novatar during the Pre-sale and secure your spot for
 							further minting. You will be able to mint your Novatar later on with
-							your preferred gas charge.
+							your preferred gas fee.
 						</p>
 
 						<div className={style.stageText}>
@@ -132,7 +137,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.description}>0.1 ETH</div>
 							<div className={style.stageText}>
 								<div />
-								<span className={style.lightblue}>Phase 1 Sales</span>
+								<span className={style.lightblue}>PRE-SALE</span>
 								<div />
 							</div>
 							<div className={style.counter}>
@@ -180,7 +185,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
 								<span className={style.lightblue}>10 000 </span>Novatars are
-								available for Phase 1
+								available for Pre-sale
 							</p>
 						</div>
 					</div>

@@ -557,17 +557,28 @@
     &__image {
         position: absolute;
         display: inline;
-        left: -96px;
-        top: -130px;
+        //left: -96px;
+        //top: -130px;
+        max-width: 315px;
+        left: -20px;
+        //top: -102px;
+        top: -108px;
         z-index: 1;
         @include respond-to($tablet) {
-            max-width: 415px;
-            top: -117px;
+            //max-width: 415px;
+            max-width: 263px;
+            //top: -117px;
+            top: -118px;
+            left: -5px;
         }
         @include respond-to($mobile) {
-            max-width: 335px;
-            left: -166px;
-            top: -95px;
+            //max-width: 335px;
+            max-width: 240px;
+            //left: -166px;
+            //top: -95px;
+            left: -112px;
+            //top: -88px;
+            top: -90px;
         }
     }
 
