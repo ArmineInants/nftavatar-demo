@@ -139,6 +139,12 @@
                 width: 50px;
                 height: 54px;
             }
+            .secondsCompact {
+                @include respond-to($mobile) {
+                    //align-self: flex-end;
+                    //flex-grow: 1;
+                }
+            }
             .question {
                 display: flex;
                 text-align: center;
@@ -229,6 +235,9 @@
         height: 47.3px;
         &__compact {
             height: 27px; 
+        }
+        @include respond-to($watch) {
+            min-height: 44px;
         }
 
         .shadowContent {

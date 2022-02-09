@@ -44,7 +44,7 @@ export const MainScreen: React.FC = observer(() => {
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.center}>
 						<h1 className={cx(style.title)}>
-							<span>
+							<span className={style.inline}>
 								<span className={style.blueText}>NFT </span>avatars
 							</span>
 							<span className={cx(style.subtitle)}>

@@ -8,7 +8,7 @@ import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
 import PlusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
 import MinusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
-import Outline from 'static/images/MainPage/Elements.svg';
+//import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 // import { langService } from 'services/LangService';
@@ -17,6 +17,10 @@ import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
 import { PRESALE_DATE } from 'constants/constants';
+
+import outlineIconDesk from './components/outline-desktop.svg';
+import outlineIconTab from './components/outline-tablet.svg';
+import outlineIconMob from './components/outline-mobile.svg';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -32,12 +36,12 @@ export const AvatarReservation: React.FC = observer(() => {
 		if (isRegistered) {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 
-			if (reservedAvatarsCount === 4) {
-				controller.toast.makeToast(
-					`You cannot have more than ${5} avatars per wallet`,
-					'error'
-				);
-			}
+			// if (reservedAvatarsCount === 4) {
+			// 	controller.toast.makeToast(
+			// 		`You cannot have more than ${5} avatars per wallet`,
+			// 		'error'
+			// 	);
+			// }
 		} else {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 		}
@@ -48,7 +52,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	};
 
 	const onAvatarReserve = async () => {
-		controller.toast.makeToast(`Reservation is not available now`, 'info');
+		controller.toast.makeToast(`Pre-sale start: Feb 27, 2:00 PM EST`, 'date');
 	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
@@ -58,11 +62,12 @@ export const AvatarReservation: React.FC = observer(() => {
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
 							Novatar <span className={style.lightblue}>PRE-SALE</span>
 						</h1>
-
 						<div className={style.outline__wrapper}>
 							<picture>
+								<source srcSet={outlineIconMob} media="(max-width: 767px)" />
+								<source srcSet={outlineIconTab} media="(max-width: 1279px)" />
 								<img
-									src={Outline}
+									src={outlineIconDesk}
 									alt="outline"
 									className={style.outline__image}
 									loading={'lazy'}
@@ -71,7 +76,9 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre-sale and secure your spot for further minting. You will be able to mint your Novatar later on with your preferred gas fee.
+							Get your Novatar during the Pre-sale and secure your spot for further
+							minting. You will be able to mint your Novatar later on with your
+							preferred gas fee.
 						</p>
 
 						<div className={style.stageText}>
@@ -96,7 +103,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.rightBlock}>
 								<div className={style.deadline}>
 									<p>
-										<span className={style.lightblue}>Febuary 27</span> 2:00 PM
+										<span className={style.lightblue}>February 27</span> 2:00 PM
 										EST
 									</p>
 								</div>
@@ -170,7 +177,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								// height={64}
 								id={'reserve_avatar'}
 								// brackets
-								disabled
+								// disabled
 								// heightToWidth={'high'}
 								buttonType={'battery'}
 							>
@@ -178,7 +185,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
 								<span className={style.lightblue}>10 000 </span>Novatars are
-								available for pre-sale
+								available for Pre-sale
 							</p>
 						</div>
 					</div>

@@ -209,8 +209,10 @@
 			}
 		}
 		&.disabled {
+			color: #221F5C;
 			&::before {
-				background: rgba(173, 147, 198, 1) !important;
+				opacity: 0.3;
+				// background: rgba(173, 147, 198, 1) !important;
 			}
 		}
 
@@ -317,7 +319,7 @@
 
 		&:disabled {
 			cursor: not-allowed;
-			opacity: 0.9;
+			opacity: 0.3;
 			.brackets-left-top {
 				animation: none;
 			}

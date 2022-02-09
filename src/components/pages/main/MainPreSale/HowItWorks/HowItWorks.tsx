@@ -12,8 +12,8 @@ export const HowItWorks: React.FC = () => {
 	return (
 		<section className={style.section} id={'how-it-works-section'}>
 			<ConstrainedBox boxClass={style.box}>
-				<div className={style.wrapper}>
-					<div className={style.leftBlock} id={'how-it-works'}>
+				<div className={style.wrapper} id={'how-it-works'}>
+					<div className={style.leftBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
 							How it works
 						</h1>
