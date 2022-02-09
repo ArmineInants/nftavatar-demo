@@ -10,8 +10,8 @@ import { ReactComponent as transparentThin } from './images/transparent-thin.svg
 import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
 import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
 import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
-import { ReactComponent as battery } from './images/battery.svg';
-
+import { ReactComponent as BatteryLeft } from './images/battery-left.svg';
+import { ReactComponent as BatteryRight } from './images/battery-right.svg';
 import {
 	ReactComponent as white,
 	ReactComponent as whiteThin,
@@ -51,6 +51,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	width?: number;
 	brackets?: boolean;
 	lines?: boolean;
+	animated?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -74,6 +75,7 @@ export const Button: React.FC<ButtonProps> = ({
 	width = 181,
 	heightToWidth = 'default',
 	brackets = false,
+	animated = false,
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -115,7 +117,7 @@ export const Button: React.FC<ButtonProps> = ({
 		}
 	}
 	if (buttonType === 'battery') {
-		Background = battery;
+		// Background = battery;
 		width = 226;
 		height = 80;
 	}
@@ -135,6 +137,7 @@ export const Button: React.FC<ButtonProps> = ({
 				icon && icon !== true && style[`button--${icon.side}`],
 				height === 48 ? 'button-small-font' : 'button-large-font',
 				disabled && style.disabled,
+				animated && style.animated,
 				classNames.join(' ')
 			)}
 			disabled={disabled}
@@ -151,13 +154,11 @@ export const Button: React.FC<ButtonProps> = ({
 				/>
 			)}
 			{buttonType === 'battery' && (
-				<Background
-					className={style.button__background}
-					// style={{
-					// 	width: `${width}px`,
-					// 	height: `${height}px`,
-					// }}
-				/>
+				<div className={style.background}>
+					{/* <BatteryEllipse className={style.batteryEllipse} /> */}
+					<BatteryLeft className={style.backgroundleft} />
+					<BatteryRight className={style.backgroundright} />
+				</div>
 			)}
 
 			{isLoading && (

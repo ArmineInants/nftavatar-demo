@@ -44,7 +44,7 @@ export const MainScreen: React.FC = observer(() => {
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.center}>
 						<h1 className={cx(style.title)}>
-							<span>
+							<span className={style.inline}>
 								<span className={style.blueText}>NFT </span>avatars
 							</span>
 							<span className={cx(style.subtitle)}>
@@ -54,8 +54,8 @@ export const MainScreen: React.FC = observer(() => {
 							</span>
 						</h1>
 						<p className={style.description}>
-							A limited collection of 25k NFT avatars which can age from a baby to an
-							adult.
+							A limited collection of 25K NFT avatars
+							that can age from a baby into an adult.
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button
@@ -66,9 +66,10 @@ export const MainScreen: React.FC = observer(() => {
 								isLoading={false}
 								width={265}
 								height={80}
+								animated
 								// brackets
 							>
-								go to phase 1
+								JOIN PRE-SALE <ArrowIcon className={style.buttonWrapper__icon} />
 							</Button>
 							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
 								<div className={style.blueText}>February 27</div>
@@ -84,15 +85,25 @@ export const MainScreen: React.FC = observer(() => {
 								iconsList={[socialTypes.twitter, socialTypes.discord]}
 							/> */}
 						</div>
+
 						<div className={cx(style.inlineBlock)}>
-							<div className={cx(style.priceBlock, 'show-mobile')}>
+							<div className={cx(style.priceBlock)}>
 								<div className={style.blueText}>February 27</div>
 								<div className={style.secondary}>2:00 PM EST</div>
 							</div>
-							<div className={cx(style.priceBlock, 'show-mobile')}>
+							<div className={cx(style.priceBlock)}>
 								<div>0.1 ETH</div>
 								<div className={style.secondary}>for an avatar</div>
 							</div>
+						</div>
+						<div className={style.furtherSales}>
+							<div className={style.furtherSales__square} />
+							<span className={style.furtherSales__text}>
+								THE FINAL PHASE WILL BE
+								{' \n'}
+								<span>A Dutch Auction</span>
+							</span>
+							<div className={style.furtherSales__square} />
 						</div>
 					</div>
 					<div>

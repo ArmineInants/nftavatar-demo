@@ -37,17 +37,16 @@ const articles: any = {
 
 export const SocialMedia: React.FC = () => {
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
-	
-	useEffect(() => {
 
+	useEffect(() => {
 		const handleResize = () => {
-			
-			setOnMobile(isMobileWidth())
-			if (onMobile) {}
+			setOnMobile(isMobileWidth());
+			if (onMobile) {
+			}
 			//console.log(isMobileWidth())
-		}
-		
-		window.addEventListener('resize', handleResize)
+		};
+
+		window.addEventListener('resize', handleResize);
 	});
 
 	const TwitterCard: React.FC = () => (
@@ -56,14 +55,10 @@ export const SocialMedia: React.FC = () => {
 				<picture className={style.backgroundPicture}>
 					<source srcSet={BGMobile} media="(max-width: 767px)" />
 					<source srcSet={BGTablet} media="(max-width: 1279px)" />
-					
+
 					<img src={BG} alt={'Meta Identity'} />
 				</picture>
-				<img
-					src={AvatarHexagon}
-					alt={'Meta Identity'}
-					className={style.avatar}
-				/>
+				<img src={AvatarHexagon} alt={'Meta Identity'} className={style.avatar} />
 				<div className={style.content}>
 					{/* 
 					<a
@@ -76,10 +71,8 @@ export const SocialMedia: React.FC = () => {
 					</a>
 					
 					*/}
-					<p className={style.follow}>
-						Follow
-					</p>
-					
+					<p className={style.follow}>Follow</p>
+
 					<div className={style.bio}>
 						<p className={style.accountTitle}>CaseyNFT</p>
 						<p className={style.greyText}>@сasey_nft</p>
@@ -94,18 +87,23 @@ export const SocialMedia: React.FC = () => {
 								width={17}
 								height={17}
 							/>
-							<span className={style.date}>
-								
-								Joined December 2021
-							</span>
+							<span className={style.date}>Joined December 2021</span>
 						</p>
 					</div>
 				</div>
 			</div>
 			<TwitterIcon className={style.mediaCard__socialIcon} />
-			<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Twitter</h1>
+			<h1
+				className={cx(
+					style.title,
+					'headline-semi-large-font',
+					style.mediaCard__socialTitle
+				)}
+			>
+				Twitter
+			</h1>
 		</MediaCard>
-	)
+	);
 
 	const MetaCard: React.FC = () => (
 		<MediaCard classNames={cx(style.meta)} type={'meta'}>
@@ -115,12 +113,8 @@ export const SocialMedia: React.FC = () => {
 					<source srcSet={BGMobileActive} media="(max-width: 767px)" />
 					<img src={BGActive} alt={'Meta Identity'} />
 				</picture>
-				
-				<img
-					src={AvatarRound}
-					alt={'Meta Identity'}
-					className={style.avatar}
-				/>
+
+				<img src={AvatarRound} alt={'Meta Identity'} className={style.avatar} />
 				<div className={style.content}>
 					<div className={style.bio}>
 						<p className={style.accountTitle}>CaseyNFT</p>
@@ -139,53 +133,64 @@ export const SocialMedia: React.FC = () => {
 				</div>
 			</div>
 			<MetaIcon className={style.mediaCard__socialIcon} />
-			<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Meta</h1>
+			<h1
+				className={cx(
+					style.title,
+					'headline-semi-large-font',
+					style.mediaCard__socialTitle
+				)}
+			>
+				Meta
+			</h1>
 		</MediaCard>
-	)
+	);
 
-const RedditCard: React.FC = () => (
-	<MediaCard classNames={cx(style.reddit)} type={'reddit'}>
-		<div className={style.mediaCard__socialWindow}>
-			<picture className={style.backgroundPicture}>
-				<source srcSet={BGMobile} media="(max-width: 1279px)" />
-				<source srcSet={BGMobile} media="(max-width: 767px)" />
-				<img src={BG} alt={'Meta Identity'} />
-			</picture>
+	const RedditCard: React.FC = () => (
+		<MediaCard classNames={cx(style.reddit)} type={'reddit'}>
+			<div className={style.mediaCard__socialWindow}>
+				<picture className={style.backgroundPicture}>
+					<source srcSet={BGMobile} media="(max-width: 1279px)" />
+					<source srcSet={BGMobile} media="(max-width: 767px)" />
+					<img src={BG} alt={'Meta Identity'} />
+				</picture>
 
-			<img
-					src={AvatarRound}
-					alt={'Meta Identity'}
-					className={style.avatar}
-			/>
-			<div className={style.content}>
-				<div className={style.bio}>
-					<div className={style.titleWrapper}>
-						<p className={style.accountTitle}>CaseyNFT</p>
-						<img
-							src={RedditMiniIcon}
-							alt={'Meta Identity'}
-							className={style.icon}
-						/>
-						<img
-							src={ShieldMiniIcon}
-							alt={'Meta Identity'}
-							className={style.icon}
-						/>
-					</div>
+				<img src={AvatarRound} alt={'Meta Identity'} className={style.avatar} />
+				<div className={style.content}>
+					<div className={style.bio}>
+						<div className={style.titleWrapper}>
+							<p className={style.accountTitle}>CaseyNFT</p>
+							<img
+								src={RedditMiniIcon}
+								alt={'Meta Identity'}
+								className={style.icon}
+							/>
+							<img
+								src={ShieldMiniIcon}
+								alt={'Meta Identity'}
+								className={style.icon}
+							/>
+						</div>
 
-					<div className={style.buttonWrapper}>
-						<button className={cx(style.mediaButton, style.mediaButton__upload)}>
-							<p>Upload Your NFT</p>
-						</button>
+						<div className={style.buttonWrapper}>
+							<button className={cx(style.mediaButton, style.mediaButton__upload)}>
+								<p>Upload Your NFT</p>
+							</button>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-		<RedditIcon className={style.mediaCard__socialIcon} />
-		<h1 className={cx(style.title, 'headline-semi-large-font', style.mediaCard__socialTitle)}>Reddit</h1>
-	</MediaCard>
-	)
-
+			<RedditIcon className={style.mediaCard__socialIcon} />
+			<h1
+				className={cx(
+					style.title,
+					'headline-semi-large-font',
+					style.mediaCard__socialTitle
+				)}
+			>
+				Reddit
+			</h1>
+		</MediaCard>
+	);
 
 	return (
 		<section className={style.section}>
@@ -197,34 +202,29 @@ const RedditCard: React.FC = () => (
 						</h1>
 
 						<p className={cx('body-font-20', style.description)}>
-							Social Media Giants actively integrate "NFT as an avatar" functionality.
-							Use your Novatar as a profile pic NFT.
+							Social Media Giants actively integrate NFTs as avatars.
+							Use your Novatar as an NFT profile pic.
 						</p>
 					</div>
 					{
 						//ADD SLIDER:
 						//!onMobile ? (
 						true ? (
-						<div className={style.mediaCard__container}>
-							<TwitterCard />
-							<MetaCard />
-							<RedditCard/>
-						</div> 
-						) : (
-						
-						<div className={style.mediaCard__container}>
-							<MobileSlider>
+							<div className={style.mediaCard__container}>
 								<TwitterCard />
 								<MetaCard />
 								<RedditCard />
-							</MobileSlider>
-						</div> 
-
-						
+							</div>
+						) : (
+							<div className={style.mediaCard__container}>
+								<MobileSlider>
+									<TwitterCard />
+									<MetaCard />
+									<RedditCard />
+								</MobileSlider>
+							</div>
 						)
-
 					}
-					
 				</div>
 			</ConstrainedBox>
 		</section>

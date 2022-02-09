@@ -13,6 +13,8 @@
 
 .breadcrumbs {
     margin-bottom: 32px;
+    z-index: 1;
+    position: relative;
 
     @include respond-to($mobile) {
         margin-bottom: 24px;

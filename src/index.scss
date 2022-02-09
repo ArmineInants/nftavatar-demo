@@ -51,6 +51,7 @@ div {
 
 .contentWrapper {
     padding-top: 88px;
+    overflow-x: hidden;
     flex: 1;
 
     @include respond-to($mobile) {
