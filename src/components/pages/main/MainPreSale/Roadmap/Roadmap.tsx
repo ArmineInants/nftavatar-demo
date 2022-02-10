@@ -67,7 +67,7 @@ const steps = {
 	},
 	5: {
 		description:
-				'These Novatars will not only represent you in virtual life but will also act as an entrance ticket to the organized events.',
+			'These Novatars will not only represent you in virtual life but will also act as an entrance ticket to the organized events.',
 		subtitle: 'novatar utility and further expansion',
 		title: '',
 	},
