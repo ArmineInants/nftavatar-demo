@@ -250,12 +250,11 @@ export const SocialMedia: React.FC = () => {
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Use your Novatar as аn nft Profile Pic on social media
+							Use NFT Novatars FOR PROFILE PICS
 						</h1>
 
 						<p className={cx('body-font-20', style.description)}>
-							Social Media Giants actively integrate NFTs as avatars. Use your Novatar
-							as an NFT profile pic.
+							See how the Novatars look on your social media profiles.
 						</p>
 					</div>
 				</div>
