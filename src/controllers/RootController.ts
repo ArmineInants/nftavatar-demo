@@ -124,13 +124,28 @@ export class RootController {
 		}
 	};
 
+	loadFonts = () => new Promise(function(resolve, reject) {
+		try {
+			document.fonts.ready.then(() => {
+				document.getElementById('warmupScreen')?.remove();
+				resolve(true);
+			});
+			setTimeout(() => {
+				document.getElementById('warmupScreen')?.remove();
+				resolve(true);
+			}, 3000);
+		} catch (e) {
+			reject(e);
+		}
+	});
+
 	warmup = async (): Promise<void> => {
 		console.log('open warmup');
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
 		console.log('start event');
-		await document.fonts.ready.then(() => document.getElementById('warmupScreen')?.remove());
+		await this.loadFonts();
 		console.log('here');
 
 		this.reloadWindowIfNeeded();
