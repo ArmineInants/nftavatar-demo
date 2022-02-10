@@ -125,9 +125,11 @@ export class RootController {
 	};
 
 	warmup = async (): Promise<void> => {
+		console.log('open warmup');
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
+		console.log('start event');
 		await document.fonts.ready.then(() => document.getElementById('warmupScreen')?.remove());
 		console.log('here');
 
