@@ -85,8 +85,8 @@
 	};
 
     @include respond-to($watch) {
-        font-size: 34px;
-		line-height: 38px;
+			font-size: 34px;
+			line-height: 38px;
     }
 }
 

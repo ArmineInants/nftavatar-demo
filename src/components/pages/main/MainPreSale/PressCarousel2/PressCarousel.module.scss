@@ -99,21 +99,22 @@
         }
 
         @include respond-to($mobile) {
-            height: 150px;
-
-            &__controlsBoxClass {
-                justify-content: center;
-            }
+            //height: 150px;
+            //
+            //&__controlsBoxClass {
+            //    justify-content: center;
+            //}
 
             &__controls {
-                bottom: 0;
+                display: none;
+                //bottom: 0;
 
-                &__buttonPrev,
-                &__buttonNext {
-                    position: relative;
-
-                    margin: 0 12px;
-                }
+                //&__buttonPrev,
+                //&__buttonNext {
+                //    position: relative;
+                //
+                //    margin: 0 12px;
+                //}
             }
         }
     }

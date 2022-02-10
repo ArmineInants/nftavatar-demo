@@ -124,14 +124,31 @@ export class RootController {
 		}
 	};
 
+	loadFonts = () => new Promise(function(resolve, reject) {
+		try {
+			const hideWarmupAndPlayVideo = () => {
+				const warmupScreen = document.getElementById('warmupScreen');
+				const promoVideo = document.getElementById('promoVideo');
+				if (promoVideo && warmupScreen) {
+					// @ts-ignore
+					promoVideo.currentTime = 0;
+				}
+				warmupScreen?.remove();
+				resolve(true);
+			};
+
+			document.fonts.ready.then(hideWarmupAndPlayVideo);
+			setTimeout(hideWarmupAndPlayVideo, 3000);
+		} catch (e) {
+			reject(e);
+		}
+	});
+
 	warmup = async (): Promise<void> => {
-		console.log('open warmup');
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
-		console.log('start event');
-		await document.fonts.ready.then(() => document.getElementById('warmupScreen')?.remove());
-		console.log('here');
+		await this.loadFonts();
 
 		this.reloadWindowIfNeeded();
 
