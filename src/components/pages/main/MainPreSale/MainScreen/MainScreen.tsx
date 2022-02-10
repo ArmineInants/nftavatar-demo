@@ -108,12 +108,13 @@ export const MainScreen: React.FC = observer(() => {
 					<div>
 						<div className={style.avatarsContainer}>
 							<video
+								id="promoVideo"
 								autoPlay
 								muted={true}
 								loop
 								controls={false}
 								preload="none"
-								poster="https://pin.it/5fZHwwX"
+								// poster="https://pin.it/5fZHwwX"
 								playsInline
 								style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
