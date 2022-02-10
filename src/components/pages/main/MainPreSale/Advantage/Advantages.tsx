@@ -15,9 +15,9 @@ type TAdvantages = {
 
 const ADVANTAGES: TAdvantages[] = [
 	{
-		name: '25K Unique ai generated Novatars',
-		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession.',
-		image: first,
+		name: 'Your own Avatar for social life',
+		info: 'Novatars can act as NFT profile pics on social networks. Twitter has recently applied NFT profile picture integration to its platform.',
+		image: third,
 	},
 	{
 		name: 'aging technology for Avatars',
@@ -25,9 +25,9 @@ const ADVANTAGES: TAdvantages[] = [
 		image: second,
 	},
 	{
-		name: 'Your own Avatar for social life',
-		info: 'Novatars can act as NFT profile pics on social networks. Twitter has recently applied NFT profile picture integration to its platform.',
-		image: third,
+		name: '25K Unique ai generated Novatars',
+		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession.',
+		image: first,
 	},
 	{
 		name: 'Find your Meta identity',

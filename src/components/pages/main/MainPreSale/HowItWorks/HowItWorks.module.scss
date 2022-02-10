@@ -56,9 +56,9 @@
                         width: 100%;
                     }
                     @include respond-to($mobile) {
-                        width: calc(100% + 174px);
+                        width: calc(100% + 100px);
                         position: relative;
-                        left: -87px;
+                        left: -50px;
                         // min-width: 502px;
                     }
                 }
