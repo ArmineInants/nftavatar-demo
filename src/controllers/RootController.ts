@@ -128,8 +128,11 @@ export class RootController {
 		try {
 			const hideWarmupAndPlayVideo = () => {
 				document.getElementById('warmupScreen')?.remove();
-				// @ts-ignore
-				document.getElementById('promoVideo')?.play();
+				const promoVideo = document.getElementById('promoVideo');
+				if (promoVideo) {
+					// @ts-ignore
+					promoVideo.currentTime = 0;
+				}
 				resolve(true);
 			};
 
