@@ -1,7 +1,5 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
-import { Grid } from 'swiper';
-import cx from 'classnames';
 import 'swiper/swiper-bundle.min.css';
 import 'swiper/swiper.min.css';
 import 'swiper/modules/navigation/navigation.min.css';
@@ -9,7 +7,7 @@ import 'swiper/modules/grid/grid.min.css';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
-import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
+import { isMobileWidth, isMobileOrTabletWidth } from 'utils/responsive';
 import { PRESS } from 'constants/press';
 import { Controls } from './Controls/Controls';
 import styles from './PressAboutUs.module.scss';
@@ -21,30 +19,28 @@ export const PressAboutUs: React.FC = () => {
 		window.open(href, '_blank');
 	};
 
-	let grid;
-	if (isMobileOrTabletWidth()) {
-		grid = {
-			rows: 2,
-		};
-	}
+	// @ts-ignore
+	const Wrapper = ({ children }) => isMobileOrTabletWidth() ? children : (
+		<ConstrainedBox>
+			{children}
+		</ConstrainedBox>
+	);
 
 	return (
 		<section className={styles.section}>
-			<ConstrainedBox>
+			<Wrapper>
 				<div className={styles.section__header} id={'pressAboutUs'}>
-					<h1 className={cx(styles.section__header__title, 'headline-semi-large-font')}>
+					<h1 className="headline-semi-large-font">
 						Press about us
 					</h1>
 				</div>
 				<div className={styles.pressCarousel}>
 					<Swiper
-						grid={grid}
-						slidesPerView={slidesPerView}
+						slidesPerView={isMobileOrTabletWidth() ? 'auto' : slidesPerView}
 						slidesPerGroup={slidesPerView}
 						className={styles.pressCarousel__swiper}
-						spaceBetween={24}
+						spaceBetween={isMobileWidth() ? 12 : 24}
 						speed={1000}
-						modules={isMobileOrTabletWidth() ? [Grid] : []}
 						cssMode
 					>
 						{PRESS.map((link) => (
@@ -76,11 +72,11 @@ export const PressAboutUs: React.FC = () => {
 						<Controls
 							totalSlides={PRESS.length}
 							slidesPerView={slidesPerView}
-							totalSlidesPerView={4}
+							totalSlidesPerView={slidesPerView}
 						/>
 					</Swiper>
 				</div>
-			</ConstrainedBox>
+			</Wrapper>
 		</section>
 	);
 };
