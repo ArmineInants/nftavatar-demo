@@ -18,7 +18,15 @@ export const Controls: React.FC<ControlsProps> = ({
 }) => {
 	const swiper = useSwiper();
 	const [activeIndex, setActiveIndex] = useState(0);
-	const snapGrid = totalSlides / totalSlidesPerView;
+	const totalSnapGrid = totalSlides / totalSlidesPerView;
+	const viewSnapGrid = totalSnapGrid > 6 ? 6 : totalSnapGrid;
+	let activePoint = Math.floor(activeIndex / (totalSnapGrid / 6));
+	if ((activePoint === viewSnapGrid - 1) && (activeIndex !== totalSnapGrid - 1)) {
+		activePoint = viewSnapGrid - 2;
+	}
+	if (activePoint === 0 && (activeIndex !== 0)) {
+		activePoint = 1;
+	}
 
 	useEffect(() => {
 		swiper.on('snapIndexChange', () => {
@@ -42,17 +50,17 @@ export const Controls: React.FC<ControlsProps> = ({
 				onClick={handleClickPrev}
 			/>
 			<div className={style.controls__progressBar}>
-				{range(snapGrid).map((item) => (
+				{range(viewSnapGrid).map((item) => (
 					<div
 						className={cx(style.controls__progressBar__point, {
-							[style.controls__progressBar__point_active]: activeIndex === item,
+							[style.controls__progressBar__point_active]: activePoint === item,
 						})}
 						key={item}
 					/>
 				))}
 			</div>
 			<button
-				disabled={activeIndex === snapGrid - 1}
+				disabled={activeIndex === totalSnapGrid - 1}
 				className={style.controls__buttonNext}
 				onClick={handleClickNext}
 			/>
