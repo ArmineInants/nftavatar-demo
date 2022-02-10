@@ -114,7 +114,7 @@ export const MainScreen: React.FC = observer(() => {
 								loop
 								controls={false}
 								preload="none"
-								poster="https://pin.it/5fZHwwX"
+								// poster="https://pin.it/5fZHwwX"
 								playsInline
 								style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
