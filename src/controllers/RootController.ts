@@ -127,12 +127,13 @@ export class RootController {
 	loadFonts = () => new Promise(function(resolve, reject) {
 		try {
 			const hideWarmupAndPlayVideo = () => {
-				document.getElementById('warmupScreen')?.remove();
+				const warmupScreen = document.getElementById('warmupScreen');
 				const promoVideo = document.getElementById('promoVideo');
-				if (promoVideo) {
+				if (promoVideo && warmupScreen) {
 					// @ts-ignore
 					promoVideo.currentTime = 0;
 				}
+				warmupScreen?.remove();
 				resolve(true);
 			};
 
