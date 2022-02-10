@@ -108,7 +108,7 @@ export const MainScreen: React.FC = observer(() => {
 					<div>
 						<div className={style.avatarsContainer}>
 							<video
-								autoPlay
+								id="promoVideo"
 								muted={true}
 								loop
 								controls={false}
