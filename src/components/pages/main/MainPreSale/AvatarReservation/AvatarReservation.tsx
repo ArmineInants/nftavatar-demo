@@ -76,9 +76,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre-sale and secure your spot for further
-							minting. You will be able to mint your Novatar later on with your
-							preferred gas fee.
+							Get your Novatar during the Pre-Sale stage and secure your spot for further minting with your preferred gas fee.
 						</p>
 						{/*
 						<div className={style.stageText}>
@@ -91,7 +89,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.furtherSales}>
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
-								THE FINAL SALES WILL BE A Dutch Auction
+								THE FINAL SALES WILL BE A DUTCH AUCTION
 							</span>
 							<div className={style.furtherSales__square} />
 						</div>
