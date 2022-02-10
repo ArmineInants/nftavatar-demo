@@ -68,72 +68,33 @@ export const SocialMedia: React.FC = () => {
 	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
 		setCurrentActivePoint(activePoint);
 		setCurrentScrollLeft(scrollLeft);
-	}, 100);
+	}, 50);
 
 	const onScroll = (e: any) => {
 		const scrollLeft = e.target?.scrollLeft;
-		// console.log(scrollLeft)
-		// if (scrollLeft > 328) {
-		// 	console.log('pre')
-		// 	e.stopPropagation();
-		// 	e.preventDefault();
-		// }
+
 		const scrollableWidth = isMobileWidth() ? 1032 / 3 : 1032 / 6;
 		// const percent = (scrollLeft / scrollableWidth) * 100;
 		// const pointPercent = 100 / pointsCount;
 		// const currentActivePoint = Math.floor(percent / pointPercent);
-
-		// console.log(scrollableWidth, scrollLeft, currentActivePoint)
 		let activePoint = 0;
-		if (scrollableWidth === scrollLeft) {
+		if (scrollLeft > 0 && scrollableWidth >= scrollLeft) {
 			activePoint = 1;
 		}
 		if (scrollableWidth < scrollLeft) {
 			activePoint = 2;
 		}
-		if (scrollableWidth > scrollLeft) {
+		if (scrollLeft === 0) {
 			activePoint = 0;
 		}
 		throttledSetCurrentActivePoint(activePoint, scrollLeft);
 	};
-
-	// useEffect(() => {
-	// 	const handleResize = () => {
-	// 		setOnMobile(isMobileWidth());
-	// 		if (onMobile) {
-	// 		}
-	// 		//console.log(isMobileWidth())
-	// 	};
-
-	// 	window.addEventListener('resize', handleResize);
-	// 	if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
-	// 	const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
-	// 	const cardWidth = wrapperWidth * cardPercentWidth;
-	// 	const cardContentWidth = cardWidth * cardCount;
-	// 	slideContentWidth.current = cardContentWidth;
-
-	// 	sliderElement?.current.addEventListener('scroll', (e: any) => {
-	// 		const scrollLeft = e.target?.scrollLeft;
-	// 		const scrollableWidth =
-	// 			cardContentWidth -
-	// 			(sliderElement as any)?.current.getBoundingClientRect().width +
-	// 			24 * cardCount;
-	// 		const percent = (scrollLeft / scrollableWidth) * 100;
-	// 		const pointPercent = 100 / pointsCount;
-	// 		const currentActivePoint = Math.floor(percent / pointPercent);
-	// 		throttledSetCurrentActivePoint(
-	// 			clamp(currentActivePoint, 0, pointsCount - 1),
-	// 			scrollLeft
-	// 		);
-	// 	});
-	// }, []);
 
 	useEffect(() => {
 		const handleResize = () => {
 			setOnMobile(isMobileWidth());
 			if (onMobile) {
 			}
-			//console.log(isMobileWidth())
 		};
 
 		window.addEventListener('resize', handleResize);
