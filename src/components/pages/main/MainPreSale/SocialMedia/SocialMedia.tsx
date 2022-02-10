@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 import cx from 'classnames';
 import style from 'components/pages/main/MainPreSale/SocialMedia/SocialMedia.module.scss';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
-import { isMobileWidth } from 'utils/responsive';
+import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 //import { Logo } from 'components/common/Logo/Logo';
 //import { Button } from 'components/common/buttons/Button/Button';
 //import { controller } from 'controllers/RootController';
@@ -15,19 +15,25 @@ import { ReactComponent as RedditIcon } from 'static/icons/Socials/media/reddit.
 import calendar from 'static/icons/Socials/calendar.png';
 //import arrow from 'static/icons/Socials/Arrow.svg';
 //import AvatarHexagon from './components/Avatar-hexagon.png';
-import BG from './components/BG.png';
-import BGActive from './components/BGActive.png';
-import BGTablet from './components/BGTablet.png';
-import BGMobileActive from './components/BGMobileActive.png';
-import BGMobile from './components/BGMobile.png';
+// import BG from './components/BG.png';
+// import BGActive from './components/BGActive.png';
+// import BGTablet from './components/BGTablet.png';
+// import BGMobileActive from './components/BGMobileActive.png';
+// import BGMobile from './components/BGMobile.png';
 //import AvatarRound from './components/Avatar-round.png';
 import RedditMiniIcon from './components/reddit-mini-icon.svg';
 import ShieldMiniIcon from './components/shield-mini-icon.svg';
-import { MobileSlider } from 'components/common/MobileSlider/MobileSlider';
+// import { MobileSlider } from 'components/common/MobileSlider/MobileSlider';
 //import { TWITTER_LINK } from 'constants/socials';
-import AvatarRound from './components/Avatar-round.svg';
-import AvatarHexagon from './components/Avatar-hexagon.svg';
+// import AvatarRound from './components/Avatar-round.svg';
+// import AvatarHexagon from './components/Avatar-hexagon.svg';
 import { TWITTER_LINK } from 'constants/socials';
+import { map, range, throttle } from 'lodash';
+import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
+
+// const cardCount = 3;
+const pointsCount = 3;
+// const cardPercentWidth = 1;
 
 const articles: any = {
 	twitter:
@@ -38,6 +44,89 @@ const articles: any = {
 
 export const SocialMedia: React.FC = () => {
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
+	const sliderElement = useRef<HTMLDivElement>(null);
+	const sliderContentWrapper = useRef<HTMLDivElement>(null);
+	// const slideContentWidth = 1032;
+
+	const [currentActivePoint, setCurrentActivePoint] = useState(0);
+	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
+
+	const slide = (side: 'left' | 'right') => {
+		if (!sliderElement?.current) return;
+		const currentScroll = sliderElement.current.scrollLeft;
+		const scrollWidth = isMobileWidth() ? 1032 / 3 : 1032 / 6;
+		const newScroll =
+			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
+		sliderElement.current.scrollTo({
+			top: 0,
+			left: newScroll,
+			behavior: 'smooth',
+		});
+		// throttledSetCurrentActivePoint(side === 'left' ? currentActivePoint - 1 : currentActivePoint + 1, newScroll);
+	};
+
+	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
+		setCurrentActivePoint(activePoint);
+		setCurrentScrollLeft(scrollLeft);
+	}, 100);
+
+	const onScroll = (e: any) => {
+		const scrollLeft = e.target?.scrollLeft;
+		// console.log(scrollLeft)
+		// if (scrollLeft > 328) {
+		// 	console.log('pre')
+		// 	e.stopPropagation();
+		// 	e.preventDefault();
+		// }
+		const scrollableWidth = isMobileWidth() ? 1032 / 3 : 1032 / 6;
+		// const percent = (scrollLeft / scrollableWidth) * 100;
+		// const pointPercent = 100 / pointsCount;
+		// const currentActivePoint = Math.floor(percent / pointPercent);
+
+		// console.log(scrollableWidth, scrollLeft, currentActivePoint)
+		let activePoint = 0;
+		if (scrollableWidth === scrollLeft) {
+			activePoint = 1;
+		}
+		if (scrollableWidth < scrollLeft) {
+			activePoint = 2;
+		}
+		if (scrollableWidth > scrollLeft) {
+			activePoint = 0;
+		}
+		throttledSetCurrentActivePoint(activePoint, scrollLeft);
+	};
+
+	// useEffect(() => {
+	// 	const handleResize = () => {
+	// 		setOnMobile(isMobileWidth());
+	// 		if (onMobile) {
+	// 		}
+	// 		//console.log(isMobileWidth())
+	// 	};
+
+	// 	window.addEventListener('resize', handleResize);
+	// 	if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
+	// 	const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
+	// 	const cardWidth = wrapperWidth * cardPercentWidth;
+	// 	const cardContentWidth = cardWidth * cardCount;
+	// 	slideContentWidth.current = cardContentWidth;
+
+	// 	sliderElement?.current.addEventListener('scroll', (e: any) => {
+	// 		const scrollLeft = e.target?.scrollLeft;
+	// 		const scrollableWidth =
+	// 			cardContentWidth -
+	// 			(sliderElement as any)?.current.getBoundingClientRect().width +
+	// 			24 * cardCount;
+	// 		const percent = (scrollLeft / scrollableWidth) * 100;
+	// 		const pointPercent = 100 / pointsCount;
+	// 		const currentActivePoint = Math.floor(percent / pointPercent);
+	// 		throttledSetCurrentActivePoint(
+	// 			clamp(currentActivePoint, 0, pointsCount - 1),
+	// 			scrollLeft
+	// 		);
+	// 	});
+	// }, []);
 
 	useEffect(() => {
 		const handleResize = () => {
@@ -53,13 +142,14 @@ export const SocialMedia: React.FC = () => {
 	const TwitterCard: React.FC = () => (
 		<MediaCard classNames={cx(style.twitter)} type={'twitter'}>
 			<div className={style.mediaCard__socialWindow}>
-				<picture className={style.backgroundPicture}>
+				<div className={style.backgroundPicture} />
+				{/* <picture className={style.backgroundPicture}>
+					<source srcSet={BGMobile} media="(max-width: 1279px)" />
 					<source srcSet={BGMobile} media="(max-width: 767px)" />
-					<source srcSet={BGTablet} media="(max-width: 1279px)" />
-
 					<img src={BG} alt={'Meta Identity'} />
-				</picture>
-				<img src={AvatarHexagon} alt={'Meta Identity'} className={style.avatar} />
+				</picture> */}
+				{/* <img src={AvatarHexagon} alt={'Meta Identity'} className={style.avatar} /> */}
+				<div className={style.avatar} />
 				<div className={style.content}>
 					<a
 						className={style.follow}
@@ -69,8 +159,6 @@ export const SocialMedia: React.FC = () => {
 					>
 						Follow
 					</a>
-
-					{/* <p className={style.follow}>Follow</p> */}
 
 					<div className={style.bio}>
 						<p className={style.accountTitle}>CaseyNFT</p>
@@ -107,13 +195,15 @@ export const SocialMedia: React.FC = () => {
 	const MetaCard: React.FC = () => (
 		<MediaCard classNames={cx(style.meta)} type={'meta'}>
 			<div className={style.mediaCard__socialWindow}>
-				<picture className={cx(style.backgroundPicture, style.activeBackground)}>
+				{/* <picture className={cx(style.backgroundPicture, style.activeBackground)}>
 					<source srcSet={BGMobileActive} media="(max-width: 1279px)" />
 					<source srcSet={BGMobileActive} media="(max-width: 767px)" />
 					<img src={BGActive} alt={'Meta Identity'} />
-				</picture>
+				</picture> */}
+				<div className={style.backgroundPicture} />
+				<div className={style.avatar} />
 
-				<img src={AvatarRound} alt={'Meta Identity'} className={style.avatar} />
+				{/* <img src={AvatarRound} alt={'Meta Identity'} className={style.avatar} /> */}
 				<div className={style.content}>
 					<div className={style.bio}>
 						<p className={style.accountTitle}>CaseyNFT</p>
@@ -147,13 +237,15 @@ export const SocialMedia: React.FC = () => {
 	const RedditCard: React.FC = () => (
 		<MediaCard classNames={cx(style.reddit)} type={'reddit'}>
 			<div className={style.mediaCard__socialWindow}>
-				<picture className={style.backgroundPicture}>
+				{/* <picture className={style.backgroundPicture}>
 					<source srcSet={BGMobile} media="(max-width: 1279px)" />
 					<source srcSet={BGMobile} media="(max-width: 767px)" />
 					<img src={BG} alt={'Meta Identity'} />
-				</picture>
+				</picture> */}
+				<div className={style.backgroundPicture} />
+				<div className={style.avatar} />
 
-				<img src={AvatarRound} alt={'Meta Identity'} className={style.avatar} />
+				{/* <img src={AvatarRound} alt={'Meta Identity'} className={style.avatar} /> */}
 				<div className={style.content}>
 					<div className={style.bio}>
 						<div className={style.titleWrapper}>
@@ -205,27 +297,60 @@ export const SocialMedia: React.FC = () => {
 							as an NFT profile pic.
 						</p>
 					</div>
-					{
-						//ADD SLIDER:
-						//!onMobile ? (
-						true ? (
-							<div className={style.mediaCard__container}>
+				</div>
+			</ConstrainedBox>
+			<div className={style.novatarList}>
+				<div className={style.sliderList} ref={sliderElement} onScroll={onScroll}>
+					<ConstrainedBox boxClass={style.box}>
+						<div className={style.wrapper}>
+							<div className={style.mediaCard__container} ref={sliderContentWrapper}>
 								<TwitterCard />
 								<MetaCard />
 								<RedditCard />
 							</div>
-						) : (
-							<div className={style.mediaCard__container}>
-								<MobileSlider>
-									<TwitterCard />
-									<MetaCard />
-									<RedditCard />
-								</MobileSlider>
-							</div>
-						)
-					}
+						</div>
+					</ConstrainedBox>
 				</div>
-			</ConstrainedBox>
+			</div>
+			{!!isMobileOrTabletWidth() && (
+				<ConstrainedBox>
+					<div className={style.navigationWrapper}>
+						<div
+							className={cx(
+								style.navigationButton,
+								style.navLeft,
+								currentScrollLeft > 0 && style.navActive
+							)}
+							onClick={() => slide('left')}
+						>
+							<ArrowIcon />
+						</div>
+						<div className={style.progressBar}>
+							{map(range(pointsCount), (i) => {
+								return (
+									<div
+										key={i}
+										className={cx(
+											style.progressPoint,
+											currentActivePoint === i && style.activeProgressPoint
+										)}
+									/>
+								);
+							})}
+						</div>
+						<div
+							className={cx(
+								style.navigationButton,
+								style.navRight,
+								currentActivePoint < pointsCount - 1 && style.navActive
+							)}
+							onClick={() => slide('right')}
+						>
+							<ArrowIcon />
+						</div>
+					</div>
+				</ConstrainedBox>
+			)}
 		</section>
 	);
 };
