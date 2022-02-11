@@ -66,6 +66,7 @@
                     max-height: 93px;
                     min-width: 220px;
                     max-width: 232px;
+                    object-fit: contain;
                 }
             }
 
@@ -167,6 +168,11 @@
                 &__header {
                     height: 70px;
                     min-height: 70px;
+
+                    &__icon {
+                        max-height: 85%;
+                        object-fit: contain;
+                    }
                 }
 
                 &__content {
