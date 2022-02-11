@@ -124,25 +124,26 @@ export class RootController {
 		}
 	};
 
-	loadFonts = () => new Promise(function(resolve, reject) {
-		try {
-			const hideWarmupAndPlayVideo = () => {
-				const warmupScreen = document.getElementById('warmupScreen');
-				const promoVideo = document.getElementById('promoVideo');
-				if (promoVideo && warmupScreen) {
-					// @ts-ignore
-					promoVideo.currentTime = 0;
-				}
-				warmupScreen?.remove();
-				resolve(true);
-			};
+	loadFonts = () =>
+		new Promise(function (resolve, reject) {
+			try {
+				const hideWarmupAndPlayVideo = () => {
+					const warmupScreen = document.getElementById('warmupScreen');
+					const promoVideo = document.getElementById('promoVideo');
+					if (promoVideo && warmupScreen) {
+						// @ts-ignore
+						promoVideo.currentTime = 0;
+					}
+					warmupScreen?.remove();
+					resolve(true);
+				};
 
-			document.fonts.ready.then(hideWarmupAndPlayVideo);
-			setTimeout(hideWarmupAndPlayVideo, 3000);
-		} catch (e) {
-			reject(e);
-		}
-	});
+				document.fonts.ready.then(hideWarmupAndPlayVideo);
+				setTimeout(hideWarmupAndPlayVideo, 3000);
+			} catch (e) {
+				reject(e);
+			}
+		});
 
 	warmup = async (): Promise<void> => {
 		if (this.router.currentPage !== ERoute.Main) {

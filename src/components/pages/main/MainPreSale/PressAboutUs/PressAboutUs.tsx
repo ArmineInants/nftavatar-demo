@@ -20,19 +20,14 @@ export const PressAboutUs: React.FC = () => {
 	};
 
 	// @ts-ignore
-	const Wrapper = ({ children }) => isMobileOrTabletWidth() ? children : (
-		<ConstrainedBox>
-			{children}
-		</ConstrainedBox>
-	);
+	const Wrapper = ({ children }) =>
+		isMobileOrTabletWidth() ? children : <ConstrainedBox>{children}</ConstrainedBox>;
 
 	return (
 		<section className={styles.section}>
 			<Wrapper>
 				<div className={styles.section__header} id={'pressAboutUs'}>
-					<h1 className="headline-semi-large-font">
-						Press about us
-					</h1>
+					<h1 className="headline-semi-large-font">Press about us</h1>
 				</div>
 				<div className={styles.pressCarousel}>
 					<Swiper

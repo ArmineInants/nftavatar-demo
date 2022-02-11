@@ -21,10 +21,10 @@ export const Controls: React.FC<ControlsProps> = ({
 	const totalSnapGrid = totalSlides / totalSlidesPerView;
 	const viewSnapGrid = totalSnapGrid > 6 ? 6 : totalSnapGrid;
 	let activePoint = Math.floor(activeIndex / (totalSnapGrid / 6));
-	if ((activePoint === viewSnapGrid - 1) && (activeIndex !== totalSnapGrid - 1)) {
+	if (activePoint === viewSnapGrid - 1 && activeIndex !== totalSnapGrid - 1) {
 		activePoint = viewSnapGrid - 2;
 	}
-	if (activePoint === 0 && (activeIndex !== 0)) {
+	if (activePoint === 0 && activeIndex !== 0) {
 		activePoint = 1;
 	}
 
