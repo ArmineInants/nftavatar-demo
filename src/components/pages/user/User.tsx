@@ -22,7 +22,7 @@ import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discor
 import { WhitelistBlock } from './Wishlist/WhitelistBlock';
 import ellipse1 from './components/Ellipse-left.svg';
 import ellipse2 from './components/Ellipse-right.svg';
-import { mainScreenVideoPath } from 'constants/static';
+import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 
 export const User: React.FC = observer(() => {
 	const {
@@ -152,7 +152,7 @@ export const User: React.FC = observer(() => {
 										loop
 										controls={false}
 										preload="none"
-										poster="https://pin.it/5fZHwwX"
+										poster={mainScreenVideoPoster}
 										playsInline
 										// disablePictureInPicture
 									>
