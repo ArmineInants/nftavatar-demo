@@ -31,7 +31,7 @@ import { gweiCostInEth } from 'constants/eth';
 import { EReload } from 'enum/reload';
 import { web3Controller } from 'controllers/Web3Controller';
 import { EProviders, EWalletName } from 'enum/web3';
-import { isCoinbaseBrowser } from 'utils/browser';
+import { isCoinbaseBrowser, isMetamaskMobileBrowser } from 'utils/browser';
 import { getAccessToken } from 'utils/axiosjwt';
 import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
@@ -194,9 +194,15 @@ export class RootController {
 
 		if (isCoinbaseBrowser()) {
 			await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
-		} else {
-			this.registration.showInstructionsIfNotSetProvider();
+			return;
 		}
+
+		if (isMetamaskMobileBrowser()) {
+			await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
+			return;
+		}
+
+		this.registration.showInstructionsIfNotSetProvider();
 	};
 
 	getCosts = async (): Promise<void> => {

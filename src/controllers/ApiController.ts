@@ -60,6 +60,9 @@ class ApiController {
 				coinbase: {
 					link: '',
 				},
+				metamask: {
+					link: '',
+				},
 				network: {
 					id: '1',
 				},
