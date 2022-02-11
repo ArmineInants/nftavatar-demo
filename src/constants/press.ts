@@ -63,6 +63,9 @@ export const PRESS = [
 		href: 'https://ambcrypto.com/novatar-a-new-nft-project-that-changes-the-perception-of-digital-identity/',
 		icon: ambcryptoSvg,
 		text: 'The newly launching NFT project The Novatar is a Metaverse of 25K limited collection of avatars, which is here to become your new identity and the ticket into virtual life.   All the 25K Novatars are newborn babies. All of them are',
+		style: {
+			maxHeight: '50%',
+		},
 	},
 	{
 		href: 'https://cryptodaily.co.uk/2021/12/the-novatar-is-ready-to-revolutionize-the-way-we-think-about-digital-identities',
@@ -113,11 +116,17 @@ export const PRESS = [
 		href: 'https://realdigitalmarket.com/the-novatar-an-nft-as-a-new-identity-and-virtual-life-gateway/',
 		icon: realdigitalmarket,
 		text: 'Novatar, a newly began NFT undertaking, will get a brand new identification and experiences the journey of digital life. The 25,000 Novatars are all newborns; every has distinctive and totally different facial expressions and options',
+		style: {
+			maxHeight: '40%',
+		},
 	},
 	{
 		href: 'https://micky.com.au/the-novatar-becomes-most-innovative-project-for-establishing-new-meta-identity/',
 		icon: micky,
 		text: 'NFTs on the Ethereum blockchain are common, but the aging NFTs in the form of Novatars is something new. The first-ever aging technology for the blockchain has set roots, and this is going to be epic!  According to the futurists',
+		style: {
+			maxHeight: '36%',
+		},
 	},
 	{
 		href: 'https://blockonomi.com/the-novatar-new-blockchain-based-avatar-project-offers-25k-aging-nfts/',

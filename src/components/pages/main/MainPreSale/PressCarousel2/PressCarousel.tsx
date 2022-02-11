@@ -53,6 +53,7 @@ export const PressCarousel: React.FC = () => {
 								className={style.swiperSlide__content__icon}
 								alt=""
 								src={link.icon}
+								style={link.style}
 							/>
 						</a>
 					</SwiperSlide>
