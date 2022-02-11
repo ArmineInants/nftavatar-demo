@@ -3,12 +3,6 @@
 
 .pressCarousel {
     margin-top: 36px;
-
-    :global {
-        .swiper-wrapper {
-            transition-timing-function: linear;
-        }
-    }
     //&:after {
     //    content: "";
     //    position: absolute;

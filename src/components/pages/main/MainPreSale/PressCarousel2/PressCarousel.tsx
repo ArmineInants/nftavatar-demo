@@ -13,36 +13,19 @@ import style from 'components/pages/main/MainPreSale/PressCarousel2/PressCarouse
 export const PressCarousel: React.FC = () => {
 	const navigationPrevRef = useRef(null);
 	const navigationNextRef = useRef(null);
-	// const swiperRef = useRef(null);
-	//
-	// useEffect(() => {
-	// 	const interval = setInterval(() => {
-	// 		// @ts-ignore
-	// 		// console.log('swiperRef.current', swiperRef.current);
-	// 		swiperRef.current?.slideNext();
-	// 		// swiperRef.current?.slideReset();
-	// 	}, 2500);
-	//
-	// 	return () => {
-	// 		clearInterval(interval);
-	// 	}
-	// 	console.log('swiperRef.current', swiperRef.current);
-	// }, []);
-
+fixed carousel
 	return (
 		<div className={style.pressCarousel}>
 			<Swiper
 				loop
 				centeredSlides={!isMobileWidth()}
 				slidesPerView={isMobileWidth() ? 2 : 'auto'}
-				loopedSlides={20}
+				loopedSlides={10}
 				navigation={{
 					prevEl: navigationPrevRef.current,
 					nextEl: navigationNextRef.current,
 				}}
 				onBeforeInit={(swiper) => {
-					// @ts-ignore
-					// swiperRef.current = swiper;
 					// @ts-ignore
 					swiper.params.navigation.prevEl = navigationPrevRef.current;
 					// @ts-ignore
@@ -52,7 +35,6 @@ export const PressCarousel: React.FC = () => {
 					delay: 2500,
 					disableOnInteraction: false,
 					pauseOnMouseEnter: true,
-					waitForTransition: true,
 				}}
 				className={style.pressCarousel__swiper}
 				spaceBetween={24}
