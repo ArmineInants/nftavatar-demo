@@ -9,7 +9,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 // import { map, range } from 'lodash';
-import { mainScreenVideoPath } from 'constants/static';
+import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 // import { controller } from 'controllers/RootController';
 // import { Timer } from './Timer/Timer';
 import { viewportScrollTo } from 'utils/viewport';
@@ -114,7 +114,7 @@ export const MainScreen: React.FC = observer(() => {
 								loop
 								controls={false}
 								preload="none"
-								// poster="https://pin.it/5fZHwwX"
+								poster={mainScreenVideoPoster}
 								playsInline
 								// style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
