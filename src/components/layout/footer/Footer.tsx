@@ -40,7 +40,14 @@ export const Footer: React.FC = () => {
 						</ul>
 						<ul className={style.usefulLinks__list}>
 							<li className={style.usefulLinks__list__item}>
-								<Link href={avatarPaperPath}>Novatar Paper</Link>
+								<Link to={ERoute.Main} onClick={() => viewportScrollTo('wishlist-block')}>
+									Wishlist
+								</Link>
+							</li>
+							<li className={style.usefulLinks__list__item}>
+								<Link href={avatarPaperPath}>
+									Novatar Paper
+								</Link>
 							</li>
 						</ul>
 					</div>
