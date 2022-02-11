@@ -13,7 +13,7 @@ import style from 'components/pages/main/MainPreSale/PressCarousel2/PressCarouse
 export const PressCarousel: React.FC = () => {
 	const navigationPrevRef = useRef(null);
 	const navigationNextRef = useRef(null);
-fixed carousel
+
 	return (
 		<div className={style.pressCarousel}>
 			<Swiper
