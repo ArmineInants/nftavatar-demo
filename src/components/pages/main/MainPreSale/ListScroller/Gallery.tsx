@@ -9,7 +9,7 @@ import { ChildrenList } from './ChildrenList';
 
 export const Gallery: React.FC = observer(() => {
 	return (
-		<section className={style.section}>
+		<section className={cx(style.mainSection, style.section)}>
 			<ConstrainedBox>
 				<h1 className={cx(style.title, 'headline-semi-large-font')}>Gallery</h1>
 			</ConstrainedBox>
