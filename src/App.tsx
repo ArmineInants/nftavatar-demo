@@ -50,7 +50,7 @@ const App: React.FC = observer(() => {
 					<WrongNetworkBanner />
 				) : (
 					<Switch>
-						<Route path={ERoute.User} component={User} />
+						<Route path={ERoute.User} component={User} exact strict />
 						<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
 
 						<Route exact path={ERoute.Main} component={Main} />
