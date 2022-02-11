@@ -23,10 +23,7 @@ export const Header: React.FC = observer(() => {
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
-	const iconsList = isMobileWidth() ? [
-		socialTypes.discord,
-		socialTypes.instagram,
-	] : undefined;
+	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.instagram] : undefined;
 
 	// @ts-ignore
 	return (
@@ -54,9 +51,7 @@ export const Header: React.FC = observer(() => {
 						</div>
 						<div className={style.userStateAndSocials}>
 							<div className={style.headerSocials}>
-								<Socials
-									iconsList={iconsList}
-								/>
+								<Socials iconsList={iconsList} />
 							</div>
 							<UserState />
 						</div>

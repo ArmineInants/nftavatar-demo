@@ -54,6 +54,7 @@ export const ChooseAge: React.FC = () => {
 							onMouseMove={slideOver}
 							onTouchMove={slideOver}
 							onClick={drop}
+							onTouchEnd={drop}
 						>
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}

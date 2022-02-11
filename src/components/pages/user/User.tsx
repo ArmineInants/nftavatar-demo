@@ -42,9 +42,11 @@ export const User: React.FC = observer(() => {
 	}
 
 	return (
-		<ConstrainedBox wrapperClass={cx({
-			[style.content_hidden]: !isCurrentUserPage,
-		})}>
+		<ConstrainedBox
+			wrapperClass={cx({
+				[style.content_hidden]: !isCurrentUserPage,
+			})}
+		>
 			<ContentLayout
 				breadcrumbs={[
 					{
