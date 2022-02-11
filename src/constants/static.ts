@@ -1,5 +1,5 @@
-import mainVideo from 'static/videos/NOVATARS_PROMO_004.mp4';
-import mainScreenVideo from 'static/videos/Novatar_MainPage_3.mp4';
+import mainVideo from 'static/videos/Novatar_MainPage_7.mp4';
+import mainScreenVideo from 'static/videos/Novatar_MainPage_7.mp4';
 import { langService } from 'services/LangService';
 
 export const avatarPaperPath = '/Novatar_Paper.pdf';
