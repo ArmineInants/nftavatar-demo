@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import cx from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
-import avatars from 'static/images/MainPage/evolution2.png';
+// import avatars from 'static/images/MainPage/evolution2.png';
 import { Button } from 'components/common/buttons/Button/Button';
 import { observer } from 'mobx-react-lite';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
-import novatarPoster from 'static/images/NOVATARS_PROMO_7.png';
-import { map, range } from 'lodash';
+// import { map, range } from 'lodash';
 import { mainScreenVideoPath } from 'constants/static';
 // import { controller } from 'controllers/RootController';
 // import { Timer } from './Timer/Timer';
@@ -17,13 +16,13 @@ import { viewportScrollTo } from 'utils/viewport';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
-const imagesList = {
-	1: '',
-	2: avatars,
-};
+// const imagesList = {
+// 	1: '',
+// 	2: avatars,
+// };
 
 export const MainScreen: React.FC = observer(() => {
-	const [currentImage, setCurrentImage] = useState(1);
+	// const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
 	// const onTimerClickHandler = () => {
 	// 	viewportScrollTo('presale-stages');
@@ -31,13 +30,13 @@ export const MainScreen: React.FC = observer(() => {
 
 	// const { isPresaleDateNotExpired } = controller.home;
 
-	const slide = (side: 'left' | 'right') => {
-		if (side === 'left' && currentImage !== 1) {
-			setCurrentImage(currentImage - 1);
-		} else if (side === 'right' && currentImage !== Object.keys(imagesList).length) {
-			setCurrentImage(currentImage + 1);
-		}
-	};
+	// const slide = (side: 'left' | 'right') => {
+	// 	if (side === 'left' && currentImage !== 1) {
+	// 		setCurrentImage(currentImage - 1);
+	// 	} else if (side === 'right' && currentImage !== Object.keys(imagesList).length) {
+	// 		setCurrentImage(currentImage + 1);
+	// 	}
+	// };
 
 	return (
 		<section className={style.mainScreen}>
@@ -115,22 +114,22 @@ export const MainScreen: React.FC = observer(() => {
 								loop
 								controls={false}
 								preload="none"
-								poster={novatarPoster}
+								// poster="https://pin.it/5fZHwwX"
 								playsInline
-								style={{ display: currentImage === 1 ? 'block' : 'none' }}
+								// style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
 							>
 								<source src={mainScreenVideoPath + '#t=0'} type="video/mp4" />
 							</video>
-							<img
+							{/* <img
 								src={(imagesList as any)[currentImage] as string}
 								className={style.avatarWrapper}
 								alt="baby and woman Novatars"
 								style={{ display: currentImage === 2 ? 'block' : 'none' }}
 								loading={'lazy'}
-							/>
+							/> */}
 						</div>
-						<div className={style.navigationWrapper}>
+						{/* <div className={style.navigationWrapper}>
 							<div
 								className={cx(
 									style.navigationButton,
@@ -167,7 +166,7 @@ export const MainScreen: React.FC = observer(() => {
 							>
 								<ArrowIcon />
 							</div>
-						</div>
+						</div> */}
 					</div>
 				</ConstrainedBox>
 				{/* {!!isPresaleDateNotExpired && (

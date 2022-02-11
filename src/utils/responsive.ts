@@ -2,7 +2,10 @@ import { mobile, tablet } from 'constants/CSS';
 import { isCoinbaseBrowser } from 'utils/browser';
 
 export const isMobileOrTablet = (): boolean => {
-	return /(android|iphone|ipad|mobile)/i.test(navigator.userAgent);
+	return (
+		/(android|iphone|ipad|mobile)/i.test(navigator.userAgent) ||
+		(/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document)
+	);
 };
 
 export const isAndroid = (): boolean => {

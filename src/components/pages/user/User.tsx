@@ -22,7 +22,7 @@ import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discor
 import { WhitelistBlock } from './Wishlist/WhitelistBlock';
 import ellipse1 from './components/Ellipse-left.svg';
 import ellipse2 from './components/Ellipse-right.svg';
-import { mainVideoPath } from 'constants/static';
+import { mainScreenVideoPath } from 'constants/static';
 
 export const User: React.FC = observer(() => {
 	const {
@@ -42,9 +42,11 @@ export const User: React.FC = observer(() => {
 	}
 
 	return (
-		<ConstrainedBox wrapperClass={cx({
-			[style.content_hidden]: !isCurrentUserPage,
-		})}>
+		<ConstrainedBox
+			wrapperClass={cx({
+				[style.content_hidden]: !isCurrentUserPage,
+			})}
+		>
 			<ContentLayout
 				breadcrumbs={[
 					{
@@ -154,7 +156,10 @@ export const User: React.FC = observer(() => {
 										playsInline
 										// disablePictureInPicture
 									>
-										<source src={mainVideoPath + '#t=0.1'} type="video/mp4" />
+										<source
+											src={mainScreenVideoPath + '#t=0.1'}
+											type="video/mp4"
+										/>
 									</video>
 									{/* <img src={avatar} className={style.avatar} loading={'lazy'} /> */}
 									<div className={style.buyTopBlock}>

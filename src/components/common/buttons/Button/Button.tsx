@@ -5,20 +5,20 @@ import cx from 'classnames';
 import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
 import style from 'components/common/buttons/Button/Button.module.scss';
 import { Loader } from 'components/common/Loader/Loader';
-import { ReactComponent as transparent } from './images/transparent.svg';
-import { ReactComponent as transparentThin } from './images/transparent-thin.svg'; //replace when will have in design
-import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
-import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
-import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
+// import { ReactComponent as transparent } from './images/transparent.svg';
+// import { ReactComponent as transparentThin } from './images/transparent-thin.svg'; //replace when will have in design
+// import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
+// import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
+// import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
 import { ReactComponent as BatteryLeft } from './images/battery-left.svg';
 import { ReactComponent as BatteryRight } from './images/battery-right.svg';
-import {
-	ReactComponent as white,
-	ReactComponent as whiteThin,
-	ReactComponent as whiteXHigh,
-} from './images/white-thin.svg'; //replace when will have in design //replace when will have in design
-import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
-import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
+// import {
+// 	ReactComponent as white,
+// 	ReactComponent as whiteThin,
+// 	ReactComponent as whiteXHigh,
+// } from './images/white-thin.svg'; //replace when will have in design //replace when will have in design
+// import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
+// import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
 // import lines from './images/lines.png';
 
@@ -72,7 +72,7 @@ export const Button: React.FC<ButtonProps> = ({
 	loadingSettings,
 	animatedArrow = false,
 	height = 48,
-	width = 181,
+	width = 183,
 	heightToWidth = 'default',
 	brackets = false,
 	animated = false,
@@ -94,32 +94,37 @@ export const Button: React.FC<ButtonProps> = ({
 		return button;
 	};
 
-	let Background;
-	switch (heightToWidth) {
-		case 'xthin': {
-			Background = buttonType === 'transparent' ? transparentXThin : whiteXThin;
-			break;
-		}
-		case 'thin': {
-			Background = buttonType === 'transparent' ? transparentThin : whiteThin;
-			break;
-		}
-		case 'high': {
-			Background = buttonType === 'transparent' ? transparentHigh : whiteHigh;
-			break;
-		}
-		case 'xhigh': {
-			Background = buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
-			break;
-		}
-		default: {
-			Background = buttonType === 'transparent' ? transparent : white;
-		}
-	}
+	// let Background;
+	// switch (heightToWidth) {
+	// 	case 'xthin': {
+	// 		Background = buttonType === 'transparent' ? transparentXThin : whiteXThin;
+	// 		break;
+	// 	}
+	// 	case 'thin': {
+	// 		Background = buttonType === 'transparent' ? transparentThin : whiteThin;
+	// 		break;
+	// 	}
+	// 	case 'high': {
+	// 		Background = buttonType === 'transparent' ? transparentHigh : whiteHigh;
+	// 		break;
+	// 	}
+	// 	case 'xhigh': {
+	// 		Background = buttonType === 'transparent' ? transparentXHigh : whiteXHigh;
+	// 		break;
+	// 	}
+	// 	default: {
+	// 		Background = buttonType === 'transparent' ? transparent : white;
+	// 	}
+	// }
 	if (buttonType === 'battery') {
 		// Background = battery;
 		width = 226;
 		height = 80;
+	}
+	if (buttonType === 'transparent') {
+		// Background = battery;
+		width = width - 2;
+		height = height - 2;
 	}
 
 	return wrapper(
@@ -145,13 +150,14 @@ export const Button: React.FC<ButtonProps> = ({
 			{...props}
 		>
 			{buttonType === 'transparent' && (
-				<Background
-					className={style.button__background}
-					style={{
-						width: `${width}px`,
-						height: `${height}px`,
-					}}
-				/>
+				// <Background
+				// 	className={style.button__background}
+				// 	style={{
+				// 		width: `${width}px`,
+				// 		height: `${height}px`,
+				// 	}}
+				// />
+				<div className={style.button__background} />
 			)}
 			{buttonType === 'battery' && (
 				<div className={style.background}>

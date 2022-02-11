@@ -17,28 +17,28 @@
     background-position: center;
     background-position-x: 50vw;
     background-repeat: no-repeat;
-    background-size: 1899px;
+    background-size: 1258px;
     & > div {
         height: 100%;
     }
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($laptop) {
-        background-size: 1799px;
+        background-size: 1200px;
     }
     @include respond-to($tablet) {
         background-attachment: unset;
-        background-image: url("./components/avatars-tablet.png");
+        background-image: url("./components/avatars-tab.png");
         margin-bottom: 90px;
         margin-top: 56px;
         // background-size: cover;
-        background-size: 791px;
+        background-size: 550px;
         // background-position-y: top;
     }
     @include respond-to($mobile) {
         margin-bottom: 44px;
         margin-top: 48px;
-        height: 580px;
+        height: 455px;
         position: relative;
         background-image: none;
         box-shadow: none;
@@ -71,10 +71,15 @@
             background-position: center;
             background-position-y: top;
             background-repeat: no-repeat;
-            background-size: 824px;
+            background-size: 534px;
             z-index: 0;
         }
     }
+    // @include respond-to('(max-width: 534px)') {
+    //     &:after {
+    //         background-size: 534px;
+    //     }
+    // }
 
     .wrapper {
         // overflow: hidden;

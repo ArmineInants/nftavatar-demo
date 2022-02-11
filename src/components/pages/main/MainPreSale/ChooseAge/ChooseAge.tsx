@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { createRef, useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.scss';
@@ -9,11 +9,13 @@ import { ReactComponent as CommentLineAvatar } from './components/commentLine-av
 import { ReactComponent as Comment } from './components/Comment.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
+import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
 	const [isClicked, setIsClicked] = useState(false);
 	const sliderBox = document.getElementById('slider-box');
+	const contentRef = createRef<HTMLDivElement>();
 	let rect: any = {};
 	if (sliderBox) {
 		rect = sliderBox.getBoundingClientRect();
@@ -24,6 +26,7 @@ export const ChooseAge: React.FC = () => {
 
 	const slideOver = (event: any) => {
 		if (!isClicked) return false;
+		disableBodyScroll(contentRef.current as any);
 		const e = isMobileOrTablet() && event?.touches ? event?.touches[0] : event;
 		if (!e) {
 			return false;
@@ -37,19 +40,21 @@ export const ChooseAge: React.FC = () => {
 
 	const drop = () => {
 		setIsClicked(false);
+		clearAllBodyScrollLocks();
 	};
 	return (
 		<section className={style.section}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.blockBorders} />
-					<div className={style.blockLeft}>
+					<div className={style.blockLeft} ref={contentRef}>
 						<div
 							className={cx(style.sliderBox, 'img-comp-container')}
 							id={'slider-box'}
 							onMouseMove={slideOver}
 							onTouchMove={slideOver}
 							onClick={drop}
+							onTouchEnd={drop}
 						>
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}

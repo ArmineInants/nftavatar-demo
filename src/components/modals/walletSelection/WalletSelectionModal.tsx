@@ -64,13 +64,15 @@ export const WalletSelectionModal: React.FC = observer(() => {
 	} else {
 		wallets = [
 			{
-				onClick: () => window.location.href = appSettings ? appSettings.metamask.link : '',
+				onClick: () =>
+					(window.location.href = appSettings ? appSettings.metamask.link : ''),
 				icon: Metamask,
 				iconAlt: 'Metamask icon',
 				text: EWalletName.Metamask,
 			},
 			{
-				onClick: () => window.location.href = appSettings ? appSettings.coinbase.link : '',
+				onClick: () =>
+					(window.location.href = appSettings ? appSettings.coinbase.link : ''),
 				icon: Coinbase,
 				iconAlt: 'Coinbase icon',
 				text: EWalletName.Coinbase,

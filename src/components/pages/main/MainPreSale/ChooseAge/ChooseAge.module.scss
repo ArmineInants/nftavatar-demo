@@ -283,10 +283,10 @@
         }
         .slideZone {
             animation: leftRightmove 1.3s linear both infinite;
-            width: 50px;
+            width: 100px;
             height: 620px;
             position: absolute;
-            left: -27px;
+            left: -54px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -294,12 +294,12 @@
             z-index: 10;
             cursor: move;
             .slideLine {
-                width: 6px;
+                width: 8px;
                 height: 620px;
                 background-color: white;
                 z-index: 4;
                 position: relative;
-                left: 6px;
+                left: 10px;
             }
             .blueLine {
                 width: 12px;
@@ -453,12 +453,13 @@
 
 @keyframes leftRightmove {
     0% {
-        margin-left: -2px;
+        margin-left: -4px;
     }
     50% {
-        margin-left: 2px;
+        margin-left: 4px;
     }
     100% {
-        margin-left: -2px;
+        margin-left: -4px;
     }
 }
+

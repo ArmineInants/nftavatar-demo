@@ -206,6 +206,13 @@
 .box {
     position: relative;
 }
+.how-it-works-section-appeared {
+    picture {
+        img {
+            animation: appearOpacity 3s ease both;
+        }
+    }
+}
 
 @keyframes appear {
     0% {
@@ -231,6 +238,15 @@
     }
     100% {
         transform: translateY(0%);
+    }
+}
+
+@keyframes appearOpacity {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
     }
 }
 
