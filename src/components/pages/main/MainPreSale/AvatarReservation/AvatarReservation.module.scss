@@ -8,11 +8,11 @@
     // overflow-y: visible;
     @include respond-to($tablet) {
         margin-bottom: 48px;
-        margin-top: 40px;
+        margin-top: 100px;
     }
     @include respond-to($mobile) {
         margin-bottom: 48px;
-        margin-top: 32px;
+        margin-top: 100px;
     }
     .wrapper {
         text-align: center;
@@ -31,7 +31,12 @@
             align-items: center;
 
             .title {
-                margin-bottom: 24px;
+                margin-bottom: 48px;
+
+                @include respond-to($tablet) {
+                    margin-bottom: 24px;
+                }
+
                 span {
                     padding-left: 10px;
                     @include respond-to($mobile) {
@@ -73,43 +78,41 @@
             }
 
             .description {
+                max-width: 597px;
                 color: white;
-                max-width: 799px;
+                font-family: $fontFamilySecond;
+
                 @include respond-to($mobile) {
                     max-width: 328px;
                  }
             }
             ///timer
             .center {
-                width: 50%;
                 position: relative;
-                top: 0px;
                 z-index: 2;
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
-                align-items: center;
-                height: 117px;
-                margin-top: 32px;
+                margin-top: 48px;
                 margin-bottom: 50px;
+
                 @include respond-to($tablet) {
+                   margin-top: 24px;
                    width: 100%;
                    max-width: 680px;
-                   top: unset;
-                   bottom: 0;
                    justify-content: space-between;
                    align-items: flex-start;
                    padding-top: 0;
-                   gap: unset;
                 }
+
                 @include respond-to($mobile) {
                     //padding-bottom: 140px;
                     flex-direction: column;
-                    margin-bottom: 40px;
-                    margin-top: 70px;
-                    gap: unset;
+                    margin-bottom: 24px;
+                    margin-top: 24px;
 
                 }
+
                 @include respond-to($watch) {
                     padding-top: 13px;
                     padding-bottom: 28px;
@@ -159,31 +162,30 @@
                 .leftBlock {
                     display: flex;
                     flex-direction: row;
+                    justify-content: center;
                     background-color: $bgOverlay;
-                    height: 100%;
                     width: 100%;
                     max-width: 360px;
                     padding: 22px 24px;
-                    gap: 18px;
                     margin-right: 12px;
+
                     @include respond-to($tablet) {
                         padding: 22px 6.5px;
-                        gap: unset;
                         max-width: 328px;
                         margin-bottom: 14px;
-                        justify-content: space-between;
+                        justify-content: center;
                     }
+
                     @include respond-to($mobile) {
-                        height: 117px;
                         min-width: 0;
                         max-width: 328px;
                         padding: 6px;
-                        gap: unset;
                         margin-bottom: 14px;
-                        justify-content: space-between;
                         margin-right: 0;
                     }
+
                     .description {
+                        margin-right: 9px;
                         @include respond-to($mobile) {
                             font-style: normal;
                             font-weight: bold;
@@ -195,9 +197,11 @@
                             font-size: 56px;
                         }
                     }
+
                     .novatarsLeft {
                         color: white;
                         text-align: left;
+                        margin-left: 9px;
                         @include respond-to($mobile) {
                             font-style: normal;
                             font-weight: normal;
@@ -209,11 +213,13 @@
                     }
                 }
                 .rightBlock {
-                    height: 100%;
-                    width: 360px;
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+                    max-width: 360px;
                     margin-left: 12px;
+                    justify-content: space-between;
                     @include respond-to($tablet) {
-                        height: 100px;
                         width: 100%;
                         max-width: 328px;
                     }
@@ -263,11 +269,20 @@
                     }
                 }
                 .novatarsLeftWrap {
-                    @include respond-to($tablet) {
-                        margin-top: 12px;
-                    }
-                    @include respond-to($mobile) {
-                        margin-left: 10px;
+                    display: flex;
+                    align-items: center;
+                    white-space: pre-wrap;
+                    text-align: left;
+                    margin-left: 9px;
+
+                    font-size: 18px;
+                    line-height: 30px;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    color: #FFFFFF;
+
+                    @include respond-to($watch) {
+                        font-size: 16px;
                     }
                 }
         
@@ -303,7 +318,7 @@
             }
 
             @include respond-to($mobile) {
-                margin-top: 50px;
+                margin-top: 10px;
             }
 
             img {
@@ -377,21 +392,6 @@
                     font-style: italic;
                     font-weight: 600;
                     font-size: 14px;
-                }
-                .novatarsLeft {
-                    color: white;
-                    text-align: left;
-                    margin-top: 20px;
-                    // font-size: 17px;
-                    @include respond-to($tablet) {
-                        margin-top: 27px;
-                    }
-                    @include respond-to($mobile) {
-                        margin-top: 23px;
-                    }
-                    @include respond-to($watch) {
-                        font-size: 16px;
-                    }
                 }
                 .counter {
                     margin-top: 6px;
@@ -558,20 +558,28 @@
             white-space: nowrap;
             font-family: $fontFamilyMain;
             font-style: italic;
+            font-weight: bold;
             font-size: 24px;
             line-height: 26px;
             letter-spacing: 0.02em;
             text-transform: uppercase;
             text-align: center;
-            font-weight: 700;
             color: $nipple_1;
+        }
 
-            @include respond-to($tablet) {
+        @include respond-to($tablet) {
+            margin-top: 4px;
+
+            &__text {
                 font-size: 22px;
             }
+        }
 
-            @include respond-to($mobile) {
-                white-space: pre-wrap;
+        @include respond-to($mobile) {
+            &__text {
+                font-size: 15px;
+                line-height: 27px;
+                white-space: nowrap;
             }
         }
 
@@ -653,7 +661,7 @@
         max-width: 315px;
         left: -20px;
         //top: -102px;
-        top: -108px;
+        top: -133px;
         z-index: 1;
         @include respond-to($tablet) {
             //max-width: 415px;

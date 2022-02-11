@@ -6,8 +6,16 @@ import { PROD_HOSTNAME } from 'constants/constants';
 
 import { avatarsArray } from 'static/images/Avatars';
 
+export const isLocal = () => {
+	return (
+		window.location.href.includes('localhost') ||
+		window.location.href.includes('192') ||
+		window.location.href.includes('ngrok')
+	);
+};
+
 export const getApiHost = (protocol: 'wss' | 'https'): string => {
-	if (window.location.href.includes('localhost') || window.location.href.includes('192')) {
+	if (isLocal()) {
 		let currentProtocol: string = protocol;
 		if (
 			process.env.REACT_APP_API_HOSTNAME &&

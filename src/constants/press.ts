@@ -1,27 +1,27 @@
-import logoCoinmarketcap from 'static/images/MainPage/pre-sale-press/logo_coinmarketcap.svg';
+import logoCoinmarketcap from 'static/images/MainPage/pre-sale-press/сoinMarketCap.png';
 import yahooSvg from 'static/images/MainPage/pre-sale-press/logo_yahoo_finance.svg';
 import investingSvg from 'static/images/MainPage/pre-sale-press/logo_investing.svg';
 import coinTelegraphSvg from 'static/images/MainPage/pre-sale-press/logo_cointelegraph.svg';
 import marketsSvg from 'static/images/MainPage/pre-sale-press/logo_markets.svg';
-import bitcoinSvg from 'static/images/MainPage/pre-sale-press/logo_bitcoin.svg';
+import bitcoinSvg from 'static/images/MainPage/pre-sale-press/bitcoin.png';
 import beInCryptoSvg from 'static/images/MainPage/pre-sale-press/logo_beincrypto.svg';
-import ambcryptoSvg from 'static/images/MainPage/pre-sale-press/logo_ambcrypto.svg';
+import ambcryptoSvg from 'static/images/MainPage/pre-sale-press/AMBcrypto.png';
 import cryptoDailySvg from 'static/images/MainPage/pre-sale-press/logo_crypto_daily.svg';
-import cryptonewsz from 'static/images/MainPage/pre-sale-press/cryptonewsz.svg';
-import coinquora from 'static/images/MainPage/pre-sale-press/coinquora.svg';
-import bitcoinistSvg from 'static/images/MainPage/pre-sale-press/logo_bitcoinist.svg';
+import cryptonewsz from 'static/images/MainPage/pre-sale-press/cryptonewsz.png';
+import coinquora from 'static/images/MainPage/pre-sale-press/сoinQuora.png';
+import bitcoinist from 'static/images/MainPage/pre-sale-press/bitcoinist.png';
 import uTodaySvg from 'static/images/MainPage/pre-sale-press/logo_utoday.svg';
-import techbullion from 'static/images/MainPage/pre-sale-press/techbullion.svg';
+import techbullion from 'static/images/MainPage/pre-sale-press/techBullion.png';
 import newsBtcSvg from 'static/images/MainPage/pre-sale-press/logo_newsBTC.svg';
-import coinpedia from 'static/images/MainPage/pre-sale-press/coinpedia.svg';
-import thenewscrypto from 'static/images/MainPage/pre-sale-press/thenewscrypto.svg';
+import coinpedia from 'static/images/MainPage/pre-sale-press/сoinPedia.png';
+import thenewscrypto from 'static/images/MainPage/pre-sale-press/thenewscrypto.png';
 import entrepreneur from 'static/images/MainPage/pre-sale-press/logo_entrepreneur.svg';
-import coingape from 'static/images/MainPage/pre-sale-press/logo_coingape.svg';
-import blockonomi from 'static/images/MainPage/pre-sale-press/blockonomi.svg';
-import cryptopotato from 'static/images/MainPage/pre-sale-press/cryptopotato.svg';
-import micky from 'static/images/MainPage/pre-sale-press/micky.svg';
-import realdigitalmarket from 'static/images/MainPage/pre-sale-press/realdigitalmarket.svg';
-import zycrypto from 'static/images/MainPage/pre-sale-press/zycrypto.svg';
+import coingape from 'static/images/MainPage/pre-sale-press/сoinGape.png';
+import blockonomi from 'static/images/MainPage/pre-sale-press/blockonomi.png';
+import cryptopotato from 'static/images/MainPage/pre-sale-press/cryptoPotato.png';
+import micky from 'static/images/MainPage/pre-sale-press/micky.png';
+import realdigitalmarket from 'static/images/MainPage/pre-sale-press/realDigitalMarket.png';
+import zycrypto from 'static/images/MainPage/pre-sale-press/zyCrypto.png';
 
 export const PRESS = [
 	{
@@ -63,6 +63,9 @@ export const PRESS = [
 		href: 'https://ambcrypto.com/novatar-a-new-nft-project-that-changes-the-perception-of-digital-identity/',
 		icon: ambcryptoSvg,
 		text: 'The newly launching NFT project The Novatar is a Metaverse of 25K limited collection of avatars, which is here to become your new identity and the ticket into virtual life.   All the 25K Novatars are newborn babies. All of them are',
+		style: {
+			maxHeight: '50%',
+		},
 	},
 	{
 		href: 'https://cryptodaily.co.uk/2021/12/the-novatar-is-ready-to-revolutionize-the-way-we-think-about-digital-identities',
@@ -76,7 +79,7 @@ export const PRESS = [
 	},
 	{
 		href: 'https://bitcoinist.com/the-novatar-a-unique-collection-of-25000-nft-avatars/',
-		icon: bitcoinistSvg,
+		icon: bitcoinist,
 		text: 'The Novatar is one of the latest NFT projects with a fixed supply of 25,000 avatars with multiple use cases: specifically providing owners with a virtual identity and giving them admission into virtual reality. The 25,000 Novatars are infants,',
 	},
 	{
@@ -113,11 +116,17 @@ export const PRESS = [
 		href: 'https://realdigitalmarket.com/the-novatar-an-nft-as-a-new-identity-and-virtual-life-gateway/',
 		icon: realdigitalmarket,
 		text: 'Novatar, a newly began NFT undertaking, will get a brand new identification and experiences the journey of digital life. The 25,000 Novatars are all newborns; every has distinctive and totally different facial expressions and options',
+		style: {
+			maxHeight: '40%',
+		},
 	},
 	{
 		href: 'https://micky.com.au/the-novatar-becomes-most-innovative-project-for-establishing-new-meta-identity/',
 		icon: micky,
 		text: 'NFTs on the Ethereum blockchain are common, but the aging NFTs in the form of Novatars is something new. The first-ever aging technology for the blockchain has set roots, and this is going to be epic!  According to the futurists',
+		style: {
+			maxHeight: '36%',
+		},
 	},
 	{
 		href: 'https://blockonomi.com/the-novatar-new-blockchain-based-avatar-project-offers-25k-aging-nfts/',

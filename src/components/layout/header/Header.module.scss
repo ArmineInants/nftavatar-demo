@@ -70,6 +70,11 @@
 		position: absolute;
 		z-index: 1;
 	}
+
+	@include respond-to($mobile) {
+		display: none !important;
+	}
+
 	@include respond-to($watch) {
 		margin-left: 40px;
 	}
@@ -106,29 +111,9 @@
 	// 181 x 48
 	// 120 x 48
 
-
 	.headerSocials {
 		margin-right: 32px;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	@include respond-to($tablet) {
 		z-index: 2;
@@ -136,9 +121,6 @@
 
 	@include respond-to($mobile) {
 		min-width: auto;
-		.headerSocials {
-			display: none;
-		}
 	}
 	ul {
 		@include respond-to($mobile) {

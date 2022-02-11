@@ -21,6 +21,7 @@ export const WalletSelectionModal: React.FC = observer(() => {
 	const { selectProvider } = web3Controller;
 
 	let wallets: any[] = [];
+
 	if (!isMobileOrTablet()) {
 		wallets = [
 			{
@@ -63,6 +64,18 @@ export const WalletSelectionModal: React.FC = observer(() => {
 	} else {
 		wallets = [
 			{
+				onClick: () => window.location.href = appSettings ? appSettings.metamask.link : '',
+				icon: Metamask,
+				iconAlt: 'Metamask icon',
+				text: EWalletName.Metamask,
+			},
+			{
+				onClick: () => window.location.href = appSettings ? appSettings.coinbase.link : '',
+				icon: Coinbase,
+				iconAlt: 'Coinbase icon',
+				text: EWalletName.Coinbase,
+			},
+			{
 				onClick: () => selectProvider(EProviders.Fortmatic, EWalletName.Fortmatic),
 				icon: Fortmatic,
 				iconAlt: 'Fortmatic icon',
@@ -90,23 +103,6 @@ export const WalletSelectionModal: React.FC = observer(() => {
 			description={langService.getTranslationByPath('authorization', 'chooseMethod')}
 		>
 			<div>
-				{isMobileOrTablet() && (
-					<a
-						className={style.coinbaseLink}
-						href={appSettings ? appSettings?.coinbase?.link : ''}
-					>
-						<Button
-							buttonType="transparent"
-							classNames={[style.button]}
-							heightToWidth="xthin"
-							height={48}
-							width={buttonWidth}
-						>
-							<img className={style.buttonIcon} src={Coinbase} alt="Coinbase icon" />
-							{EWalletName.Coinbase}
-						</Button>
-					</a>
-				)}
 				{wallets.map((wallet) => (
 					<Button
 						buttonType="transparent"
