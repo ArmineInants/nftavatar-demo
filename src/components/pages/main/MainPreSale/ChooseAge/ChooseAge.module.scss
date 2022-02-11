@@ -286,7 +286,7 @@
             width: 100px;
             height: 620px;
             position: absolute;
-            left: -54.5px;
+            left: -54px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -453,13 +453,13 @@
 
 @keyframes leftRightmove {
     0% {
-        margin-left: -5px;
+        margin-left: -4px;
     }
     50% {
-        margin-left: 5px;
+        margin-left: 4px;
     }
     100% {
-        margin-left: -5px;
+        margin-left: -4px;
     }
 }
 
