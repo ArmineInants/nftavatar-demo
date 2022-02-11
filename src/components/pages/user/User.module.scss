@@ -2,6 +2,19 @@
 @import 'src/styles/common/mixins';
 @import 'src/styles/common/colors';
 
+.content {
+    &_hidden {
+        margin-top: -$headerHeight;
+        padding-top: $headerHeight;
+        overflow: hidden;
+
+        @include respond-to($mobile) {
+            margin-top: -$headerHeightMobile;
+            padding-top: $headerHeightMobile;
+        }
+    }
+}
+
 .userPage {
     padding: 32px 0 96px 0;
     color: white;
