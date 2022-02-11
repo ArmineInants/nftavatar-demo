@@ -76,7 +76,8 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get your Novatar during the Pre-Sale stage and secure your spot for further minting with your preferred gas fee.
+							Get your Novatar during the Pre-Sale stage and secure your spot for
+							further minting with your preferred gas fee.
 						</p>
 						{/*
 						<div className={style.stageText}>
@@ -98,8 +99,9 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.leftBlock}>
 								<div className={cx('body-font-20', style.description)}>10 000</div>
 								<div className={cx(style.novatarsLeftWrap)}>
-									<p className={cx(style.novatarsLeft)}>Novatars</p>
-									<p className={cx(style.novatarsLeft)}>out of 25 000</p>
+									Novatars
+									{'\n'}
+									out of 25 000
 								</div>
 							</div>
 
@@ -183,6 +185,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								// disabled
 								// heightToWidth={'high'}
 								buttonType={'battery'}
+								animated
 							>
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>

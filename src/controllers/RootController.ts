@@ -31,7 +31,7 @@ import { gweiCostInEth } from 'constants/eth';
 import { EReload } from 'enum/reload';
 import { web3Controller } from 'controllers/Web3Controller';
 import { EProviders, EWalletName } from 'enum/web3';
-import { isCoinbaseBrowser } from 'utils/browser';
+import { isCoinbaseBrowser, isMetamaskMobileBrowser } from 'utils/browser';
 import { getAccessToken } from 'utils/axiosjwt';
 import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
@@ -124,25 +124,26 @@ export class RootController {
 		}
 	};
 
-	loadFonts = () => new Promise(function(resolve, reject) {
-		try {
-			const hideWarmupAndPlayVideo = () => {
-				const warmupScreen = document.getElementById('warmupScreen');
-				const promoVideo = document.getElementById('promoVideo');
-				if (promoVideo && warmupScreen) {
-					// @ts-ignore
-					promoVideo.currentTime = 0;
-				}
-				warmupScreen?.remove();
-				resolve(true);
-			};
+	loadFonts = () =>
+		new Promise(function (resolve, reject) {
+			try {
+				const hideWarmupAndPlayVideo = () => {
+					const warmupScreen = document.getElementById('warmupScreen');
+					const promoVideo = document.getElementById('promoVideo');
+					if (promoVideo && warmupScreen) {
+						// @ts-ignore
+						promoVideo.currentTime = 0;
+					}
+					warmupScreen?.remove();
+					resolve(true);
+				};
 
-			document.fonts.ready.then(hideWarmupAndPlayVideo);
-			setTimeout(hideWarmupAndPlayVideo, 3000);
-		} catch (e) {
-			reject(e);
-		}
-	});
+				document.fonts.ready.then(hideWarmupAndPlayVideo);
+				setTimeout(hideWarmupAndPlayVideo, 3000);
+			} catch (e) {
+				reject(e);
+			}
+		});
 
 	warmup = async (): Promise<void> => {
 		if (this.router.currentPage !== ERoute.Main) {
@@ -194,9 +195,15 @@ export class RootController {
 
 		if (isCoinbaseBrowser()) {
 			await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
-		} else {
-			this.registration.showInstructionsIfNotSetProvider();
+			return;
 		}
+
+		if (isMetamaskMobileBrowser()) {
+			await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
+			return;
+		}
+
+		this.registration.showInstructionsIfNotSetProvider();
 	};
 
 	getCosts = async (): Promise<void> => {

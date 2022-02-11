@@ -18,6 +18,7 @@ export class HomeAppearController {
 
 	definePresentation = (): void => {
 		if (!this.animationEnabled) {
+			this.removeClass('how-it-works-section', styleHowItWorks);
 			this.removeClass('how-it-works-1', styleHowItWorks);
 			this.removeClass('how-it-works-2', styleHowItWorks);
 			this.removeClass('how-it-works-3', styleHowItWorks);
@@ -29,10 +30,12 @@ export class HomeAppearController {
 		const sectionHowItWorks = document.getElementById('how-it-works-section');
 		const sectionGenes = document.getElementById('genes');
 		if (sectionHowItWorks && elementInViewport(sectionHowItWorks)) {
+			this.setClass('how-it-works-section', styleHowItWorks);
 			this.setClass('how-it-works-1', styleHowItWorks);
 			this.setClass('how-it-works-2', styleHowItWorks);
 			this.setClass('how-it-works-3', styleHowItWorks);
 		} else if (sectionHowItWorks) {
+			this.removeClass('how-it-works-section', styleHowItWorks);
 			this.removeClass('how-it-works-1', styleHowItWorks);
 			this.removeClass('how-it-works-2', styleHowItWorks);
 			this.removeClass('how-it-works-3', styleHowItWorks);

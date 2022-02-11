@@ -10,8 +10,9 @@ import { EWindowEvent } from 'enum/windowEvents';
 import { throttle } from 'lodash';
 import { MobileBurgerMenu } from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu';
 import { controller } from 'controllers/RootController';
-import { Socials } from 'components/common/Socials/Socials';
+import { Socials, socialTypes } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
+import { isMobileWidth } from 'utils/responsive';
 
 export const Header: React.FC = observer(() => {
 	const { isOnTop, setIsOnTop, isOpenedMenu, setIsOpenedMenu } = controller.layout;
@@ -22,6 +23,9 @@ export const Header: React.FC = observer(() => {
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
+	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.instagram] : undefined;
+
+	// @ts-ignore
 	return (
 		<>
 			<WindowHandler event={EWindowEvent.scroll} callback={changeStylesWhenIsOnTop} />
@@ -46,8 +50,8 @@ export const Header: React.FC = observer(() => {
 							<Navigation />
 						</div>
 						<div className={style.userStateAndSocials}>
-							<div className={cx(style.headerSocials, 'hidden-mobile')}>
-								<Socials />
+							<div className={style.headerSocials}>
+								<Socials iconsList={iconsList} />
 							</div>
 							<UserState />
 						</div>

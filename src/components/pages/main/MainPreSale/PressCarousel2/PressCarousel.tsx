@@ -31,11 +31,11 @@ export const PressCarousel: React.FC = () => {
 					// @ts-ignore
 					swiper.params.navigation.nextEl = navigationNextRef.current;
 				}}
-				// autoplay={{
-				// 	delay: 2500,
-				// 	disableOnInteraction: false,
-				// 	pauseOnMouseEnter: true,
-				// }}
+				autoplay={{
+					delay: 2500,
+					disableOnInteraction: false,
+					pauseOnMouseEnter: true,
+				}}
 				className={style.pressCarousel__swiper}
 				spaceBetween={24}
 				modules={[Autoplay, Navigation]}
@@ -53,6 +53,7 @@ export const PressCarousel: React.FC = () => {
 								className={style.swiperSlide__content__icon}
 								alt=""
 								src={link.icon}
+								style={link.style}
 							/>
 						</a>
 					</SwiperSlide>

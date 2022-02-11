@@ -108,10 +108,8 @@ class Web3Controller {
 			await this.init();
 			await controller.currentUser.startAction();
 		} catch (error: any) {
-			if (error?.message === 'Unlock MathWallet First!') {
-				controller.toast.makeToast(
-					langService.getTranslationByPath('errors', 'unlockMathwallet')
-				);
+			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
+				controller.toast.makeToast('Please login to your Metamask', 'warning');
 			}
 			console.info('rejected auth in wallet');
 			this.resetControllerAndProvider();

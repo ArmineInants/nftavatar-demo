@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { createRef, useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.scss';
@@ -14,6 +14,7 @@ export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
 	const [isClicked, setIsClicked] = useState(false);
 	const sliderBox = document.getElementById('slider-box');
+	const contentRef = createRef<HTMLDivElement>();
 	let rect: any = {};
 	if (sliderBox) {
 		rect = sliderBox.getBoundingClientRect();
@@ -43,13 +44,14 @@ export const ChooseAge: React.FC = () => {
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.blockBorders} />
-					<div className={style.blockLeft}>
+					<div className={style.blockLeft} ref={contentRef}>
 						<div
 							className={cx(style.sliderBox, 'img-comp-container')}
 							id={'slider-box'}
 							onMouseMove={slideOver}
 							onTouchMove={slideOver}
 							onClick={drop}
+							onTouchEnd={drop}
 						>
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}
