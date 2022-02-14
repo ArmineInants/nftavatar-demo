@@ -11,4 +11,7 @@ export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 export const PROD_HOSTNAME = 'thenovatar.com';
 export const PRESALE_DATE = 1645988400000;
 
-export const CONTRACT_ADDRESSES = [['Novatar Token', '0x0']];
+export const CONTRACT_ADDRESSES = [
+	['novatar TOKEN', '0xeC512CFF798D59AaeF786f0bD4309811a097a728'],
+	['novatar Market', '0xeC512CFF798D59AaeF786f0bD4309811a097a728'],
+];

@@ -286,7 +286,7 @@
             width: 100px;
             height: 620px;
             position: absolute;
-            left: -54px;
+            left: -52px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -294,12 +294,12 @@
             z-index: 10;
             cursor: move;
             .slideLine {
-                width: 8px;
+                width: 4px;
                 height: 620px;
                 background-color: white;
                 z-index: 4;
                 position: relative;
-                left: 10px;
+                left: 8px;
             }
             .blueLine {
                 width: 12px;
@@ -453,13 +453,13 @@
 
 @keyframes leftRightmove {
     0% {
-        margin-left: -4px;
+        margin-left: -2px;
     }
     50% {
-        margin-left: 4px;
+        margin-left: 2px;
     }
     100% {
-        margin-left: -4px;
+        margin-left: -2px;
     }
 }
 
