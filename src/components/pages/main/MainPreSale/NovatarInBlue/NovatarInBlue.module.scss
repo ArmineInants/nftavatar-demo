@@ -1,43 +1,104 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
 
-.section {
+.upperSection {
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    column-gap: 16px;
+    row-gap: 24px;
     margin-top: 73px;
     margin-bottom: 85px;
+    max-width: 1440px;
+    @include respond-to($laptop) {
+    }
+    @include respond-to($tablet) {
+        margin-bottom: 90px;
+        margin-top: 56px;
+        display: block;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 44px;
+        margin-top: 48px;
+    }
+
+}
+
+.sectionTimes {
+    height: 313px;
+    & > div {
+        height: 100%;
+        // justify-content: flex-start;
+    }
+    video {
+        height: 313px;
+    }
+    @include respond-to($mobile) {
+        margin-bottom: 44px;
+        margin-top: 48px;
+        height: 455px;
+    }
+    .box {
+        // justify-content: flex-start;
+    }
+}
+
+.section {
+    // margin-top: 73px;
+    // margin-bottom: 85px;
     position: relative;
-    height: 250px;
+    height: 313px;
+    overflow-y: hidden;
     width: 100%;
     overflow: hidden;
     background-color: rgba(255, 255, 255, 0.1);
     box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
     backdrop-filter: blur(8px);
-    min-height: 100%;
+    // min-height: 100%;
     background-image: url("./components/avatars.png");
     background-attachment: fixed;
     background-position: center;
-    background-position-x: 50vw;
+    background-position-x: 50%;
     background-repeat: no-repeat;
-    background-size: 1258px;
+    background-size: 492px;
     & > div {
         height: 100%;
+    }
+    .box {
+        max-width: 0;
+        height: 100%;
+        @include respond-to($tablet) {
+            max-width: 688px;
+        }
+    
+        @include respond-to($mobile) {
+        max-width: 360px;
+        padding-left: 16px;
+        padding-right: 16px;
+        }
+        @include respond-to($watch) {
+        max-width: 320px;
+        }
     }
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($laptop) {
-        background-size: 1200px;
+        // background-size: 1200px;
     }
     @include respond-to($tablet) {
         background-attachment: unset;
+        background-position-x: 50vw;
         background-image: url("./components/avatars-tab.png");
-        margin-bottom: 90px;
-        margin-top: 56px;
+        // margin-bottom: 90px;
+        // margin-top: 56px;
         // background-size: cover;
         background-size: 550px;
         // background-position-y: top;
     }
     @include respond-to($mobile) {
-        margin-bottom: 44px;
-        margin-top: 48px;
+        // margin-bottom: 44px;
+        // margin-top: 48px;
         height: 455px;
         position: relative;
         background-image: none;
@@ -115,12 +176,12 @@
         }
         .logoWrap {
             display: flex;
-            align-items: center;
-            @include respond-to($tablet) {
+            // align-items: center;
+            // @include respond-to($tablet) {
                 flex-direction: column;
                 justify-content: flex-start;
                 align-items: center;
-            }
+            // }
             span {
                 margin: 0 26px 0 33px;
                 font-family: Inter;
