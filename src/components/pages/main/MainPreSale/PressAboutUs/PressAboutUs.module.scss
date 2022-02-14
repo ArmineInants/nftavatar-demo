@@ -62,10 +62,10 @@
                 backdrop-filter: blur(8px);
 
                 &__icon {
-                    min-height: 45px;
-                    max-height: 93px;
-                    min-width: 220px;
-                    max-width: 232px;
+                    //min-height: 45px;
+                    //max-height: 93px;
+                    //min-width: 220px;
+                    //max-width: 232px;
                     object-fit: contain;
                 }
             }
@@ -112,11 +112,11 @@
                 padding-left: 44px;
             }
 
-            :global {
-                .swiper-wrapper {
-                    padding-right: 44px;
-                }
-            }
+            //:global {
+            //    .swiper-wrapper {
+            //        padding-right: 44px;
+            //    }
+            //}
 
             .swiperSlide {
                 width: 328px;
@@ -147,6 +147,10 @@
                     }
                 }
             }
+
+            .swiperEnd {
+                min-width: 44px;
+            }
         }
 
         @include respond-to($mobile) {
@@ -155,11 +159,11 @@
                 padding-left: 16px;
             }
 
-            :global {
-                .swiper-wrapper {
-                    padding-right: 16px;
-                }
-            }
+            //:global {
+            //    .swiper-wrapper {
+            //        padding-right: 16px;
+            //    }
+            //}
 
             .swiperSlide {
                 width: 156px;
@@ -183,6 +187,10 @@
                         min-height: 48px;
                     }
                 }
+            }
+
+            .swiperEnd {
+                min-width: 16px;
             }
         }
     }
