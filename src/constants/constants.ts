@@ -12,6 +12,6 @@ export const PROD_HOSTNAME = 'thenovatar.com';
 export const PRESALE_DATE = 1645988400000;
 
 export const CONTRACT_ADDRESSES = [
-	['novatar TOKEN', '0xeC512CFF798D59AaeF786f0bD4309811a097a728'],
-	['novatar Market', '0xeC512CFF798D59AaeF786f0bD4309811a097a728'],
+	['novatar TOKEN', '0xC4BF56FF8000F0864C8298eA7FDbcbb7376DA357'],
+	['novatar Market', '0x616a549dAc470585D32A119649039f2e09c2098e'],
 ];
