@@ -45,6 +45,7 @@ export const PressAboutUs: React.FC = () => {
 										className={styles.swiperSlide__header__icon}
 										alt=""
 										src={link.icon}
+										style={link.bigStyle}
 									/>
 								</div>
 								<div className={styles.swiperSlide__content}>
