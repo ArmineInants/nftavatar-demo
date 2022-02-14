@@ -58,13 +58,14 @@ export const PressAboutUs: React.FC = () => {
 										buttonType="transparent"
 										size="small"
 										heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
-										// widht={isMobileWidth() ? 148 : 168}
+										width={isMobileWidth() ? 114 : 183}
 									>
 										see more
 									</Button>
 								</div>
 							</SwiperSlide>
 						))}
+						<span slot="wrapper-end" className={styles.swiperEnd} />
 						<Controls
 							totalSlides={PRESS.length}
 							slidesPerView={slidesPerView}
