@@ -410,8 +410,8 @@
                         display: flex;
                         justify-content: center;
                         align-items: center;
-                        width: 48px;
-                        height: 48px;
+                        width: 104px;
+                        height: 104px;
                         cursor: pointer;
                         transition: 0.4s;
                         position: relative;
@@ -433,6 +433,14 @@
                                 // background: rgba(255, 255, 255, 0.1);
                                 transform: none;
                             }
+                        }
+                        .plusMinus {
+                            width: 20px;
+                            height: 20px;
+                            z-index: 1;
+                            // path {
+                            //     fill: white !important;
+                            // }
                         }
                     }
         

@@ -6,8 +6,8 @@ import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarRes
 import block from './components/reservation.png';
 import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
-import PlusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
-import MinusIcon from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
+import { ReactComponent as PlusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
+import { ReactComponent as MinusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
 //import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
@@ -157,7 +157,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									}
 								>
 									<Box className={style.buttonBox} />
-									<img src={MinusIcon} alt={'-'} />
+									<MinusIcon className={style.plusMinus} />
 								</button>
 								<div className={style.number}>{reservedAvatarsCount}</div>
 								<button
@@ -171,7 +171,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									}
 								>
 									<Box className={style.buttonBox} />
-									<img src={PlusIcon} alt={'+'} />
+									<PlusIcon className={style.plusMinus} />
 								</button>
 							</div>
 							<p className={cx('body-font-12', style.warning)}>Maximum 5 Novatars</p>
