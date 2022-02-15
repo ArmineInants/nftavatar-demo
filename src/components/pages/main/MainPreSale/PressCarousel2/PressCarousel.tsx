@@ -20,7 +20,7 @@ export const PressCarousel: React.FC = () => {
 				loop
 				centeredSlides={!isMobileWidth()}
 				slidesPerView={isMobileWidth() ? 2 : 'auto'}
-				loopedSlides={10}
+				loopedSlides={20}
 				navigation={{
 					prevEl: navigationPrevRef.current,
 					nextEl: navigationNextRef.current,
