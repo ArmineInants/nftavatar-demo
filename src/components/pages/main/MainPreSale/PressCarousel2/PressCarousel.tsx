@@ -35,6 +35,7 @@ export const PressCarousel: React.FC = () => {
 					delay: 2500,
 					disableOnInteraction: false,
 					pauseOnMouseEnter: true,
+					waitForTransition: true,
 				}}
 				className={style.pressCarousel__swiper}
 				spaceBetween={24}
