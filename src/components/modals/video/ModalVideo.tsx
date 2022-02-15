@@ -44,7 +44,7 @@ export const ModalVideo: React.FC = observer(() => {
 					loop
 					poster={timesVideoPosterModal}
 				>
-					<source src={timesVideoPath + '#t=0.1'} type="video/mp4" />
+					<source src={timesVideoPath} type="video/mp4" />
 				</video>
 			</div>
 		</Modal>

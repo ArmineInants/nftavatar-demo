@@ -42,7 +42,13 @@ export const ChooseAge: React.FC = () => {
 		setIsClicked(false);
 	};
 	return (
-		<section className={style.section}>
+		<section
+			className={style.section}
+			onMouseMove={slideOver}
+			onTouchMove={slideOver}
+			onClick={drop}
+			onTouchEnd={drop}
+		>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.blockBorders} />
@@ -57,10 +63,7 @@ export const ChooseAge: React.FC = () => {
 						>
 							<div
 								className={cx(style.sliderBoxWrap)}
-								onMouseMove={slideOver}
-								onTouchMove={slideOver}
-								onClick={drop}
-								onTouchEnd={drop}
+
 								// id={'slider-box'}
 							/>
 							<div
