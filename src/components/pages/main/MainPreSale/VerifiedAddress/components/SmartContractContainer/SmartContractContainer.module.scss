@@ -36,20 +36,12 @@
             position: absolute;
             width: 45px;
             height: 72px;
-            right: -32px;
-            top: 22px;
+            right: -35px;
+            top: 23px;
             background-image: url('../images/rubie.png');
             background-repeat: no-repeat;
             background-size: contain;
             // background-position: center;
-            @include respond-to($laptop) {
-                top: 18px;
-                right: -35px;
-            }
-            @include respond-to($tablet) {
-                top: 24px;
-                right: -33px;
-            }
             @include respond-to($mobile) {
                display: none;
             }
