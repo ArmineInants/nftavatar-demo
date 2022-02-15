@@ -275,35 +275,36 @@ export const SocialMedia: React.FC = () => {
 					<ConstrainedBox wrapperClass={style.navigation}>
 						<div className={style.navigationWrapper}>
 							<div
-									className={cx(
-											style.navigationButton,
-											style.navLeft,
-											currentScrollLeft > 0 && style.navActive
-									)}
-									onClick={() => slide('left')}
+								className={cx(
+									style.navigationButton,
+									style.navLeft,
+									currentScrollLeft > 0 && style.navActive
+								)}
+								onClick={() => slide('left')}
 							>
 								<ArrowIcon />
 							</div>
 							<div className={style.progressBar}>
 								{map(range(pointsCount), (i) => {
 									return (
-											<div
-													key={i}
-													className={cx(
-															style.progressPoint,
-															currentActivePoint === i && style.activeProgressPoint
-													)}
-											/>
+										<div
+											key={i}
+											className={cx(
+												style.progressPoint,
+												currentActivePoint === i &&
+													style.activeProgressPoint
+											)}
+										/>
 									);
 								})}
 							</div>
 							<div
-									className={cx(
-											style.navigationButton,
-											style.navRight,
-											currentActivePoint < pointsCount - 1 && style.navActive
-									)}
-									onClick={() => slide('right')}
+								className={cx(
+									style.navigationButton,
+									style.navRight,
+									currentActivePoint < pointsCount - 1 && style.navActive
+								)}
+								onClick={() => slide('right')}
 							>
 								<ArrowIcon />
 							</div>

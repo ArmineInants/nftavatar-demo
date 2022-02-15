@@ -22,10 +22,7 @@ import { ReactComponent as DiscordIcon } from 'static/icons/Socials/white/discor
 import { WhitelistBlock } from './Wishlist/WhitelistBlock';
 import ellipse1 from './components/Ellipse-left.svg';
 import ellipse2 from './components/Ellipse-right.svg';
-import {
-	profileVideoPoster,
-	profileVideoPath,
-} from 'constants/static';
+import { profileVideoPoster, profileVideoPath } from 'constants/static';
 
 export const User: React.FC = observer(() => {
 	const {
