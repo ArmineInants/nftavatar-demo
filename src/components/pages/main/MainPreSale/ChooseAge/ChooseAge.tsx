@@ -9,7 +9,6 @@ import { ReactComponent as CommentLineAvatar } from './components/commentLine-av
 import { ReactComponent as Comment } from './components/Comment.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
-import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
@@ -26,7 +25,6 @@ export const ChooseAge: React.FC = () => {
 
 	const slideOver = (event: any) => {
 		if (!isClicked) return false;
-		disableBodyScroll(contentRef.current as any);
 		const e = isMobileOrTablet() && event?.touches ? event?.touches[0] : event;
 		if (!e) {
 			return false;
@@ -40,7 +38,6 @@ export const ChooseAge: React.FC = () => {
 
 	const drop = () => {
 		setIsClicked(false);
-		clearAllBodyScrollLocks();
 	};
 	return (
 		<section className={style.section}>

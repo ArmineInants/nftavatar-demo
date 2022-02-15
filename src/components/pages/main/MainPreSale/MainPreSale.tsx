@@ -16,6 +16,7 @@ import { Gallery } from './ListScroller/Gallery';
 import { SocialMedia } from './SocialMedia/SocialMedia';
 import { WhitelistBlock } from './WhitelistBlock/WhitelistBlock';
 import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
+import { VerifiedAddress } from './VerifiedAddress/VerifiedAddress';
 //import { Twitter } from './Twitter/Twitter';
 
 export const MainPreSale: React.FC = () => {
@@ -35,6 +36,7 @@ export const MainPreSale: React.FC = () => {
 			*/}
 			<AvatarReservation />
 			<WhitelistBlock />
+			<VerifiedAddress />
 			<Roadmap />
 			<PressAboutUs />
 			<JoinUs />

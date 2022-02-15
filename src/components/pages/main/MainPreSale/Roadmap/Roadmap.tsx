@@ -35,7 +35,7 @@ type TRoadmapStep = {
 
 const ROADMAP_STEPS_STATUSES = [
 	TRoadMapType.SOON,
-	TRoadMapType.ALREADY_DONE,
+	TRoadMapType.SOON,
 	TRoadMapType.IN_PROGRESS,
 	TRoadMapType.IN_PROGRESS,
 ];

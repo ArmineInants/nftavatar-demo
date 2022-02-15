@@ -23,7 +23,7 @@ export const Header: React.FC = observer(() => {
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
-	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.instagram] : undefined;
+	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.twitter] : undefined;
 
 	// @ts-ignore
 	return (
