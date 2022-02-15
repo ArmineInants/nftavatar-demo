@@ -49,7 +49,7 @@ export const ChooseAge: React.FC = () => {
 					<div className={style.blockLeft} ref={contentRef}>
 						<div
 							className={cx(style.sliderBox, 'img-comp-container')}
-							// id={'slider-box'}
+							id={'slider-box'}
 							// onMouseMove={slideOver}
 							// onTouchMove={slideOver}
 							// onClick={drop}
@@ -61,7 +61,7 @@ export const ChooseAge: React.FC = () => {
 								onTouchMove={slideOver}
 								onClick={drop}
 								onTouchEnd={drop}
-								id={'slider-box'}
+								// id={'slider-box'}
 							/>
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}
