@@ -100,7 +100,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								<div className={cx('body-font-20', style.description)}>10 000</div>
 								<div className={cx(style.novatarsLeftWrap)}>
 									Novatars
-									{'\n'}
+									<br />
 									out of 25 000
 								</div>
 							</div>
