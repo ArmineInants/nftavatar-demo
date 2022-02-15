@@ -232,13 +232,13 @@
         .commentBlock {
             text-shadow: none;
             position: absolute;
-            bottom: calc(100% + 42px);
-            left: 0px;
+            bottom: calc(100% + 7px);
+            left: 52px;
             text-align: left;
             display: flex;
             align-items: flex-end;
             @include respond-to($mobile) {
-                left: -90px;
+                left: -45px;
                 .commentLine {
                     display: none;
                 }
