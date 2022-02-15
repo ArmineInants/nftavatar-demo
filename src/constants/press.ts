@@ -436,7 +436,7 @@ export const PRESS = [
 	{
 		href: 'https://cryptodaily.co.uk/2022/01/are-nft-avatars-like-novatars-a-new-trend-or-it-s-something-to-stay',
 		icon: cryptoDailySvg,
-		text: 'NFT avatars Novatars are the blockchain-based generated avatars to serve as users meta identity in a new digital world.   Тhe flexibility and decentralization of the blockchain technology promise to transform the metaverse experience by allowing identities in the form of Novatar to be established and move freely between immersive virtual worlds.   The first-ever aging Novatars in the form of NFT babies can be bought and aged to become one’s digital face in various Metas. Moreover, Novatar also serves as users\' NFT membership card and digital self as access to members-only privileges, such as various events, platform-based benefits, and digital existence in evolving social media.',
+		text: "NFT avatars Novatars are the blockchain-based generated avatars to serve as users meta identity in a new digital world.   Тhe flexibility and decentralization of the blockchain technology promise to transform the metaverse experience by allowing identities in the form of Novatar to be established and move freely between immersive virtual worlds.   The first-ever aging Novatars in the form of NFT babies can be bought and aged to become one’s digital face in various Metas. Moreover, Novatar also serves as users' NFT membership card and digital self as access to members-only privileges, such as various events, platform-based benefits, and digital existence in evolving social media.",
 		style: {
 			maxHeight: '36%',
 		},
