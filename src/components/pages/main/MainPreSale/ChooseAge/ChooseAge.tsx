@@ -49,12 +49,20 @@ export const ChooseAge: React.FC = () => {
 					<div className={style.blockLeft} ref={contentRef}>
 						<div
 							className={cx(style.sliderBox, 'img-comp-container')}
-							id={'slider-box'}
-							onMouseMove={slideOver}
-							onTouchMove={slideOver}
-							onClick={drop}
-							onTouchEnd={drop}
+							// id={'slider-box'}
+							// onMouseMove={slideOver}
+							// onTouchMove={slideOver}
+							// onClick={drop}
+							// onTouchEnd={drop}
 						>
+							<div
+								className={cx(style.sliderBoxWrap)}
+								onMouseMove={slideOver}
+								onTouchMove={slideOver}
+								onClick={drop}
+								onTouchEnd={drop}
+								id={'slider-box'}
+							/>
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}
 								style={{ width: `calc(${leftWidth}%)` }}
@@ -69,29 +77,29 @@ export const ChooseAge: React.FC = () => {
 									onTouchStart={onSlideStart}
 									draggable={false}
 								>
-									{!isClicked && (
-										<div className={style.commentBlock}>
-											{/* <CommentLineAvatar className={style.commentLine} />
+									{/* {!isClicked && ( */}
+									<div className={style.commentBlock}>
+										{/* <CommentLineAvatar className={style.commentLine} />
 											<div className={style.commentBox}>
 												<div className={style.commentTextBox}>
 													<Comment />
 												</div>
 											</div> */}
-											<picture>
-												<source
-													srcSet={commentBlockMob}
-													media="(max-width: 767px)"
-												/>
-												{/* <source srcSet={blockTab} media="(max-width: 1279px)" /> */}
-												<img
-													src={commentBlock}
-													alt="woman Novatar"
-													className={style.avatar}
-													loading={'lazy'}
-												/>
-											</picture>
-										</div>
-									)}
+										<picture>
+											<source
+												srcSet={commentBlockMob}
+												media="(max-width: 767px)"
+											/>
+											{/* <source srcSet={blockTab} media="(max-width: 1279px)" /> */}
+											<img
+												src={commentBlock}
+												alt="woman Novatar"
+												className={style.avatar}
+												loading={'lazy'}
+											/>
+										</picture>
+									</div>
+									{/* )} */}
 									<img
 										src={iconArrowLeft}
 										className={cx(
