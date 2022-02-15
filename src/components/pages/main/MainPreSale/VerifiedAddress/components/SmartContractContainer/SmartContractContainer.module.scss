@@ -34,7 +34,7 @@
             position: absolute;
             width: 45px;
             height: 72px;
-            right: -35px;
+            right: -32px;
             top: 22px;
             background-image: url('../images/rubie.png');
             background-repeat: no-repeat;
@@ -42,9 +42,11 @@
             // background-position: center;
             @include respond-to($laptop) {
                 top: 18px;
+                right: -35px;
             }
             @include respond-to($tablet) {
                 top: 24px;
+                right: -33px;
             }
             @include respond-to($mobile) {
                display: none;
@@ -122,9 +124,9 @@
         font-size: 18px;
         line-height: 24px;
 
-        &:hover {
-            font-weight: bold;
-        }
+        // &:hover {
+        //     font-weight: 500;
+        // }
 
         span {
             margin-right: 6.5px;
