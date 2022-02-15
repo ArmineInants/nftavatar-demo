@@ -7,12 +7,27 @@
     padding: 26px 40px;
     background-image: url('../images/Box-left-min.png');
     background-repeat: no-repeat;
-    background-size: contain;
+    background-size: cover;
     position: relative;
     cursor: pointer;
+    transition: background-image 0.1s ease;
+    background-position: right;
 
     width: 100%;
+
+    &::before {
+        // hide images
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+        z-index: -1;
+        // load images
+        content: url('../images/Box-left-min-hover.png') url('../images/Box-right-min-hover.png');
+    }
+
     &:nth-child(2n) {
+        background-position: left;
         background-image: url('../images/Box-right-min.png');
     }
     &:nth-child(2n + 1) {
@@ -22,17 +37,11 @@
             width: 45px;
             height: 72px;
             right: -35px;
-            top: 22px;
+            top: 23px;
             background-image: url('../images/rubie.png');
             background-repeat: no-repeat;
             background-size: contain;
             // background-position: center;
-            @include respond-to($laptop) {
-                top: 18px;
-            }
-            @include respond-to($tablet) {
-                top: 24px;
-            }
             @include respond-to($mobile) {
                display: none;
             }
@@ -40,20 +49,40 @@
     }
 
     &:hover {
-        // background-color: #020445;
+        background-image: url('../images/Box-left-min-hover.png');
+
+        &:nth-child(2n) {
+            background-image: url('../images/Box-right-min-hover.png');
+        }
     }
+
     @include respond-to($tablet) {
         background-image: url('../images/Box-left-tablet-min.png');
         &:nth-child(2n) {
             background-image: url('../images/Box-right-tablet-min.png');
         }
+
+        &:hover {
+            background-image: url('../images/Box-left-tablet-min.png');
+            &:nth-child(2n) {
+                background-image: url('../images/Box-right-tablet-min.png');
+            }
+        }
     }
 
     @include respond-to($mobile) {
+        background-position: left;
         width: 100%;
         background-image: url('../images/Box-left-mobile-min.png');
         &:nth-child(2n) {
             background-image: url('../images/Box-left-mobile-min.png');
+        }
+
+        &:hover {
+            background-image: url('../images/Box-left-mobile-min.png');
+            &:nth-child(2n) {
+                background-image: url('../images/Box-left-mobile-min.png');
+            }
         }
     }
 
@@ -87,6 +116,12 @@
     .address {
         display: flex;
         align-items: center;
+        font-size: 18px;
+        line-height: 24px;
+
+        // &:hover {
+        //     font-weight: 500;
+        // }
 
         span {
             margin-right: 6.5px;

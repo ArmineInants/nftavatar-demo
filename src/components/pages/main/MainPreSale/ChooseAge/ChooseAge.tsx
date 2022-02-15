@@ -5,10 +5,12 @@ import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.
 import iconArrowLeft from './components/icon-left.svg';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
 import { ReactComponent as CommentLineRightMob } from './components/commentLine-right-mob.svg';
-import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
-import { ReactComponent as Comment } from './components/Comment.svg';
+// import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
+// import { ReactComponent as Comment } from './components/Comment.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
+import commentBlock from './components/comment-block.svg';
+import commentBlockMob from './components/comment-block-mob.svg';
 
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
@@ -40,7 +42,13 @@ export const ChooseAge: React.FC = () => {
 		setIsClicked(false);
 	};
 	return (
-		<section className={style.section}>
+		<section
+			className={style.section}
+			onMouseMove={slideOver}
+			onTouchMove={slideOver}
+			onClick={drop}
+			onTouchEnd={drop}
+		>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.blockBorders} />
@@ -48,26 +56,21 @@ export const ChooseAge: React.FC = () => {
 						<div
 							className={cx(style.sliderBox, 'img-comp-container')}
 							id={'slider-box'}
-							onMouseMove={slideOver}
-							onTouchMove={slideOver}
-							onClick={drop}
-							onTouchEnd={drop}
+							// onMouseMove={slideOver}
+							// onTouchMove={slideOver}
+							// onClick={drop}
+							// onTouchEnd={drop}
 						>
+							<div
+								className={cx(style.sliderBoxWrap)}
+
+								// id={'slider-box'}
+							/>
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}
 								style={{ width: `calc(${leftWidth}%)` }}
 							></div>
 							<div className={style.slideLineWrap}>
-								{!isClicked && (
-									<div className={style.commentBlock}>
-										<CommentLineAvatar className={style.commentLine} />
-										<div className={style.commentBox}>
-											<div className={style.commentTextBox}>
-												<Comment />
-											</div>
-										</div>
-									</div>
-								)}
 								<div
 									className={cx(
 										style.slideZone,
@@ -77,6 +80,29 @@ export const ChooseAge: React.FC = () => {
 									onTouchStart={onSlideStart}
 									draggable={false}
 								>
+									{/* {!isClicked && ( */}
+									<div className={style.commentBlock}>
+										{/* <CommentLineAvatar className={style.commentLine} />
+											<div className={style.commentBox}>
+												<div className={style.commentTextBox}>
+													<Comment />
+												</div>
+											</div> */}
+										<picture>
+											<source
+												srcSet={commentBlockMob}
+												media="(max-width: 767px)"
+											/>
+											{/* <source srcSet={blockTab} media="(max-width: 1279px)" /> */}
+											<img
+												src={commentBlock}
+												alt="woman Novatar"
+												className={style.avatar}
+												loading={'lazy'}
+											/>
+										</picture>
+									</div>
+									{/* )} */}
 									<img
 										src={iconArrowLeft}
 										className={cx(

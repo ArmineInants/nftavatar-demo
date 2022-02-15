@@ -43,7 +43,7 @@ export const ModalMetamaskInstructions: React.FC = observer(() => {
 		>
 			<div className={style.instruction}>
 				<p className={cx(style.instruction__alert)}>
-					Please, make sure the ethereum network is connected
+					Please, make sure you are on Ethereum main network
 				</p>
 				{!isMobileOrTablet() && (
 					<a
