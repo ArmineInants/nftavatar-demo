@@ -13,6 +13,18 @@
     transition: background-image 0.1s ease;
 
     width: 100%;
+
+    &::before {
+        // hide images
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+        z-index: -1;
+        // load images
+        content: url('../images/Box-left-min-hover.png') url('../images/Box-right-min-hover.png');
+    }
+
     &:nth-child(2n) {
         background-image: url('../images/Box-right-min.png');
     }
