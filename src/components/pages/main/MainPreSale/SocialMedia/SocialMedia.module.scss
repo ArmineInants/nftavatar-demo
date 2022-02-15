@@ -2,6 +2,9 @@
 @import "src/styles/common/variables";
 @import "src/styles/common/animations";
 
+$cardHeightMobile: 370px;
+$cardPaddingTopMobile: 20px;
+
 .section {
     margin-top: 128px;
     margin-bottom: 120px;
@@ -93,7 +96,7 @@
 
                 @include respond-to($mobile) {
                     width: 1220px;
-                    padding-top: 20px;
+                    padding-top: $cardPaddingTopMobile;
                 }
                 @include respond-to('(max-width: 700px)') {
                     width: 1150px;
@@ -105,7 +108,7 @@
                     width: 1050px;
                 }
                 @include respond-to($mobile) {
-                    width: 1030px;
+                    width: 1050px;
                 }
             }
             &__wrapper {
@@ -128,11 +131,23 @@
                 height: 50px;
                 margin-top: 32px;
                 margin-bottom: 20px;
+
+                @include respond-to($mobile) {
+                    margin-top: 100px;
+                }
             }
             &__buttonWrapper {
                 margin: auto;
                 display: flex;
                 justify-content: center;
+
+                span {
+                    font-weight: bold;
+                    font-size: 16px;
+                    line-height: 150%;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                }
                 @include respond-to($tablet) {
                     padding-bottom: 48px;
                 }
@@ -143,6 +158,11 @@
                 border-radius: 6px;
                 position: relative;
                 transition: all .2s ease-in-out;
+
+                @include respond-to($mobile) {
+                    height: $cardHeightMobile;
+                }
+
                 &:hover {
                     transform: scale(1.05);
                     cursor: pointer;
@@ -159,6 +179,12 @@
             &__socialTitle {
                 width: 100%;
                 margin-bottom: 32px;
+
+                @include respond-to($mobile) {
+                    font-size: 24px;
+                    line-height: 26px;
+                    margin-bottom: 16px;
+                }
             }
             &__description {
                 margin-top: 10px;
@@ -235,8 +261,13 @@
             background-image: url('./components/BG.png');
             background-repeat: no-repeat;
             background-size: cover;
+
             @include respond-to($tablet){
                 background-image: url('./components/BGMobile.png');
+            }
+
+            @include respond-to($mobile) {
+                height: 146px !important;
             }
         }
         .activeBackground {
@@ -256,6 +287,10 @@
             // }
             .bio {
                 padding-top: 86px;
+
+                @include respond-to($mobile) {
+                    padding-top: 77px;
+                }
             }
             // .backgroundPicture {
             //     @include respond-to($mobile) {
@@ -266,6 +301,10 @@
                 top: 110px;
                 //left: calc((360px - 204px) / 2);
                 // left: 0;
+
+                 @include respond-to($mobile) {
+                     top: 38px;
+                 }
             }
             
             .accountTitle {
@@ -316,6 +355,9 @@
                 // width: calc(50% - 12px);
                 margin-right: 12px;
             }
+            @include respond-to($mobile) {
+                margin-right: 8px;
+            }
             // @include respond-to($mobile) {
             //     width: 328px;
             // }
@@ -341,6 +383,10 @@
                 left: calc((360px - 204px) / 2);
                 @include respond-to($tablet) {
                     left: calc((328px - 204px) / 2);
+                }
+
+                @include respond-to($mobile) {
+                    top: 30px;
                 }
             }
             .buttonWrapper {
@@ -374,6 +420,9 @@
                 // width: calc(50% - 12px);
                 margin-left: 12px;
             }
+            @include respond-to($mobile) {
+                margin-left: 8px;
+            }
             // @include respond-to($mobile) {
             //     width: 328px;
             // }
@@ -394,6 +443,10 @@
                 // @include respond-to($tablet) {
                 //     left: calc((328px - 204px) / 2);
                 // }
+
+                @include respond-to($mobile) {
+                    top: 40px;
+                }
             }
             .accountTitle {
                 font-style: normal;
@@ -471,6 +524,7 @@
                 @include respond-to($mobile){
                     width: 80px;
                     right: 20px;
+                    top: 10px;
                 }
                 p {
                     font-style: normal;
@@ -544,6 +598,11 @@
 .twitter {
     text-align: left !important;
     margin-right: 24px;
+
+    @include respond-to($mobile) {
+        margin-right: 16px;
+    }
+
     .avatar {
         left: 0 !important;
         width: 204px;
@@ -724,6 +783,14 @@
 		}
 	}
 }
+
+.navigation {
+    @include respond-to($mobile) {
+        position: absolute;
+        top: calc(#{$cardHeightMobile} + #{$cardPaddingTopMobile} + 32px);
+    }
+}
+
 .navigationWrapper {
     display: flex;
     justify-content: center;
