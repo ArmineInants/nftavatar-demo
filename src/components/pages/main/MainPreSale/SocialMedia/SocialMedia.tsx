@@ -336,7 +336,7 @@ const MediaCard: React.FC<{ classNames?: string[] | string; type: string }> = ({
 					onClick={() => ''}
 					isLoading={false}
 					heightToWidth={isMobileWidth() ? 'default' : 'default'}
-					width={168}
+					width={170}
 					height={48}
 				>
 					<span>View the Article</span>
