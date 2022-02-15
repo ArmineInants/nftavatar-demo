@@ -5,6 +5,7 @@ import { langService } from 'services/LangService';
 
 import timesScreenVideo from 'static/videos/Novatar_Feb10.mp4';
 import timesScreenPoster from 'static/images/timesPoster.png';
+import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
 export const avatarPaperPath = '/Novatar_Paper.pdf';
 export const smartContractsPath = langService.getTranslationByPath(
@@ -18,3 +19,4 @@ export const mainScreenVideoPoster = mainScreenPoster;
 
 export const timesVideoPath = timesScreenVideo;
 export const timesVideoPoster = timesScreenPoster;
+export const timesVideoPosterModal = timesScreenPosterModal;

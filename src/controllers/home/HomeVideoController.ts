@@ -9,8 +9,8 @@ export class HomeVideoController {
 	}
 
 	openVideoModal = (type?: 'main' | 'times'): void => {
-		this.isOpenedVideoModal = true;
 		this.videoType = type || 'main';
+		this.isOpenedVideoModal = true;
 	};
 
 	closeVideoModal = (): void => {

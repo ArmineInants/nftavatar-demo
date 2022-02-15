@@ -3,16 +3,15 @@ import { observer } from 'mobx-react-lite';
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import styles from 'components/modals/video/ModalVideo.module.scss';
-import { mainVideoPath, timesVideoPath } from 'constants/static';
+import { timesVideoPath } from 'constants/static';
 
 export const ModalVideo: React.FC = observer(() => {
-	const { isOpenedVideoModal, closeVideoModal, videoType } = controller.home.video;
+	const { isOpenedVideoModal, closeVideoModal } = controller.home.video;
 	const videoRef = useRef<HTMLVideoElement>(null);
-	let videoSrc = mainVideoPath;
-	if (videoType === 'times') {
-		videoSrc = timesVideoPath;
-	}
-	console.log(videoSrc);
+	// let videoSrc = mainVideoPath;
+	// if (videoType === 'times') {
+	// 	videoSrc = timesVideoPath;
+	// }
 
 	return (
 		<Modal
