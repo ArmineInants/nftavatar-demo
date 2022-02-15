@@ -10,6 +10,7 @@
     background-size: contain;
     position: relative;
     cursor: pointer;
+    transition: background-image 0.1s ease;
 
     width: 100%;
     &:nth-child(2n) {
@@ -40,12 +41,24 @@
     }
 
     &:hover {
-        // background-color: #020445;
+        background-image: url('../images/Box-left-min-hover.png');
+
+        &:nth-child(2n) {
+            background-image: url('../images/Box-right-min-hover.png');
+        }
     }
+
     @include respond-to($tablet) {
         background-image: url('../images/Box-left-tablet-min.png');
         &:nth-child(2n) {
             background-image: url('../images/Box-right-tablet-min.png');
+        }
+
+        &:hover {
+            background-image: url('../images/Box-left-tablet-min.png');
+            &:nth-child(2n) {
+                background-image: url('../images/Box-right-tablet-min.png');
+            }
         }
     }
 
@@ -54,6 +67,13 @@
         background-image: url('../images/Box-left-mobile-min.png');
         &:nth-child(2n) {
             background-image: url('../images/Box-left-mobile-min.png');
+        }
+
+        &:hover {
+            background-image: url('../images/Box-left-mobile-min.png');
+            &:nth-child(2n) {
+                background-image: url('../images/Box-left-mobile-min.png');
+            }
         }
     }
 
@@ -87,6 +107,12 @@
     .address {
         display: flex;
         align-items: center;
+        font-size: 18px;
+        line-height: 24px;
+
+        &:hover {
+            font-weight: bold;
+        }
 
         span {
             margin-right: 6.5px;
