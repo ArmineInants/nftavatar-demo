@@ -16,10 +16,13 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Logo } from 'components/common/Logo/Logo';
 import { Button } from 'components/common/buttons/Button/Button';
 import { controller } from 'controllers/RootController';
-import { timesVideoPath, timesVideoPoster } from 'constants/static';
-const { openTwitterModal } = controller.home;
+import { ReactComponent as ClickText } from './components/clickText.svg';
+import { ReactComponent as ClickBtn } from './components/clickBtn.svg';
+// import { timesVideoPoster } from 'constants/static';
 
 export const NovatarInBlue: React.FC = () => {
+	const { openTwitterModal } = controller.home;
+	const { openVideoModal } = controller.home.video;
 	return (
 		<section className={style.upperSection}>
 			<section className={style.section}>
@@ -74,7 +77,8 @@ export const NovatarInBlue: React.FC = () => {
 			<section className={style.sectionTimes}>
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.wrapper}>
-						<video
+						<div className={style.poster} onClick={() => openVideoModal('times')}>
+							{/* <video
 							id="timesVideo"
 							// autoPlay
 							muted={true}
@@ -87,7 +91,16 @@ export const NovatarInBlue: React.FC = () => {
 							// disablePictureInPicture
 						>
 							<source src={timesVideoPath + '#t=0'} type="video/mp4" />
-						</video>
+						</video> */}
+							<ClickBtn className={style.clickBtn} />
+							<ClickText className={style.clickText} />
+							<div className={style.textTimes}>
+								NOVATARS on{' '}
+								<span className={'blueText'}>
+									THE <br className="show-mobile" /> TimeS square
+								</span>
+							</div>
+						</div>
 					</div>
 				</ConstrainedBox>
 			</section>

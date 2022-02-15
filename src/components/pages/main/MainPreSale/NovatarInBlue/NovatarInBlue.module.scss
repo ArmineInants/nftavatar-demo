@@ -1,13 +1,14 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import "src/styles/common/animations";
 
 .upperSection {
     margin: auto;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
-    column-gap: 16px;
-    row-gap: 24px;
+    column-gap: 24px;
+    // row-gap: 24px;
     margin-top: 73px;
     margin-bottom: 85px;
     max-width: 1440px;
@@ -15,12 +16,17 @@
         max-width: 1280px;
     }
     @include respond-to($tablet) {
+        margin: auto;
         margin-bottom: 90px;
         margin-top: 56px;
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 680px;
         // max-width: 768px;
     }
     @include respond-to($mobile) {
+        width: 100%;
         margin-bottom: 44px;
         margin-top: 48px;
     }
@@ -32,20 +38,64 @@
     @include respond-to($laptop) {
         width: 628px;
     }
-    @include respond-to($laptop) {
+    @include respond-to($tablet) {
         width: 100%;
+    }
+    @include respond-to($mobile) {
+        height: 455px;
     }
     & > div {
         height: 100%;
+        width: 100%;
         // justify-content: flex-start;
     }
-    video {
-        height: 313px;
+    .wrapper {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
     }
-    @include respond-to($mobile) {
-        margin-bottom: 44px;
-        margin-top: 48px;
-        height: 455px;
+    img {
+        height: 100%;
+        width: auto;
+    }
+    .poster {
+        height: 100%;
+        width: 100%;
+        background-position: center;
+        background-size: cover;
+        background-image: url('../../../../../static/images/timesPoster.png');
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        position: relative;
+        @include respond-to($mobile) {
+            padding: 24px;
+        }
+    }
+    .textTimes {
+        font-weight: bold;
+        font-size: 32px;
+        line-height: 25px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        margin-top: 50px;
+        @include respond-to($mobile) {
+            line-height: 35px;
+        }
+    }
+    .clickBtn {
+        position: absolute;
+        width: 70px;
+        bottom: calc(50% - 0px);
+        left: calc(50% - 35px);
+        animation: resizeAvatar 1.5s ease-in-out both infinite; 
+        @include respond-to($mobile) {
+            bottom: calc(50% - 15px);
+        }
     }
     .box {
         max-width: 688px;
@@ -54,16 +104,16 @@
             max-width: 628px;
         }
         @include respond-to($tablet) {
-            max-width: 688px;
+            max-width: 100vw;
         }
     
         @include respond-to($mobile) {
-        max-width: 360px;
-        padding-left: 16px;
-        padding-right: 16px;
+        // max-width: 767px;
+        padding-left: 0px;
+        padding-right: 0px;
         }
         @include respond-to($watch) {
-        max-width: 320px;
+        // max-width: 320px;
         }
     }
 }
@@ -81,17 +131,19 @@
     box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
     backdrop-filter: blur(8px);
     // min-height: 100%;
-    background-image: url("./components/avatars.png");
+    background-image: url("./components/avatars-desktop.png");
     background-attachment: fixed;
     background-position: center;
-    background-position-x: 50%;
+    background-position-x: calc(50% - 125px);
     background-repeat: no-repeat;
-    background-size: 492px;
+    background-size: 230px;
     & > div {
         height: 100%;
+        width: 100%;
     }
     .box {
         max-width: 166px;
+        width: 100%;
         height: 100%;
         @include respond-to($tablet) {
             max-width: 688px;
@@ -99,8 +151,8 @@
     
         @include respond-to($mobile) {
         max-width: 360px;
-        padding-left: 16px;
-        padding-right: 16px;
+        // padding-left: 16px;
+        // padding-right: 16px;
         }
         @include respond-to($watch) {
         max-width: 320px;
@@ -110,16 +162,17 @@
     // overflow-y: visible;
     @include respond-to($laptop) {
         width: 628px;
+        background-position-x: 41.5%;
     }
     @include respond-to($tablet) {
         width: 100%;
         background-attachment: unset;
-        background-position-x: 50vw;
+        background-position-x: right;
         background-image: url("./components/avatars-tab.png");
-        // margin-bottom: 90px;
+        margin-bottom: 24px;
         // margin-top: 56px;
         // background-size: cover;
-        background-size: 550px;
+        background-size: contain;
         // background-position-y: top;
     }
     @include respond-to($mobile) {
@@ -220,6 +273,10 @@
             .blueWrap {
                 display: flex;
                 align-items: center;
+                margin: 12px 0;
+                @include respond-to($mobile) {
+                    margin: 4px 0;
+                }
             }
             .blue {
                 height: 40px;
