@@ -12,21 +12,29 @@
     margin-bottom: 85px;
     max-width: 1440px;
     @include respond-to($laptop) {
+        max-width: 1280px;
     }
     @include respond-to($tablet) {
         margin-bottom: 90px;
         margin-top: 56px;
         display: block;
+        // max-width: 768px;
     }
     @include respond-to($mobile) {
         margin-bottom: 44px;
         margin-top: 48px;
     }
-
 }
 
 .sectionTimes {
+    width: 708px;
     height: 313px;
+    @include respond-to($laptop) {
+        width: 628px;
+    }
+    @include respond-to($laptop) {
+        width: 100%;
+    }
     & > div {
         height: 100%;
         // justify-content: flex-start;
@@ -40,7 +48,23 @@
         height: 455px;
     }
     .box {
-        // justify-content: flex-start;
+        max-width: 688px;
+        height: 100%;
+        @include respond-to($laptop) {
+            max-width: 628px;
+        }
+        @include respond-to($tablet) {
+            max-width: 688px;
+        }
+    
+        @include respond-to($mobile) {
+        max-width: 360px;
+        padding-left: 16px;
+        padding-right: 16px;
+        }
+        @include respond-to($watch) {
+        max-width: 320px;
+        }
     }
 }
 
@@ -48,6 +72,7 @@
     // margin-top: 73px;
     // margin-bottom: 85px;
     position: relative;
+    width: 708px;
     height: 313px;
     overflow-y: hidden;
     width: 100%;
@@ -66,7 +91,7 @@
         height: 100%;
     }
     .box {
-        max-width: 0;
+        max-width: 166px;
         height: 100%;
         @include respond-to($tablet) {
             max-width: 688px;
@@ -84,9 +109,10 @@
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($laptop) {
-        // background-size: 1200px;
+        width: 628px;
     }
     @include respond-to($tablet) {
+        width: 100%;
         background-attachment: unset;
         background-position-x: 50vw;
         background-image: url("./components/avatars-tab.png");
