@@ -271,46 +271,46 @@ export const SocialMedia: React.FC = () => {
 						</div>
 					</ConstrainedBox>
 				</div>
+				{!!isMobileOrTabletWidth() && (
+					<ConstrainedBox wrapperClass={style.navigation}>
+						<div className={style.navigationWrapper}>
+							<div
+									className={cx(
+											style.navigationButton,
+											style.navLeft,
+											currentScrollLeft > 0 && style.navActive
+									)}
+									onClick={() => slide('left')}
+							>
+								<ArrowIcon />
+							</div>
+							<div className={style.progressBar}>
+								{map(range(pointsCount), (i) => {
+									return (
+											<div
+													key={i}
+													className={cx(
+															style.progressPoint,
+															currentActivePoint === i && style.activeProgressPoint
+													)}
+											/>
+									);
+								})}
+							</div>
+							<div
+									className={cx(
+											style.navigationButton,
+											style.navRight,
+											currentActivePoint < pointsCount - 1 && style.navActive
+									)}
+									onClick={() => slide('right')}
+							>
+								<ArrowIcon />
+							</div>
+						</div>
+					</ConstrainedBox>
+				)}
 			</div>
-			{!!isMobileOrTabletWidth() && (
-				<ConstrainedBox>
-					<div className={style.navigationWrapper}>
-						<div
-							className={cx(
-								style.navigationButton,
-								style.navLeft,
-								currentScrollLeft > 0 && style.navActive
-							)}
-							onClick={() => slide('left')}
-						>
-							<ArrowIcon />
-						</div>
-						<div className={style.progressBar}>
-							{map(range(pointsCount), (i) => {
-								return (
-									<div
-										key={i}
-										className={cx(
-											style.progressPoint,
-											currentActivePoint === i && style.activeProgressPoint
-										)}
-									/>
-								);
-							})}
-						</div>
-						<div
-							className={cx(
-								style.navigationButton,
-								style.navRight,
-								currentActivePoint < pointsCount - 1 && style.navActive
-							)}
-							onClick={() => slide('right')}
-						>
-							<ArrowIcon />
-						</div>
-					</div>
-				</ConstrainedBox>
-			)}
 		</section>
 	);
 };
@@ -336,7 +336,7 @@ const MediaCard: React.FC<{ classNames?: string[] | string; type: string }> = ({
 					onClick={() => ''}
 					isLoading={false}
 					heightToWidth={isMobileWidth() ? 'default' : 'default'}
-					width={isMobileWidth() ? 248 : 168}
+					width={168}
 					height={48}
 				>
 					<span>View the Article</span>
