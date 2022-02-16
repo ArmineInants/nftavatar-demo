@@ -109,7 +109,8 @@ class Web3Controller {
 			await controller.currentUser.startAction();
 		} catch (error: any) {
 			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
-				controller.toast.makeToast('Please login to your Metamask', 'warning');
+				controller.registration.openMetamaskLockedModal();
+				// controller.toast.makeToast('Please login to your Metamask', 'warning');
 			}
 			console.info('rejected auth in wallet');
 			this.resetControllerAndProvider();
@@ -170,6 +171,14 @@ class Web3Controller {
 	};
 
 	async enableProvider() {
+		const locked = await this.isMetaMaskLocked();
+		if (locked) {
+			this.web3InitInProgress = false;
+			controller.registration.openMetamaskLockedModal();
+			return;
+		} else {
+			controller.registration.closeMetamaskLockedModal();
+		}
 		await this.web3.currentProvider.enable();
 
 		await sleep(300); // needs to show sign pop up without minimizing
