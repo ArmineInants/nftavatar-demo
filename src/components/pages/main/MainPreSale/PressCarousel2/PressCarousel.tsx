@@ -46,7 +46,7 @@ export const PressCarousel: React.FC = () => {
 				}
 
 				if (scrollLeft <= fakeSlideWidth - 10) {
-					customScroller.current.scrollTo(scrollWidth - clientWidth, 0)
+					customScroller.current.scrollTo(scrollWidth - clientWidth, 0);
 				}
 			}
 		}, 100);
@@ -55,12 +55,20 @@ export const PressCarousel: React.FC = () => {
 			fakeSlideWidth = getFakeSlideWidth();
 			customScroller.current.scrollTo(fakeSlideWidth, 0);
 			customScroller.current.addEventListener('scroll', handleScroll);
-			customScroller.current.addEventListener('mouseenter', () => {
-				isHover = true;
-			}, false);
-			customScroller.current.addEventListener('mouseleave', () => {
-				isHover = false;
-			}, false);
+			customScroller.current.addEventListener(
+				'mouseenter',
+				() => {
+					isHover = true;
+				},
+				false
+			);
+			customScroller.current.addEventListener(
+				'mouseleave',
+				() => {
+					isHover = false;
+				},
+				false
+			);
 
 			interval = setInterval(() => {
 				if (!isHover) {
@@ -78,7 +86,7 @@ export const PressCarousel: React.FC = () => {
 				customScroller.current.removeEventListener('scroll', handleScroll);
 			}
 			clearInterval(interval);
-		}
+		};
 	}, []);
 
 	const prevSlide = () => {
@@ -92,7 +100,10 @@ export const PressCarousel: React.FC = () => {
 					behavior: 'smooth',
 				});
 			} else {
-				customScroller.current.scrollTo(customScroller.current.scrollWidth - customScroller.current.clientWidth, 0);
+				customScroller.current.scrollTo(
+					customScroller.current.scrollWidth - customScroller.current.clientWidth,
+					0
+				);
 			}
 		}
 	};
@@ -107,102 +118,100 @@ export const PressCarousel: React.FC = () => {
 
 	return (
 		<div className={style.pressCarousel}>
-			{
-				isMobileOrTablet() ? (
-					<Swiper
-						loop
-						centeredSlides={!isMobileWidth()}
-						slidesPerView={isMobileWidth() ? 2 : 'auto'}
-						loopedSlides={20}
-						navigation={{
-							prevEl: navigationPrevRef.current,
-							nextEl: navigationNextRef.current,
-						}}
-						onBeforeInit={(swiper) => {
-							// @ts-ignore
-							swiper.params.navigation.prevEl = navigationPrevRef.current;
-							// @ts-ignore
-							swiper.params.navigation.nextEl = navigationNextRef.current;
-						}}
-						autoplay={{
-							delay,
-							disableOnInteraction: false,
-							pauseOnMouseEnter: true,
-							waitForTransition: true,
-						}}
-						className={style.pressCarousel__swiper}
-						spaceBetween={24}
-						modules={[Autoplay, Navigation]}
+			{isMobileOrTablet() ? (
+				<Swiper
+					loop
+					centeredSlides={!isMobileWidth()}
+					slidesPerView={isMobileWidth() ? 2 : 'auto'}
+					loopedSlides={20}
+					navigation={{
+						prevEl: navigationPrevRef.current,
+						nextEl: navigationNextRef.current,
+					}}
+					onBeforeInit={(swiper) => {
+						// @ts-ignore
+						swiper.params.navigation.prevEl = navigationPrevRef.current;
+						// @ts-ignore
+						swiper.params.navigation.nextEl = navigationNextRef.current;
+					}}
+					autoplay={{
+						delay,
+						disableOnInteraction: false,
+						pauseOnMouseEnter: true,
+						waitForTransition: true,
+					}}
+					className={style.pressCarousel__swiper}
+					spaceBetween={24}
+					modules={[Autoplay, Navigation]}
+				>
+					{PRESS.map((link) => (
+						<SwiperSlide key={link.href} className={style.swiperSlide}>
+							<a
+								className={style.swiperSlide__content}
+								href={link.href}
+								target={'_blank'}
+								rel="noreferrer"
+							>
+								<img
+									className={style.swiperSlide__content__icon}
+									alt=""
+									src={link.icon}
+									style={link.style}
+								/>
+							</a>
+						</SwiperSlide>
+					))}
+					<ConstrainedBox
+						wrapperClass={style.pressCarousel__swiper__controls}
+						boxClass={style.pressCarousel__swiper__controlsBoxClass}
 					>
-						{PRESS.map((link) => (
-								<SwiperSlide key={link.href} className={style.swiperSlide}>
-									<a
-											className={style.swiperSlide__content}
-											href={link.href}
-											target={'_blank'}
-											rel="noreferrer"
-									>
-										<img
-												className={style.swiperSlide__content__icon}
-												alt=""
-												src={link.icon}
-												style={link.style}
-										/>
-									</a>
-								</SwiperSlide>
-						))}
-						<ConstrainedBox
-							wrapperClass={style.pressCarousel__swiper__controls}
-							boxClass={style.pressCarousel__swiper__controlsBoxClass}
-						>
-							<div
-								ref={navigationPrevRef}
-								className={style.pressCarousel__swiper__controls__buttonPrev}
-							/>
-							<div
-								ref={navigationNextRef}
-								className={style.pressCarousel__swiper__controls__buttonNext}
-							/>
-						</ConstrainedBox>
-					</Swiper>
-				) : (
-					<div className={style.pressCarousel__custom} ref={customScroller}>
-						<div className={style.pressCarousel__custom__fakeSlide} />
-						{PRESS.map((link) => (
-							<div className={style.pressCarousel__custom__slide}>
-								<a
-									className={style.swiperSlide__content}
-									href={link.href}
-									target={'_blank'}
-									rel="noreferrer"
-								>
-									<img
-										className={style.swiperSlide__content__icon}
-										alt=""
-										src={link.icon}
-										style={link.style}
-									/>
-								</a>
-							</div>
-						))}
-						<ConstrainedBox
-							wrapperClass={style.pressCarousel__swiper__controls}
-							boxClass={style.pressCarousel__swiper__controlsBoxClass}
-						>
-							<div
-								ref={navigationPrevRef}
-								className={style.pressCarousel__swiper__controls__buttonPrev}
-								onClick={prevSlide}
-							/>
-							<div
-								ref={navigationNextRef}
-								className={style.pressCarousel__swiper__controls__buttonNext}
-								onClick={nextSlide}
-							/>
-						</ConstrainedBox>
-					</div>
-				)
-			}
+						<div
+							ref={navigationPrevRef}
+							className={style.pressCarousel__swiper__controls__buttonPrev}
+						/>
+						<div
+							ref={navigationNextRef}
+							className={style.pressCarousel__swiper__controls__buttonNext}
+						/>
+					</ConstrainedBox>
+				</Swiper>
+			) : (
+				<div className={style.pressCarousel__custom} ref={customScroller}>
+					<div className={style.pressCarousel__custom__fakeSlide} />
+					{PRESS.map((link) => (
+						<div className={style.pressCarousel__custom__slide}>
+							<a
+								className={style.swiperSlide__content}
+								href={link.href}
+								target={'_blank'}
+								rel="noreferrer"
+							>
+								<img
+									className={style.swiperSlide__content__icon}
+									alt=""
+									src={link.icon}
+									style={link.style}
+								/>
+							</a>
+						</div>
+					))}
+					<ConstrainedBox
+						wrapperClass={style.pressCarousel__swiper__controls}
+						boxClass={style.pressCarousel__swiper__controlsBoxClass}
+					>
+						<div
+							ref={navigationPrevRef}
+							className={style.pressCarousel__swiper__controls__buttonPrev}
+							onClick={prevSlide}
+						/>
+						<div
+							ref={navigationNextRef}
+							className={style.pressCarousel__swiper__controls__buttonNext}
+							onClick={nextSlide}
+						/>
+					</ConstrainedBox>
+				</div>
+			)}
 		</div>
 	);
 };
