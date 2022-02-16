@@ -2,6 +2,20 @@
 
 .section {
 	position: relative;
+	user-drag: none;
+    -webkit-user-drag: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    & * {
+        user-drag: none;
+        -webkit-user-drag: none;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
 	@include respond-to($mobile) {
 		padding-top: 10px;
 		padding-bottom: 0;
