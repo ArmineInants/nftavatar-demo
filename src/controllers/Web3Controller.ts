@@ -109,7 +109,7 @@ class Web3Controller {
 			await controller.currentUser.startAction();
 		} catch (error: any) {
 			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
-				controller.registration.openMetamaskLockedModal();
+				// controller.registration.openMetamaskLockedModal();
 				// controller.toast.makeToast('Please login to your Metamask', 'warning');
 			}
 			console.info('rejected auth in wallet');
@@ -250,6 +250,7 @@ class Web3Controller {
 
 	isMetaMaskLocked = async () => {
 		if (
+			this.selectedWalletName === EWalletName.Metamask &&
 			!!window['ethereum'] &&
 			window['ethereum']['isMetaMask'] &&
 			window['ethereum']['_metamask'] &&
