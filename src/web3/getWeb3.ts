@@ -3,14 +3,21 @@ import { EProviders } from 'enum/web3';
 import { isProd } from 'utils/url';
 import Web3 from 'web3';
 
-export const NETWORK_NAME = isProd() ? 'mainnet' : 'ropsten';
-export const NETWORK_ID = isProd() ? 1 : 3;
+export const NETWORK_NAME = isProd() ? 'mainnet' : 'rinkeby';
+export const NETWORK_ID = isProd() ? 1 : 4;
 
 const providers = {
 	// Для Coinbase, Metamask, MathWallet
 	[EProviders.Common]: async () => {
 		return new Web3(window.ethereum);
 	},
+	[EProviders.WalletConnect]: async () =>
+		import(
+			/* webpackChunkName: "[WalletConnect]" */
+			'web3/providers/WalletConnect'
+			).then(async ({ connectToWalletConnect }) => {
+			return connectToWalletConnect();
+		}),
 	[EProviders.Fortmatic]: async () =>
 		import(
 			/* webpackChunkName: "[Fortmatic]" */
