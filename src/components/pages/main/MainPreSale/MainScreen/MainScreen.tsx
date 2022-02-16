@@ -93,14 +93,14 @@ export const MainScreen: React.FC = observer(() => {
 							</div>
 							<div className={cx(style.priceBlock)}>
 								<div>0.1 ETH</div>
-								<div className={style.secondary}>for an avatar</div>
+								<div className={style.secondary}>for a Novatar</div>
 							</div>
 						</div>
 						<div className={style.furtherSales}>
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
-								THE FINAL SALES WILL BE A{' \n'}
-								<span>Dutch Auction</span>
+								THE FINAL SALES WILL BE{' \n'}A{' '}
+								<span>Dutch Auction.</span>
 							</span>
 							<div className={style.furtherSales__square} />
 						</div>
