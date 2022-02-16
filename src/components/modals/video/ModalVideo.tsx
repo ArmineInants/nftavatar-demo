@@ -3,7 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import styles from 'components/modals/video/ModalVideo.module.scss';
-import { timesVideoPath, timesVideoPosterModal } from 'constants/static';
+import { timesVideoPath } from 'constants/static';
 
 export const ModalVideo: React.FC = observer(() => {
 	const { isOpenedVideoModal, closeVideoModal } = controller.home.video;
@@ -42,7 +42,7 @@ export const ModalVideo: React.FC = observer(() => {
 					autoPlay
 					onLoad={setWidth}
 					loop
-					poster={timesVideoPosterModal}
+					// poster={timesVideoPosterModal}
 				>
 					<source src={timesVideoPath} type="video/mp4" />
 				</video>
