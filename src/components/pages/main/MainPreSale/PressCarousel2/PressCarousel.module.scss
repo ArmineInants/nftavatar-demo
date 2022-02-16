@@ -181,4 +181,41 @@
             }
         }
     }
+
+    &__custom {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        overflow-x: scroll;
+        //scroll-snap-type: x mandatory;
+        height: 106px;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        padding: 0 12px;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &__fakeSlide {
+            width: 168px;
+            min-width: 168px;
+            height: 100%;
+            background-color: transparent;
+            margin: 0 12px;
+        }
+
+        &__slide {
+            user-select: none;
+            margin: 0 12px;
+            display: flex;
+            height: 100%;
+            width: 168px;
+            min-width: 168px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+    }
 }
