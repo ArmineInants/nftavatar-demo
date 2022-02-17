@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite';
 import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 import { langService } from 'services/LangService';
+import { isMobileWidth } from 'utils/responsive';
 
 export const Backdrop: React.FC = observer(() => {
 	const { isGlobalLoading } = controller;
@@ -37,9 +38,9 @@ export const Backdrop: React.FC = observer(() => {
 					<Button
 						classNames={[style.backdrop__messageWrapper__button]}
 						onClick={() => window.location.reload()}
+						buttonType="transparent"
 						size="small"
-						fontSize="small"
-						elevation={false}
+						width={isMobileWidth() ? 71 : 144}
 					>
 						{langService.getTranslationByPath('common', 'reload')}
 					</Button>
