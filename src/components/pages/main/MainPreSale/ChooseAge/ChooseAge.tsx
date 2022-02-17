@@ -11,6 +11,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 import commentBlock from './components/comment-block.svg';
 import commentBlockMob from './components/comment-block-mob.svg';
+import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
@@ -23,6 +24,9 @@ export const ChooseAge: React.FC = () => {
 	}
 	const onSlideStart = () => {
 		setIsClicked(true);
+		if (isMobileOrTablet()) {
+			disableBodyScroll(contentRef.current as any);
+		}
 	};
 
 	const slideOver = (event: any) => {
@@ -40,6 +44,7 @@ export const ChooseAge: React.FC = () => {
 
 	const drop = () => {
 		setIsClicked(false);
+		clearAllBodyScrollLocks();
 	};
 	return (
 		<section

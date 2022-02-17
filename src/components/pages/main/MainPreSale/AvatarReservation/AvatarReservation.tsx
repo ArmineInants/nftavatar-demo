@@ -25,7 +25,12 @@ import outlineIconMob from './components/outline-mobile.svg';
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
+	const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
+	let time = '2:00';
+	if (isInWishlist && isRegistered) {
+		time = '1:45';
+	}
 	const avatarsLeft = 5;
 	const maxCount = 5;
 
@@ -52,7 +57,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	};
 
 	const onAvatarReserve = async () => {
-		controller.toast.makeToast(`Pre-sale start: Feb 27, 2:00 PM EST`, 'date');
+		controller.toast.makeToast(`Pre-sale start: Feb 27, ${time} PM EST`, 'date');
 	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
@@ -108,8 +113,9 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.rightBlock}>
 								<div className={style.deadline}>
 									<p>
-										<span className={style.lightblue}>February 27</span> 2:00 PM
-										EST
+										<span className={style.lightblue}>February 27</span>
+										{` ${time} PM
+										EST`}
 									</p>
 								</div>
 								<div className={style.timer}>

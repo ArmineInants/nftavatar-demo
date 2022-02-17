@@ -66,11 +66,7 @@ export const PressAboutUs: React.FC = () => {
 							</SwiperSlide>
 						))}
 						<span slot="wrapper-end" className={styles.swiperEnd} />
-						<Controls
-							totalSlides={PRESS.length}
-							slidesPerView={slidesPerView}
-							totalSlidesPerView={slidesPerView}
-						/>
+						<Controls totalSlides={PRESS.length} totalSlidesPerView={slidesPerView} />
 					</Swiper>
 				</div>
 			</Wrapper>

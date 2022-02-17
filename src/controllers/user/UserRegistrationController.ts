@@ -17,6 +17,7 @@ export class UserRegistrationController {
 	form: UserSettingsFormController;
 
 	isMetamaskInstructionsOpened = false;
+	isOpenedMetamaskLockedModal = false;
 	isBrowserNotSupportedOpened = false;
 	registrationState: EAsyncState = EAsyncState.IDLE;
 
@@ -73,6 +74,14 @@ export class UserRegistrationController {
 
 	closeMetaMaskInstructions = (): void => {
 		this.isMetamaskInstructionsOpened = false;
+	};
+
+	openMetamaskLockedModal = (): void => {
+		this.isOpenedMetamaskLockedModal = true;
+	};
+
+	closeMetamaskLockedModal = (): void => {
+		this.isOpenedMetamaskLockedModal = false;
 	};
 
 	openBrowserNotSupported = (): void => {

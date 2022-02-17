@@ -1,5 +1,6 @@
 import React from 'react';
 import cx from 'classnames';
+import { ReactComponent as CheckIcon } from 'static/icons/Check.svg';
 
 import styles from 'components/pages/main/MainPreSale/VerifiedAddress/VerifiedAddress.module.scss';
 
@@ -12,7 +13,12 @@ export const VerifiedAddress: React.FC = () => {
 	return (
 		<section className={styles.section}>
 			<h1 className={cx(styles.title, 'headline-semi-large-font')}>
-				<span className={'blueText'}>VERIFIED</span> SMART <br /> CONTRACT Addresses
+				<div className={styles.title__firstRow}>
+					<CheckIcon className={styles.title__firstRow__icon} />
+					<span className={'blueText'}>VERIFIED </span>
+					SMART
+				</div>
+				CONTRACT Addresses
 			</h1>
 			<ConstrainedBox>
 				<div className={styles.wrapper}>
