@@ -393,16 +393,16 @@
 				left: -11px;
 			}
 		}
-		&:after {
+		.lines{
 			content: '';
 			position: absolute;
-			width: 405px;
-			height: 180px;
+			width: 405px !important;
+			height: 180px !important;
 			left: -90px;
 			top: -50px;
-			background-image: url('./images/lines.png');
-			background-size: cover;
-			background-repeat: no-repeat;
+			// background-image: url('./images/lines.png');
+			// background-size: cover;
+			// background-repeat: no-repeat;
 		}
 		&:hover {
 			svg {
