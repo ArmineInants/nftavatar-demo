@@ -19,8 +19,16 @@ export const connectToWalletConnect = (): Promise<Web3> => {
 		}
 	});
 
-	return new Promise(async (resolve) => {
-		await provider.enable();
+	return new Promise(async (resolve, reject) => {
+		provider.wc.on("disconnect", () => {
+			reject(); // фикс issue walletconnect. нужен чтобы отследить cancel в модалке
+		});
+
+		try {
+			await provider.enable();
+		} catch (e) {
+			reject();
+		}
 
 		// @ts-ignore
 		resolve(new Web3(provider));

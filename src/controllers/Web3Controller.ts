@@ -80,6 +80,7 @@ class Web3Controller {
 			this.web3InitInProgress = true;
 
 			this.web3 = await getWeb3(this.isWindowLoaded ? 'execute' : 'addListener', provider);
+
 			if (this.web3) {
 				await this.initWeb3Instance();
 				this.isProviderSet = await this.getProviderState();
@@ -97,6 +98,7 @@ class Web3Controller {
 		this.reset();
 
 		this.selectedWalletName = walletName;
+
 		if (provider === EProviders.Common && !window['ethereum'] && !isMobileOrTablet()) {
 			controller.registration.openMetaMaskInstructions();
 			controller.isGlobalLoading = false;
