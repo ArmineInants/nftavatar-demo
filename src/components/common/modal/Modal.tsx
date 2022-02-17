@@ -38,6 +38,7 @@ interface IModalProps {
 	isRemovedMobalBoxPaddingOnMobile?: boolean;
 	isLoadingSubmitButton?: boolean;
 	isTransparentHeader?: boolean;
+	content?: any;
 }
 
 export const Modal: React.FC<IModalProps> = ({

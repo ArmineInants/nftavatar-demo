@@ -1,0 +1,20 @@
+{
+  "short_name": "Novatar",
+  "name": "Novatar: 25k NFT avatars ready to become your new Meta Identity",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "16x16 32x32 64x64 128x128",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "fav-128.png",
+      "type": "image/png",
+      "sizes": "128x128"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}

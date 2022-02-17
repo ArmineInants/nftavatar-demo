@@ -15,7 +15,7 @@ export const VerifiedAddress: React.FC = () => {
 			<h1 className={cx(styles.title, 'headline-semi-large-font')}>
 				<div className={styles.title__firstRow}>
 					<CheckIcon className={styles.title__firstRow__icon} />
-					<span className={'blueText'}>VERIFIED{' '}</span>
+					<span className={'blueText'}>VERIFIED </span>
 					SMART
 				</div>
 				CONTRACT Addresses
