@@ -1,6 +1,6 @@
 /* config-overrides.js */
 const ImageminWebpWebpackPlugin= require("imagemin-webp-webpack-plugin");
-
+console.log('hhhh')
 module.exports = function override(config, env) {
   //do stuff with the webpack config...
   

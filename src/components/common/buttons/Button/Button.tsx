@@ -20,7 +20,7 @@ import { ReactComponent as BatteryRight } from './images/battery-right.svg';
 // import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
 // import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
-// import lines from './images/lines.png';
+import lines from './images/lines.png';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'battery';
@@ -160,11 +160,14 @@ export const Button: React.FC<ButtonProps> = ({
 				<div className={style.button__background} />
 			)}
 			{buttonType === 'battery' && (
-				<div className={style.background}>
-					{/* <BatteryEllipse className={style.batteryEllipse} /> */}
-					<BatteryLeft className={style.backgroundleft} />
-					<BatteryRight className={style.backgroundright} />
-				</div>
+				<>
+					<img src={lines} alt={''} className={style.lines} />
+					<div className={style.background}>
+						{/* <BatteryEllipse className={style.batteryEllipse} /> */}
+						<BatteryLeft className={style.backgroundleft} />
+						<BatteryRight className={style.backgroundright} />
+					</div>
+				</>
 			)}
 
 			{isLoading && (
