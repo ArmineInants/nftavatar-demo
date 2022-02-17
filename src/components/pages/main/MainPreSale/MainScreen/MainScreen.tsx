@@ -13,6 +13,7 @@ import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 // import { controller } from 'controllers/RootController';
 // import { Timer } from './Timer/Timer';
 import { viewportScrollTo } from 'utils/viewport';
+import { controller } from 'controllers/RootController';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
@@ -22,6 +23,11 @@ import { viewportScrollTo } from 'utils/viewport';
 // };
 
 export const MainScreen: React.FC = observer(() => {
+	const { isInWishlist, isRegistered } = controller.currentUser;
+	let time = '2:00';
+	if (isInWishlist && isRegistered()) {
+		time = '1:45';
+	}
 	// const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
 	// const onTimerClickHandler = () => {
@@ -73,7 +79,7 @@ export const MainScreen: React.FC = observer(() => {
 							</Button>
 							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
 								<div className={style.blueText}>February 27</div>
-								<div className={style.secondary}>2:00 PM EST</div>
+								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
 								<div className={style.price}>0.1 ETH</div>
@@ -89,7 +95,7 @@ export const MainScreen: React.FC = observer(() => {
 						<div className={cx(style.inlineBlock)}>
 							<div className={cx(style.priceBlock)}>
 								<div className={style.blueText}>February 27</div>
-								<div className={style.secondary}>2:00 PM EST</div>
+								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock)}>
 								<div>0.1 ETH</div>

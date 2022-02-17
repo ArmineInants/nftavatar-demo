@@ -82,12 +82,14 @@ export const Timer: React.FC<ITimer> = observer(
 		// 	date: { days, hours, minutes, seconds, isTimeOver },
 		// 	init,
 		// } = controller.home.timer;
-		const { isInWishlist, isAuthorized } = controller.currentUser;
+		const { isInWishlist, isRegistered } = controller.currentUser;
 
 		let updatedDeadlineDate = deadlineDate;
-		if (isInWishlist && isAuthorized) {
+		let time = '2:00';
+		if (isInWishlist && isRegistered()) {
 			const milliseconds = 15 * 60 * 1000;
 			updatedDeadlineDate = updatedDeadlineDate - milliseconds;
+			time = '1:45';
 		}
 
 		const { days, hours, minutes, seconds, isTimeOver } = useCountDown(updatedDeadlineDate);
@@ -201,7 +203,7 @@ export const Timer: React.FC<ITimer> = observer(
 									showStage && style.bobbleTitle__stageBobble
 								)}
 							>
-								February 27, 2:00 PM EST
+								{`February 27, ${time} PM EST`}
 							</div>
 						</div>
 					)}
