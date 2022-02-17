@@ -11,10 +11,7 @@ interface ControlsProps {
 	totalSlidesPerView: number;
 }
 
-export const Controls: React.FC<ControlsProps> = ({
-	totalSlides,
-	totalSlidesPerView,
-}) => {
+export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerView }) => {
 	const swiper = useSwiper();
 	const [activeIndex, setActiveIndex] = useState(0);
 	const totalSnapGrid = Math.ceil(totalSlides / totalSlidesPerView);
