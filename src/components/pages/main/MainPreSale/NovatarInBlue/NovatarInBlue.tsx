@@ -4,9 +4,9 @@ import React from 'react';
 import style from 'components/pages/main/MainPreSale/NovatarInBlue/NovatarInBlue.module.scss';
 
 import blue from './components/blue.png';
-// import block from './components/avatars.png';
-// import blockMob from './components/join-mobile.png';
-// import blockTablet from './components/white-block-tablet.png';
+// import times from './components/times.png';
+// import timesMob from './components/times-mob.png';
+// import timesTablet from './components/times-tablet.png';
 // import blockMobile from './components/white-block-mobile.png';
 // import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
 
@@ -51,17 +51,7 @@ export const NovatarInBlue: React.FC = () => {
 								</Button>
 							</div>
 						</div>
-						<div className={style.rightBlock}>
-							{/* <picture>
-								<img
-									src={block}
-									alt="woman Novatar"
-									className={style.avatar}
-									loading={'lazy'}
-									id={'inBlue-avatars'}
-								/>
-							</picture> */}
-						</div>
+						<div className={style.rightBlock} />
 						{/* <picture className={style.block}>
 							<source srcSet={blockMobile} media="(max-width: 767px)" />
 							<source srcSet={blockTablet} media="(max-width: 1279px)" />
@@ -78,6 +68,11 @@ export const NovatarInBlue: React.FC = () => {
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.wrapper}>
 						<div className={style.poster} onClick={() => openVideoModal('times')}>
+							{/* <picture className={style.timesPicture}>
+								<source srcSet={timesMob} media="(max-width: 767px)" />
+								<source srcSet={timesTablet} media="(max-width: 1279px)" />
+								<img src={times} alt="reservation" className={style.timasImg} loading={'lazy'} />
+							</picture> */}
 							{/* <video
 							id="timesVideo"
 							// autoPlay
@@ -97,7 +92,7 @@ export const NovatarInBlue: React.FC = () => {
 							<div className={style.textTimes}>
 								NOVATARS on{' '}
 								<span className={'blueText'}>
-									THE <br className="show-mobile" /> TimeS square
+									THE <br className="show-mobile" /> Times square
 								</span>
 							</div>
 						</div>

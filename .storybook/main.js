@@ -1,5 +1,4 @@
 const path = require("path");
-const ImageminWebpWebpackPlugin= require("imagemin-webp-webpack-plugin");
 
 module.exports = {
   stories: [
@@ -11,7 +10,6 @@ module.exports = {
     "@storybook/addon-essentials",
     "@storybook/preset-create-react-app"
   ],
-  plugins: [new ImageminWebpWebpackPlugin()],
   webpackFinal: async (config) => {
     config.resolve.modules = [
       path.resolve(__dirname, "..", "src"),
