@@ -64,15 +64,26 @@
         width: 100%;
         background-position: center;
         background-size: cover;
-        background-image: url('../../../../../static/images/timesPoster.png');
+        background-image: url('./components/times.png');
         padding: 14px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-end;
         position: relative;
+        @include respond-to($tablet) {
+            background-image: url('./components/times-tablet.png');
+        }
         @include respond-to($mobile) {
             padding: 24px;
+            background-image: url('./components/times-mob.png');
+        }
+        picture {
+            height: 100%;
+            width: 100%;
+            img {
+                height: 100%;
+            }
         }
     }
     .textTimes {
