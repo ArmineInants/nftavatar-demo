@@ -180,7 +180,11 @@
 					font-weight: normal;
 					font-size: 16px;
 					margin-top: 12px;
+					white-space: nowrap;
 				}
+			}
+			.price {
+				white-space: nowrap;
 			}
 			.inlineBlock {
 				display: none;
@@ -507,6 +511,7 @@
 			.blueText {
 				color: #56CCF2;
 				display: inline;
+				white-space: nowrap;
 			}
 
 			.viewPromo {
