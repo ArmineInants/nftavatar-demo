@@ -6,5 +6,17 @@ module.exports = function override(config, env) {
   
   config.plugins.push(new ImageminWebpWebpackPlugin());
   config.cache = true;
+  config.optimization = {
+    runtimeChunk: 'single',
+   splitChunks: {
+     cacheGroups: {
+       vendor: {
+         test: /[\\/]node_modules[\\/]/,
+         name: 'vendors',
+         chunks: 'all',
+       },
+     },
+   },
+  };
   return config;
 }
