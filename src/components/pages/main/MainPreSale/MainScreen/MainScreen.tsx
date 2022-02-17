@@ -76,7 +76,7 @@ export const MainScreen: React.FC = observer(() => {
 								<div className={style.secondary}>2:00 PM EST</div>
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
-								<div>0.1 ETH</div>
+								<div className={style.price}>0.1 ETH</div>
 								<div className={style.secondary}>for a novatar</div>
 							</div>
 							{/* <Socials

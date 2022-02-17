@@ -182,6 +182,9 @@
 					margin-top: 12px;
 				}
 			}
+			.price {
+				white-space: nowrap;
+			}
 			.inlineBlock {
 				display: none;
 				align-items: center;
@@ -507,6 +510,7 @@
 			.blueText {
 				color: #56CCF2;
 				display: inline;
+				white-space: nowrap;
 			}
 
 			.viewPromo {
