@@ -3,48 +3,56 @@
 @import "src/styles/common/font-colors";
 
 .phase {
-    display: flex;
-    min-height: 190px;
-    margin-bottom: 8px;
+    $paddingLeftPhase: 56px;
+    $widthProgressWrapper: 26px;
 
-    @include respond-to($tablet) {
-        min-height: 150px;
-    }
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: $paddingLeftPhase;
+
     @include respond-to($tablet) {
         min-height: 180px;
     }
 
-    .status {
-        display: flex;
-        flex-direction: column;
-        margin-right: 24px;
-        @include respond-to($mobile) {
-            margin-right: 16px;
-        }
-        .check {
-            min-width: 16px;
-            min-height: 16px;
-            transform: rotate(45deg);
-            background-color: #4F6AAB;
-            margin-bottom: 8px;
-        }
-
-        .line {
-            background-color: #4F6AAB;
-            border-radius: 2px;
-            width: 2px;
-            height: 100%;
-            margin: 0 auto;
-        }
-    }
-
     .content {
-        padding-top: 3px;
-        padding-bottom: 30px;
+        margin-top: 8px;
+        padding-bottom: 56px;
+        position: relative;
+
+        .title {
+            font-size: 24px;
+            line-height: 30px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: white;
+            font-style: normal;
+            font-weight: normal;
+        }
+
+        @include respond-to($mobile) {
+            padding-bottom: 40px;
+
+            .title {
+                font-size: 24px;
+                line-height: 26px;
+            }
+        }
 
         .description {
+            margin-top: 20px;
             font-family: $fontFamilySecond;
+            font-size: 18px;
+            line-height: 34px;
             color: white;
+
+            @include respond-to($mobile) {
+                margin-top: 16px;
+                font-size: 16px;
+                line-height: 24px;
+            }
         }
 
         .statusWrapper {
@@ -56,7 +64,7 @@
                 background: rgba(255, 255, 255, 0.15);
             }
             &DONE > span {
-                background: rgba(122, 192, 51, 0.15);
+                background: #56CCF2;
                 &>.statusTextWrapper {
                     color: #7AC033;
                 }
@@ -77,61 +85,93 @@
         }
     }
 
-    .title {
-        display: inline-block;
-        margin-bottom: 17px;
+    .label {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        line-height: 28px;
+        text-transform: uppercase;
+        color: #56CCF2;
+        position: relative;
+
+        .wrapperCheck {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: $widthProgressWrapper;
+            left: -#{$paddingLeftPhase};
+            height: 100%;
+        }
+
+        .check {
+            min-width: 16px;
+            min-height: 16px;
+            transform: rotate(45deg);
+            background-color: #4F6AAB;
+            margin-bottom: 5px;
+        }
     }
 
-    .subtitle {
-        margin-bottom: 32px;
-        text-transform: uppercase;
+    .wrapperLine {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        width: $widthProgressWrapper;
+        left: -#{$paddingLeftPhase};
+        height: 100%;
+    }
+
+    .line {
+        left: -33px;
+        top: 0;
+        width: 2px;
+        height: 100%;
     }
 
     &DONE {
-        .status {
-            .check {
-                background-color: $success_1;
-            }
+        .label .check {
+            background-color: #56CCF2;
+        }
 
-            .line {
-                background-color: $success_1;
-            }
+        .line {
+            background-color: #56CCF2;
         }
     }
 
-    &SOON {
-        .status {
-            .check {
-                background-color: #56CCF2;
-            }
-
-            .line {
-                background-color: #56CCF2;
-            }
+    &CURRENT {
+        .label .check {
+            background-color: #56CCF2;
+            box-shadow: 0 0 50px rgba(86, 204, 242, 0.6);
+            width: 24px;
+            height: 24px;
         }
 
-        .title {
-            @extend .highlight-font-color-tertiary;
+        .line {
+            background-color: #56CCF2;
         }
     }
 
-    &LAST {
-        min-height: 86px;
-        margin-bottom: 0;
+    &SOON,
+    &UPCOMING_DATE {
+        .label {
+            color: #ACDBFD;
 
-        .status {
             .check {
-                background-color: transparent;
-                border: 2px solid rgba(255, 255, 255, 0.2);
-            }
-
-            .line {
-                background: linear-gradient(180deg, #494A76 0%, #1B1D54 100%);
+                background-color: #4F6AAB;
             }
         }
 
-        .title {
-            @extend .ghost-white-font-color;
+        .line {
+            background-color: #4F6AAB;
+            width: 1px;
+        }
+    }
+
+    &UPCOMING_DATE {
+        .label {
+            color: #56CCF2;
         }
     }
 }
