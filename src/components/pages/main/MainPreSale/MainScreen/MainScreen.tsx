@@ -119,7 +119,7 @@ export const MainScreen: React.FC = observer(() => {
 								muted={true}
 								loop
 								controls={false}
-								preload="none"
+								preload="metadata"
 								poster={mainScreenVideoPoster}
 								playsInline
 								// style={{ display: currentImage === 1 ? 'block' : 'none' }}
