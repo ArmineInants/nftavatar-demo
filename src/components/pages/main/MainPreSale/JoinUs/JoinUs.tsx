@@ -10,7 +10,7 @@ import border from './components/Box.svg';
 import borderTablet from './components/Box-tablet.svg';
 import borderMob from './components/Box-mob.svg';
 import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
-import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
+import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter-white.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import { isMobileWidth } from 'utils/responsive';
