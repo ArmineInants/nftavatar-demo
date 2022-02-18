@@ -17,10 +17,10 @@ import { controller } from 'controllers/RootController';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
-// const imagesList = {
-// 	1: '',
-// 	2: avatars,
-// };
+const assets = {
+	video: mainScreenVideoPath,
+	poster: mainScreenVideoPoster,
+};
 
 export const MainScreen: React.FC = observer(() => {
 	const { isInWishlist, isRegistered } = controller.currentUser;
@@ -120,12 +120,12 @@ export const MainScreen: React.FC = observer(() => {
 								loop
 								controls={false}
 								preload="metadata"
-								poster={mainScreenVideoPoster}
+								poster={assets.poster}
 								playsInline
 								// style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
 							>
-								<source src={mainScreenVideoPath + '#t=0'} type="video/mp4" />
+								<source src={assets.video} type="video/mp4" />
 							</video>
 							{/* <img
 								src={(imagesList as any)[currentImage] as string}

@@ -64,7 +64,7 @@
         width: 100%;
         background-position: center;
         background-size: cover;
-        background-image: url('./components/times.png');
+        background-image: url('./components/times.jpg');
         padding: 14px;
         display: flex;
         flex-direction: column;
@@ -72,11 +72,11 @@
         justify-content: flex-end;
         position: relative;
         @include respond-to($tablet) {
-            background-image: url('./components/times-tablet.png');
+            background-image: url('./components/times-tablet.jpg');
         }
         @include respond-to($mobile) {
             padding: 24px;
-            background-image: url('./components/times-mob.png');
+            background-image: url('./components/times-mob.jpg');
         }
         picture {
             height: 100%;
