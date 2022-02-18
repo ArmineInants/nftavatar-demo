@@ -17,10 +17,10 @@ import { controller } from 'controllers/RootController';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
-// const imagesList = {
-// 	1: '',
-// 	2: avatars,
-// };
+const assets = {
+	video: mainScreenVideoPath,
+	poster: mainScreenVideoPoster,
+};
 
 export const MainScreen: React.FC = observer(() => {
 	const { isInWishlist, isRegistered } = controller.currentUser;
@@ -61,7 +61,7 @@ export const MainScreen: React.FC = observer(() => {
 						</h1>
 						<p className={style.description}>
 							A limited collection of 25K NFT avatars that can age from a baby into an
-							adult.
+							adult
 						</p>
 						<div className={style.buttonWrapper}>
 							<Button
@@ -106,7 +106,7 @@ export const MainScreen: React.FC = observer(() => {
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
 								THE FINAL SALES WILL BE{' \n'}
-								<span>A Dutch Auction.</span>
+								<span>A Dutch Auction</span>
 							</span>
 							<div className={style.furtherSales__square} />
 						</div>
@@ -119,13 +119,13 @@ export const MainScreen: React.FC = observer(() => {
 								muted={true}
 								loop
 								controls={false}
-								preload="none"
-								poster={mainScreenVideoPoster}
+								preload="metadata"
+								poster={assets.poster}
 								playsInline
 								// style={{ display: currentImage === 1 ? 'block' : 'none' }}
 								// disablePictureInPicture
 							>
-								<source src={mainScreenVideoPath + '#t=0'} type="video/mp4" />
+								<source src={assets.video} type="video/mp4" />
 							</video>
 							{/* <img
 								src={(imagesList as any)[currentImage] as string}

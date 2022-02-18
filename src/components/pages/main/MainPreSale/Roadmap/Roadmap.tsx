@@ -13,6 +13,7 @@ export enum TRoadMapType {
 	DONE = 'DONE',
 	CURRENT = 'CURRENT',
 	SOON = 'SOON',
+	UPCOMING_DATE = 'UPCOMING_DATE',
 	ALREADY_DONE = 'ALREADY_DONE',
 	IN_PROGRESS = 'IN_PROGRESS',
 	LAST = 'LAST',
@@ -20,64 +21,101 @@ export enum TRoadMapType {
 
 export interface IRoadmapStage {
 	title: string;
-	subtitle?: string;
+	label: string;
 	description?: string;
 	status: TRoadMapType;
 }
 
 type TRoadmapStep = {
 	title: string;
-	subtitle: string;
+	label: string;
 	description: string;
 	status: TRoadMapType;
 };
 
 const ROADMAP_STEPS_STATUSES = [
+	TRoadMapType.DONE,
+	TRoadMapType.DONE,
+	TRoadMapType.CURRENT,
+	TRoadMapType.UPCOMING_DATE,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
-	TRoadMapType.IN_PROGRESS,
-	TRoadMapType.IN_PROGRESS,
+	TRoadMapType.SOON,
 ];
 
 const steps = {
 	1: {
 		description:
-			'NFTs have become our new reality. So let your identity express yourself in the virtual world. Novatar is here to become a bridge between Metas. ',
-		subtitle: 'novatar project launch',
-		title: '',
+			'Novatars is not a regular avatars collection: it’s a technologically advanced futuristic project with a limited collection of 25k baby avatars that can grow up on the blockchain and transform into adults.',
+		title: 'NOVATAR PROJECT LAUNCH',
+		date: '',
 	},
 	2: {
 		description:
-			'In the Meta reality your avatar can mature in seconds. 30 days after minting your Novatar it can transform from a baby into an adult by just one click. The technology is on the blockchain.',
-		subtitle: 'aging technology on the blockchain',
-		title: '',
+			'The project is imitating the real life-cycle of a human on the blockchain thus being not only the first but also the only project with an “aging technology” on the blockchain. Once the owner decides to age the baby acquires more genes while keeping the basic genes from the start. The Novatar owners have the chance to age their baby Novatar 30 days after the Reveal.',
+		title: 'AGING TECHNOLOGY ON THE BLOCKCHAIN',
+		date: '',
 	},
 	3: {
 		description:
-			'10K Novatars - available for sale. You can now secure your spot to mint your unique digital identity for social and virtual life.',
-		subtitle: 'PRE-SALE',
-		title: '',
+			'We have deployed the Smart Contracts of the project, so now everyone can see and validate the project’s development level and potential. The contracts have been verified by Etherscan. ',
+		title: 'SMART CONTRACTS',
+		date: '',
 	},
 	4: {
 		description:
-			'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars.',
-		subtitle: 'DUTCH AUCTION',
-		title: '',
+			'10K Novatars - available for Pre-Sale stage starting February 27. You can now secure your spot to get an early access to the Pre-Sale stage and get your unique Novatar. Don’t miss the opportunity to use your avatar as a profile pic NFT on Twitter and other social media platforms. ',
+		title: 'PRE-SALE',
+		date: 'February 27',
 	},
 	5: {
 		description:
-			'These Novatars will not only represent you in virtual life but will also act as an entrance ticket to the organized events.',
-		subtitle: 'novatar utility and further expansion',
-		title: '',
+				'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars. ',
+		title: 'DUTCH AUCTION',
+		date: '',
+	},
+	6: {
+		description:
+				'Twitter pioneered with Twitter Blue bringing hexagon-shaped NFT profile pictures. Reddit, Facebook, and Instagram didn’t wait long to make such announcements making NFT avatars a new trend. We’ve started working on Novatars before the social media giants created the hype about officially recognizing NFTs for avatars.',
+		title: 'USING YOUR NOVATAR AS A PROFILE \nPIC NFT ON TWITTER ',
+		date: '',
+	},
+	7: {
+		description:
+				'The Novatar has emerged as an NFT project focusing on human avatars which can serve as the new digital identity on social media and Metas. The development perspectives of the NFT sector and social media movement towards NFT inclusion into networking functionality headed by Twitter, once again prove the relevance of Novatars that emerge just in time to be showcased as verified NFT profile pictures on social networks.',
+		title: 'NOVATAR FURTHER EXPANSION',
+		date: '',
 	},
 };
 
-const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => ({
-	...step,
-	status: ROADMAP_STEPS_STATUSES[parseInt(index) - 1],
-}));
+const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {
+	const status = ROADMAP_STEPS_STATUSES[parseInt(index) - 1];
+	let label:string = status;
+	switch (status) {
+		case TRoadMapType.CURRENT: {
+			label = TRoadMapType.DONE;
+			break;
+		}
+		case TRoadMapType.UPCOMING_DATE: {
+			label = step.date;
+			break;
+		}
+		case TRoadMapType.SOON: {
+			label = 'coming soon';
+			break;
+		}
+		default: break;
+	}
+
+	return ({
+		...step,
+		label,
+		status,
+	});
+});
 
 export const Roadmap: React.FC = () => {
+	console.log('ROADMAP', ROADMAP);
 	return (
 		<section className={styles.section}>
 			<ConstrainedBox>
