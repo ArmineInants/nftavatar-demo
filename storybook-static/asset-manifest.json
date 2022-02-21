@@ -5,9 +5,9 @@
     "[MEWConnect].js": "./[MEWConnect].3ed94940.iframe.bundle.js",
     "[Portis].js": "./[Portis].fe42b1ab.iframe.bundle.js",
     "[Torus].js": "./[Torus].dba8a725.iframe.bundle.js",
-    "main.css": "./static/css/main.e4cedb43.chunk.css",
-    "main.js": "./main.9ea62836.iframe.bundle.js",
-    "main.css.map": "./static/css/main.e4cedb43.chunk.css.map",
+    "main.css": "./static/css/main.327a5289.chunk.css",
+    "main.js": "./main.9d4aad69.iframe.bundle.js",
+    "main.css.map": "./static/css/main.327a5289.chunk.css.map",
     "runtime~main.js": "./runtime~main.69e9b905.iframe.bundle.js",
     "vendors~[Fortmatic].js": "./vendors~[Fortmatic].38975552.iframe.bundle.js",
     "vendors~[MEWConnect].js": "./vendors~[MEWConnect].e37cc74b.iframe.bundle.js",
@@ -33,7 +33,7 @@
     "static/media/ThreeDotsIcon.24591bf6.svg": "./static/media/ThreeDotsIcon.24591bf6.svg",
     "static/media/ThreeLinesIcon.f4654b6d.svg": "./static/media/ThreeLinesIcon.f4654b6d.svg",
     "static/media/UserIcon.0a5e4b71.svg": "./static/media/UserIcon.0a5e4b71.svg",
-    "static/media/Button.module.scss": "./static/media/lines.8ae48476.png",
+    "static/media/Button.module.scss": "./static/media/battery-ellipse.43bdb419.svg",
     "static/media/battery-left.99f7b2f3.svg": "./static/media/battery-left.99f7b2f3.svg",
     "static/media/battery-right.3a816424.svg": "./static/media/battery-right.3a816424.svg",
     "static/media/brackets.b0b09339.svg": "./static/media/brackets.b0b09339.svg",
@@ -45,6 +45,7 @@
     "static/media/error.5bce5220.svg": "./static/media/error.5bce5220.svg",
     "static/media/flow.b8202b8e.svg": "./static/media/flow.b8202b8e.svg",
     "static/media/info.8cfc8bbd.svg": "./static/media/info.8cfc8bbd.svg",
+    "static/media/lines.8ae48476.png": "./static/media/lines.8ae48476.png",
     "static/media/plugin.661d5cba.svg": "./static/media/plugin.661d5cba.svg",
     "static/media/repo.afd06e74.svg": "./static/media/repo.afd06e74.svg",
     "static/media/stackalt.41885fd7.svg": "./static/media/stackalt.41885fd7.svg",
@@ -58,7 +59,7 @@
   "entrypoints": [
     "runtime~main.69e9b905.iframe.bundle.js",
     "vendors~main.e182a02a.iframe.bundle.js",
-    "static/css/main.e4cedb43.chunk.css",
-    "main.9ea62836.iframe.bundle.js"
+    "static/css/main.327a5289.chunk.css",
+    "main.9d4aad69.iframe.bundle.js"
   ]
 }
