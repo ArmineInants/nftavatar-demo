@@ -91,6 +91,10 @@ export class CurrentUserController {
 		this.reset();
 		this.root.registration.resetForm();
 		this.root.settings.resetForm();
+
+		//Чтобы подписка метамаска в приложении не открывалась после логаута
+		this.root.storage.setItem('userLogout', 'true');
+
 		goToMain && this.root.router.changePage(ERoute.Main);
 	};
 
