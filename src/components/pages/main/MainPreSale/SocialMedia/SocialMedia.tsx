@@ -212,7 +212,7 @@ export const SocialMedia: React.FC = () => {
 						</h1>
 
 						<p className={cx('body-font-20', style.description)}>
-							See how the Novatars look on your social media profiles.
+							See how the Novatars look on your social media profiles
 						</p>
 					</div>
 				</div>

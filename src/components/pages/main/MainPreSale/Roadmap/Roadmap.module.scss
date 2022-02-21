@@ -34,7 +34,7 @@
     }
 
     .content {
-        max-width: 464px;
+        max-width: 648px;
         z-index: 1;
 
         @include respond-to($tablet) {

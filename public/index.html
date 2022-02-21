@@ -21,6 +21,18 @@
 	</script>
     <!-- End Google Tag Manager -->
 	<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+			<script>
+			WebFont.load({
+				custom: {
+					families: ['Futura PT'],
+					// urls: ['/src/styles/common/fonts.scss']
+				},
+				google: {
+					families: ['Roboto Condensed', 'Inter']
+				},
+			});
+			</script>
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <esi:include src="open-graph-proxy" />
 </head>
@@ -32,6 +44,22 @@
     <!-- End Google Tag Manager (noscript) -->
     <noscript>You need to enable JavaScript to run this app.</noscript>
 	<style>
+		@font-face {
+			font-family: 'Futura PT';
+			font-style: normal;
+			font-weight: normal;
+			src: url('./fonts/FuturaPT-Medium.woff2') format('woff2'),
+				url('./fonts/FuturaPT-Medium.woff') format('woff');
+			font-display: swap;
+		}
+		@font-face {
+			font-family: 'Futura PT';
+			font-style: normal;
+			font-weight: bold;
+			src: url('./fonts/FuturaPT-Bold.woff') format('woff'),
+				url('./fonts/FuturaPT-Bold.woff') format('woff');
+			font-display: swap;
+		}
 		* {
 			box-sizing: border-box;
 		}
