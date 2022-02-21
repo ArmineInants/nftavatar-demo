@@ -17,12 +17,8 @@ export const RoadmapStage: React.FC<IRoadmapStage> = ({ label, title, descriptio
 				<div className={styles.wrapperLine}>
 					<div className={styles.line} />
 				</div>
-				<h6 className={styles.title}>
-					{title}
-				</h6>
-				{description && (
-					<p className={styles.description}>{description}</p>
-				)}
+				<h6 className={styles.title}>{title}</h6>
+				{description && <p className={styles.description}>{description}</p>}
 			</div>
 		</div>
 	);

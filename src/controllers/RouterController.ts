@@ -28,9 +28,9 @@ const triggerGameStartIfMetamaskMobile = async (root: RootController): Promise<v
 	if (window.ethereum && isMobileOrTablet()) {
 		const accounts = await web3Controller.getAccounts();
 
-		!accounts.length && await root.gameStartHandler();
+		!accounts.length && (await root.gameStartHandler());
 	}
-}
+};
 
 const getPageListeners = (root: RootController): IPageListeners => ({
 	[ERoute.CabinetTransactions]: {

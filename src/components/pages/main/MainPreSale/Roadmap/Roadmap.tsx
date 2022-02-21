@@ -70,19 +70,19 @@ const steps = {
 	},
 	5: {
 		description:
-				'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars. ',
+			'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars. ',
 		title: 'DUTCH AUCTION',
 		date: '',
 	},
 	6: {
 		description:
-				'Twitter pioneered with Twitter Blue bringing hexagon-shaped NFT profile pictures. Reddit, Facebook, and Instagram didn’t wait long to make such announcements making NFT avatars a new trend. We’ve started working on Novatars before the social media giants created the hype about officially recognizing NFTs for avatars.',
+			'Twitter pioneered with Twitter Blue bringing hexagon-shaped NFT profile pictures. Reddit, Facebook, and Instagram didn’t wait long to make such announcements making NFT avatars a new trend. We’ve started working on Novatars before the social media giants created the hype about officially recognizing NFTs for avatars.',
 		title: 'USING YOUR NOVATAR AS A PROFILE \nPIC NFT ON TWITTER ',
 		date: '',
 	},
 	7: {
 		description:
-				'The Novatar has emerged as an NFT project focusing on human avatars which can serve as the new digital identity on social media and Metas. The development perspectives of the NFT sector and social media movement towards NFT inclusion into networking functionality headed by Twitter, once again prove the relevance of Novatars that emerge just in time to be showcased as verified NFT profile pictures on social networks.',
+			'The Novatar has emerged as an NFT project focusing on human avatars which can serve as the new digital identity on social media and Metas. The development perspectives of the NFT sector and social media movement towards NFT inclusion into networking functionality headed by Twitter, once again prove the relevance of Novatars that emerge just in time to be showcased as verified NFT profile pictures on social networks.',
 		title: 'NOVATAR FURTHER EXPANSION',
 		date: '',
 	},
@@ -90,7 +90,7 @@ const steps = {
 
 const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {
 	const status = ROADMAP_STEPS_STATUSES[parseInt(index) - 1];
-	let label:string = status;
+	let label: string = status;
 	switch (status) {
 		case TRoadMapType.CURRENT: {
 			label = TRoadMapType.DONE;
@@ -104,14 +104,15 @@ const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {
 			label = 'coming soon';
 			break;
 		}
-		default: break;
+		default:
+			break;
 	}
 
-	return ({
+	return {
 		...step,
 		label,
 		status,
-	});
+	};
 });
 
 export const Roadmap: React.FC = () => {
