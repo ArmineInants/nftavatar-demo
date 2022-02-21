@@ -10,8 +10,8 @@ import { Loader } from 'components/common/Loader/Loader';
 // import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
 // import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
 // import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
-import { ReactComponent as BatteryLeft } from './images/battery-left.svg';
-import { ReactComponent as BatteryRight } from './images/battery-right.svg';
+import { ReactComponent as BatteryLeft } from './images/battery-left-yellow.svg';
+import { ReactComponent as BatteryRight } from './images/battery-right-yellow.svg';
 // import {
 // 	ReactComponent as white,
 // 	ReactComponent as whiteThin,
@@ -20,7 +20,7 @@ import { ReactComponent as BatteryRight } from './images/battery-right.svg';
 // import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
 // import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
-import lines from './images/lines.png';
+import lines from './images/lines-yellow.png';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'battery';

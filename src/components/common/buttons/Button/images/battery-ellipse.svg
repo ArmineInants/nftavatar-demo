@@ -21,9 +21,9 @@
 <feGaussianBlur stdDeviation="4" result="effect3_foregroundBlur_5997_249509"/>
 </filter>
 <radialGradient id="paint0_radial_5997_249509" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30.7072 72) scale(68 74.4813)">
-<stop stop-color="#56CCF2" stop-opacity="0"/>
-<stop offset="0.655528" stop-color="#56CCF2" stop-opacity="0.5"/>
-<stop offset="1" stop-color="#56CCF2" stop-opacity="0.1"/>
+<stop stop-color="#FFC404" stop-opacity="0"/>
+<stop offset="0.655528" stop-color="#FFC404" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#FFC404" stop-opacity="0.1"/>
 </radialGradient>
 </defs>
 </svg>
