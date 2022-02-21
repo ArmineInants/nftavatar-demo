@@ -65,7 +65,7 @@ export const AvatarReservation: React.FC = observer(() => {
 				<div className={style.wrapper}>
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							Novatar <span className={style.lightblue}>PRE-SALE</span>
+							Novatar <span className={'accentText'}>PRE-SALE</span>
 						</h1>
 						<div className={style.outline__wrapper}>
 							<picture>
@@ -94,7 +94,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						*/}
 						<div className={style.furtherSales}>
 							<div className={style.furtherSales__square} />
-							<span className={style.furtherSales__text}>
+							<span className={cx(style.furtherSales__text, 'accentText')}>
 								THE FINAL SALES WILL BE A DUTCH AUCTION
 							</span>
 							<div className={style.furtherSales__square} />
@@ -113,7 +113,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							<div className={style.rightBlock}>
 								<div className={style.deadline}>
 									<p>
-										<span className={style.lightblue}>February 27</span>
+										<span className={'accentText'}>February 27</span>
 										{` ${time} PM
 										EST`}
 									</p>
@@ -180,7 +180,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<PlusIcon className={style.plusMinus} />
 								</button>
 							</div>
-							<p className={cx('body-font-12', style.warning)}>Maximum 5 Novatars</p>
+							<p className={cx(style.warning)}>Maximum 5 Novatars</p>
 							<Button
 								classNames={[style.reserveButton]}
 								onClick={onAvatarReserve}
@@ -196,8 +196,8 @@ export const AvatarReservation: React.FC = observer(() => {
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={style.lightblue}>10 000 </span>Novatars are
-								available for Pre-sale
+								<span className={'accentText'}>10 000 </span>Novatars are available
+								for Pre-sale
 							</p>
 						</div>
 					</div>

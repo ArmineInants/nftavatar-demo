@@ -51,12 +51,12 @@ export const MainScreen: React.FC = observer(() => {
 					<div className={style.center}>
 						<h1 className={cx(style.title)}>
 							<span className={style.inline}>
-								<span className={style.blueText}>NFT </span>avatars
+								<span className={style.accentText}>NFT </span>avatars
 							</span>
 							<span className={cx(style.subtitle)}>
 								{' '}
 								that{' '}
-								<span className={cx(style.blueText, style.appear)}>grow up</span>
+								<span className={cx(style.accentText, style.appear)}>grow up</span>
 							</span>
 						</h1>
 						<p className={style.description}>
@@ -78,7 +78,7 @@ export const MainScreen: React.FC = observer(() => {
 								JOIN PRE-SALE <ArrowIcon className={style.buttonWrapper__icon} />
 							</Button>
 							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
-								<div className={style.blueText}>February 27</div>
+								<div className={style.accentText}>February 27</div>
 								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
@@ -94,7 +94,7 @@ export const MainScreen: React.FC = observer(() => {
 
 						<div className={cx(style.inlineBlock)}>
 							<div className={cx(style.priceBlock)}>
-								<div className={style.blueText}>February 27</div>
+								<div className={style.accentText}>February 27</div>
 								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock)}>
@@ -106,7 +106,7 @@ export const MainScreen: React.FC = observer(() => {
 							<div className={style.furtherSales__square} />
 							<span className={style.furtherSales__text}>
 								THE FINAL SALES WILL BE{' \n'}
-								<span>A Dutch Auction</span>
+								<span className="accentText">A Dutch Auction</span>
 							</span>
 							<div className={style.furtherSales__square} />
 						</div>
