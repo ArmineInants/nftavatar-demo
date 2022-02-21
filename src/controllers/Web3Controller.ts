@@ -105,6 +105,13 @@ class Web3Controller {
 
 		this.selectedWeb3Provider = provider;
 		try {
+			//Хак на случай, если пользователь свайпнет подпись в метамаске
+			if (window.ethereum && isMobileOrTablet()) {
+				setTimeout(() => {
+					controller.isGlobalLoading = false;
+				}, 15 * 1000);
+			}
+
 			await this.init();
 			await controller.currentUser.startAction();
 		} catch (error: any) {
@@ -276,7 +283,7 @@ class Web3Controller {
 		if (!controller.currentUser.walletId) return;
 		const currentWeb3Account = this.getCurrentWalletId();
 		if (currentWeb3Account?.toUpperCase() !== controller.currentUser.walletId.toUpperCase()) {
-			controller.currentUser.logout().then();
+			controller.currentUser.logout(!(window.ethereum && isMobileOrTablet())).then();
 		}
 	};
 

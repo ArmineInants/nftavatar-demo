@@ -7,6 +7,7 @@ export const browserType = (): EBrowser => {
 	if (/(Edg)/i.test(navigator.userAgent)) return EBrowser.Edge;
 	if (/(Firefox)/i.test(navigator.userAgent)) return EBrowser.Firefox;
 	if (/(Chrome)/i.test(navigator.userAgent)) return EBrowser.Chrome;
+	if (/(CriOS)/i.test(navigator.userAgent)) return EBrowser.Chrome;
 	if (/(Safari)/i.test(navigator.userAgent)) return EBrowser.Safari;
 	return EBrowser.Unknown;
 };

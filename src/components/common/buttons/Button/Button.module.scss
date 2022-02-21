@@ -178,9 +178,14 @@
 					100% 0%, 
 					100% calc(100% - var(--notchSize)), 
 					calc(100% - var(--notchSize)) 100%, 
-					0% 100%, 
+					0% 100%,
 					0% 100%
 			);
+		}
+	}
+	.accent {
+		&::after {
+			background-color: #FFC404 !important;
 		}
 	}
 	&-bordered {
@@ -394,15 +399,11 @@
 			}
 		}
 		.lines{
-			content: '';
 			position: absolute;
 			width: 405px !important;
 			height: 180px !important;
 			left: -90px;
 			top: -50px;
-			// background-image: url('./images/lines.png');
-			// background-size: cover;
-			// background-repeat: no-repeat;
 		}
 		&:hover {
 			svg {
@@ -427,17 +428,6 @@
 
 	&-transparent {
 		margin: 1px;
-		// &:hover {
-		// 	#{$buttonContext}__background {
-		// 		path[id="button-background"] {
-		// 			fill: #98ABFF;
-		// 		}
-
-		// 		path[id="button-border"] {
-		// 			fill: #98ABFF;
-		// 		}
-		// 	}
-		// }
 		z-index: 1;
 		&::before {
 			content: '';
@@ -474,34 +464,6 @@
 				// background: rgba(173, 147, 198, 1) !important;
 			}
 		}
-		// &:after {
-		// 	content: '';
-		// 	position: absolute;
-		// 	top: 0px;
-		// 	left: 0px;
-		// 	height: 100%;
-		// 	width: 100%;
-		// 	--notchSize: 10px;
-	
-		// 	clip-path: 
-		// 		polygon(
-		// 		0% var(--notchSize), 
-		// 		var(--notchSize) 0%, 
-		// 		100% 0%, 
-		// 		100% 0%, 
-		// 		100% calc(100% - var(--notchSize)), 
-		// 		calc(100% - var(--notchSize)) 100%, 
-		// 		0% 100%, 
-		// 		0% 100%
-		// 	);
-		// 	background-image: url('./images/battery-ellipse-transparent.svg');
-		// 	background-size: auto 180%;
-		// 	background-repeat: no-repeat;
-		// 	background-position-y: center;
-		// 	background-position-x: -80px;
-		// 	overflow: hidden;
-		// 	z-index: 10;
-		// }
 		
 		color:white;
 		#{$buttonContext}__icon{
@@ -549,9 +511,7 @@
 			opacity: 0.9;
 		}
 		&.animated {
-			// &:after {
-				animation: resizeAvatar 1.5s ease-in-out both infinite; 
-			// }
+			animation: resizeAvatar 1.5s ease-in-out both infinite;
 		}
 	}
 

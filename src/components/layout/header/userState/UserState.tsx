@@ -92,6 +92,7 @@ export const UserState: React.FC = observer(() => {
 				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
 				width={isMobileWidth() ? 120 : undefined}
 				animated
+				accent
 			>
 				<div className="hidden-mobile">
 					{langService.getTranslationText(

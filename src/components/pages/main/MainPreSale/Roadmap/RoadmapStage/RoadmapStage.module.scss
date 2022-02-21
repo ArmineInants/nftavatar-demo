@@ -64,7 +64,7 @@
                 background: rgba(255, 255, 255, 0.15);
             }
             &DONE > span {
-                background: #56CCF2;
+                background: #FFC404;
                 &>.statusTextWrapper {
                     color: #7AC033;
                 }
@@ -91,7 +91,7 @@
         font-size: 18px;
         line-height: 28px;
         text-transform: uppercase;
-        color: #56CCF2;
+        color: #FFC404;
         position: relative;
 
         .wrapperCheck {
@@ -132,24 +132,25 @@
 
     &DONE {
         .label .check {
-            background-color: #56CCF2;
+            background-color: #FFC404;
+            box-shadow: 0px 0px 50px rgba(255, 196, 4, 0.6);
         }
 
         .line {
-            background-color: #56CCF2;
+            background-color: #FFC404;
         }
     }
 
     &CURRENT {
         .label .check {
-            background-color: #56CCF2;
-            box-shadow: 0 0 50px rgba(86, 204, 242, 0.6);
+            background-color: #FFC404;
+            box-shadow: 0px 0px 50px rgba(255, 196, 4, 0.6);
             width: 24px;
             height: 24px;
         }
 
         .line {
-            background-color: #56CCF2;
+            background-color: #FFC404;
         }
     }
 
@@ -171,7 +172,7 @@
 
     &UPCOMING_DATE {
         .label {
-            color: #56CCF2;
+            color: #FFC404;
         }
     }
 }
