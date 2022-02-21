@@ -71,6 +71,12 @@ export const WalletSelectionModal: React.FC = observer(() => {
 	} else {
 		wallets = [
 			{
+				onClick: () => selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect),
+				icon: WalletConnectIcon,
+				iconAlt: 'WalletConnect icon',
+				text: EWalletName.WalletConnect,
+			},
+			{
 				onClick: () =>
 					(window.location.href = appSettings ? appSettings.metamask.link : ''),
 				icon: Metamask,
