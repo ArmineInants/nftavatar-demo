@@ -283,7 +283,7 @@ class Web3Controller {
 		if (!controller.currentUser.walletId) return;
 		const currentWeb3Account = this.getCurrentWalletId();
 		if (currentWeb3Account?.toUpperCase() !== controller.currentUser.walletId.toUpperCase()) {
-			controller.currentUser.logout(window.ethereum && isMobileOrTablet() && false).then();
+			controller.currentUser.logout(!(window.ethereum && isMobileOrTablet())).then();
 		}
 	};
 
