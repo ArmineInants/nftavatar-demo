@@ -52,6 +52,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	brackets?: boolean;
 	lines?: boolean;
 	animated?: boolean;
+	accent?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -76,6 +77,7 @@ export const Button: React.FC<ButtonProps> = ({
 	heightToWidth = 'default',
 	brackets = false,
 	animated = false,
+	accent = false,
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -157,7 +159,7 @@ export const Button: React.FC<ButtonProps> = ({
 				// 		height: `${height}px`,
 				// 	}}
 				// />
-				<div className={style.button__background} />
+				<div className={cx(style.button__background, !!accent && style.accent)} />
 			)}
 			{buttonType === 'battery' && (
 				<>

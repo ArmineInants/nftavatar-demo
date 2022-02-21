@@ -1,6 +1,6 @@
 import React from 'react';
 import cx from 'classnames';
-import { ReactComponent as CheckIcon } from 'static/icons/Check.svg';
+import { ReactComponent as CheckIcon } from 'static/icons/CheckSun.svg';
 
 import styles from 'components/pages/main/MainPreSale/VerifiedAddress/VerifiedAddress.module.scss';
 
