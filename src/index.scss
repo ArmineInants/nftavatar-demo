@@ -4,6 +4,8 @@
 @import './styles/common/typography';
 @import './styles/common/font-colors';
 
+html, body { overscroll-behavior: none; }
+
 * {
     margin: 0;
     padding: 0;
@@ -49,6 +51,7 @@ div {
 
 .contentWrapper {
     padding-top: 88px;
+    overflow-x: hidden;
     flex: 1;
 
     @include respond-to($mobile) {

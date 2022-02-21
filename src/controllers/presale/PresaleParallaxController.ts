@@ -1,12 +1,11 @@
 import { makeAutoObservable } from 'mobx';
 import { browserType } from '../../utils/browser';
 import { EBrowser } from '../../enum/browser';
+import { throttle } from 'lodash';
 
-export class PresaleParallaxController {
+export class PresaleLandingParallaxController {
 	parallaxEnabled = false;
-	initDragon1OffsetTop = 0;
-	initDragon2OffsetTop = 0;
-	initDragon3OffsetTop = 0;
+	initAvatarsOffsetTop = 0;
 	windowTop = 0;
 
 	constructor() {
@@ -14,21 +13,21 @@ export class PresaleParallaxController {
 	}
 
 	init = (): void => {
-		if (browserType() === EBrowser.Safari) {
+		if (browserType() === EBrowser.Safari || window.innerWidth < 1300) {
 			return;
 		}
-		if (this.initDragon1OffsetTop) return;
+		// if (this.initAvatarsOffsetTop) return;
 
 		this.defineParallax();
 		if (this.parallaxEnabled) {
-			const rerender = () => {
+			const rerender = throttle(() => {
 				const scrollTop = window.scrollY;
 				if (scrollTop !== this.windowTop) {
 					this.windowTop = scrollTop;
 					this.renderParallax();
 				}
 				window.requestAnimationFrame(rerender);
-			};
+			}, 50);
 			rerender();
 			window.addEventListener('resize', () => this.defineParallax());
 		}
@@ -37,31 +36,22 @@ export class PresaleParallaxController {
 	defineParallax = (): void => {
 		this.parallaxEnabled = window.innerWidth >= 1300;
 		if (!this.parallaxEnabled) {
-			this.resetParallax('egg-presentation-dragons');
-			this.resetParallax('egg-presentation-eggs');
+			this.resetParallax('inBlue-avatars');
 			return;
 		}
-		const dragons = document.getElementById('egg-presentation-dragons');
-		const eggs = document.getElementById('egg-presentation-eggs');
-		if (dragons) {
-			this.initDragon1OffsetTop = dragons.getBoundingClientRect().top + window.scrollY;
-		}
-		if (eggs) {
-			this.initDragon2OffsetTop = eggs.getBoundingClientRect().top + window.scrollY;
+		const avatars = document.getElementById('inBlue-avatars');
+		if (avatars) {
+			this.initAvatarsOffsetTop = avatars.getBoundingClientRect().top + window.scrollY;
 		}
 		this.renderParallax();
 	};
 
 	renderParallax = () => {
-		if (!this.initDragon1OffsetTop) return;
+		if (!this.initAvatarsOffsetTop) return;
 		window.requestAnimationFrame(() => {
 			if (this.parallaxEnabled) {
-				this.setParallax(this.initDragon1OffsetTop, 'egg-presentation-dragons', 0.7, 4, {
+				this.setParallax(this.initAvatarsOffsetTop, 'inBlue-avatars', 0.7, 4, {
 					rotateRatio: 0,
-				});
-				this.setParallax(this.initDragon2OffsetTop, 'egg-presentation-eggs', 0.7, 9, {
-					rotateRatio: 0,
-					side: 'right',
 				});
 			}
 		});
@@ -86,7 +76,7 @@ export class PresaleParallaxController {
 		const rotateDeg = num * rotate.rotateRatio;
 		const node = document.getElementById(nodeId);
 		if (node) {
-			node.style.transform = `translateY(calc(30% + ${offsetpx})) rotate(${
+			node.style.transform = `translateY(calc(0% + ${offsetpx})) rotate(${
 				rotate.side === 'left' ? rotateDeg : -rotateDeg
 			}deg)`;
 		}
@@ -95,7 +85,7 @@ export class PresaleParallaxController {
 	resetParallax = (nodeId: string) => {
 		const node = document.getElementById(nodeId);
 		if (node) {
-			node.style.transform = `translateY(30%)`;
+			node.style.transform = `translateY(0%)`;
 		}
 	};
 }

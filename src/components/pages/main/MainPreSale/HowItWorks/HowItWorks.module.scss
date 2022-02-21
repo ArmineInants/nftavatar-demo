@@ -2,18 +2,20 @@
 @import "src/styles/common/variables";
 
 .section {
-    padding-top: 64px;
-    padding-bottom: 120px;
+    margin-top: -40px;
+    // padding-top: 64px;
+    padding-bottom: 40px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
     @include respond-to($tablet) {
+        margin-top: 0;
         padding-bottom: 90px;
-        padding-top: 39px;
+        // padding-top: 39px;
     }
     @include respond-to($mobile) {
         padding-bottom: 44px;
-        padding-top: 33px;
+        // padding-top: 33px;
     }
     // .outer {
     //     position: relative;
@@ -52,6 +54,12 @@
                     width: 1000px;
                     @include respond-to($tablet) {
                         width: 100%;
+                    }
+                    @include respond-to($mobile) {
+                        width: calc(100% + 100px);
+                        position: relative;
+                        left: -50px;
+                        // min-width: 502px;
                     }
                 }
             }
@@ -166,13 +174,14 @@
 
         p {
             margin-top: 12px;
+            color: white;
             @include respond-to($mobile) {
                 font-size: 16px;
                 line-height: 24px;
             }
             span {
                 color: #56CCF2;
-                border-bottom: 1px solid #56CCF2;
+                // border-bottom: 1px solid #56CCF2;
             }
             // position: relative;
             // z-index: 1;
@@ -197,10 +206,17 @@
 .box {
     position: relative;
 }
+.how-it-works-section-appeared {
+    picture {
+        img {
+            animation: appearOpacity 3s ease both;
+        }
+    }
+}
 
 @keyframes appear {
     0% {
-        transform: translateY(100%);
+        transform: translateY(60%);
     }
     100% {
         transform: translateY(0%);
@@ -222,6 +238,15 @@
     }
     100% {
         transform: translateY(0%);
+    }
+}
+
+@keyframes appearOpacity {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
     }
 }
 

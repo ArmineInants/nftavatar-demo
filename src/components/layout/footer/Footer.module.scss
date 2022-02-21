@@ -10,8 +10,6 @@
     }
 
     &Dark {
-        // background-color: $cosmos_7;
-
         .contactUs {
             &__socials {
                 &>a {
@@ -34,7 +32,6 @@
       "socials links contacts";
 
     @include respond-to($tablet) {
-        //background: red;
         grid-template-rows: 1fr 1fr;
         grid-template-columns: 1fr 1fr;
         grid-template-areas:

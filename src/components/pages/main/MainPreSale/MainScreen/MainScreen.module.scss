@@ -51,10 +51,6 @@
 		height: 100%;
 		top: 0px;
 		position: absolute;
-		//background-size: 100% 100%;
-		//background-position: top;
-		//background-repeat: no-repeat;
-		// opacity: 0.3;
 
 		@include respond-to($laptop) {
 			background-size: 1500px 678px;
@@ -64,136 +60,31 @@
 			box-shadow: unset;
 			background-size: 1246px 562px;
 		}
-
-		@include respond-to($mobile) {
-			// background-image: url("../../../../../static/backgrounds/main-screen-dots-bg.svg");
-			// background-size: 832px 602px;
-		}
 	}
 
 	.sectionInner {
 		position: relative;
 		width: 100%;
-		// min-height: 660px;
-		// text-align: center;
-		padding: 44px 0 0 0;
+		padding: 28px 0 0 0;
 
 		@include respond-to($laptop) {
-			padding: 43px 0 0 0;
+			padding: 28px 0 0 0;
 		}
 		
 		@include respond-to($tablet) {
-			// min-height: 880px;
 			padding: 31px 0 0 0;
 		}
-
-		@include respond-to($mobile) {
-			// padding: 135px 0 0 0;
-			// min-height: 600px;
-		}
-
-		// .avatarsContainer {
-		// 	display: flex;
-		// 	justify-content: space-between;
-		// 	// position: relative;
-		// 	width: 127%;
-		// 	// height: 1px;
-		// 	.avatarWrapper {
-		// 		width: auto;
-		// 		height: 696px;
-		// 		img {
-		// 			height: 100%;
-		// 		}
-				
-		// 	}
-			
-		// 	.leftAvatar, .rightAvatar {
-		// 		// position: relative;
-		// 		z-index: 2;
-		// 		// bottom: -30px;
-
-		// 		@include respond-to($tablet) {
-		// 			bottom: -10px;
-		// 		}
-
-		// 		@include respond-to($mobile) {
-		// 			z-index: -1;
-		// 			//box-shadow: inset 0 -30px 10px -10px #000000;
-		// 		}
-		// 	}
-
-		// 	.leftAvatar {
-		// 		// height: 797px;
-		// 		// left: 0;
-		// 		// top: 194px;
-		// 		// bottom: -792px;
-		// 		z-index: 4;
-
-		// 		// @include respond-to($laptop) {
-		// 		// 	height: 621px;
-		// 		// 	left: -772px;
-		// 		// 	bottom: -585px;
-		// 		// }
-
-		// 		// @include respond-to($tablet) {
-		// 		// 	height: 427px;
-		// 		// 	left: -529px;
-		// 		// 	bottom: -499px;
-		// 		// }
-
-		// 		// @include respond-to($mobile) {
-		// 		// 	min-height: unset;
-		// 		// 	bottom: -82px;
-		// 		// 	height: 245px;
-		// 		// 	left: -155px;
-		// 		// 	z-index: -1;
-		// 		// }
-		// 	}
-
-		// 	.rightAvatar {
-		// 		// height: 800px;
-		// 		right: 0;
-		// 		// top: 194px;
-		// 		// bottom: -791px;
-		// 		z-index: 4;
-
-		// 		// @include respond-to($laptop) {
-		// 		// 	height: 604px;
-		// 		// 	right: -717px;
-		// 		// 	bottom: -570px;
-		// 		// }
-
-		// 		// @include respond-to($tablet) {
-		// 		// 	height: 429px;
-		// 		// 	right: -501px;
-		// 		// 	bottom: -489px;
-		// 		// }
-
-		// 		// @include respond-to($mobile) {
-		// 		// 	min-height: unset;
-		// 		// 	bottom: -84px;
-		// 		// 	height: 245px;
-		// 		// 	right: -152px;
-		// 		// 	z-index: -1;
-		// 		// }
-		// 	}
-		// }
 		.avatarsContainer {
 			position: relative;
-			width: 552px;
-			height: 560px;
+			width: 462.61px;
+			height: 456px;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
-			// height: 1px;
 
 			@include respond-to($tablet) {
-				// display: flex;
-				// justify-content: center;
-				// width: 100%;
 				width: 503.7px;
 				height: 511px;
-				// 115 / 83
 			}
 			@include respond-to($mobile) {
 				width: 328.24px;
@@ -206,19 +97,12 @@
 
 			.avatarWrapper {
 				position: absolute;
-				//bottom: -30px;
-				// top: 0;
-				//height: 100%;
 				width: 770px;
 				left: -22%;
 
 				@include respond-to($tablet) {
 					left: -17%;
-					// margin-top: -115px;
-					//bottom: -10px;
 					width: 140%;
-					// height: 501px;
-					//left: -270px;
 				}
 
 				@include respond-to($mobile) {
@@ -226,153 +110,212 @@
 					left: -7%;
 				}
 			}
-
-			// .leftAvatar, .rightAvatar {
-			// 	position: absolute;
-			// 	z-index: 2;
-			// 	bottom: -30px;
-			// 	height: 548px;
-			// 	top: 64px;
-			// 	picture, img {
-			// 		height: 100%;
-			// 	}
-
-			// 	@include respond-to($tablet) {
-			// 		bottom: -10px;
-			// 		z-index: -1;
-			// 	}
-
-			// 	@include respond-to($mobile) {
-			// 		z-index: -1;
-			// 		//box-shadow: inset 0 -30px 10px -10px #000000;
-			// 	}
-			// }
-
-			// .leftAvatar {
-			// 	// height: 797px;
-			// 	left: -732px;
-			// 	z-index: 4;
-
-			// 	@include respond-to($laptop) {
-			// 		// height: 621px;
-			// 		left: -650px;
-			// 		bottom: -585px;
-			// 	}
-
-			// 	@include respond-to($tablet) {
-			// 		height: 462px;
-			// 		left: -270px;
-			// 		z-index: -1;
-			// 		// bottom: -499px;
-			// 		bottom: unset;
-			// 		top: 0px;
-			// 		transform: rotate(-5deg);
-			// 	}
-
-			// 	@include respond-to($mobile) {
-			// 		height: 247px;
-			// 		// min-height: unset;
-			// 		// bottom: -82px;
-			// 		// height: 245px;
-			// 		left: -120px;
-			// 		// z-index: -1;
-			// 	}
-			// }
-
-			// .rightAvatar {
-			// 	// height: 800px;
-			// 	right: -732px;
-			// 	z-index: 4;
-
-			// 	@include respond-to($laptop) {
-			// 		// height: 604px;
-			// 		right: -650px;
-			// 		bottom: -570px;
-			// 	}
-
-			// 	@include respond-to($tablet) {
-			// 		height: 462px;
-			// 		right: -270px;
-			// 		z-index: -1;
-			// 		// bottom: -489px;
-			// 		bottom: unset;
-			// 		top: 0px;
-			// 		transform: rotate(5deg);
-			// 	}
-
-			// 	@include respond-to($mobile) {
-			// 		height: 247px;
-			// 		// min-height: unset;
-			// 		// bottom: -84px;
-			// 		// height: 245px;
-			// 		right: -120px;
-			// 		// z-index: -1;
-			// 	}
-			// }
 		}
 		.center {
 			// text-align: center;
 			display: flex;
 			flex-direction: column;
 			// align-items: center;
-			margin-top: 27px;
-			width: 45%;
+			// margin-top: 27px;
+			margin-right: 30px;
+			//width: 60%;
 			// min-height: 100%;
 			z-index: 5;
 			position: relative;
 			@include respond-to($tablet) {
 				// margin-top: 275px;
-				width: 62%;
+				margin-top: 49px;
+				margin-right: 0;
+				width: 100%;
 				align-items: center;
 			}
 			@include respond-to($mobile) {
-				// margin-top: 150px;
+				margin-top: 25px;
 				width: 100%;
 			}
 			& * {
 				//position: relative;
 				z-index: 4;
 			}
-			h1 {
-				width: 110%;
-				// z-index: 3;
-			}
-			p {
-				font-size: 20px;
-				line-height: 150%;
+			// h1 {
+			// 	width: 110%;
+			// 	// z-index: 3;
+			// }
+			.description {
+				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
+				font-style: normal;
+				font-weight: normal;
+				font-size: 28px;
+				line-height: 34px;
 				// text-align: center;
-				color: #ACDBFD;
-				margin: 0px 0px 24px;
+				color: white;
+				margin: 0px 0px 40px;
 				// z-index: 3;
-				max-width: 390px;
+				max-width: 484px;
 				@include respond-to($tablet) {
+					margin: 20px 17px 40px;
 					max-width: unset;
 					text-align: center;
 				}
+				@include respond-to($mobile) {
+					margin: 4px 0px 20px;
+					font-size: 22px;
+					line-height: 30px;
+				}
+			}
+			.priceBlock {
+				font-weight: bold;
+				font-size: 24px;
+				// line-height: 30px;
+				letter-spacing: 0.02em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+				// margin-bottom: 12px;
+				text-align: center;
+				// width: 100%;
+				@include respond-to($mobile) {
+					width: auto;
+				}
+				.secondary {
+					font-weight: normal;
+					font-size: 16px;
+					margin-top: 12px;
+					white-space: nowrap;
+				}
+			}
+			.price {
+				white-space: nowrap;
+			}
+			.inlineBlock {
+				display: none;
+				align-items: center;
+				margin-bottom: 32px;
+				.priceBlock {
+					&:first-child {
+						margin-right: 12px;
+					}
+					&:last-child {
+						margin-left: 12px;
+					}
+				}
+
+				@include respond-to($mobile) {
+					margin-top: 5px;
+					display: flex;
+				}
+
+			}
+			.furtherSales {
+				display: flex;
+				align-items: center;
+				align-self: center;
+
+				&__text {
+					white-space: nowrap;
+					font-family: $fontFamilyMain;
+					font-weight: normal;
+					font-style: italic;
+					font-size: 20px;
+					line-height: 26px;
+					letter-spacing: 0.02em;
+					text-transform: uppercase;
+					color: #FFFFFF;
+					text-align: center;
+
+					@include respond-to($mobile) {
+						white-space: pre-wrap;
+					}
+
+					span {
+						font-weight: 700;
+						color: $nipple_1;
+					}
+				}
+
+
+				&__square {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					height: 24px;
+					width: 24px;
+					min-width: 12px;
+					margin: 0 4px;
+
+
+					&::before {
+						content: "";
+						display: block;
+						background: #56CCF2;
+						transform: rotate(45deg);
+						height: 12px;
+						width: 12px;
+					}
+				}
 			}
 			.buttonWrapper {
-				padding: 15px 0 23px;
+				padding-bottom: 40px;
+				display: flex;
+				align-items: center;
+
+				&__icon {
+					width: 28px;
+					height: 28px;
+				}
+
 				// z-index: 3;
+				@include respond-to($tablet) {
+					padding-bottom: 40px;
+				}
+				@include respond-to($mobile) {
+					flex-direction: column;
+					align-items: center;
+					// padding: 0;
+					padding-bottom: 0;
+				}
 				button {
 					padding: 0;
-					font-weight: bold;
-					font-size: 20px;
-					line-height: 150%;
-					// letter-spacing: 0.02em;
 					text-transform: uppercase;
 					color: #221F5C;
+					margin-right: 40px;
+
+					font-family: $fontFamilyMain;
+					font-style: normal;
+					font-weight: bold;
+					font-size: 22px;
+					line-height: 150%;
+					letter-spacing: 0.02em;
+					text-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+
+					& > div {
+						margin-left: 20px;
+					}
+
+					// margin-left: 31.5px;
 					@include respond-to($mobile) {
-						width: 328px !important;
-						height: 58px !important;
+						// width: 328px !important;
+						margin-bottom: 25px;
+						margin-right: 0;
+						margin-left: 0;
+						// height: 58px !important;
 					}
 					@include respond-to($watch) {
-						width: 288px !important;
-						height: 51px !important;
+						// width: 288px !important;
+						// height: 51px !important;
 					}
 					.btnIcon {
 						path {
 							fill: #221F5C;
 						}
+					}
+				}
+				.dateBlock {
+					margin-right: 32px;
+				}
+				.socialLinks {
+					a {
+						height: 64px;
+						width: 64px;
 					}
 				}
 			}
@@ -426,44 +369,6 @@
 					display: flex;
 					align-items: center;
 				}
-
-				// .bracket-left,
-				// .bracket-right {
-				// 	margin: 0;
-				// 	height: 100%;
-				// 	path {
-				// 		stroke: white;
-				// 	}
-				// }
-
-				// .bracket-left {
-				// 	transform: rotate(180deg);
-				// }
-				// &:hover {
-					// svg {
-					// 	path[id="button-background"] {
-					// 		fill: rgba(152, 171, 255, 0.3) !important;
-					// 	}
-		
-					// 	path[id="button-border"] {
-					// 		fill: #98ABFF !important;
-					// 	}
-					// }
-					// color: #B1ECFF;
-					// svg {
-					// 	path {
-					// 		fill: #B1ECFF;
-					// 	}
-					// }
-					// .bracket-left,
-					// .bracket-right {
-					// 	fill: #56CCF2;
-					// 	path {
-					// 		stroke: #56CCF2 !important;
-					// 		fill: #56CCF2;
-					// 	}
-					// }
-				// }
 			}
 		}
 
@@ -472,6 +377,7 @@
 			z-index: 2;
 			display: flex;
 			justify-content: space-between;
+			align-items: flex-start;
 			// flex-direction: column;
 			// align-items: center;
 			@include respond-to($tablet) {
@@ -480,168 +386,132 @@
 				align-items: center;
 			}
 
+			.appear {
+				animation: appearBottom 0.7s ease both 0.7s;
+				margin-left: 14px;
+				white-space: nowrap;
+				@include respond-to($mobile) {
+					margin-left: 10px;
+				}
+				// transform: translateY(100%);
+			}
+			
 			.title {
-				font-weight: normal;
 				position: relative;
-				// font-size: 96px;
-				// line-height: 104%;
+				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
+				// font-family: 'Jost' !important;
+				font-style: normal;
+				font-weight: bold;
+				font-size: 95px;
+				line-height: 85px;
 				text-align: left;
+				margin-bottom: 24px;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				color: #FFFFFF;
-				margin: 24px 0px;
-				font-size: 96px;
-				width: auto;
-				span {
-					display: block;
+				@include respond-to($laptop) {
+					font-size: 82px;
+				}
+				@include respond-to($tablet) {
+					font-size: 96px;
+					text-align: center;
+					margin-bottom: 0;
 				}
 
-
-				&::after,
-				&::before {
-					content: '';
-					position: absolute;
-					background-image: url('../../../../../static/icons/Brackets.svg');
-					width: 62px;
-					height: 65px;
-				}
-
-				&::after {
-					bottom: -15px;
-					right: -5px;
-					animation: move-right-down 2s ease-in-out infinite alternate;
-					// -webkit-animation: move-right-down 2s ease-in-out infinite alternate;
-					// -moz-animation: move-right-down 2s ease-in-out infinite alternate;
-				}
-
-				&::before {
-					left: -35px;
-					top: -35px;
-					transform: rotate(180deg);
-					animation: move-left-up 2s ease-in-out infinite alternate;
-					// -webkit-animation: move-left-up 2s ease-in-out infinite alternate;
-					// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
-				}
-				.subtitle {
-					font-size: 70px;
-					text-align: left;
-					@include respond-to($laptop) {
-						font-size: 64px;
+				@include respond-to($mobile) {
+					font-size: 51px;
+					line-height: 85px;
+					width: auto !important;
+					.inline {
+						display: flex;
+						span {
+							margin-right: 10px;
+						}
 					}
+				}
+				@include respond-to($watch) {
+					font-size: 42px;
+				}
+				// span {
+				// 	display: block;
+				// }
+
+
+				// &::after,
+				// &::before {
+				// 	content: '';
+				// 	position: absolute;
+				// 	background-image: url('../../../../../static/icons/Brackets.svg');
+				// 	width: 62px;
+				// 	height: 65px;
+				// }
+
+				// &::after {
+				// 	bottom: -15px;
+				// 	right: -5px;
+				// 	animation: move-right-down 2s ease-in-out infinite alternate;
+				// 	// -webkit-animation: move-right-down 2s ease-in-out infinite alternate;
+				// 	// -moz-animation: move-right-down 2s ease-in-out infinite alternate;
+				// }
+
+				// &::before {
+				// 	left: -35px;
+				// 	top: -35px;
+				// 	transform: rotate(180deg);
+				// 	animation: move-left-up 2s ease-in-out infinite alternate;
+				// 	// -webkit-animation: move-left-up 2s ease-in-out infinite alternate;
+				// 	// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
+				// }
+				.subtitle {
+					overflow-y: hidden;
+					font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
+					font-weight: bold;
+					font-size: 82px;
+					line-height: 85px;
+					color: #FFFFFF;
+					text-align: left;
+					height: 85px;
+					display: flex;
 					@include respond-to($laptop) {
 						font-size: 70px;
 					}
+					@include respond-to($tablet) {
+						margin-top: 16px;
+						font-size: 82px;
+						text-align: center;
+					}
 					@include respond-to($mobile) {
-						width: unset;
-						font-size: 41px;
-						line-height: 42px;
+						width: auto !important;
+						font-size: 43px;
+						line-height: 85px;
+						//margin: -10px 0;
+						margin-top: -21px;
+					}
+					@include respond-to($watch) {
+						font-size: 36px;
 					}
 				}
 
-				@include respond-to($tablet) {
-					// width: 700px;
-					//font-size: 64px;
-					//line-height: 70px;
+				// @include respond-to($tablet) {
+				// 	// width: 700px;
+				// 	//font-size: 64px;
+				// 	//line-height: 70px;
 
-					&::after {
-						right: -16px;
-						bottom: -16px;
-					}
+				// 	&::after {
+				// 		right: -16px;
+				// 		bottom: -16px;
+				// 	}
 
-					&::before {
-						top: -16px;
-						left: -16px;
-					}
-				}
-
-				@include respond-to($mobile) {
-					width: unset;
-					font-size: 56px;
-					line-height: 58px;
-					max-width: 274px;
-					margin-top: 54px !important;
-
-
-					&::after,
-					&::before {
-						background-image: url('../../../../../static/icons/BracketsMobile.svg');
-						width: 42px;
-						height: 44px;
-					}
-
-					&::after {
-						right: -20px;
-						bottom: -20px;
-					}
-
-					&::before {
-						top: -20px;
-						left: -20px;
-					}
-				}
-
+				// 	&::before {
+				// 		top: -16px;
+				// 		left: -16px;
+				// 	}
+				// }
 			}
-
-			.timerWrapper {
-				// margin-right: 16px;
-				margin-top: 44px;
-				padding: 0px 24px 0px 24px;
-				display: flex;
-				flex-direction: column;
-				justify-content: center;
-				align-items: center;
-
-				@include respond-to($laptop) {
-					padding: 0 24px 0 24px;
-					margin-top: 64px;
-				}
-
-				@include respond-to($tablet) {
-					margin-right: unset;
-				}
-
-				@include respond-to($mobile) {
-					// padding: 12px;
-					margin-top: 17px;
-				}
-
-				@include respond-to($watch) {
-					padding: 0;
-				}
-
-				.timerButtonWrapper {
-					//margin-top: 23px;
-					width: 272px;
-				}
-
-				.timer {
-					//margin-top: 38px;
-					position: relative;
-
-					//.reminderArrow {
-					//	position: absolute;
-					//	width: 218px;
-					//	height: 172px;
-					//	top: -1px;
-					//	right: -226px;
-					//	background-image: url("../../../../../static/images/MainPage/preSaleMainScreen/reminder_arrow.png");
-					//	background-repeat: no-repeat;
-					//	background-size: contain;
-					//	@include respond-to($laptop) {
-					//		right: -206px;
-					//	}
-					//	@include respond-to($tablet) {
-					//		display: none;
-					//	}
-					//}
-				}
-
-				.timerTitle {
-					font-size: 12px;
-					line-height: 14px;
-					text-transform: uppercase;
-					margin-bottom: 16px;
-				}
+			.blueText {
+				color: #56CCF2;
+				display: inline;
+				white-space: nowrap;
 			}
 
 			.viewPromo {
@@ -672,6 +542,29 @@
 				}
 			}
 		}
+	}
+}
+
+.timer {
+	margin-top: 44px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	@include respond-to($tablet) {
+		margin-top: 32px;
+	}
+	@include respond-to($mobile) {
+		margin-top: 0px;
+	}
+}
+.wishlistBtn {
+	button {
+		font-weight: bold;
+		font-size: 16px;
+		line-height: 150%;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #221F5C;
 	}
 }
 
@@ -733,8 +626,8 @@
         // }
 
         .progressPoint {
-            width: 12px;
-            height: 12px;
+            width: 9px;
+            height: 9px;
             transform: rotate(45deg);
             background-color: rgba(69, 142, 201, 0.5);
             margin: 0 10px;
@@ -745,10 +638,10 @@
             // }
 
             &.activeProgressPoint {
-                width: 18px;
-                height: 18px;
-                max-width: 18px;
-                max-height: 18px;
+                width: 14px;
+                height: 14px;
+                max-width: 14px;
+                max-height: 14px;
                 background-color: #56CCF2;
             }
         }
@@ -780,5 +673,14 @@
     }
 	100% {
         transform: rotate(180deg) translate(0px, 0px);
+    }
+}
+
+@keyframes appearBottom {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0%);
     }
 }

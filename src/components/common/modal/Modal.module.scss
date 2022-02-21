@@ -32,7 +32,7 @@ $headerHeight: 64px;
         width: 100%;
         flex-direction: column;
         min-height: 200px;
-        max-height: 82%;
+        max-height: 100%;
         background-color: $bgModalBox;
         padding: 40px;
 
@@ -178,10 +178,6 @@ $headerHeight: 64px;
                     }
                 }
 
-                // &:hover {
-                //     background: rgba(255, 255, 255, 0.3);
-                // }
-
                 @include respond-to($mobile) {
                     right: 0px;
                     top: -50px;
@@ -231,13 +227,6 @@ $headerHeight: 64px;
             display: flex;
             align-items: center;
             height: 100%;
-            // margin-top: 32px;
-
-            // @include respond-to($mobile) {
-            //     padding-left: 0 !important;
-            //     padding-right: 0 !important;
-            //     margin-top: unset !important;
-            // }
         }
 
         &--removeMarginOnMobile {

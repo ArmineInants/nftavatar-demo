@@ -2,26 +2,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
-import { AvatarCard } from 'components/egg/EggStubCardScroller/AvatarCard';
+import { AvatarCard } from 'components/novatar/NovatarStubCardScroller/AvatarCard';
 import style from 'components/pages/main/MainPreSale/ListScroller/List.module.scss';
-// import { langService } from 'services/LangService';
 import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
-const cardCount = 12;
+const cardCount = 16;
 const pointsCount = 5;
 const cardPercentWidth = 1;
 
 export const ChildrenList: React.FC = observer(() => {
-	// const { eggListController } = controller.home;
-
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const slideContentWidth = useRef(0);
 
-	// -1 - scroll start, 0 - anywhere else, 1 - scroll end
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
 	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 
@@ -46,7 +41,6 @@ export const ChildrenList: React.FC = observer(() => {
 	useEffect(() => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
-		// 34 is the card persent width
 		const cardWidth = wrapperWidth * cardPercentWidth;
 		const cardContentWidth = cardWidth * cardCount;
 		slideContentWidth.current = cardContentWidth;
@@ -69,8 +63,7 @@ export const ChildrenList: React.FC = observer(() => {
 
 	return (
 		<section className={style.section}>
-			<div className={style.eggList}>
-				{/* <BlurredFigure className={style.eclipse} /> */}
+			<div className={style.novatarList}>
 				<div className={style.sliderList} ref={sliderElement}>
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>

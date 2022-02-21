@@ -4,21 +4,16 @@ import { map } from 'lodash';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapStage/RoadmapStage';
-// import { BlurredFigure } from 'components/common/BlurredFigure/BlurredFigure';
 import styles from 'components/pages/main/MainPreSale/Roadmap/Roadmap.module.scss';
 
 import roadmapAvatarPng from 'static/images/MainPage/roadmap/roadmap-avatar.png';
-// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
-
 import { langService } from 'services/LangService';
-
-// import en from 'constants/translationSource/en.json';
-import { isMobileOrTabletWidth } from 'utils/responsive';
 
 export enum TRoadMapType {
 	DONE = 'DONE',
 	CURRENT = 'CURRENT',
 	SOON = 'SOON',
+	UPCOMING_DATE = 'UPCOMING_DATE',
 	ALREADY_DONE = 'ALREADY_DONE',
 	IN_PROGRESS = 'IN_PROGRESS',
 	LAST = 'LAST',
@@ -26,100 +21,106 @@ export enum TRoadMapType {
 
 export interface IRoadmapStage {
 	title: string;
-	subtitle?: string;
+	label: string;
 	description?: string;
 	status: TRoadMapType;
 }
 
 type TRoadmapStep = {
 	title: string;
-	subtitle: string;
+	label: string;
 	description: string;
 	status: TRoadMapType;
 };
 
 const ROADMAP_STEPS_STATUSES = [
-	// TRoadMapType.DONE,
-	// TRoadMapType.DONE,
-	// TRoadMapType.DONE,
+	TRoadMapType.DONE,
+	TRoadMapType.DONE,
+	TRoadMapType.CURRENT,
+	TRoadMapType.UPCOMING_DATE,
 	TRoadMapType.SOON,
-	TRoadMapType.ALREADY_DONE,
-	TRoadMapType.IN_PROGRESS,
-	TRoadMapType.IN_PROGRESS,
+	TRoadMapType.SOON,
+	TRoadMapType.SOON,
 ];
-// const roadmapConfig = {
-// 	status: {
-// 		alreadyDone: 'Done, launch soon',
-// 		current: 'Now',
-// 		done: 'Done',
-// 		inProgress: 'In progress',
-// 		last: {
-// 			title: 'Still to come ...',
-// 		},
-// 		soon: 'Soon',
-// 	},
-// 	steps: {
-// 		1: {
-// 			description: 'NFTs have become our new reality. So let your identity express yourself in the digital world. Novatar is here to necome a bridge between metas. ',
-// 			subtitle: 'novatar launch',
-// 			// title: May 2021
-// 		},
-// 		2: {
-// 			description: 'In the Meta reality a day counts as a year. Our Novatars now can transform from a baby to an adult in just 30 days. The technology is on the blockchain.',
-// 			subtitle: 'aging technology on the blockchain',
-// 			// title: October 2021
-// 		},
-// 		3: {
-// 			description: '20K Novatars are available for sale. Anyone can now find a digital identity for social life. ',
-// 			subtitle: 'pre sale and public sale',
-// 			// title: October 2021
-// 		},
-// 		4: {
-// 			description: 'These Avatars will represent you not only in digital life but in our reality as well. There will be 4 events in 2022, in 4 big cities of the world, where your Novatar will act as an entrance ticket.',
-// 			subtitle: 'novatar utility and further expansion',
-// 			// title: December 25th
-// 		},
-
-// 	},
-// }
 
 const steps = {
 	1: {
 		description:
-			'NFTs have become our new reality. So let your identity express yourself in the virtual world. Novatar is here to become a bridge between Metas. ',
-		subtitle: 'novatar project launch',
-		title: '',
+			'Novatars is not a regular avatars collection: it’s a technologically advanced futuristic project with a limited collection of 25k baby avatars that can grow up on the blockchain and transform into adults.',
+		title: 'NOVATAR PROJECT LAUNCH',
+		date: '',
 	},
 	2: {
 		description:
-			'In the Meta reality your avatar can mature in seconds. Our Novatars now can transform from a baby to an adult by just one click. The technology is on the blockchain.',
-		subtitle: 'aging technology on the blockchain',
-		title: '',
+			'The project is imitating the real life-cycle of a human on the blockchain thus being not only the first but also the only project with an “aging technology” on the blockchain. Once the owner decides to age the baby acquires more genes while keeping the basic genes from the start. The Novatar owners have the chance to age their baby Novatar 30 days after the Reveal.',
+		title: 'AGING TECHNOLOGY ON THE BLOCKCHAIN',
+		date: '',
 	},
 	3: {
 		description:
-			'25K Novatars - available for sale. Anyone can now get a digital identity for social and virtual life.',
-		subtitle: 'private sale and public sale',
-		title: '',
+			'We have deployed the Smart Contracts of the project, so now everyone can see and validate the project’s development level and potential. The contracts have been verified by Etherscan. ',
+		title: 'SMART CONTRACTS',
+		date: '',
 	},
 	4: {
 		description:
-			'These Novatars will represent you in virtual life and will act as an entrance ticket to the organized events.',
-		subtitle: 'novatar utility and further expansion',
-		title: '',
+			'10K Novatars - available for Pre-Sale stage starting February 27. You can now secure your spot to get an early access to the Pre-Sale stage and get your unique Novatar. Don’t miss the opportunity to use your avatar as a profile pic NFT on Twitter and other social media platforms. ',
+		title: 'PRE-SALE',
+		date: 'February 27',
+	},
+	5: {
+		description:
+			'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars. ',
+		title: 'DUTCH AUCTION',
+		date: '',
+	},
+	6: {
+		description:
+			'Twitter pioneered with Twitter Blue bringing hexagon-shaped NFT profile pictures. Reddit, Facebook, and Instagram didn’t wait long to make such announcements making NFT avatars a new trend. We’ve started working on Novatars before the social media giants created the hype about officially recognizing NFTs for avatars.',
+		title: 'USING YOUR NOVATAR AS A PROFILE \nPIC NFT ON TWITTER ',
+		date: '',
+	},
+	7: {
+		description:
+			'The Novatar has emerged as an NFT project focusing on human avatars which can serve as the new digital identity on social media and Metas. The development perspectives of the NFT sector and social media movement towards NFT inclusion into networking functionality headed by Twitter, once again prove the relevance of Novatars that emerge just in time to be showcased as verified NFT profile pictures on social networks.',
+		title: 'NOVATAR FURTHER EXPANSION',
+		date: '',
 	},
 };
 
-const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => ({
-	...step,
-	status: ROADMAP_STEPS_STATUSES[parseInt(index) - 1],
-}));
+const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {
+	const status = ROADMAP_STEPS_STATUSES[parseInt(index) - 1];
+	let label: string = status;
+	switch (status) {
+		case TRoadMapType.CURRENT: {
+			label = TRoadMapType.DONE;
+			break;
+		}
+		case TRoadMapType.UPCOMING_DATE: {
+			label = step.date;
+			break;
+		}
+		case TRoadMapType.SOON: {
+			label = 'coming soon';
+			break;
+		}
+		default:
+			break;
+	}
+
+	return {
+		...step,
+		label,
+		status,
+	};
+});
 
 export const Roadmap: React.FC = () => {
+	console.log('ROADMAP', ROADMAP);
 	return (
-		<section className={styles.section} id={'roadmap'}>
+		<section className={styles.section}>
 			<ConstrainedBox>
-				<div className={styles.header}>
+				<div className={styles.header} id={'roadmap'}>
 					<h1 className={cx(styles.title, 'headline-semi-large-font')}>
 						{langService.getTranslationByPath(
 							'preSale',
@@ -130,31 +131,15 @@ export const Roadmap: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
-					{/* <BlurredFigure className={styles.eclipse} figure="circle" /> */}
 					<div className={styles.content}>
 						<div>
 							{ROADMAP.map((stage, index) => (
 								<RoadmapStage key={index} {...stage} />
 							))}
-							{/* <RoadmapStage
-								title={langService.getTranslationByPath(
-									'preSale',
-									'MainPage',
-									'roadmap',
-									'status',
-									'last',
-									'title'
-								)}
-								status={TRoadMapType.LAST}
-							/> */}
 						</div>
 					</div>
 					<div className={cx(styles.image, 'hidden-tablet')}>
-						<img
-							src={!isMobileOrTabletWidth() ? roadmapAvatarPng : ''}
-							alt="Avatar"
-							loading={'lazy'}
-						/>
+						<img src={roadmapAvatarPng} alt="Avatar" loading={'lazy'} />
 						<div className={styles.light} />
 					</div>
 				</div>

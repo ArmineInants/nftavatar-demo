@@ -1,10 +1,13 @@
 import { EBrowser } from 'enum/browser';
 
+import { isMobileOrTablet } from 'utils/responsive';
+
 export const browserType = (): EBrowser => {
 	if (/(OPR)/i.test(navigator.userAgent)) return EBrowser.Opera;
 	if (/(Edg)/i.test(navigator.userAgent)) return EBrowser.Edge;
 	if (/(Firefox)/i.test(navigator.userAgent)) return EBrowser.Firefox;
 	if (/(Chrome)/i.test(navigator.userAgent)) return EBrowser.Chrome;
+	if (/(CriOS)/i.test(navigator.userAgent)) return EBrowser.Chrome;
 	if (/(Safari)/i.test(navigator.userAgent)) return EBrowser.Safari;
 	return EBrowser.Unknown;
 };
@@ -28,4 +31,8 @@ export const getLinkForMathWalletInstall = (): string => {
 
 export const isCoinbaseBrowser = (): boolean => {
 	return window['ethereum'] && window['ethereum']['isCoinbaseWallet'];
+};
+
+export const isMetamaskMobileBrowser = (): boolean => {
+	return window['ethereum'] && window['ethereum']['isMetaMask'] && isMobileOrTablet();
 };

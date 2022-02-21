@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
@@ -6,93 +6,131 @@ import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarRes
 import block from './components/reservation.png';
 import blockTablet from './components/reservation-tablet.png';
 import blockMob from './components/reservation-mobile.png';
-// import PlusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/components/images/plusIcon.svg';
-// import MinusIcon from 'components/pages/main/MainPreSale/WhitelistWithCounter/components/images/minusIcon.svg';
-// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
-
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
-
-// import { langService } from 'services/LangService';
-
+import { ReactComponent as PlusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
+import { ReactComponent as MinusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
+//import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
-import { isMobileWidth } from 'utils/responsive';
 // import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
-// import {ReactComponent as Box} from './components/mini-box.svg';
+import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
+import { Timer } from '../MainScreen/Timer/Timer';
+import { PRESALE_DATE } from 'constants/constants';
+
+import outlineIconDesk from './components/outline-desktop.svg';
+import outlineIconTab from './components/outline-tablet.svg';
+import outlineIconMob from './components/outline-mobile.svg';
 
 export const AvatarReservation: React.FC = observer(() => {
-	// const [reservedEggsCount, setReservedEggsCount] = useState(1);
+	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	// const [isBuying, setIsBuying] = useState(false);
+	const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
-	// const eggsLeft = 5;
-	// const maxCount = 5;
+	let time = '2:00';
+	if (isInWishlist && isRegistered) {
+		time = '1:45';
+	}
+	const avatarsLeft = 5;
+	const maxCount = 5;
 
-	const buttonWidth = isMobileWidth() ? undefined : 264;
-	const buttonHeight = isMobileWidth() ? undefined : 64;
+	const increaseAmount = () => {
+		if (avatarsLeft && reservedAvatarsCount + 1 > avatarsLeft) {
+			return;
+		}
+		if (isRegistered) {
+			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 
-	// const increaseAmount = () => {
-	// 	if (eggsLeft && reservedEggsCount + 1 > eggsLeft) {
-	// 		return;
-	// 	}
-	// 	if (isRegistered) {
-	// 		// reservedEggsCount < userAvailableEggsCount &&
-	// 		// 	reservedEggsCount < maxCount &&
-	// 		// 	setReservedEggsCount(reservedEggsCount + 1);
-	// 		reservedEggsCount < 5 &&
-	// 			setReservedEggsCount(reservedEggsCount + 1);
+			// if (reservedAvatarsCount === 4) {
+			// 	controller.toast.makeToast(
+			// 		`You cannot have more than ${5} avatars per wallet`,
+			// 		'error'
+			// 	);
+			// }
+		} else {
+			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
+		}
+	};
 
-	// 		if (reservedEggsCount === 4) {
-	// 			controller.toast.makeToast(
-	// 				`You cannot have more than ${5} avatars per wallet`,
-	// 				'error'
-	// 			);
-	// 		}
-	// 	} else {
-	// 		reservedEggsCount < 5 && setReservedEggsCount(reservedEggsCount + 1);
-	// 	}
-	// };
+	const decreaseAmount = () => {
+		reservedAvatarsCount > 1 && setReservedAvatarsCount(reservedAvatarsCount - 1);
+	};
 
-	// const decreaseAmount = () => {
-	// 	reservedEggsCount > 1 && setReservedEggsCount(reservedEggsCount - 1);
-	// };
-
-	// const onEggReserve = async () => {
-	// 	controller.toast.makeToast(
-	// 		`Reservation is not available now`,
-	// 		'error'
-	// 	);
-	// setIsBuying(true);
-	// try {
-	// 	await onActionClick(
-	// 		rarity === 'random'
-	// 			? EDragonType.Unknown
-	// 			: rarity === 'epic'
-	// 			? EDragonType.Epic20
-	// 			: EDragonType.Legendary,
-	// 		reservedEggsCount
-	// 	);
-	// } catch (e) {
-	// 	setIsBuying(false);
-	// }
-	// setIsBuying(false);
-	// };
+	const onAvatarReserve = async () => {
+		controller.toast.makeToast(`Pre-sale start: Feb 27, ${time} PM EST`, 'date');
+	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
-					{/* <img src={eclipse} alt={''} className={style.eclipse} /> */}
 					<div className={style.titleBlock}>
 						<h1 className={cx(style.title, 'headline-semi-large-font')}>
-							BUY your novatar
+							Novatar <span className={style.lightblue}>PRE-SALE</span>
 						</h1>
+						<div className={style.outline__wrapper}>
+							<picture>
+								<source srcSet={outlineIconMob} media="(max-width: 767px)" />
+								<source srcSet={outlineIconTab} media="(max-width: 1279px)" />
+								<img
+									src={outlineIconDesk}
+									alt="outline"
+									className={style.outline__image}
+									loading={'lazy'}
+								/>
+							</picture>
+						</div>
+
 						<p className={cx('body-font-20', style.description)}>
-							Buy your baby Novatar and transform it into an adult 30 days after
-							minting your Novatar. Have the option to impact the aging process of
-							your baby avatar on the blockchain. Either leave it as a baby or mature
-							into an adult with unique traits and personality.
+							Get your Novatar during the Pre-Sale stage and secure your spot for
+							further minting with your preferred gas fee
 						</p>
+						{/*
+						<div className={style.stageText}>
+							<div />
+							<span
+								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
+							>
+								THE FINAL PHASE WILL BE A DUTCH AUCTION
+						*/}
+						<div className={style.furtherSales}>
+							<div className={style.furtherSales__square} />
+							<span className={style.furtherSales__text}>
+								THE FINAL SALES WILL BE A DUTCH AUCTION
+							</span>
+							<div className={style.furtherSales__square} />
+						</div>
+
+						<div className={style.center}>
+							<div className={style.leftBlock}>
+								<div className={cx('body-font-20', style.description)}>10 000</div>
+								<div className={cx(style.novatarsLeftWrap)}>
+									Novatars
+									<br />
+									out of 25 000
+								</div>
+							</div>
+
+							<div className={style.rightBlock}>
+								<div className={style.deadline}>
+									<p>
+										<span className={style.lightblue}>February 27</span>
+										{` ${time} PM
+										EST`}
+									</p>
+								</div>
+								<div className={style.timer}>
+									<Timer
+										title={''}
+										deadlineDate={PRESALE_DATE}
+										theme={'default'}
+										isReminderVisible={false}
+										showStage={false}
+										noBackground={true}
+										compact={true}
+									/>
+								</div>
+							</div>
+						</div>
 					</div>
 					<div className={style.content}>
 						<picture>
@@ -107,83 +145,60 @@ export const AvatarReservation: React.FC = observer(() => {
 						</picture>
 						<div className={style.rightBlock}>
 							<h1 className={cx(style.title, 'headline-large-font')}> </h1>
-							<div className={style.description}>Owning an avatar</div>
+							<div className={style.description}>0.1 ETH</div>
 							<div className={style.stageText}>
 								<div />
-								<span>Coming soon</span>
+								<span className={style.lightblue}>PRE-SALE</span>
 								<div />
 							</div>
-							{/* <div className={style.counter}>
+							<div className={style.counter}>
 								<button
 									onClick={decreaseAmount}
 									className={style.controlButton}
-									disabled={reservedEggsCount <= 1}
+									disabled={reservedAvatarsCount <= 1}
 									title={
-										reservedEggsCount <= 1
+										reservedAvatarsCount <= 1
 											? 'You cannot select less than 1 Avatar'
 											: undefined
 									}
 								>
 									<Box className={style.buttonBox} />
-									<img src={MinusIcon} alt={'-'} />
+									<MinusIcon className={style.plusMinus} />
 								</button>
-								<div className={style.number}>
-									{reservedEggsCount}
-								</div>
+								<div className={style.number}>{reservedAvatarsCount}</div>
 								<button
 									onClick={increaseAmount}
 									className={style.controlButton}
-									disabled={reservedEggsCount === maxCount}
+									disabled={reservedAvatarsCount === maxCount}
 									title={
-										reservedEggsCount === maxCount
+										reservedAvatarsCount === maxCount
 											? `You cannot select more than ${maxCount} Avatars`
 											: undefined
 									}
 								>
 									<Box className={style.buttonBox} />
-									<img src={PlusIcon} alt={'+'} />
+									<PlusIcon className={style.plusMinus} />
 								</button>
-							</div> */}
-							{/* <p className={cx('body-font-12', style.warning)}>
-								Maximum 5 Novatars can be reserved per wallet
-							</p> */}
-							{/* {isRegistered ? (
-								<Button
-									classNames={[style.reserveButton]}
-									buttonType="transparent"
-									onClick={onEggReserve}
-									widht={buttonWidth}
-									height={buttonHeight}
-									id={'reserve_avatar'}
-								>
-									Reserve avatar
-								</Button>
-							) : (
-								<Button
-									classNames={[style.reserveButton]}
-									onClick={controller.gameStartHandler}
-									widht={buttonWidth}
-									height={buttonHeight}
-									brackets
-									// isLoading={isBuying || isLocked}
-									// id={'Reserve ' + rarity}
-								>
-									Connect wallet
-								</Button>
-							)} */}
-							{!isRegistered && (
-								<Button
-									classNames={[style.reserveButton]}
-									onClick={controller.gameStartHandler}
-									widht={buttonWidth}
-									height={buttonHeight}
-									brackets
-									// isLoading={isBuying || isLocked}
-									// id={'Reserve ' + rarity}
-								>
-									Connect wallet
-								</Button>
-							)}
+							</div>
+							<p className={cx('body-font-12', style.warning)}>Maximum 5 Novatars</p>
+							<Button
+								classNames={[style.reserveButton]}
+								onClick={onAvatarReserve}
+								// width={264}
+								// height={64}
+								id={'reserve_avatar'}
+								// brackets
+								// disabled
+								// heightToWidth={'high'}
+								buttonType={'battery'}
+								animated
+							>
+								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
+							</Button>
+							<p className={cx('body-font-18', style.novatarsLeft)}>
+								<span className={style.lightblue}>10 000 </span>Novatars are
+								available for Pre-sale
+							</p>
 						</div>
 					</div>
 				</div>

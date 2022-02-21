@@ -4,7 +4,6 @@ import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 import style from 'components/layout/header/userState/UserState.module.scss';
 import { MetamaskConnection } from 'components/layout/header/MetaMaskConnection/MetamaskConnection';
-// import ThreeLines from 'static/icons/Header/ThreeLines.svg';
 import { HeaderAvatar } from 'components/layout/header/HeaderAvatar/HeaderAvatar';
 import cx from 'classnames';
 import AngleBottomIcon from 'static/icons/Header/AngleBottomIcon.svg';
@@ -39,11 +38,7 @@ export const UserState: React.FC = observer(() => {
 				walletId.length
 		  )}`
 		: langService.getTranslationByPath('common', 'anonymous');
-	const {
-		// TODO: раскомменть после продажи яиц
-		// balance,
-		avatarId,
-	} = controller.currentUser;
+	const { avatarId } = controller.currentUser;
 	const { walletStatus } = web3Controller;
 
 	if (controller.currentUser.isRegistered()) {
@@ -51,22 +46,6 @@ export const UserState: React.FC = observer(() => {
 			<>
 				<WindowHandler event={EWindowEvent.click} callback={closeWhenClickAway} />
 				<div className={style.userState}>
-					{/* TODO: раскомменть после продажи яиц */}
-					{/* <div className={cx(style.totalEarned, 'hidden-mobile')}>
-						<span className="moon-font-color body-micro-font">
-							{langService.getTranslationByPath('common', 'totalEarned')}
-						</span>
-						<div className={style.totalEarned__amount}>
-							<img src={ThreeLines} alt="" />
-							{balance.totalEarned !== null ? (
-								<span className={cx('sky-font-color', 'body-medium-font')}>
-									{`${Number(balance.totalEarned).toFixed(3)} ETH`}
-								</span>
-							) : (
-								<Loader size={20} />
-							)}
-						</div>
-					</div> */}
 					<div
 						ref={userBarRef}
 						onClick={() => setIsOpenedMenu(!isOpenedMenu)}
@@ -76,11 +55,6 @@ export const UserState: React.FC = observer(() => {
 							<DropdownMenu isOpen={isOpenedMenu} />
 						</div>
 						<HeaderAvatar url={getAvatarIconImageUrl(avatarId)} />
-						{/* <img
-							className={cx(isOpenedMenu && style.rotatedAngleIcon, 'show-mobile')}
-							src={AngleBottomIcon}
-							alt=""
-						/> */}
 						<div className={cx(style.userBar__info)}>
 							<div className={style.userBar__nicknameWrapper}>
 								<span
@@ -112,11 +86,12 @@ export const UserState: React.FC = observer(() => {
 				buttonType={'transparent'}
 				id={'header_start_button'}
 				classNames={[style.userState__startButton]}
-				onClick={controller.gameStartHandler}
+				onClick={() => controller.gameStartHandler()}
 				size="small"
 				fontSize="small"
 				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
-				widht={isMobileWidth() ? 120 : undefined}
+				width={isMobileWidth() ? 120 : undefined}
+				animated
 			>
 				<div className="hidden-mobile">
 					{langService.getTranslationText(

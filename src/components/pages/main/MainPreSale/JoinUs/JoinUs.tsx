@@ -10,15 +10,7 @@ import border from './components/Box.svg';
 import borderTablet from './components/Box-tablet.svg';
 import borderMob from './components/Box-mob.svg';
 import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.svg';
-import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter.svg';
-// import { ReactComponent as Box } from 'static/images/Box.svg';
-// import { ReactComponent as Box } from './components/Block.svg';
-// import box from 'static/images/Box.svg';
-
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
-
-// import { langService } from 'services/LangService';
-
+import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter-white.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import { isMobileWidth } from 'utils/responsive';
@@ -30,7 +22,6 @@ export const JoinUs: React.FC = () => {
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper}>
 					<div className={style.content}>
-						{/* <img src={border} alt="join the Novatar community" className={style.avatarBox} /> */}
 						<picture className={style.borderPicture}>
 							<source srcSet={borderMob} media="(max-width: 767px)" />
 							<source srcSet={borderTablet} media="(max-width: 1279px)" />
@@ -50,13 +41,6 @@ export const JoinUs: React.FC = () => {
 								loading={'lazy'}
 							/>
 						</picture>
-						{/* <img className={style.wrapBox} src={box} alt={''} /> */}
-						{/* <div className={style.blockLeft}>
-							<picture>
-								<source srcSet={avatar} media="(min-width: 768px)" />
-								<img src={avatar} alt="reservation" className={style.avatar} />
-							</picture>
-						</div> */}
 						<div className={style.blockRight}>
 							<div>
 								<p className={'body-font-18'}>JOIN THE COMMUNITY</p>
@@ -77,7 +61,7 @@ export const JoinUs: React.FC = () => {
 											onClick={() => ''}
 											isLoading={false}
 											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
+											width={isMobileWidth() ? 248 : 168}
 											height={64}
 										>
 											<Twitter />
@@ -97,7 +81,7 @@ export const JoinUs: React.FC = () => {
 											onClick={() => ''}
 											isLoading={false}
 											heightToWidth={isMobileWidth() ? 'default' : 'high'}
-											widht={isMobileWidth() ? 248 : 168}
+											width={isMobileWidth() ? 248 : 168}
 											height={64}
 										>
 											<Discord />

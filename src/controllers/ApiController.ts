@@ -7,8 +7,6 @@ import {
 	setAuthTokens,
 	TokenRefreshRequest,
 } from 'utils/axiosjwt';
-// import { IDragonListParams } from 'interfaces/Dragon';
-// import { ArenaMessageTypes } from 'enum/arena';
 import { getApiHost } from 'utils/url';
 import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
@@ -67,6 +65,9 @@ class ApiController {
 				coinbase: {
 					link: '',
 				},
+				metamask: {
+					link: '',
+				},
 				network: {
 					id: '1',
 				},
@@ -87,6 +88,11 @@ class ApiController {
 
 	async getUserSelf() {
 		const resp = await axiosUserInstance.get('/account/self');
+		return resp.data.result;
+	}
+
+	async getUserWishlistEmail() {
+		const resp = await axiosInstance.get('/user/wishlist/email');
 		return resp.data.result;
 	}
 
@@ -150,6 +156,14 @@ class ApiController {
 		return await axiosUserInstance.post('/account/remove');
 	}
 
+	async addToWishlist(email: string) {
+		return await axiosInstance.patch('/user/wishlist', { email });
+	}
+
+	async removeFromWishlist() {
+		return await axiosInstance.patch('/user/wishlist', { email: '' });
+	}
+
 	async getUserInfoByWalletId(walletId: string) {
 		return await axiosUserInstance.get(`/info/user/${walletId}`);
 	}
@@ -186,9 +200,9 @@ class ApiController {
 		);
 	}
 
-	// async getDragonsByPage(params: IDragonListParams) {
-	// 	return await axiosUserInstance.get(
-	// 		`/dragons?${dragonListParamsToUrlParams(params).toString()}`
+	// async getNovatarsByPage(params: INovatarListParams) {
+	// 	return await axiosInstance.get(
+	// 		`/Novatars?${NovatarListParamsToUrlParams(params).toString()}`
 	// 	);
 	// }
 
@@ -198,99 +212,96 @@ class ApiController {
 
 	// Дракон +++
 
-	// async getDragonSelf(id: string) {
-	// 	return axiosUserInstance.get(`/dragon/${id}`);
-	// }
+	async getNovatarSelf(id: string) {
+		return axiosInstance.get(`/Novatar/${id}`);
+	}
 
-	// async setDragonName(id: string, name: string) {
-	// 	return axiosUserInstance.post(`/dragon/${id}/name`, {
-	// 		value: name,
-	// 	});
-	// }
+	async setNovatarName(id: string, name: string) {
+		return axiosInstance.post(`/Novatar/${id}/name`, {
+			value: name,
+		});
+	}
 
-	// async setDragonBiography(id: string, biography: string) {
-	// 	return axiosUserInstance.post(`/dragon/${id}/biography`, {
-	// 		value: biography,
-	// 	});
-	// }
+	async setNovatarBiography(id: string, biography: string) {
+		return axiosInstance.post(`/Novatar/${id}/biography`, {
+			value: biography,
+		});
+	}
 
-	// async setDragonLikeOrDislike(id: string, userId: string) {
-	// 	const resp = await axiosUserInstance.post(`/dragon/${id}/like`);
-	// 	return resp.data;
-	// }
+	async setNovatarLikeOrDislike(id: string, userId: string) {
+		const resp = await axiosInstance.post(`/Novatar/${id}/like`);
+		return resp.data;
+	}
 
-	// async putDragonOnSale(
-	// 	dragonId: string,
-	// 	startPrice: number,
-	// 	endPrice: number,
-	// 	duration: number
-	// ) {
-	// 	return axiosUserInstance.post(`/dragon/putOnSale/${dragonId}`, {
-	// 		startPrice,
-	// 		endPrice,
-	// 		duration,
-	// 	});
-	// }
+	async putNovatarToArena(NovatarId: string) {
+		return axiosInstance.post(`/arena/add/${NovatarId}`);
+	}
 
-	// async withdrawDragonFromSale(dragonId: string) {
-	// 	return axiosUserInstance.post(`/dragon/withdrawFromSale/${dragonId}`);
-	// }
+	async withdrawNovatarFromArena(NovatarId: string) {
+		return axiosInstance.post(`/arena/remove/${NovatarId}`);
+	}
 
-	// async putDragonOnSiring(
-	// 	dragonId: string,
-	// 	startPrice: number,
-	// 	endPrice: number,
-	// 	duration: number
-	// ) {
-	// 	return axiosUserInstance.post(`/dragon/putForSiring/${dragonId}`, {
-	// 		startPrice,
-	// 		endPrice,
-	// 		duration,
-	// 	});
-	// }
+	async putNovatarOnSale(
+		NovatarId: string,
+		startPrice: number,
+		endPrice: number,
+		duration: number
+	) {
+		return axiosInstance.post(`/Novatar/putOnSale/${NovatarId}`, {
+			startPrice,
+			endPrice,
+			duration,
+		});
+	}
 
-	// async withdrawDragonFromSiring(dragonId: string) {
-	// 	return axiosUserInstance.post(`/dragon/removeFromSiring/${dragonId}`);
-	// }
+	async withdrawNovatarFromSale(NovatarId: string) {
+		return axiosInstance.post(`/Novatar/withdrawFromSale/${NovatarId}`);
+	}
 
-	// async reportDragon(dragonId: string, text: string) {
-	// 	return axiosUserInstance.post(`/dragon/${dragonId}/claim`, {
-	// 		description: text,
-	// 	});
-	// }
+	async putNovatarOnSiring(
+		NovatarId: string,
+		startPrice: number,
+		endPrice: number,
+		duration: number
+	) {
+		return axiosInstance.post(`/Novatar/putForSiring/${NovatarId}`, {
+			startPrice,
+			endPrice,
+			duration,
+		});
+	}
 
-	// async getDragonBreedingCost(firstDragonId: string, secondDragonId: string) {
-	// 	return axiosUserInstance.post(`/dragon/breed/costs`, {
-	// 		sireId: firstDragonId,
-	// 		dameId: secondDragonId,
-	// 	});
-	// }
+	async withdrawNovatarFromSiring(NovatarId: string) {
+		return axiosInstance.post(`/Novatar/removeFromSiring/${NovatarId}`);
+	}
 
-	// async breedDragons(firstDragonId: string, secondDragonId: string) {
-	// 	const response = await axiosUserInstance.post(`/dragon/breed`, {
-	// 		firstDragonId,
-	// 		secondDragonId,
-	// 	});
+	async reportNovatar(NovatarId: string, text: string) {
+		return axiosInstance.post(`/Novatar/${NovatarId}/claim`, {
+			description: text,
+		});
+	}
 
-	// 	if (response.data.success) return true;
-	// }
+	async getNovatarBreedingCost(firstNovatarId: string, secondNovatarId: string) {
+		return axiosInstance.post(`/Novatar/breed/costs`, {
+			sireId: firstNovatarId,
+			dameId: secondNovatarId,
+		});
+	}
 
-	async buyDragon(dragonId: string, user: string) {
-		const response = await axiosUserInstance.post(`/dragon/buy`, {
-			dragonId,
+	async buyNovatar(NovatarId: string, user: string) {
+		const response = await axiosInstance.post(`/Novatar/buy`, {
+			NovatarId,
 			user,
 		});
 
 		if (response.data.success) return true;
 	}
 
-	// async giftDragon(dragonId: string, walletId: string) {
-	// 	return axiosUserInstance.post(`/dragon/gift/${dragonId}`, {
-	// 		walletId,
-	// 	});
-	// }
-
-	// Дракон ---
+	async giftNovatar(NovatarId: string, walletId: string) {
+		return axiosInstance.post(`/Novatar/gift/${NovatarId}`, {
+			walletId,
+		});
+	}
 
 	async reportUser(walletId: string, text: string) {
 		return await axiosUserInstance.post(`/user/${walletId}/claim`, {
@@ -304,39 +315,35 @@ class ApiController {
 		});
 	}
 
-	// яйцо +++
-
-	async getEgg(eggId: string) {
-		return await axiosUserInstance.get(`/egg/${eggId}`);
+	async getNovatar(novatarId: string) {
+		return await axiosInstance.get(`/novatar/${novatarId}`);
 	}
 
-	async setEggBio(eggId: string, value: string) {
-		return await axiosUserInstance.post(`/egg/${eggId}/biography`, {
+	async setNovatarBio(novatarId: string, value: string) {
+		return await axiosInstance.post(`/novatar/${novatarId}/biography`, {
 			value,
 		});
 	}
 
-	// async getEggsByPage(params: IDragonListParams) {
-	// 	return await axiosUserInstance.get(`/eggs?${dragonListParamsToUrlParams(params).toString()}`);
+	// async getNovatarsByPage(params: INovatarListParams) {
+	// 	return await axiosInstance.get(`/novatars?${NovatarListParamsToUrlParams(params).toString()}`);
 	// }
 
-	async getEggsExpDate() {
-		return await axiosUserInstance.get('/eggs/exp/date');
+	async getNovatarsExpDate() {
+		return await axiosInstance.get('/novatars/exp/date');
 	}
 
-	async getEggsSupply() {
-		const response = await axiosUserInstance.get('/eggs/supply');
+	async getNovatarsSupply() {
+		const response = await axiosInstance.get('/novatars/supply');
 
 		return response.data;
 	}
 
-	async getEggsUserSupply() {
-		const response = await axiosUserInstance.get('/eggs/user/supply');
+	async getNovatarsUserSupply() {
+		const response = await axiosInstance.get('/novatars/user/supply');
 
 		return response.data;
 	}
-
-	// яйцо ---
 }
 
 export const apiController = new ApiController();

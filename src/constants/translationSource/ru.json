@@ -1,0 +1,723 @@
+{
+    "about": {
+        "text": {
+            "2": "Decentralization of all the metadata related to NFTs and data about illustrations is realized using IPFS storage and cannot be changed after the creation. All the commercial rights of NFT usage are transferred to the wallet owner and cannot be taken away."
+        },
+        "weAreInSocial": "We are on social media"
+    },
+    "auth": {
+        "coinbaseDescription": "You will need a secure place to store your Novatars. We recommend Coinbase wallet.",
+        "createAccount": "Create Account",
+        "createAccountDisclaimer": "I agree to {0} and {1}",
+        "downloadChrome": "Download Chrome",
+        "downloadFirefox": "Download Firefox",
+        "getFromChromeStore": "Get from Chrome Web Store",
+        "getFromFirefoxStore": "Get from Firefox Add-ons Store",
+        "installationDone": "Done, I installed!",
+        "mathwalletDescription": "The perfect place is in a secure wallet like MathWallet. This will also act as your login to the game (no extra password needed).",
+        "metamaskDescription": "This wallet also acts as your login to Novatar",
+        "onlyChromeOrFirefox": "You can only play Novatar on a desktop browser like Chrome or Firefox",
+        "openWithCoinbase": "Open with Coinbase Wallet",
+        "playWithCoinbase": "Play with Coinbase Wallet",
+        "wannaPlay": "Wanna connect?",
+        "wrongBrowser": "Safari doesn't support MetaMask"
+    },
+    "authorization": {
+        "chooseMethod": "Please choose authorization method"
+    },
+    "battle": {
+        "result": {
+            "youWon": "You won"
+        }
+    },
+    "breed": {
+        "action": "OK, give them some privacy",
+        "birthingFee": "Breeding fee",
+        "transactionFee": "Transaction gas cost"
+    },
+    "chat": {
+        "authForWriteMessage": "Please authorize to send the message",
+        "messagePlaceholder": "Message",
+        "noMessages": "No messages",
+        "reloadPage": "Cannot connect to the Chat. Please try again",
+        "writeMessage": "Be the first to write a message"
+    },
+    "common": {
+        "accept": "Accept",
+        "and": "and",
+        "anonymous": "Anonymous",
+        "areYouSure": "Are you sure?",
+        "askQuestion": "Ask a Question",
+        "authorization": "Authorization",
+        "back": "Back",
+        "breed": "Breed",
+        "breedNow": "Breed now",
+        "buyWithEth": "Buy with ETH",
+        "cancel": "Cancel",
+        "change": "Change",
+        "close": "Close",
+        "coinbase": "Coinbase",
+        "confirm": "Confirm",
+        "connectWallet": "Connect {0}",
+        "contactUs": "Contact Us",
+        "continue": "Continue",
+        "cookieConsent": "By clicking «Accept», you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing efforts.",
+        "copyLink": "Copy link",
+        "days": "days",
+        "estimatedDescription": "This is our best estimation. By clicking the button below, you will be prompted with the final transaction costs.",
+        "estimatedTotal": "Total",
+        "fight": "Fight",
+        "forSale": "For sale",
+        "free": "Free",
+        "fullProfile": "Full Profile",
+        "gasFee": "Gas fee",
+        "goMarket": "Go to Market",
+        "hide": "Deny",
+        "hours": "hours",
+        "join": "Join",
+        "legend": "Legend",
+        "loadMore": "Load More",
+        "logo": "Logo",
+        "logout": "Log out",
+        "mainEthereumNetwork": "Main Ethereum Network",
+        "makeOffer": "Make an offer",
+        "metamask": "MetaMask",
+        "minutes": "minutes",
+        "more": "More",
+        "next": "Next",
+        "noWallet": "No Wallet",
+        "ok": "Ok",
+        "other": "Other",
+        "pending": "Pending",
+        "press": "Press",
+        "prev": "Back",
+        "reject": "Reject",
+        "reload": "Reload",
+        "reset": "Reset",
+        "save": "Save",
+        "saveChanges": "Save changes",
+        "search": "Search",
+        "seconds": "seconds",
+        "select": "Select",
+        "sell": "Sell",
+        "siring": "Siring",
+        "smartContracts": "Smart Contracts",
+        "startEarning": "Start Earning",
+        "startNow": "Start Now",
+        "submit": "Submit",
+        "submitReport": "Submit report",
+        "takeOut": "Take out",
+        "total": "Total",
+        "totalEarned": "Total Earned",
+        "viewAll": "View All",
+        "viewFight": "View Fight",
+        "viewMore": "View more",
+        "wallet": "Wallet",
+        "walletConnected": "Wallet Connected",
+        "walletLocked": "Wallet locked",
+        "warning": "Warning",
+        "yes": "Yes",
+        "you": "you"
+    },
+    "errors": {
+        "authorizationReportError": "Authorize to leave a complaint",
+        "changeSettingsError": "Error while changing settings",
+        "chat": {
+            "messageSentError": "Chat send message error",
+            "messageSentErrorUserBlocked": "User is locked. Cannot send the message",
+            "registrationNeeded": "Registration is needed for chatting"
+        },
+        "commonError": "Something went wrong",
+        "disconnectWalletError": "Wallet disconnection error",
+        "insufficientFunds": "Insufficient funds",
+        "internetConnection": "Please check your internet connection",
+        "paymentError": "Payment error",
+        "pricesChange": "Prices have been changed, please try again",
+        "reloadError": "Something went wrong. Please reload the page",
+        "reloadTooLongError": "Please reload the page if it seems to you that the loading process is waiting too long",
+        "reportError": "Cannot send the complaint",
+        "selfReportError": "Not possible to leave a complaint on yourself",
+        "unlockMathwallet": "Please unlock MathWallet first",
+        "walletNotConnected": "Wallet is not connected"
+    },
+    "faq": {
+        "questions": {
+            "1": {
+                "questions": {
+                    "4": {
+                        "answer": "The \"International Hatching day\" is set at December 25th."
+                    }
+                }
+            },
+            "2": {
+                "questions": {
+                    "8": {
+                        "answer": "Discord server is the best place for you to stay tuned. In addition, you can follow the official Twitter channel."
+                    },
+                    "9": {
+                        "question": "How may I earn?"
+                    },
+                    "10": {
+                        "question": "What are genes?"
+                    },
+                    "11": {
+                        "answer": "Follow the links on our web page for more detailed information.",
+                        "question": "Where can I find information about the roadmap?"
+                    }
+                },
+                "section": "General"
+            },
+            "3": {
+                "questions": {
+                    "3": {
+                        "answer": "Please, make sure that you have sufficient funds and/or are not blocked by our system."
+                    },
+                    "5": {
+                        "question": "I have difficulties sending a gift. Why?"
+                    },
+                    "6": {
+                        "answer": "The \"Pay\" button will be inactive if the \"Recipient\" field is not filled in or filled in incorrectly. Here are the tips which will help you out to fill in the correct information:\n - You have to use 2- 50 characters\n - Latin letters and numbers\n - You can use symbols, but there has to be at least one letter or number alongside\n - Emojis, spaces, line breaks, tabs are not allowed"
+                    }
+                }
+            },
+            "4": {
+                "section": "Marketplace"
+            },
+            "5": {
+                "questions": {
+                    "2": {
+                        "question": "My transaction timed out, what can I do?"
+                    },
+                    "3": {
+                        "question": "What is \"gas\"?"
+                    },
+                    "4": {
+                        "answer": "Etherscan is a program that allows you to track down information about any Ethereum blockchain transactions that are either pending or confirmed. Due to the fact that Ethereum is a public, open blockchain, every interaction with it is documented in the transaction history, which is visible to anybody.",
+                        "question": "What’s Etherscan?"
+                    },
+                    "5": {
+                        "question": "Why did my transaction fail?"
+                    },
+                    "6": {
+                        "question": "My transaction failed but it still charged me gas."
+                    },
+                    "9": {
+                        "question": "What’s ETH (ether, etherium)?"
+                    },
+                    "10": {
+                        "question": "Why do I need Ethereum?"
+                    },
+                    "11": {
+                        "answer": "We do not have our own Blockchain. We use the Ethereum blockchain.",
+                        "question": "Do you have a blockchain?"
+                    },
+                    "15": {
+                        "answer": "You need MetaMask or other digital wallets to conduct transactions on the platform.",
+                        "question": "Why do I need MetaMask?"
+                    },
+                    "16": {
+                        "answer": "Wallet Address is a unique identifier for your wallet. It has to be personal and only you must have an access to it. It's main function is to direct assets to your wallet.",
+                        "question": "What is a “wallet address”?"
+                    }
+                },
+                "section": "ETH"
+            },
+            "6": {
+                "questions": {
+                    "1": {
+                        "question": "What is breeding?"
+                    },
+                    "4": {
+                        "answer": "Breeding fee depends on the number of genes the parents have and starts from 0.003 ETH",
+                        "question": "How much is the breeding fee?"
+                    },
+                    "6": {
+                        "answer": "The answer is no"
+                    },
+                    "7": {
+                        "question": "Can I change the price of the breeding after the listing?"
+                    }
+                },
+                "section": "Breeding"
+            },
+            "7": {
+                "questions": {
+                    "3": {
+                        "question": "How do I take part in the battle?"
+                    },
+                    "4": {
+                        "answer": "Unfortunately, that option is unavailable. "
+                    },
+                    "5": {
+                        "question": "Why is the chat section unavailable?"
+                    }
+                },
+                "section": "Battles"
+            }
+        }
+    },
+    "fight": {
+        "fightFee": "Battling fee",
+        "paymentSuccessful": "Successful payment",
+        "sendRequest": "Send request",
+        "startFight": "Start the fight",
+        "state": {
+            "pendingAccept": "Awaiting confirmation from {0}...",
+            "waitingForPayment": "3/3 Waiting for payment"
+        },
+        "techicalDefeatDisclaimer": "As soon as the opponent accepts the request, you will definitely need to pay, otherwise there will be a technical defeat.",
+        "transactionFee": "Transaction gas cost"
+    },
+    "fightPreparing": {
+        "award": {
+            "enterAmount": "Enter the amount",
+            "helpText": "The amount should not be less than 0 ETH and more than 1000 ETH",
+            "other": "Other"
+        },
+        "awardReadonly": {
+            "moneySubtitle": "Oh! the battle will be for the money!",
+            "title": "Winning"
+        },
+        "defender": {
+            "payBtn": "Confirm and pay"
+        }
+    },
+    "landing": {
+        "about": {
+            "header": "What is {0}",
+            "title": "Who are we?"
+        },
+        "earnTogether": {
+            "header": "{0} with everyone",
+            "headerInner": "Earn together"
+        },
+        "features": {
+            "headerInner": "the features",
+            "items": {
+                "1": {
+                    "title": "1. Rewards"
+                },
+                "2": {
+                    "title": "2. Battle"
+                },
+                "3": {
+                    "title": "3. Sell"
+                },
+                "4": {
+                    "title": "4. Buy"
+                }
+            },
+            "title": "Be sure to try"
+        },
+        "fighting": {
+            "header": "Battling {0}",
+            "headerInner": "right now"
+        },
+        "joinToUs": {
+            "description": "Become one of the first and success awaits you!",
+            "disclaimer": "To do this, you need to connect {0} first",
+            "header": "Join {0}"
+        },
+        "main": {
+            "scrollDown": "Scroll to learn more"
+        },
+        "makeMoney": {
+            "action": "Become an Owner",
+            "headerInner": "makes money",
+            "title": "makes money"
+        },
+        "pumpUp": {
+            "header": "{0} you like, buy and start using it",
+            "title": "Get started"
+        }
+    },
+    "latestUpdates": {
+        "noUpdates": "No updates found yet"
+    },
+    "layout": {
+        "startAction": "Connect"
+    },
+    "marketplace": {
+        "attributes": {
+            "gen": "Genes",
+            "moreThen15": "More than 15 attributes are not allowed for filtering",
+            "nonZero": "Any attribute from {0} must not be zero",
+            "notAvailable": "Not available",
+            "range": "Attribute range {0} from 1 to 15",
+            "selectGeneType": "First select a gene type {0}",
+            "zero": "Any attribute from {0} must be zero"
+        },
+        "filter": {
+            "battles": "Battles Won",
+            "battlesSelected": "{0} — {1} wins",
+            "birthday": "Birthday",
+            "birthdaySelected": "birthday selected",
+            "goal": "Goal",
+            "goalSelected": "{0} goals selected",
+            "maxPrice": "Max.price",
+            "maxWins": "Max.wins",
+            "minPrice": "Min.price",
+            "minWins": "Min.wins",
+            "onlyFirstborn": "Only Firstborn",
+            "priceSelected": "{0} — {1} ETH",
+            "search": "Search by name or ID",
+            "searchById": "Search by ID",
+            "type": "Type",
+            "typeAndAttributes": "Type & Attributes",
+            "typeAndAttributesSelected": "{0} type & {1} attributes selected",
+            "typeSelected": "{0} type selected"
+        },
+        "filters": {
+            "allFilters": "All filters",
+            "type": "Type filter"
+        },
+        "noResults": {
+            "disclaimer": "No results found for this query.",
+            "title": "No results"
+        },
+        "sort": {
+            "likes": "Likes",
+            "price": "Price",
+            "type": "Type",
+            "won": "Wins"
+        },
+        "viewFilters": "View Filters"
+    },
+    "notFoundPage": {
+        "goToMainPageBtnLabel": "Go to Main page",
+        "message": "Probably it does not exist or the address is wrong. Try to return to main page.",
+        "title": "Page not found"
+    },
+    "notifications": {
+        "battleInviteError": "Battle invite error",
+        "copied": "Copied!",
+        "newBattleInviteReceived": "Battle invite received",
+        "opponentRejectedBattle": "The opponent declined the request",
+        "reportSuccess": "The complaint is successfully sent",
+        "settingsSaved": "Settings saved!",
+        "successfulPurchase": "Successful purchase"
+    },
+    "pages": {
+        "about": {
+            "title": "About"
+        },
+        "faq": {
+            "title": "FAQ"
+        },
+        "fighters": {
+            "title": "The fighters are waiting"
+        },
+        "guides": {
+            "title": "Guides"
+        },
+        "latestUpdates": {
+            "title": "Latest updates"
+        },
+        "main": {
+            "title": "Main"
+        },
+        "marketplace": {
+            "title": "Marketplace"
+        },
+        "privacy": {
+            "title": "Privacy policy"
+        },
+        "profile": {
+            "title": "My Profile"
+        },
+        "settings": {
+            "title": "Settings"
+        },
+        "terms": {
+            "title": "Terms of use"
+        },
+        "transactions": {
+            "title": "Transactions"
+        }
+    },
+    "preSale": {
+        "MainPage": {
+            "Advantages": {
+                "fight": {
+                    "title1": "Battle on",
+                    "title2": "blockchain"
+                },
+                "genes": {
+                    "title1": "Unique gene",
+                    "title2": "combinations"
+                },
+                "limited": {
+                    "title1": "Limited",
+                    "title2": "collection"
+                },
+                "nft": {
+                    "subtitle": "Unique language with 33 letters.",
+                    "title2": "Kassis"
+                },
+                "owner": {
+                    "title1": "9 smart",
+                    "title2": "contracts"
+                }
+            },
+            "FollowUs": {
+                "cardTitle": "Don’t miss out on all the action here",
+                "title": {
+                    "1": "Follow us",
+                    "2": "on social networks"
+                }
+            },
+            "MainScreen": {
+                "advantagesBlock": {
+                    "1": {
+                        "description": "A complex DNA with hundreds of genes variations and various color layers.",
+                        "title": "Art & Technology"
+                    },
+                    "3": {
+                        "title": "Breeding on blockchain"
+                    },
+                    "4": {
+                        "title": "First NFT battles"
+                    }
+                },
+                "joinDiscord": "Join our Discord",
+                "timerTitle": "Until the end of stage 1",
+                "title": {
+                    "1": "Collect and earn on"
+                },
+                "viewPromo": "View promo"
+            },
+            "OurTeam": {
+                "member": {
+                    "1": {
+                        "info": "NFT and blockchain enthusiast, experienced in social networking, fintech and investments.",
+                        "name": "Nari",
+                        "position": "CEO and co-founder"
+                    },
+                    "2": {
+                        "info": "Collector and investor. Negotiating and implementing partnerships, leading NFT ventures partners pipeline and management.",
+                        "name": "Michael",
+                        "position": "Co-founder"
+                    },
+                    "3": {
+                        "info": "Experienced tech geek specializing in smart contracts, web and mobile  apps development, AI and  even more.",
+                        "name": "George",
+                        "position": "Head of Development"
+                    },
+                    "4": {
+                        "info": "Digital art enthusiast, master of vector graphics with mind-blowing ideas and design solutions.",
+                        "name": "Alex",
+                        "position": "Art Designer"
+                    }
+                }
+            },
+            "Press": {
+                "title": "Press about us"
+            },
+            "Slider": {
+                "moveCursor": "Move the cursor",
+                "title1": "Collect 25 genes to get"
+            },
+            "VerifiedAddress": {
+                "goEtherscan": "Go Etherscan",
+                "title": "Audited smart contract addresses"
+            },
+            "WhatWeDo": {
+                "title": "What we do"
+            },
+            "Whitelist": {
+                "availabilityTip": "Available starting December 24",
+                "cartTitle": "Reserve Novatar",
+                "title1": "Reserve",
+                "title3": "right now"
+            },
+            "WhoWeAre": "What we do",
+            "earningCalculator": {
+                "calculatorBreedingDragCaption": "Drag the slider to see the progression",
+                "calculatorBreedingTitle": "All breeding number in the system",
+                "calculatorTitle2": "earning calculator",
+                "caption1": "The platform",
+                "caption2": "shares 50%",
+                "title1": "How much your"
+            },
+            "roadmap": {
+                "status": {
+                    "alreadyDone": "Done, launch soon",
+                    "current": "Now",
+                    "done": "Done",
+                    "inProgress": "In progress",
+                    "last": {
+                        "title": "Still to come ..."
+                    },
+                    "soon": "Soon"
+                },
+                "steps": {
+                    "1": {
+                        "subtitle": "Start",
+                        "title": "May 2021"
+                    },
+                    "2": {
+                        "title": "December 25th"
+                    },
+                    "3": {
+                        "description": "The team will fix all the current bugs and will make UI/UX changes, as well as  improvements of the site functionality.",
+                        "subtitle": "Major technical improvements and bug fixes",
+                        "title": "January 2022"
+                    },
+                    "4": {
+                        "subtitle": "CDC Airdrop",
+                        "title": "January 31, 2022"
+                    },
+                    "5": {
+                        "subtitle": "Presentation of Mutations functionality",
+                        "title": "February 2022"
+                    },
+                    "6": {
+                        "title": "February 2022"
+                    },
+                    "7": {
+                        "description": "Tokenomics explaining the whole logic of the demand and supply of the CDC and interconnection with the Metaverse will be presented by the end of February.",
+                        "subtitle": "Tokenomics presentation",
+                        "title": "February 2022"
+                    },
+                    "8": {
+                        "description": "The logic and some demos of the fully-fledged game will be presented in February.",
+                        "subtitle": "Fully-fledged game presentation",
+                        "title": "February 2022"
+                    },
+                    "9": {
+                        "description": "The Smart Contract and the website design for the mutation functionality will be developed.",
+                        "subtitle": "🔥 Development of Mutation features",
+                        "title": "2022"
+                    },
+                    "10": {
+                        "description": "A fully-fledged game will be introduced that will be based on play-to-earn model.",
+                        "subtitle": "🔥 Fully-fledged game’s MVP release",
+                        "title": "2022"
+                    }
+                },
+                "title": "Roadmap"
+            }
+        },
+        "MainScreen": {
+            "mintTimerTitle": "Before the start of the RESERVATION"
+        }
+    },
+    "profile": {
+        "settings": {
+            "changeAvatar": "Change Avatar",
+            "disconnectWallet": "Disconnect wallet",
+            "disconnectWalletDescription": "If you want to erase your user data or if you no longer agree to the Terms of Use or Privacy Policy, you can disconnect your wallet {0} from Novatars which means that you will no longer be able to access the website’s features.",
+            "disconnectWalletErasionDescription": "Your nickname and IP address will be removed from our databases.",
+            "disconnectWalletLostDescription": "Your Avatars will not be lost. They will still be held in your wallet and you will be able to reconnect this wallet to Baby in the future as you know your seed phrases.",
+            "email": "Email",
+            "emailDisclaimer": "We require your email to send you product and account-related updates.",
+            "emailPlaceholder": "E.g. index@mail.com",
+            "nickname": "Nickname",
+            "nicknamePlaceholder": "E.g. no name",
+            "title": "User Settings",
+            "wrongEmail": "Wrong Email",
+            "wrongNickname": "Nickname should have from 2 to 30 symbols",
+            "yourWalletAddress": "Your wallet address {0}..."
+        }
+    },
+    "putForSiring": {
+        "duration": {
+            "errorLabel": "Not valid",
+            "label": "Duration",
+            "tooltip": {
+                "text": "Set the Duration period for which your NFT’s price will change (from the Start Price to the End Price)",
+                "title": "Duration"
+            }
+        },
+        "endPrice": {
+            "errorLabel": "Not valid",
+            "label": "Enter end price",
+            "tooltip": {
+                "text": "Set the End Price which will not change after the Duration period is over",
+                "title": "End Price"
+            }
+        },
+        "startPrice": {
+            "errorLabel": "Not valid",
+            "label": "Enter start price",
+            "tooltip": {
+                "text": "Set the Start Price which you want your NFT auction to start from",
+                "title": "Start Price"
+            }
+        }
+    },
+    "report": {
+        "reportLabel": "Describe your problem",
+        "reportPlaceholder": "e.x. Inappropriate content"
+    },
+    "sell": {
+        "duration": {
+            "errorLabel": "Not valid",
+            "label": "Duration",
+            "tooltip": {
+                "text": "Set the Duration period for which your NFT’s price will change (from the Start Price to the End Price)",
+                "title": "Duration"
+            }
+        },
+        "endPrice": {
+            "errorLabel": "Not valid",
+            "label": "Enter end price",
+            "tooltip": {
+                "text": "Set the End Price which will not change after the Duration period is over",
+                "title": "End Price"
+            }
+        },
+        "startPrice": {
+            "errorLabel": "Not valid",
+            "label": "Enter start price",
+            "tooltip": {
+                "text": "Set the Start Price which you want your NFT auction to start from",
+                "title": "Start Price"
+            }
+        }
+    },
+    "share": {
+        "orCopy": "or copy link",
+        "text": "Share this with your Community",
+        "title": "Share"
+    },
+    "transaction": {
+        "inProgress": "Transaction in progress",
+        "type": {
+            "transferredBalanceFromSiring": "You withdrew balance from crossbreeding"
+        },
+        "viewDetails": "View Details"
+    },
+    "transactions": {
+        "noTransactions": "No Transactions",
+        "noTransactionsSubtitle": "You have not completed a single tranche yet"
+    },
+    "user": {
+        "copyAddress": "Copy address",
+        "report": {
+            "reportDescription": "What's wrong with this user profile? Let us know and we’ll act accordingly."
+        },
+        "reportUser": "Report User",
+        "userBlocked": "This user is blocked",
+        "yourAccountBlocked": "Your account is blocked"
+    },
+    "variable": {
+        "legendPath": "https://drive.google.com/file/d/1ziopub6eLrWiZvmJ4m7VfOYAKnWDOFzN/view?usp=sharing",
+        "privacyPolicyPath": "https://docs.google.com/document/d/1vAEilE9Qt5yv4T5X5GgXyp5buzEvb5Jr/edit",
+        "smartContractsPath": "https://etherscan.io/",
+        "termsOfUsePath": "https://docs.google.com/document/d/1nyCMirJhhmGJuFvO9sTEaDXk_fwaENpv/edit"
+    },
+    "withdrawMoney": {
+        "balanceSuccessfullyWithdrawn": "Balance was withdrawn successfully",
+        "commissionError": "The amount of the commission exceeds the amount of the transfer. Translation is not possible.",
+        "description": "Confirm if you are satisfied with the price",
+        "header": "Withdraw money",
+        "transferMoneyLabel": "Send ETH to my wallet",
+        "transferMoneyStatus": "Money transfer status:",
+        "userBalance": "Your current balance"
+    },
+    "wrongNetwork": {
+        "subtitle": "Open your wallet and switch over to the",
+        "title": "Oops, you’re on the wrong network"
+    }
+}

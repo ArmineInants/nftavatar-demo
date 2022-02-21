@@ -21,11 +21,9 @@ export const elementInViewport = (el: any) => {
 export const viewportScrollTo = (elementId: string) => {
 	const el = document.getElementById(elementId);
 	if (!el) return;
-	const bodyCoordinates = document.body.getBoundingClientRect();
-	const coordinates = el.getBoundingClientRect();
+	// el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	// const bodyCoordinates = document.body.getBoundingClientRect();
+	// const coordinates = el.getBoundingClientRect();
 
-	window.scrollTo({
-		top: coordinates.top - bodyCoordinates.top - 150,
-		behavior: 'smooth',
-	});
+	window.scrollTo(0, el.offsetTop - 100);
 };

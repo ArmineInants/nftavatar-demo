@@ -85,8 +85,8 @@
 	};
 
     @include respond-to($watch) {
-        font-size: 34px;
-		line-height: 38px;
+			font-size: 34px;
+			line-height: 38px;
     }
 }
 
@@ -152,7 +152,7 @@
 
 .button-large-font {
 	font-style: normal;
-	font-weight: 500;
+	font-weight: 500 !important;
 	font-size: 20px;
 	line-height: 30px;
 }
@@ -266,4 +266,8 @@
 	font-weight: normal;
 	font-size: 16px;
 	line-height: 24px;
+}
+
+.blueText {
+	color: #56CCF2;
 }

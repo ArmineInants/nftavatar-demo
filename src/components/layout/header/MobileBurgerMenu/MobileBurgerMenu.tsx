@@ -5,23 +5,15 @@ import { ReactComponent as CrossIcon } from 'static/icons/Header/Cross2Icon.svg'
 import style from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu.module.scss';
 import { COMMON_PATHS } from 'utils/navigation';
 import { Link } from 'react-router-dom';
-// import { HeaderAvatar } from 'components/layout/header/HeaderAvatar/HeaderAvatar';
-// import { getAvatarIconImageUrl } from 'utils/url';
 import { controller } from 'controllers/RootController';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-// import ThreeLines from 'static/icons/Header/ThreeLines.svg';
 import { observer } from 'mobx-react-lite';
-// import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
-// import { Notification } from 'components/layout/header/Notification/Notification';
 import { browserType } from 'utils/browser';
 import { EBrowser } from 'enum/browser';
 import { Button } from 'components/common/buttons/Button/Button';
-// import { MetamaskConnection } from '../MetaMaskConnection/MetamaskConnection';
-// import { web3Controller } from 'controllers/Web3Controller';
 import { Socials } from 'components/common/Socials/Socials';
 import { viewportScrollTo } from 'utils/viewport';
-// import { Loader } from 'components/common/Loader/Loader';
 
 export const MobileBurgerMenu: React.FC<{
 	isOpenedMenu: boolean;
@@ -29,9 +21,7 @@ export const MobileBurgerMenu: React.FC<{
 }> = observer(({ isOpenedMenu, setIsOpenedMenu }) => {
 	const { gameStartHandler } = controller;
 	const { currentPage } = controller.router;
-	const { isRegistered /* balance, */ } = controller.currentUser;
-	//const { getCountOfMessages } = controller.chat;
-	// const { walletStatus } = web3Controller;
+	const { isRegistered } = controller.currentUser;
 
 	useEffect(() => {
 		setIsOpenedMenu(false);
@@ -62,12 +52,6 @@ export const MobileBurgerMenu: React.FC<{
 			>
 				{isOpenedMenu ? <CrossIcon /> : <BurgerIcon />}
 			</div>
-			{/*{!!getCountOfMessages && (
-				<Notification
-					className={style.notifications}
-					countOfNotifications={getCountOfMessages}
-				/>
-			)}*/}
 			<div
 				className={cx(
 					style.mobileBurgerMenu__bodyWrapper,
@@ -100,25 +84,6 @@ export const MobileBurgerMenu: React.FC<{
 										<MetamaskConnection walletStatus={walletStatus} />
 									</div>
 								</div> */}
-
-								{/*<div className={cx(style.totalEarned)}>
-									<span className="moon-font-color body-medium-font">
-										{langService.getTranslationByPath('common', 'totalEarned')}
-									</span>
-									<div className={style.totalEarned__amount}>
-										<img
-											className={style.totalEarned__amount__icon}
-											src={ThreeLines}
-										/>
-										{balance.totalEarned !== null ? (
-											<span className="primary-font-color body-large-font">
-												{balance.totalEarned.toFixed(6)} ETH
-											</span>
-										) : (
-											<Loader size={20} />
-										)}
-									</div>
-								</div>*/}
 							</>
 						)}
 						<ul className={style.mobileBurgerMenu__body__nav}>
@@ -168,10 +133,10 @@ export const MobileBurgerMenu: React.FC<{
 						{!isRegistered() && (
 							<Button
 								classNames={[style.mobileBurgerMenu__body__connectButton]}
-								onClick={gameStartHandler}
+								onClick={() => gameStartHandler(true)}
 								size="large"
 								fontSize="large"
-								widht={264}
+								width={264}
 								height={64}
 								brackets
 							>

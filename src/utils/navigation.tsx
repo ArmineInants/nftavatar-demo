@@ -5,10 +5,6 @@ import { ReactComponent as ProfileIcon } from 'static/icons/Profile-icon.svg';
 // import { langService } from 'services/LangService';
 
 import { avatarPaperPath } from 'constants/static';
-// import TransactionsIcon from 'static/icons/Header/TransactionsIcon.svg';
-// import { getGitBookUrl } from './url';
-// import { dragonLanguage } from 'constants/static';
-// import { legendPath } from 'constants/static';
 
 interface ICommonPath {
 	url: ERoute;
@@ -16,6 +12,7 @@ interface ICommonPath {
 	icon?: React.ReactNode;
 	isTargetBlank?: boolean;
 	isExternalUrl?: boolean;
+	isWithMark?: boolean;
 	id?: string;
 	blockId?: string;
 }
@@ -30,13 +27,9 @@ export const COMMON_PATHS: ICommonPath[] = [
 	{
 		url: ERoute.Main,
 		name: 'About',
-		blockId: 'how-it-works',
+		blockId: 'how-it-works-section',
 		// icon: <MarketIcon />,
 	},
-	// {
-	// 	url: ERoute.Arena,
-	// 	name: 'How it works',
-	// },
 	{
 		url: ERoute.Main,
 		name: 'Roadmap',
@@ -44,12 +37,14 @@ export const COMMON_PATHS: ICommonPath[] = [
 		// isTargetBlank: true,
 		// isExternalUrl: true,
 	},
-	// {
-	// 	url: ERoute.Arena,
-	// 	name: 'FAQ',
-	// 	// isTargetBlank: true,
-	// 	// isExternalUrl: true,
-	// },
+	{
+		url: ERoute.Main,
+		name: 'Wishlist',
+		blockId: 'wishlist-block',
+		isWithMark: true,
+		// isTargetBlank: true,
+		// isExternalUrl: true,
+	},
 	{
 		url: avatarPaperPath as ERoute,
 		name: 'Novatar Paper',

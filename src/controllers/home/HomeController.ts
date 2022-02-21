@@ -1,99 +1,68 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
-// import { PresaleParallaxController } from 'controllers/presale/PresaleParallaxController';
-// import { TimerController } from 'controllers/home/TimerController';
+// import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
 import { HomeAppearController } from 'controllers/home/AppearController';
-import { langService } from 'services/LangService';
 import { isMobileWidth } from 'utils/responsive';
-import { PRESALE_DATE } from 'constants/constants';
 import { HomeGalleryController } from './HomeGalleryController';
-
-// const HOME_DRAGON_LIST_PARAMS = {
-// 	limit: 4,
-// 	page: 1,
-// 	sortDirection: ESortDirection.DESC,
-// };
+import { PRESALE_DATE } from 'constants/constants';
 
 export class HomeController {
 	root: RootController;
-	isReserveEggOpened = false;
+	isReserveNovatarOpened = false;
 	isCongratsOpen = false;
 	congratsTransactionHash: string | null = null;
 
 	appearing: HomeAppearController;
-	// parallax: PresaleParallaxController;
+	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
-	// timer: TimerController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+	isOpenedTwitterModal = false;
 
 	constructor(root: RootController) {
 		this.root = root;
-
-		// this.parallax = new HomeParallaxController();
-		// this.parallax = new PresaleParallaxController();
+		// this.parallax = new PresaleLandingParallaxController();
 		this.appearing = new HomeAppearController();
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
-		// this.timer = new TimerController();
-
-		// (window as any).setPresaleDate = (timestamp: number) => this.setPresaleDate(timestamp);
-		// (window as any).resetPresaleTimer = () => this.setPresaleDate(new Date().valueOf() + 5000);
-		// (window as any).stopPresaleTimer = () => this.setPresaleDate(1635304405000);
-
 		makeAutoObservable(this);
 	}
 
 	onArrive(): void {
 		this.appearing.init();
 		// this.parallax.init();
-		// const checkPresaleDateInterval = setInterval(() => {
-		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
-		// }, 1000);
-		// reaction(
-		// 	() => this.isPresaleDateNotExpired,
-		// 	async () => {
-		// 		if (!this.isPresaleDateNotExpired) {
-		// 			clearInterval(checkPresaleDateInterval);
-		// 			await this.root.home.reserveEggsController.onArrive();
-		// 		}
-		// 	}
-		// );
 	}
 
-	openCongratsBuyEgg = (transactionHash: string): void => {
+	openCongratsBuyNovatar = (transactionHash: string): void => {
 		this.congratsTransactionHash = transactionHash;
 		this.isCongratsOpen = true;
 	};
 
-	closeCongratsBuyEgg = (): void => {
+	closeCongratsBuyNovatar = (): void => {
 		this.congratsTransactionHash = null;
 		this.isCongratsOpen = false;
 	};
 
-	openReserveEgg = (): void => {
-		const reserveEggModal = controller.storage.getItem('RESERVE_EWGG_MODAL');
+	openReserveNovatar = (): void => {
+		const reserveNovatarModal = controller.storage.getItem('RESERVE_EWGG_MODAL');
 
-		if (isMobileWidth() || !this.isPresaleDateNotExpired || reserveEggModal) return;
+		if (isMobileWidth() || reserveNovatarModal) return;
 		controller.storage.setItem('RESERVE_EWGG_MODAL', 'true');
-		this.isReserveEggOpened = true;
+		this.isReserveNovatarOpened = true;
 	};
 
-	closeReserveEgg = (): void => {
-		this.isReserveEggOpened = false;
+	closeReserveNovatar = (): void => {
+		this.isReserveNovatarOpened = false;
 	};
 
-	availabilityMessagge = (): void => {
-		controller.toast.makeToast(
-			langService.getTranslationByPath('preSale', 'MainPage', 'Whitelist', 'availabilityTip'),
-			'success'
-		);
+	openTwitterModal = () => {
+		this.isOpenedTwitterModal = true;
 	};
 
-	setPresaleDate = (date: number) => {
-		this.presaleDate = date;
+	closeTwitterModal = () => {
+		this.isOpenedTwitterModal = false;
 	};
 }

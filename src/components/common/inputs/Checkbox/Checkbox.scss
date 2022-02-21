@@ -52,15 +52,7 @@
 			opacity: 0;
 			transition: 0.2s;
 		}
-
-		// &:hover::after {
-		// 	background-color: $rare_2;
-		// }
 	}
-
-	// &__input:checked + &__text::before {
-	// 	border-color: $accentPrimary;
-	// }
 
 	&__input:checked + &__text::after {
 		opacity: 1;

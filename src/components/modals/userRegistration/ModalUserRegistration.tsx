@@ -9,9 +9,10 @@ import { langService } from 'services/LangService';
 import { isMobileWidth } from 'utils/responsive';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ERoute } from 'enum/route';
+import { EAsyncState } from 'enum/async';
 
 export const ModalUserRegistration: React.FC = observer(() => {
-	const { isRegistrationOpened, closeRegistration } = controller.registration;
+	const { isRegistrationOpened, closeRegistration, registrationState } = controller.registration;
 
 	const buttonWidth = isMobileWidth() ? 328 : 350;
 
@@ -48,8 +49,9 @@ export const ModalUserRegistration: React.FC = observer(() => {
 				classNames={[style.modalUserRegistration__button]}
 				heightToWidth="xthin"
 				height={48}
-				widht={buttonWidth}
+				width={buttonWidth}
 				onClick={controller.registration.register}
+				disabled={registrationState === EAsyncState.PENDING}
 			>
 				Confirm
 			</Button>

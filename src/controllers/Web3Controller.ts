@@ -16,10 +16,6 @@ import { selectedProviderStorage } from 'web3/SelectedProviderStorage';
 import { currentProviderEvents } from 'web3/CurrentProviderEvents';
 import { isMobileOrTablet } from 'utils/responsive';
 
-import { EDragonType } from 'enum/web3';
-
-// import { convertWeiToEth } from 'utils/web3';
-
 class Web3Controller {
 	public web3Inited = false;
 	public walletStatus: EWalletStatus = EWalletStatus.NO_WALLET;
@@ -33,12 +29,6 @@ class Web3Controller {
 	private currentNetworkId: string | null = null;
 	private currentAccount: any = null;
 	private accounts: any = null;
-	private dragonCreatorContract: any = null;
-	private dragonArenaContract: any = null;
-	private dragonTokenContract: any = null;
-	private dragonMarketContract: any = null;
-	private eggTokenContract: any = null;
-	private eggMarketContract: any = null;
 
 	private contractInfo: { [key: string]: string } = {};
 	private isWindowLoaded = false;
@@ -115,19 +105,24 @@ class Web3Controller {
 
 		this.selectedWeb3Provider = provider;
 		try {
+			//Хак на случай, если пользователь свайпнет подпись в метамаске
+			if (window.ethereum && isMobileOrTablet()) {
+				setTimeout(() => {
+					controller.isGlobalLoading = false;
+				}, 15 * 1000);
+			}
+
 			await this.init();
 			await controller.currentUser.startAction();
-			controller.isGlobalLoading = false;
 		} catch (error: any) {
-			if (error?.message === 'Unlock MathWallet First!') {
-				controller.toast.makeToast(
-					langService.getTranslationByPath('errors', 'unlockMathwallet')
-				);
+			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
+				// controller.registration.openMetamaskLockedModal();
+				// controller.toast.makeToast('Please login to your Metamask', 'warning');
 			}
 			console.info('rejected auth in wallet');
 			this.resetControllerAndProvider();
-			controller.isGlobalLoading = false;
 		}
+		controller.isGlobalLoading = false;
 	};
 
 	resetControllerAndProvider = async (): Promise<void> => {
@@ -183,6 +178,14 @@ class Web3Controller {
 	};
 
 	async enableProvider() {
+		const locked = await this.isMetaMaskLocked();
+		if (locked) {
+			this.web3InitInProgress = false;
+			controller.registration.openMetamaskLockedModal();
+			return;
+		} else {
+			controller.registration.closeMetamaskLockedModal();
+		}
 		await this.web3.currentProvider.enable();
 
 		await sleep(300); // needs to show sign pop up without minimizing
@@ -214,7 +217,6 @@ class Web3Controller {
 		this.web3Inited = false;
 		this.walletStatus = EWalletStatus.NO_WALLET;
 		this.isProviderSet = false;
-		// this.isRightNetwork = true;
 		this.web3InitInProgress = false;
 		this.selectedWeb3Provider = null;
 		this.selectedWalletName = null;
@@ -223,10 +225,6 @@ class Web3Controller {
 		this.currentNetworkId = null;
 		this.currentAccount = null;
 		this.accounts = null;
-		this.dragonCreatorContract = null;
-		this.dragonArenaContract = null;
-		this.dragonTokenContract = null;
-		this.dragonMarketContract = null;
 		this.contractInfo = {};
 	};
 
@@ -259,6 +257,7 @@ class Web3Controller {
 
 	isMetaMaskLocked = async () => {
 		if (
+			this.selectedWalletName === EWalletName.Metamask &&
 			!!window['ethereum'] &&
 			window['ethereum']['isMetaMask'] &&
 			window['ethereum']['_metamask'] &&
@@ -284,7 +283,7 @@ class Web3Controller {
 		if (!controller.currentUser.walletId) return;
 		const currentWeb3Account = this.getCurrentWalletId();
 		if (currentWeb3Account?.toUpperCase() !== controller.currentUser.walletId.toUpperCase()) {
-			controller.currentUser.logout().then();
+			controller.currentUser.logout(!(window.ethereum && isMobileOrTablet())).then();
 		}
 	};
 
@@ -413,143 +412,10 @@ class Web3Controller {
 			});
 	};
 
-	issueDragon = (genome: string, receiverWalletAddress: string) =>
-		this.needInit(async () => {
-			return await this.dragonCreatorContract.methods
-				.issue(genome, receiverWalletAddress)
-				.send({ from: this.getCurrentWalletId(), gas: 800000 });
-		});
-
-	dragonInfo = async (dragonId: string) =>
-		this.needInit(async () => {
-			return await this.dragonTokenContract.methods.dragonInfo(dragonId).call();
-		});
-
-	calculateBreedCost = async (dragon1Id: string, dragon2Id: string): Promise<number> => {
-		const prices = [0.003, 0.005, 0.008, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04];
-
-		const dragon1IdInfo = await this.dragonInfo(dragon1Id);
-		const dragon2IdInfo = await this.dragonInfo(dragon2Id);
-
-		const dragon1Genes = dragon1IdInfo.genes;
-		const dragon2Genes = dragon2IdInfo.genes;
-
-		const dragon1Core = this.web3.utils.toHex(dragon1Genes).slice(2, -11).toUpperCase();
-		const dragon2Core = this.web3.utils.toHex(dragon2Genes).slice(2, -11).toUpperCase();
-
-		const dragon1CoreAsArray = dragon1Core.split('');
-		const dragon2CoreAsArray = dragon2Core.split('');
-
-		let not0GenesCounter = 0;
-
-		for (const [index, gen] of dragon1CoreAsArray.entries()) {
-			if (gen !== '0' && dragon2CoreAsArray[index] !== '0') {
-				not0GenesCounter += 1;
-			}
-		}
-
-		return prices[not0GenesCounter];
-	};
-
-	startFight = (fightId: string) =>
-		this.needInit(
-			async () => await this.executeMethod(this.dragonArenaContract, 'startFight', [fightId])
-		);
-
-	pushDragonToArena = (dragonId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.dragonTokenContract, 'safeTransferFrom', [
-				this.getCurrentWalletId()?.toLowerCase(),
-				this.getContractAddress('DragonArena'),
-				dragonId,
-			]);
-		});
-
-	salePriceOf = (dragonId: string) => this.dragonMarketContract.methods.priceOf(dragonId).call();
-
-	putForSale = (
-		dragonId: string,
-		priceData: {
-			startPrice: string;
-			endPrice: string;
-			period: number;
-		}
-	) =>
-		this.needInit(async () => {
-			const data = this.convertPriceData(priceData);
-			return await this.executeMethod(this.dragonTokenContract, 'safeTransferFrom', [
-				this.getCurrentWalletId()?.toLowerCase(),
-				this.getContractAddress('DragonMarket'),
-				dragonId,
-				data,
-			]);
-		});
-
-	withdrawFromSale = (dragonId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.dragonMarketContract, 'withdraw', [dragonId]);
-		});
-
 	convertEthToWei = (eth: string | number): string => {
 		const ethValue = typeof eth === 'string' ? parseFloat(eth) : eth;
 		return this.web3.utils.toWei(ethValue + '');
 	};
-
-	putEggForSale = (eggId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.eggTokenContract, 'safeTransferFrom', [
-				this.getCurrentWalletId()?.toLowerCase(),
-				this.getContractAddress('EggMarket'),
-				eggId,
-			]);
-		});
-
-	withdrawEggFromSale = (eggId: string) =>
-		this.needInit(async () => {
-			return await this.executeMethod(this.eggMarketContract, 'withdraw', [eggId]);
-		});
-
-	isPublicSaleStarted = async () =>
-		this.needInit(async () => {
-			return await this.eggMarketContract.methods.publicSaleStarted().call();
-		});
-
-	buyEgg = (dragonType: EDragonType, address: string, count: number) =>
-		this.needInit(async () => {
-			const isPublicSaleStarted = await this.isPublicSaleStarted();
-
-			return await this.executeMethod(
-				this.eggMarketContract,
-				'buy',
-				[dragonType, address, count],
-				{
-					value:
-						count *
-						parseFloat(
-							isPublicSaleStarted
-								? await this.getPublicEggPrice(dragonType)
-								: await this.getPresalePrice(dragonType)
-						),
-				}
-			);
-		});
-
-	getPresalePrice = async (dragonType: EDragonType) =>
-		this.needInit(async () => {
-			return await this.eggMarketContract.methods.presalePrice(dragonType).call();
-		});
-
-	getPublicEggPrice = async (dragonType: EDragonType) =>
-		this.needInit(async () => {
-			return await this.eggMarketContract.methods.publicPrice(dragonType).call();
-		});
-
-	hatchEgg = (eggId: string) =>
-		this.needInit(async () => {
-			return await this.eggTokenContract.methods
-				.hatch(eggId)
-				.send({ from: this.getCurrentWalletId() });
-		});
 }
 
 export const web3Controller = new Web3Controller();

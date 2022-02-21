@@ -5,24 +5,6 @@
     position: relative;
     width: 100%;
     height: 100%;
-    // --notchSize: 20px;
-  
-    // clip-path: 
-    //     polygon(
-    //     0% var(--notchSize), 
-    //     var(--notchSize) 0%, 
-    //     calc(100% - var(--notchSize)) 0%, 
-    //     100% var(--notchSize), 
-    //     100% calc(100% - var(--notchSize)), 
-    //     calc(100% - var(--notchSize)) 100%, 
-    //     var(--notchSize) 100%, 
-    //     0% calc(100% - var(--notchSize))
-    // );
-
-    // @include respond-to($mobile){
-    //     width: 90px;
-    //     height: 90px;
-    // }
     .wrapperSvg {
         position: absolute;
         top: -2px;
@@ -35,11 +17,7 @@
 .avatar {
     position: relative;
     z-index: 1;
-    // border-radius: 50%;
-    // box-shadow: $shadow_6;
-    // border: 4px solid rgba(255, 255, 255, 0.15);
     overflow: hidden;
-    // background-color: $cosmos_10;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -51,15 +29,6 @@
 
     $avatarContext: &;
     background: #221F5C;
-    // mix-blend-mode: overlay;
-    // border-radius: 43px;
-    // @include respond-to($tablet) {
-    //     border-radius: 26px;
-    // }
-    // @include respond-to($mobile) {
-    //     border-radius: 30px;
-    // }
-
     img {
         width: 100%;
         height: 100%;
@@ -103,11 +72,6 @@
         right: -20px;
         top: -20px;
         z-index: 0;
-        // width: 220px;
-        // height: 210px;
-
-        // background-image: url("data:image/svg+xml,%3Csvg width='260' height='251' viewBox='0 0 260 251' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg filter='url(%23filter0_f)'%3E%3Cpath d='M210 133.104C210 179.002 178.959 201 133.077 201C87.1948 201 50 163.793 50 117.896C50 71.9984 81.041 50 126.923 50C172.805 50 210 87.2071 210 133.104Z' fill='url(%23paint0_linear)' fill-opacity='0.3'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_f' x='0.708523' y='0.708523' width='258.583' height='249.583' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/%3E%3CfeGaussianBlur stdDeviation='24.6457' result='effect1_foregroundBlur'/%3E%3C/filter%3E%3ClinearGradient id='paint0_linear' x1='126.923' y1='50' x2='126.923' y2='216.209' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23ADFF00' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%230277E7'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E%0A");
-        // background-size: cover;
 
         @include respond-to($mobile){
             right: 0;

@@ -2,11 +2,9 @@
 @import "src/styles/common/variables";
 
 .section {
-    margin-top: 88px;
+    margin-top: 123px;
     margin-bottom: 96px;
     position: relative;
-    // overflow-x: hidden;
-    // overflow-y: visible;
 
     @include respond-to($tablet) {
         margin-top: 90px;
@@ -40,16 +38,8 @@
                 height: 797px;
             }
             @include respond-to($watch) {
-                height: 690px;
+                height: 700px;
             }
-            // border: 1px solid;
-            // background: rgba(255, 255, 255, 0.1);
-            // box-shadow: 0px 0px 68px rgba(255, 255, 255, 0.1), inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-            // backdrop-filter: blur(8px);
-            // overflow: hidden;
-            // background-image: url('../../../../../static/images/Box.png');
-            // background-repeat: no-repeat;
-            // background-size: 100%;
             .borderPicture {
                 width: 100%;
             }

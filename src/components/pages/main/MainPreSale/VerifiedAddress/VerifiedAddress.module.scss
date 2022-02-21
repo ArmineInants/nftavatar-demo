@@ -2,65 +2,91 @@
 @import "src/styles/common/variables";
 
 .section {
+    margin-bottom: 15px;
     @include respond-to($tablet) {
         padding-top: 15px;
     }
 }
 
+.title {
+    position: relative;
+    // width: 601px;
+    margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+
+    font-size: 64px;
+    line-height: 70px;
+    font-weight: 500;
+    text-align: center;
+
+    &__firstRow {
+        display: flex;
+        align-items: center;
+        align-self: center;
+        margin-bottom: 8px;
+        white-space: pre;
+        &__icon {
+            width: 56px;
+            height: 56px;
+            margin-right: 12px;
+        }
+    }
+
+    @include respond-to($tablet) {
+        margin-bottom: 32px;
+
+        &__firstRow {
+            &__icon {
+                width: 52px;
+                height: 52px;
+            }
+        }
+    }
+
+    @include respond-to($mobile) {
+        // width: 320px;
+
+        font-size: 34px;
+        line-height: 38px;
+
+        &__firstRow {
+            &__icon {
+                width: 36px;
+                height: 36px;
+                margin-right: 8px;
+            }
+        }
+    }
+}
 .wrapper {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    .title {
-        position: relative;
-        width: 601px;
-        margin-bottom: 56px;
-
-        font-size: 64px;
-        line-height: 70px;
-        font-weight: 500;
-        text-align: center;
-
-        @include respond-to($mobile) {
-            width: 320px;
-
-            font-size: 34px;
-            line-height: 38px;
-        }
-
-        .outline {
-            position: absolute;
-
-            bottom: 58px;
-            left: 36px;
-            width: 52%;
-
-            @include respond-to($mobile) {
-                bottom: 32px;
-                left: 24px;
-            }
-        }
-    }
 
     .contractsWrapper {
         display: grid;
-        grid-template-columns: repeat(3, 376px);
-        grid-gap: 12px;
+        grid-template-columns: repeat(2, 552px);
+        grid-gap: 24px;
+
+        @include respond-to($laptop) {
+            grid-template-columns: repeat(2, 512px);
+        }
 
         @include respond-to($tablet) {
-            grid-template-columns: repeat(2, max-content);
+            grid-template-columns: repeat(2, 328px);
         }
 
         @include respond-to($mobile) {
             width: 100%;
-            grid-template-columns: 1fr;
+            grid-template-columns: 328px;
         }
 
         @include respond-to($watch) {
-            width: unset;
-            grid-template-columns: 320px;
+            // width: unset;
+            grid-template-columns: 288px;
         }
     }
 }

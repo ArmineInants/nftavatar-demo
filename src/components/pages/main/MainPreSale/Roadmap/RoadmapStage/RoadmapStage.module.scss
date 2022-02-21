@@ -3,51 +3,56 @@
 @import "src/styles/common/font-colors";
 
 .phase {
-    display: flex;
-    min-height: 190px;
-    margin-bottom: 8px;
+    $paddingLeftPhase: 56px;
+    $widthProgressWrapper: 26px;
 
-    @include respond-to($tablet) {
-        min-height: 150px;
-    }
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: $paddingLeftPhase;
+
     @include respond-to($tablet) {
         min-height: 180px;
     }
 
-    .status {
-        display: flex;
-        flex-direction: column;
-        margin-right: 24px;
-        @include respond-to($mobile) {
-            margin-right: 16px;
-        }
-        .check {
-            min-width: 16px;
-            min-height: 16px;
-            // border-radius: 50%;
-            transform: rotate(45deg);
-            // background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M13.2071 4.29289C13.5976 4.68342 13.5976 5.31658 13.2071 5.70711L7.20711 11.7071C6.81658 12.0976 6.18342 12.0976 5.79289 11.7071L3.29289 9.20711C2.90237 8.81658 2.90237 8.18342 3.29289 7.79289C3.68342 7.40237 4.31658 7.40237 4.70711 7.79289L6.5 9.58579L11.7929 4.29289C12.1834 3.90237 12.8166 3.90237 13.2071 4.29289Z' fill='white'/%3E%3C/svg%3E%0A");
-            background-color: #4F6AAB;
-            // background-position: center center;
-            // background-repeat: no-repeat;
-            margin-bottom: 8px;
-        }
-
-        .line {
-            background-color: #4F6AAB;
-            border-radius: 2px;
-            width: 2px;
-            height: 100%;
-            margin: 0 auto;
-        }
-    }
-
     .content {
-        padding-top: 3px;
-        padding-bottom: 30px;
+        margin-top: 8px;
+        padding-bottom: 56px;
+        position: relative;
+
+        .title {
+            font-size: 24px;
+            line-height: 30px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: white;
+            font-style: normal;
+            font-weight: normal;
+        }
+
+        @include respond-to($mobile) {
+            padding-bottom: 40px;
+
+            .title {
+                font-size: 24px;
+                line-height: 26px;
+            }
+        }
 
         .description {
+            margin-top: 20px;
             font-family: $fontFamilySecond;
+            font-size: 18px;
+            line-height: 34px;
+            color: white;
+
+            @include respond-to($mobile) {
+                margin-top: 16px;
+                font-size: 16px;
+                line-height: 24px;
+            }
         }
 
         .statusWrapper {
@@ -59,7 +64,7 @@
                 background: rgba(255, 255, 255, 0.15);
             }
             &DONE > span {
-                background: rgba(122, 192, 51, 0.15);
+                background: #56CCF2;
                 &>.statusTextWrapper {
                     color: #7AC033;
                 }
@@ -80,69 +85,93 @@
         }
     }
 
-    .title {
-        display: inline-block;
-        margin-bottom: 17px;
+    .label {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        line-height: 28px;
+        text-transform: uppercase;
+        color: #56CCF2;
+        position: relative;
+
+        .wrapperCheck {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: $widthProgressWrapper;
+            left: -#{$paddingLeftPhase};
+            height: 100%;
+        }
+
+        .check {
+            min-width: 16px;
+            min-height: 16px;
+            transform: rotate(45deg);
+            background-color: #4F6AAB;
+            margin-bottom: 5px;
+        }
     }
 
-    .subtitle {
-        margin-bottom: 32px;
-        text-transform: uppercase;
+    .wrapperLine {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        width: $widthProgressWrapper;
+        left: -#{$paddingLeftPhase};
+        height: 100%;
+    }
+
+    .line {
+        left: -33px;
+        top: 0;
+        width: 2px;
+        height: 100%;
     }
 
     &DONE {
-        .status {
-            .check {
-                background-color: $success_1;
-            }
+        .label .check {
+            background-color: #56CCF2;
+        }
 
-            .line {
-                background-color: $success_1;
-            }
+        .line {
+            background-color: #56CCF2;
         }
     }
 
-    &SOON {
-        .status {
-            .check {
-                background-color: #56CCF2;
-            }
-
-            .line {
-                background-color: #56CCF2;
-            }
+    &CURRENT {
+        .label .check {
+            background-color: #56CCF2;
+            box-shadow: 0 0 50px rgba(86, 204, 242, 0.6);
+            width: 24px;
+            height: 24px;
         }
 
-        .title {
-            @extend .highlight-font-color-tertiary;
+        .line {
+            background-color: #56CCF2;
         }
     }
-    // &SOON, &ALREADY_DONE, &IN_PROGRESS {
-    //     .status {
-    //         .check {
-    //             background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='5' cy='5' r='5' fill='white'/%3E%3C/svg%3E%0A");
-    //         }
-    //     }
-    // }
 
-    &LAST {
-        min-height: 86px;
-        margin-bottom: 0;
+    &SOON,
+    &UPCOMING_DATE {
+        .label {
+            color: #ACDBFD;
 
-        .status {
             .check {
-                background-color: transparent;
-                // background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11.8085 0.190301C12.0007 0.381906 12.054 0.672451 11.9421 0.919619L8.50754 8.50845C8.4404 8.6568 8.32007 8.77465 8.17026 8.83879L0.908861 11.9473C0.663808 12.0522 0.379504 11.9975 0.190985 11.8092C0.00246585 11.6209 -0.0522849 11.3369 0.0527374 11.0921L3.16478 3.83863C3.2288 3.68942 3.3463 3.56946 3.49424 3.50228L11.0781 0.0584085C11.3253 -0.0538474 11.6163 -0.00130422 11.8085 0.190301Z' fill='white' fill-opacity='0.6'/%3E%3C/svg%3E%0A");
-                border: 2px solid rgba(255, 255, 255, 0.2);
-            }
-
-            .line {
-                background: linear-gradient(180deg, #494A76 0%, #1B1D54 100%);
+                background-color: #4F6AAB;
             }
         }
 
-        .title {
-            @extend .ghost-white-font-color;
+        .line {
+            background-color: #4F6AAB;
+            width: 1px;
+        }
+    }
+
+    &UPCOMING_DATE {
+        .label {
+            color: #56CCF2;
         }
     }
 }

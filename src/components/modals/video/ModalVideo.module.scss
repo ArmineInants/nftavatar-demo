@@ -8,17 +8,49 @@
 }
 
 .video {
-    position: relative;
-    width: 100%;
-    height: 0;
-    padding-bottom: 56.25%;
+    // position: relative;
+    width: 138vh;
+    height: 90vh;
+    max-height: 813px;
+    max-width: 1130px;
+    // padding-bottom: 56.25%;
     border-radius: 8px;
+    @include respond-to($laptop) {
+        max-height: 700px;
+        max-width: 970px;
+    }
+    @include respond-to($tablet) {
+        max-height: 490px;
+        max-width: 680px;
+    }
+    @include respond-to($mobile) {
+        max-height: 237px;
+        max-width: 327px;
+    }
+    @include respond-to($watch) {
+        max-height: 216px;
+        max-width: 300px;
+    }
+    &:after {
+        content: '';
+        position: absolute;
+        top: calc(50% - 32px);
+        left: calc(50% - 32px);
+        border: 4px solid #35607e; /* Blue */
+        border-top: 4px solid transparent; /* Light grey */
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 2s linear infinite;
+        z-index: 0;
+    }
 
     video {
+        z-index: 1;
         position: absolute;
         top: 0;
         left: 0;
-        width: 100%;
+        // width: 100%;
         height: 100%;
         border-radius: 8px;
         outline: none;
@@ -27,6 +59,12 @@
             border-radius: unset;
         }
     }
+}
+
+  
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 

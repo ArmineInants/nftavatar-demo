@@ -1,8 +1,14 @@
 import mainVideo from 'static/videos/NOVATARS_PROMO_004.mp4';
+import profileVideo from 'static/videos/morph_comp.mp4';
+import mainScreenVideo from 'static/videos/Novatar_MainPage_7.mp4';
+import mainScreenPoster from 'static/images/poster.png';
+import profilePoster from 'static/images/profile_poster.jpeg';
 import { langService } from 'services/LangService';
 
-// export const termsOfUsePath = langService.getTranslationByPath('variable', 'termsOfUsePath');
-// export const privacyPolicyPath = langService.getTranslationByPath('variable', 'privacyPolicyPath');
+import timesScreenVideo from 'static/videos/Novatar_Feb10.mp4';
+import timesScreenPoster from 'static/images/timesPoster.png';
+import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
+
 export const avatarPaperPath = '/Novatar_Paper.pdf';
 export const smartContractsPath = langService.getTranslationByPath(
 	'variable',
@@ -10,3 +16,11 @@ export const smartContractsPath = langService.getTranslationByPath(
 );
 export const legendPath = langService.getTranslationByPath('variable', 'legendPath');
 export const mainVideoPath = mainVideo;
+export const mainScreenVideoPath = mainScreenVideo;
+export const mainScreenVideoPoster = mainScreenPoster;
+
+export const timesVideoPath = timesScreenVideo;
+export const timesVideoPoster = timesScreenPoster;
+export const timesVideoPosterModal = timesScreenPosterModal;
+export const profileVideoPath = profileVideo;
+export const profileVideoPoster = profilePoster;

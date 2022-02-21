@@ -2,7 +2,6 @@ import React from 'react';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ComboBox } from 'components/common/inputs/ComboBox/ComboBox';
 import { Button } from 'components/common/buttons/Button/Button';
-// import { TextArea } from 'components/common/inputs/TextArea/TextArea';
 import { Tooltip } from 'components/common/Tooltip/Tooltip';
 import { RadioButton } from 'components/common/inputs/RadioButton/RadioButton';
 import { Item } from 'components/common/inputs/ComboBox/Item';
@@ -15,7 +14,6 @@ import { ETooltipType } from 'enum/tooltipType';
 import { HeartIconEmpty } from 'components/common/icons/HeartIcon';
 import { Dropdown } from 'components/common/Dropdown/Dropdown';
 import { BackArrow } from 'components/common/icons/BackArrow';
-// import { DoubleRange } from 'components/common/inputs/DoubleRange/DoubleRange';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { Counter } from 'components/common/inputs/Counter/Counter';
 import { ThreeLinesIcon } from 'components/common/icons/ThreeLinesIcon';
@@ -270,52 +268,10 @@ export const ComponentsPage: React.FC = () => {
 					<br />
 				</div>
 				<div>
-					{/* <TextArea
-						inputLabel={{
-							name: 'Label',
-							isRequired: true,
-						}}
-						fullWidth
-						defaultValue="Some text in textarea"
-					/>
-					<br />
-					<br />
-					<TextArea
-						inputLabel={{
-							name: 'Label',
-							isRequired: true,
-						}}
-						placeholder="Placeholder"
-					/>
-					<br />
-					<br />
-					<TextArea
-						inputLabel={{
-							name: 'Label',
-							isRequired: false,
-						}}
-						defaultValue="Some text in textarea"
-						rows={5}
-						status={EWrapperStatus.Error}
-						helpText="help text"
-						fullWidth
-					/> */}
 					<br />
 					<br />
 				</div>
-				<div>
-					{/* <TextArea
-						rows={3}
-						status={EWrapperStatus.Error}
-						helpText="help text"
-						placeholder="Placeholder"
-					/>
-					<br />
-					<br />
-					<TextArea rows={3} disabled />
-					<br />
-					<br /> */}
-				</div>
+				<div></div>
 				<div>
 					<Tooltip label="Jun 27, 2021" text="+0.0001 ETH" />
 					<br />
@@ -424,35 +380,7 @@ export const ComponentsPage: React.FC = () => {
 					<br />
 					<br />
 				</div>
-				<div>
-					{/* <TextArea
-						tooltip={{
-							tooltipType: ETooltipType.Error,
-							label: 'Label',
-							text: 'Some text some text some text',
-							anglePosition: { side: 'bottom' },
-						}}
-						rows={3}
-						status={EWrapperStatus.Error}
-						helpText="help text"
-						placeholder="Placeholder"
-						fullWidth
-					/>
-					<br />
-					<br />
-					<TextArea
-						tooltip={{
-							tooltipType: ETooltipType.Warning,
-							label: 'Label',
-							text: 'Some text some text some text',
-							anglePosition: { side: 'bottom' },
-						}}
-						rows={3}
-						disabled
-					/>
-					<br />
-					<br /> */}
-				</div>
+				<div></div>
 				<div>
 					<ComboBox defaultValue={1} onChangeCallback={(value) => console.info(value)}>
 						<Item value={1}>One</Item>
@@ -505,7 +433,7 @@ export const ComponentsPage: React.FC = () => {
 					<Breadcrumbs
 						crumbs={[
 							{ text: 'Main', link: '/' },
-							{ text: 'My Dragons', link: '/cabinet/dragons' },
+							{ text: 'My Novatars', link: '/cabinet/Novatars' },
 							{ text: 'Dark Furia' },
 						]}
 					/>

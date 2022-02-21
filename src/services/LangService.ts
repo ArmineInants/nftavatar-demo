@@ -255,7 +255,6 @@ class LangService {
 		} else {
 			this.__viewerLang[viewerId] = lang;
 		}
-		// this.__viewerId = viewerId;
 	};
 
 	public setViewer = (viewerId: string | null) => {

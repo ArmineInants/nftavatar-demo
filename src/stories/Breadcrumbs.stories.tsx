@@ -20,7 +20,7 @@ const Template: ComponentStory<typeof Breadcrumbs> = (args) => (
 
 export const Default = Template.bind({});
 Default.args = {
-	crumbs: [{ text: 'Main' }, { text: 'My Dragons' }, { text: 'Dark Furia' }],
+	crumbs: [{ text: 'Main' }, { text: 'My Novatars' }, { text: 'Dark Furia' }],
 };
 
 export const Small = Template.bind({});

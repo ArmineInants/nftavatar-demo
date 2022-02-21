@@ -24,15 +24,15 @@
 
 @keyframes resizeAvatar {
     0% {
-        transform: scale(1);
+        transform: scale(1) rotate(0.1deg);
     }
 
     50% {
-        transform: scale(1.08);
+        transform: scale(1.05) rotate(0.1deg);
     }
 
     100% {
-        transform: scale(1);
+        transform: scale(1) rotate(0.1deg);
     }
 }
 
@@ -58,7 +58,7 @@
     }
 }
 
-@keyframes resizeDragonCard {
+@keyframes resizeNovatarCard {
     0% {
         transform: scale(1);
     }
@@ -68,7 +68,7 @@
     }
 }
 
-@keyframes resizeDragonInSlider {
+@keyframes resizeNovatarInSlider {
     0% {
         transform: scale(1);
     }

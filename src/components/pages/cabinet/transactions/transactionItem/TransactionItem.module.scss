@@ -3,21 +3,15 @@
 
 .transaction {
     display: flex;
-    // background-color: #221B58;
     border-radius: 16px;
-    // padding: 24px 24px 29px;
     margin-bottom: 32px;
     min-height: 71px;
     align-items: center;
     p {
         font-family: Inter;
     }
-    // border: 2px solid rgba(255, 255, 255, 0.1);
     @include respond-to($tablet) {
         align-items: flex-start;
-    }
-    @include respond-to($mobile) {
-        // padding: 16px;
     }
 
     &__status {
@@ -29,31 +23,15 @@
         height: 71px;
         margin-right: 16px;
         border: 1px solid #251f97;
-        // border-radius: 50%;
-        // background-color: $rare_6;
 
         &__icon {
             height: 60%;
             width: auto;
-            // height: 100%;
         }
-
-        // @include respond-to($mobile) {
-        //     min-width: 48px;
-        //     height: 48px;
-        //     // margin-right: 12px;
-
-        //     svg {
-        //         width: 24px;
-        //         height: 24px;
-        //     }
-        // }
     }
 
     &__content {
         display: flex;
-        // align-items: center;
-        // height: 100%;
         width: calc(100% - 71px - 16px);
 
         @include respond-to($mobile) {
@@ -84,11 +62,6 @@
             }
             a {
                 color: white;
-                // border-bottom: 1px solid white;
-                // transition: all 0.2s ease-in;
-
-                // &:hover {
-                // }
             }
             .underline {
                 border-bottom: 1px solid #56CCF2;

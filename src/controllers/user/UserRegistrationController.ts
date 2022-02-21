@@ -17,6 +17,7 @@ export class UserRegistrationController {
 	form: UserSettingsFormController;
 
 	isMetamaskInstructionsOpened = false;
+	isOpenedMetamaskLockedModal = false;
 	isBrowserNotSupportedOpened = false;
 	registrationState: EAsyncState = EAsyncState.IDLE;
 
@@ -43,7 +44,6 @@ export class UserRegistrationController {
 			await apiController.changeSettings(
 				this.root.currentUser.walletId,
 				this.form.draftNickname,
-				//this.form.draftEmail,
 				this.form.draftAvatarId
 			);
 			this.root.analytics.sendEvent('sign_up');
@@ -65,7 +65,6 @@ export class UserRegistrationController {
 
 	closeRegistration = (): void => {
 		this.isRegistrationOpened = false;
-		// this.form.draftEmail = '';
 		this.form.draftNickname = '';
 	};
 
@@ -75,6 +74,14 @@ export class UserRegistrationController {
 
 	closeMetaMaskInstructions = (): void => {
 		this.isMetamaskInstructionsOpened = false;
+	};
+
+	openMetamaskLockedModal = (): void => {
+		this.isOpenedMetamaskLockedModal = true;
+	};
+
+	closeMetamaskLockedModal = (): void => {
+		this.isOpenedMetamaskLockedModal = false;
 	};
 
 	openBrowserNotSupported = (): void => {

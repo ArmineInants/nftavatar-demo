@@ -23,6 +23,7 @@ export class CurrentUserController {
 	isAuthorized = false;
 	isBlocked = false;
 	nickname: string | null = null;
+	isInWishlist = false;
 	// email: string | null = null;
 	avatarId: number | null = null;
 	unreadTransactions = 0;
@@ -72,19 +73,15 @@ export class CurrentUserController {
 		this.isAuthorized = false;
 		this.isRegistrationComplete = false;
 		this.nickname = null;
-		// this.email = null;
 		this.walletId = null;
 	};
 
-	logout = async (): Promise<void> => {
+	logout = async (goToMain = true): Promise<void> => {
 		this.root.isGlobalLoading = true;
 		selectedProviderStorage.removeProvider();
 		await web3Controller.resetControllerAndProvider();
 
 		this.root.modal.closeAllModals();
-
-		// TODO: Uncomment when arena is ready
-		// this.root.chat.logoutAndAuthAsGuest();
 
 		await apiController.logoutUser();
 		await this.init();
@@ -94,7 +91,11 @@ export class CurrentUserController {
 		this.reset();
 		this.root.registration.resetForm();
 		this.root.settings.resetForm();
-		this.root.router.changePage(ERoute.Main);
+
+		//Чтобы подписка метамаска в приложении не открывалась после логаута
+		this.root.storage.setItem('userLogout', 'true');
+
+		goToMain && this.root.router.changePage(ERoute.Main);
 	};
 
 	checkIsUserRegistered = async (): Promise<boolean> => {
@@ -121,25 +122,18 @@ export class CurrentUserController {
 				return false;
 			}
 
-			const { id, nickname /*, email*/, avatarId, unreadTransactions } = user;
+			const { id, nickname, avatarId, unreadTransactions } = user;
 			this.nickname = nickname;
-			// this.email = email;
 			this.avatarId = avatarId;
 			this.walletId = id;
 			this.unreadTransactions = unreadTransactions;
 
-			await Promise.all([
-				this.root.getCosts(),
-				this.root.withdrawal.getUserBalance(),
-				// TODO: Uncomment when arena is ready
-				// this.root.chat.logoutAndAuth(chatLogin, chatPassword),
-			]);
+			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
+			const email = await apiController.getUserWishlistEmail();
 
 			this.isRegistrationComplete = true;
+			this.isInWishlist = !!email;
 			this.root.settings = new UserSettingsController(this.root);
-
-			// TODO: Uncomment when arena is ready
-			//this.root.battleRequests.initBattleRequestsSockets();
 
 			return true;
 		} catch (e) {
@@ -162,8 +156,9 @@ export class CurrentUserController {
 
 		await this.sign();
 		await this.init();
-
-		this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
+		if (!this.root.preventRedirect) {
+			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
+		}
 
 		return true;
 	};

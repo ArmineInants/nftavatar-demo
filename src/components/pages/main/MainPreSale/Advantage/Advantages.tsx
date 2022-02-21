@@ -1,19 +1,10 @@
 import React from 'react';
-// import cx from 'classnames';
-
 import style from 'components/pages/main/MainPreSale/Advantage/Advantages.module.scss';
 
 import first from './components/Benefit1.png';
 import second from './components/Benefit2.png';
 import third from './components/Benefit3.png';
 import fourth from './components/Benefit4.png';
-// import box from './components/box-small.svg';
-// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
-
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
-
-// import { langService } from 'services/LangService';
-
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 type TAdvantages = {
@@ -24,23 +15,23 @@ type TAdvantages = {
 
 const ADVANTAGES: TAdvantages[] = [
 	{
-		name: '25K Unique ai generated Novatars',
-		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession',
-		image: first,
-	},
-	{
-		name: 'aging technology for Avatars',
-		info: 'Make a choice to launch the aging process on the blockchain, reveal the adult version of your baby avatar',
-		image: second,
-	},
-	{
 		name: 'Your own Avatar for social life',
-		info: 'Use your unique Novatar as your new identity on Social Networks and Metaverses',
+		info: 'Novatars can act as NFT profile pics on social networks. Twitter has recently applied NFT profile picture integration to its platform.',
 		image: third,
 	},
 	{
-		name: 'GAIN your Meta identity',
-		info: 'Get your unique passing ticket into virtual life that has no boundaries',
+		name: 'aging technology for Avatars',
+		info: 'The owner has the choice to  launch the aging process on the blockchain for revealing the adult version of the baby avatar.',
+		image: second,
+	},
+	{
+		name: '25K Unique ai generated Novatars',
+		info: 'Each of the 25K Novatars has its unique facial traits, expressions, character and sometimes even profession.',
+		image: first,
+	},
+	{
+		name: 'Find your Meta identity',
+		info: 'Novatars present the real life persona resembling diversity of human race, gender and sexual orientation. ',
 		image: fourth,
 	},
 ];
@@ -48,10 +39,8 @@ const ADVANTAGES: TAdvantages[] = [
 export const Advantages: React.FC = () => {
 	return (
 		<section className={style.section}>
-			{/* <div className={style.eclipse} />  */}
 			<ConstrainedBox>
 				<div className={style.wrapper}>
-					{/*<img src={eclipse} alt={''} className={style.eclipse} />*/}
 					<div className={style.scrollWrapper}>
 						<div className={style.content}>
 							{ADVANTAGES.map((member, i) => (

@@ -2,23 +2,105 @@
 @import "src/styles/common/variables";
 
 .contractWrapper {
-    background-color: #0C0E4E;
-    border-radius: 20px;
-    padding: 28px;
+    // background-color: $cosmos_2;
+    // border-radius: 20px;
+    padding: 26px 40px;
     cursor: pointer;
-
+    // transition: background-image 0.1s ease;
+    
     width: 100%;
-
+    height: 124px;
+    position: relative;
+    
+    .backgroundPicture {
+        // content: '';
+        // position: absolute;
+        // background-position: right;
+        // background-image: url('../images/Box-left-min.png');
+        // background-repeat: no-repeat;
+        // background-size: cover;
+        // position: relative;
+        position: absolute;
+        width: 100%;
+        // height: 100%;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        img {
+            width: 100%;
+        }
+    }
+    .pictureRight {
+        display: none;
+    }
     &:hover {
-        background-color: #020445;
+        .backgroundPicture {
+            opacity: 0.7;
+        }
     }
 
+    &:nth-child(2n) {
+        .pictureRight {
+            display: block;
+        }
+        .pictureLeft {
+            display: none;
+            // transform: rotate(180deg);
+            // background-position: left;
+            // background-image: url('../images/Box-right-min.png');
+        }
+    }
+    &:nth-child(2n + 1) {
+        &:after {
+            content: '';
+            position: absolute;
+            width: 45px;
+            height: 72px;
+            right: -35px;
+            top: 23px;
+            background-image: url('../images/rubie.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+            // background-position: center;
+            @include respond-to($mobile) {
+               display: none;
+            }
+        }
+    }
+
+    // @include respond-to($tablet) {
+    //     &:before {
+    //         background-image: url('../images/Box-left-tablet-min.png');
+    //     }
+    //     &:nth-child(2n) {
+    //         &:before {
+    //             background-image: url('../images/Box-right-tablet-min.png');
+    //         }
+    //     }
+    // }
+
     @include respond-to($mobile) {
-        padding: 10px;
+        // background-position: left;
+        width: 100%;
+        // &:before {
+        //     background-image: url('../images/Box-left-mobile-min.png');
+        // }
+        // &:nth-child(2n) {
+        //     &:before {
+        //         background-image: url('../images/Box-left-mobile-min.png');
+        //     }
+        // }
     }
 
     @include respond-to($watch) {
         padding: 8px;
+    }
+    .logo {
+        position: absolute;
+        width: 188px;
+        height: 188px;
+        left: -40px;
+        top: -40px;
     }
 
     .title {
@@ -26,15 +108,29 @@
         justify-content: space-between;
         align-items: center;
 
-        margin-bottom: 11px;
+        margin-bottom: 20px;
+        position: relative;
+        .name {
+            font-weight: bold;
+            font-size: 24px;
+            line-height: 26px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
     }
 
     .address {
+        position: relative;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
+        font-size: 18px;
+        line-height: 24px;
 
         span {
-            margin-right: 4px;
+            margin-right: 6.5px;
+            color: #56CCF2;
+            border-bottom: 1px solid #56CCF2;;
         }
     }
 }

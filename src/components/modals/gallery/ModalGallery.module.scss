@@ -11,19 +11,13 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        // justify-content: center;
         padding: 0 !important;
         height: 100%;
         max-height: 100%;
         width: auto !important;
-        // overflow: unset !important;
-        // height: calc(85vh + 70px) !important;
-        // max-height: calc(936px + 70px) !important;
-
     }
     width: auto;
     height: 88%;
-    // height: 960px;
     @include respond-to($tablet){
         max-height: unset !important;
     }
@@ -35,13 +29,8 @@
 .image {
     position: relative;
     width: auto;
-    height: calc(100% - 70px);
+    height: calc(100% - 80px);
     max-height: 934px;
-    // width: 936px;
-
-    
-    // padding-bottom: 56.25%;
-    // border-radius: 8px;
     @include respond-to($tablet){
         width: 504px;
         height: 504px;
@@ -57,14 +46,9 @@
     
     img {
         background: #120C40;
-        // position: absolute;
-        // top: 0;
-        // left: 0;
         width: auto;
         height: 100%;
         border: 6px solid #251f97;
-        // border-radius: 8px;
-        // outline: none;
         @include respond-to($tablet){
             border: 3px solid #251f97;
         }
@@ -79,9 +63,6 @@
     left: 0px;
     width: 100%;
     height: calc(100% + 1px);
-    // path {
-    //     stroke: #251f97 !important;
-    // }
 }
 
 .navigationWrapper {
@@ -137,9 +118,6 @@
         width: auto;
         height: 100%;
         transition: transform 0.5s;
-        // @include respond-to($mobile) {
-        // 	padding: -0.5px 24px;
-        // }
 
         .progressPoint {
             width: 12px;
@@ -162,10 +140,6 @@
             }
         }
     }
-
-    // @include respond-to($tablet) {
-    // 	display: none;
-    // }
 }
 
 
