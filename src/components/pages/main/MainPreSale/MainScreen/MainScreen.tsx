@@ -87,7 +87,7 @@ export const MainScreen: React.FC = observer(() => {
 								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
-								<div className={style.price}>0.1 ETH</div>
+								<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
 								<div className={style.secondary}>for a novatar</div>
 							</div>
 							{/* <Socials
@@ -105,7 +105,7 @@ export const MainScreen: React.FC = observer(() => {
 								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock)}>
-								<div>0.1 ETH</div>
+								<div className={'accentText'}>0.1 ETH</div>
 								<div className={style.secondary}>for a Novatar</div>
 							</div>
 						</div>
