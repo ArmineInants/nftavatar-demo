@@ -76,7 +76,7 @@ export class CurrentUserController {
 		this.walletId = null;
 	};
 
-	logout = async (): Promise<void> => {
+	logout = async (goToMain = true): Promise<void> => {
 		this.root.isGlobalLoading = true;
 		selectedProviderStorage.removeProvider();
 		await web3Controller.resetControllerAndProvider();
@@ -91,7 +91,7 @@ export class CurrentUserController {
 		this.reset();
 		this.root.registration.resetForm();
 		this.root.settings.resetForm();
-		this.root.router.changePage(ERoute.Main);
+		goToMain && this.root.router.changePage(ERoute.Main);
 	};
 
 	checkIsUserRegistered = async (): Promise<boolean> => {

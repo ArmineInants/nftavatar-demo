@@ -82,7 +82,7 @@ export const AvatarReservation: React.FC = observer(() => {
 
 						<p className={cx('body-font-20', style.description)}>
 							Get your Novatar during the Pre-Sale stage and secure your spot for
-							further minting with your preferred gas fee.
+							further minting with your preferred gas fee
 						</p>
 						{/*
 						<div className={style.stageText}>
