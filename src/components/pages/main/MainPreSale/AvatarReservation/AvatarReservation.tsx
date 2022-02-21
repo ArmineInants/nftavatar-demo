@@ -3,9 +3,9 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
 
-import block from './components/reservation.png';
-import blockTablet from './components/reservation-tablet.png';
-import blockMob from './components/reservation-mobile.png';
+import block from './components/reservation.jpg';
+import blockTablet from './components/reservation-tablet.jpg';
+import blockMob from './components/reservation-mob.jpg';
 import { ReactComponent as PlusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
 import { ReactComponent as MinusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
 //import Outline from 'static/images/MainPage/Elements.svg';
