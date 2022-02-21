@@ -1,6 +1,6 @@
 import { customHistory } from 'utils/history';
 import { Location } from 'history';
-import { RootController } from 'controllers/RootController';
+import { controller, RootController } from 'controllers/RootController';
 import { ERoute } from 'enum/route';
 import { match, matchPath } from 'react-router-dom';
 import { makeAutoObservable } from 'mobx';
@@ -26,9 +26,12 @@ type IPageListeners = {
 
 const triggerGameStartIfMetamaskMobile = async (root: RootController): Promise<void> => {
 	if (window.ethereum && isMobileOrTablet()) {
+		//Чтобы подписка метамаска в приложении не открывалась после логаута
+		const isUserLogout = controller.storage.getItem('userLogout');
+
 		const accounts = await web3Controller.getAccounts();
 
-		!accounts.length && (await root.gameStartHandler());
+		!accounts.length && !isUserLogout && (await root.gameStartHandler());
 	}
 };
 
