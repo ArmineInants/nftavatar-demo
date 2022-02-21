@@ -178,7 +178,7 @@
 					100% 0%, 
 					100% calc(100% - var(--notchSize)), 
 					calc(100% - var(--notchSize)) 100%, 
-					0% 100%, 
+					0% 100%,
 					0% 100%
 			);
 		}
@@ -399,7 +399,6 @@
 			}
 		}
 		.lines{
-			content: '';
 			position: absolute;
 			width: 405px !important;
 			height: 180px !important;
