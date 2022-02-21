@@ -81,7 +81,9 @@ export const MainScreen: React.FC = observer(() => {
 								JOIN PRE-SALE <ArrowIcon className={style.buttonWrapper__icon} />
 							</Button>
 							<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
-								<div className={style.accentText}>February 27</div>
+								<div className={cx(style.accentText, 'accentText')}>
+									February 27
+								</div>
 								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock, 'hidden-mobile')}>
@@ -97,7 +99,9 @@ export const MainScreen: React.FC = observer(() => {
 
 						<div className={cx(style.inlineBlock)}>
 							<div className={cx(style.priceBlock)}>
-								<div className={style.accentText}>February 27</div>
+								<div className={cx(style.accentText, 'accentText')}>
+									February 27
+								</div>
 								<div className={style.secondary}>{`${time} PM EST`}</div>
 							</div>
 							<div className={cx(style.priceBlock)}>
