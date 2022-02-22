@@ -39,6 +39,7 @@ import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
 import { isMobileOrTablet } from 'utils/responsive';
 import { isMetamaskMobileBrowser } from 'utils/browser';
+import { connectToWalletConnect } from 'web3/providers/WalletConnect';
 
 configure({
 	enforceActions: 'never',
@@ -188,25 +189,27 @@ export class RootController {
 	};
 
 	gameStartHandler = async (preventRedirect: boolean | undefined = false): Promise<void> => {
-		if (preventRedirect) {
-			this.preventRedirect = preventRedirect;
-		}
+		// if (preventRedirect) {
+		// 	this.preventRedirect = preventRedirect;
+		// }
+		//
+		// if (web3Controller.isProviderSet || isMobileOrTablet()) {
+		// 	await web3Controller.resetControllerAndProvider();
+		// }
+		//
+		// if (isCoinbaseBrowser()) {
+		// 	await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
+		// 	return;
+		// }
+		//
+		// if (isMetamaskMobileBrowser()) {
+		// 	await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
+		// 	return;
+		// }
 
-		if (web3Controller.isProviderSet || isMobileOrTablet()) {
-			await web3Controller.resetControllerAndProvider();
-		}
+		await connectToWalletConnect();
 
-		if (isCoinbaseBrowser()) {
-			await web3Controller.selectProvider(EProviders.Common, EWalletName.Coinbase);
-			return;
-		}
-
-		if (isMetamaskMobileBrowser()) {
-			await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
-			return;
-		}
-
-		this.registration.showInstructionsIfNotSetProvider();
+		// this.registration.showInstructionsIfNotSetProvider();
 	};
 
 	getCosts = async (): Promise<void> => {
