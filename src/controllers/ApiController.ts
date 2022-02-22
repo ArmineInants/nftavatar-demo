@@ -182,6 +182,18 @@ class ApiController {
 	async getCosts() {
 		return await axiosInstance.get('/costs');
 	}
+
+	async getSupply() {
+		const response = await axiosInstance.get('/market');
+
+		return response.data;
+	}
+
+	async getUserSupply() {
+		const response = await axiosInstance.get('/user/supply');
+
+		return response.data;
+	}
 	async clearUnreadTransactions() {
 		// return await axiosUserInstance.post('/user/clearUnreadTransactions');
 	}
@@ -210,7 +222,7 @@ class ApiController {
 		return await axios.get(`${process.env.PUBLIC_URL}/latest-updates.json`);
 	}
 
-	// Дракон +++
+	// Adult +++
 
 	async getNovatarSelf(id: string) {
 		return axiosInstance.get(`/Novatar/${id}`);
@@ -235,10 +247,6 @@ class ApiController {
 
 	async putNovatarToArena(NovatarId: string) {
 		return axiosInstance.post(`/arena/add/${NovatarId}`);
-	}
-
-	async withdrawNovatarFromArena(NovatarId: string) {
-		return axiosInstance.post(`/arena/remove/${NovatarId}`);
 	}
 
 	async putNovatarOnSale(

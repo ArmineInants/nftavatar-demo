@@ -9,6 +9,7 @@ import { controller } from 'controllers/RootController';
 import { langService } from 'services/LangService';
 
 import { arrayify, hexConcat, zeroPad } from 'utils/web3';
+import BabyMarketAbi from 'abi/BabyMarket.json';
 import { sleep } from 'utils/sleep';
 
 import { EProviders, EWalletLockStatus, EWalletName, EWalletStatus } from 'enum/web3';
@@ -29,6 +30,7 @@ class Web3Controller {
 	private currentNetworkId: string | null = null;
 	private currentAccount: any = null;
 	private accounts: any = null;
+	private babyMarketContract: any = null;
 
 	private contractInfo: { [key: string]: string } = {};
 	private isWindowLoaded = false;
@@ -61,7 +63,27 @@ class Web3Controller {
 			return;
 		}
 		this.contractInfo = contractInfo;
+		this.babyMarketContract = new this.web3.eth.Contract(
+			BabyMarketAbi,
+			this.getContractAddress('BabyMarket')
+		);
 	};
+
+	buy = (address: string, count: number) =>
+		this.needInit(async () => {
+			// const isPublicSaleStarted = await this.isPublicSaleStarted();
+
+			return await this.executeMethod(this.babyMarketContract, 'buy', [address, count], {
+				value:
+					count *
+					parseFloat(
+						await this.getPresalePrice()
+						// isPublicSaleStarted
+						// 	? await this.getPublicPrice()
+						// 	: await this.getPresalePrice()
+					),
+			});
+		});
 
 	initProvider = async () => {
 		const providerFromLocalStorage = selectedProviderStorage.getProvider();
@@ -328,6 +350,11 @@ class Web3Controller {
 	getGasCost = async (): Promise<string> => {
 		return this.web3.eth.getGasPrice();
 	};
+
+	getPresalePrice = async () =>
+		this.needInit(async () => {
+			return await this.babyMarketContract.methods.presalePrice().call();
+		});
 
 	getCurrentWalletId = (): string | null => {
 		if (!this.currentAccount) return null;
