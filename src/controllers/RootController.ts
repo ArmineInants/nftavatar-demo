@@ -203,7 +203,7 @@ export class RootController {
 			return;
 		}
 
-		this.registration.showInstructionsIfNotSetProvider();
+		await this.registration.showInstructionsIfNotSetProvider();
 	};
 
 	getCosts = async (): Promise<void> => {
