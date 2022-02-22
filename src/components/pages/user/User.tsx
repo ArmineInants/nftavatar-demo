@@ -1,21 +1,21 @@
 import React from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
+import { range } from 'lodash';
 
 import { Button } from 'components/common/buttons/Button/Button';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Avatar } from 'components/common/Avatar/Avatar';
-import { NotFound } from 'components/pages/notFound/NotFound';
+// import { NotFound } from 'components/pages/notFound/NotFound';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { controller } from 'controllers/RootController';
 import { getAvatarIconImageUrl } from 'utils/url';
-import { isMobileWidth } from 'utils/responsive';
 import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
 
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import Wishlist from './Wishlist';
-import style from 'components/pages/user/User.module.scss';
+import style from './User.module.scss';
 
 export const User: React.FC = observer(() => {
 	const {
@@ -29,9 +29,16 @@ export const User: React.FC = observer(() => {
 	const { isRegistered } = controller.currentUser;
 	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
 
-	if (controller.userProfile.isPageNotFound()) {
-		return <NotFound />;
-	}
+
+	const user = {
+		state: {
+			reserved: 5,
+		},
+	};
+
+	// if (controller.userProfile.isPageNotFound()) {
+	// 	return <NotFound />;
+	// }
 
 	return (
 		<ConstrainedBox>
@@ -49,6 +56,7 @@ export const User: React.FC = observer(() => {
 			<div className={style.profile}>
 				<div className={style.profile__card}>
 					<Avatar
+						wrapperClass={style.profile__card__avatar}
 						src={
 							isBlocked ? blockedUserAvatar : getAvatarIconImageUrl(avatarId)
 						}
@@ -86,8 +94,7 @@ export const User: React.FC = observer(() => {
 							classNames={[style.profile__card__buttons__firstButton]}
 							size="small"
 							fontSize="small"
-							heightToWidth={'high'}
-							width={isMobileWidth() ? 123 : 152}
+							heightToWidth="high"
 							height={48}
 						>
 							Settings
@@ -97,8 +104,7 @@ export const User: React.FC = observer(() => {
 							classNames={[style.profile__card__buttons__secondButton]}
 							size="small"
 							fontSize="small"
-							buttonType={'transparent'}
-							width={152}
+							buttonType="transparent"
 							height={48}
 						>
 							Copy wallet
@@ -124,6 +130,16 @@ export const User: React.FC = observer(() => {
 							4
 						</span>
 					</h1>
+					<div className={style.profile__content__avatars}>
+						<div className={style.profile__content__avatars__buttonWrapper}>
+
+						</div>
+						{range(user.state.reserved).map(() => (
+							<div className={style.profile__content__avatars__avatar}>
+								1
+							</div>
+						))}
+					</div>
 					<Wishlist />
 				</div>
 			</div>

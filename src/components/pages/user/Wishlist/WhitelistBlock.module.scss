@@ -101,6 +101,7 @@
     @include respond-to($tablet) {
         flex-direction: column;
         margin-top: 40px;
+        height: unset;
 
         &__text {
             width: 100%;

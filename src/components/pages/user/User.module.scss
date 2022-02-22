@@ -11,11 +11,18 @@
     &__card {
         display: flex;
         flex-direction: column;
+        align-self: flex-start;
+        align-items: center;
         padding: 48px 56px;
         max-width: 264px;
         border: 2px solid rgba(34, 27, 88, 0.92);
         margin-right: 27px;
-        text-align: center;
+
+        &__avatar {
+            height: 168px;
+            width: 168px;
+            border: 3px solid #251f97;
+        }
 
         &__myWallet {
             margin-top: 24px;
@@ -24,6 +31,7 @@
             letter-spacing: 0.02em;
             text-transform: uppercase;
             color: #FFFFFF;
+            white-space: nowrap;
         }
 
         &__nickname {
@@ -46,6 +54,7 @@
                 line-height: 150%;
                 letter-spacing: 0.04em;
                 text-transform: uppercase;
+                width: 152px !important;
             }
 
             &__secondButton {
@@ -66,6 +75,7 @@
             letter-spacing: 0.02em;
             text-transform: uppercase;
             color: white;
+            white-space: nowrap;
 
             &__count {
                 margin-left: 20px;
@@ -106,13 +116,57 @@
                 }
             }
         }
+
+        &__avatars {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 261px);
+            justify-content: center;
+            gap: 27px;
+            margin-top: 35px;
+
+            &__buttonWrapper {
+                background: linear-gradient(180deg, #241880 0%, rgba(34, 31, 92, 0) 100%);
+            }
+
+            &__buttonWrapper,
+            &__avatar {
+                border: 3px solid #251f97;
+                height: 261px;
+            }
+        }
     }
 
     @include respond-to($tablet) {
         margin-bottom: 64px;
 
+        &__card {
+            max-width: 151px;
+            padding: 0 0 27px 0;
+
+            &__avatar {
+                margin: -2px -1px 0 -1px;
+                height: 150px;
+                width: 151px;
+            }
+
+            &__buttons {
+                &__firstButton,
+                &__secondButton {
+                    white-space: nowrap;
+                    width: 118px !important;
+                }
+            }
+        }
+
         &__content {
-            min-height: 583px;
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 240px);
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 240px;
+                }
+            }
         }
     }
 
@@ -125,6 +179,14 @@
             padding: 0;
             border: none;
             margin-right: unset;
+            align-self: center;
+            max-width: unset;
+
+            &__avatar {
+                height: 168px;
+                width: 168px;
+                margin: 0;
+            }
 
             &__buttons {
                 flex-direction: row;
@@ -147,6 +209,17 @@
 
                 &__count {
                     margin-left: 16px;
+                }
+            }
+
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 155px);
+                margin-top: 24px;
+                gap: 16px;
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 155px;
                 }
             }
         }
