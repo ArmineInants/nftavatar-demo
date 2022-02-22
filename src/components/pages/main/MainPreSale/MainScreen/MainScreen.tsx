@@ -51,7 +51,7 @@ export const MainScreen: React.FC = observer(() => {
 					<div className={style.center}>
 						<h1 className={cx(style.title)}>
 							<span className={style.inline}>
-								<span className={cx(style.accentText, 'blueText')}>Demo </span>
+								<span className={cx(style.accentText, 'blueText')}>NFT </span>
 								avatars
 							</span>
 							<span className={cx(style.subtitle)}>
