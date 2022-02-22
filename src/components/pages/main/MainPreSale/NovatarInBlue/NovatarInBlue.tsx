@@ -91,7 +91,7 @@ export const NovatarInBlue: React.FC = () => {
 							<ClickText className={style.clickText} />
 							<div className={style.textTimes}>
 								NOVATARS on{' '}
-								<span className={'blueText'}>
+								<span className={'accentText'}>
 									THE <br className="show-mobile" /> Times square
 								</span>
 							</div>

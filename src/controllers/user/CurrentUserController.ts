@@ -122,12 +122,12 @@ export class CurrentUserController {
 				return false;
 			}
 
-			const { id, nickname, avatarId, unreadTransactions } = user;
+			const { walletAddress, nickname, avatarId, state } = user;
 			this.nickname = nickname;
 			this.avatarId = avatarId;
-			this.walletId = id;
-			this.unreadTransactions = unreadTransactions;
-
+			this.walletId = walletAddress;
+			// this.unreadTransactions = unreadTransactions;
+			console.log(state);
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 			const email = await apiController.getUserWishlistEmail();
 
@@ -156,7 +156,7 @@ export class CurrentUserController {
 
 		await this.sign();
 		await this.init();
-		if (!this.root.preventRedirect) {
+		if (!this.root.preventRedirect && this.walletId) {
 			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
 		}
 

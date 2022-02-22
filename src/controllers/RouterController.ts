@@ -57,8 +57,7 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 
 			// тригерим авторизацию если юзер зашел с метамаска мобильного
 			await triggerGameStartIfMetamaskMobile(root);
-
-			if (match?.params.id) {
+			if (match?.params.id && match?.params.id !== 'null') {
 				await root.userProfile.getUserInfoByWalletId(match.params.id);
 			}
 		},

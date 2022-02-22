@@ -202,6 +202,7 @@ class Web3Controller {
 		await this.enableProvider();
 
 		// Use web3 to get the user's accounts.
+		if (!this.web3) return;
 		const accounts = await this.web3.eth.getAccounts();
 
 		this.accounts = accounts;
@@ -311,6 +312,7 @@ class Web3Controller {
 
 	checkIsRightNetwork = async (): Promise<boolean> => {
 		this.currentNetworkId = await this.getCurrentNetworkId();
+		console.log('eee', this.currentNetworkId, controller.appSettings?.network.id);
 		if (this.currentNetworkId === null) return false;
 		this.isRightNetwork = this.currentNetworkId === controller.appSettings?.network.id;
 		return this.isRightNetwork;
