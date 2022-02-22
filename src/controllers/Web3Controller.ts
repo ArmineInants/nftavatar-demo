@@ -235,7 +235,7 @@ class Web3Controller {
 		if (!this.web3Inited || this.web3InitInProgress) await this.init();
 
 		// show wallet instructions if metamask or other wallet is not enabled
-		await controller.registration.showInstructionsIfNotSetProvider();
+		controller.registration.showInstructionsIfNotSetProvider();
 
 		// check right walletId after init web3 and logout user if not
 		const walletId = this.getCurrentWalletId();

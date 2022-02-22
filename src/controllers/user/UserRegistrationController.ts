@@ -102,12 +102,12 @@ export class UserRegistrationController {
 		this.form.reset();
 	};
 
-	showInstructionsIfNotSetProvider = async (): Promise<void> => {
+	showInstructionsIfNotSetProvider = (): void => {
 		if (!web3Controller.isProviderSet) {
 			if (browserType() === EBrowser.Safari || isMobileOrTablet()) {
 				const { selectProvider } = web3Controller;
 
-				await selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect);
+				selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect);
 
 				return;
 			}
