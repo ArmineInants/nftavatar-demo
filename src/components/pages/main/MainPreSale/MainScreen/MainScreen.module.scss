@@ -228,7 +228,6 @@
 
 					span {
 						font-weight: 700;
-						color: $nipple_1;
 					}
 				}
 
@@ -246,7 +245,7 @@
 					&::before {
 						content: "";
 						display: block;
-						background: #56CCF2;
+						background: #FFC404;
 						transform: rotate(45deg);
 						height: 12px;
 						width: 12px;
@@ -331,7 +330,7 @@
 				// line-height: 150%;
 				// text-transform: uppercase;
 				// width: 264px;
-				// // color: #56CCF2;
+				// // color: #FFC404;
 				// margin-left: 15px;
 				button {
 					padding: 0;
@@ -508,8 +507,8 @@
 				// 	}
 				// }
 			}
-			.blueText {
-				color: #56CCF2;
+			.accentText {
+				// color: #FFC404;
 				display: inline;
 				white-space: nowrap;
 			}
@@ -590,7 +589,7 @@
 
         &:hover {
             svg {
-                fill: #56CCF2 !important;
+                fill: #FFC404 !important;
             }
         }
 
@@ -642,7 +641,7 @@
                 height: 14px;
                 max-width: 14px;
                 max-height: 14px;
-                background-color: #56CCF2;
+                background-color: #FFC404;
             }
         }
     }

@@ -198,18 +198,18 @@
                         }
                     }
 
-                    .novatarsLeft {
-                        color: white;
-                        text-align: left;
-                        margin-left: 9px;
-                        @include respond-to($mobile) {
-                            font-style: normal;
-                            font-weight: normal;
-                            font-size: 17px;
-                            line-height: 30px;
-                            letter-spacing: 0.02em;
-                            margin: 0;
-                        }
+                }
+                .novatarsLeft {
+                    color: white !important;
+                    text-align: left;
+                    margin-left: 9px;
+                    @include respond-to($mobile) {
+                        font-style: normal;
+                        font-weight: normal;
+                        font-size: 17px;
+                        line-height: 30px;
+                        letter-spacing: 0.02em;
+                        margin: 0;
                     }
                 }
                 .rightBlock {
@@ -252,7 +252,7 @@
                     }
                 }
                 .novatarsLeft {
-                    color: white;
+                    color: white !important;
                     font-size: 18px;
                     line-height: 30px;
                     letter-spacing: 0.02em;
@@ -290,17 +290,20 @@
                     font-size: 12px;
                     line-height: 18px;
                     text-align: center;
-                    color: rgba(255, 255, 255, 0.6);
+                    // color: rgba(255, 255, 255, 0.6);
         
                     padding: 16px;
                     opacity: 0;
                 }
 
-                .warning {
-                    font-family: $fontFamilySecond;
-                }
             }
             ///
+        }
+        .warning {
+            font-family: $fontFamilySecond;
+            color: #fff;
+            font-size: 12px;
+            line-height: 18px;
         }
 
         .content {
@@ -355,6 +358,10 @@
                 }
                 @include respond-to($watch) {
                     padding-bottom: 70px;
+                }
+                .novatarsLeft {
+                    color: white;
+                    margin-top: 10px;
                 }
                 .title {
                     margin-bottom: 8px;
@@ -572,7 +579,6 @@
             letter-spacing: 0.02em;
             text-transform: uppercase;
             text-align: center;
-            color: $nipple_1;
         }
 
         @include respond-to($tablet) {
@@ -605,7 +611,7 @@
             &::before {
                 content: "";
                 display: block;
-                background: #56CCF2;
+                background: #FFC404;
                 transform: rotate(45deg);
                 height: 12px;
                 width: 12px;
@@ -619,7 +625,7 @@
     font-size: 18px;
     line-height: 28px;
     text-transform: uppercase;
-    color: #56CCF2;
+    color: #FFC404;
     margin-bottom: 16px;
     display: flex;
     justify-content: center;
@@ -633,7 +639,7 @@
     div {
         width: 10px;
         height: 10px;
-        background-color: $nipple_1;
+        background-color: #FFC404;
         transform: rotate(45deg);
         margin: 0 10px;
         flex-shrink: 0;
@@ -652,9 +658,6 @@
     color: #F498FB;
 }
 
-.lightblue {
-    color: $nipple_1;
-}
 .outline {
     &__wrapper {
         position: relative;
