@@ -5,7 +5,7 @@ import mainScreenPoster from 'static/images/poster.png';
 import profilePoster from 'static/images/profile_poster.jpeg';
 import { langService } from 'services/LangService';
 
-import timesScreenVideo from 'static/videos/Novatar_Feb10.mp4';
+import timesScreenVideo from 'static/videos/Novatar_TimeSquare.mp4';
 import timesScreenPoster from 'static/images/timesPoster.png';
 import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
