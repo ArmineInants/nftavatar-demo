@@ -6,14 +6,16 @@ import { range } from 'lodash';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Avatar } from 'components/common/Avatar/Avatar';
-// import { NotFound } from 'components/pages/notFound/NotFound';
+import { NotFound } from 'components/pages/notFound/NotFound';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { controller } from 'controllers/RootController';
+import { viewportScrollTo } from 'utils/viewport';
 import { getAvatarIconImageUrl } from 'utils/url';
 import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
 
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
+import { ReactComponent as AvatarDefault } from 'static/icons/AvatarIcon.svg';
 import Wishlist from './Wishlist';
 import style from './User.module.scss';
 
@@ -21,6 +23,7 @@ export const User: React.FC = observer(() => {
 	const {
 		avatarId,
 		walletId,
+		userState,
 		openSettingsModal,
 		isProfileWalletEqualCurrentUserWallet,
 		copyWalletToClipboard,
@@ -29,16 +32,15 @@ export const User: React.FC = observer(() => {
 	const { isRegistered } = controller.currentUser;
 	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
 
-
-	const user = {
-		state: {
-			reserved: 5,
-		},
+	const handleClickBuyAvatar = () => {
+		setTimeout(() => {
+			viewportScrollTo("avatar-reservation");
+		}, 1000);
 	};
 
-	// if (controller.userProfile.isPageNotFound()) {
-	// 	return <NotFound />;
-	// }
+	if (controller.userProfile.isPageNotFound()) {
+		return <NotFound />;
+	}
 
 	return (
 		<ConstrainedBox>
@@ -126,18 +128,31 @@ export const User: React.FC = observer(() => {
 					</div>
 					<h1 className={style.profile__content__title}>
 						My Novatars
-						<span className={style.profile__content__title__count}>
-							4
-						</span>
+						{
+							!!userState.reserved && (
+								<span className={style.profile__content__title__count}>
+									{userState.reserved}
+								</span>
+							)
+						}
 					</h1>
 					<div className={style.profile__content__avatars}>
 						<div className={style.profile__content__avatars__buttonWrapper}>
-
+							<Button
+								buttonType="transparent"
+								accent
+								to="/"
+								onClick={handleClickBuyAvatar}
+							>
+								<AvatarDefault className={style.profile__content__avatars__buttonWrapper__icon} />
+								Buy an avatar
+							</Button>
 						</div>
-						{range(user.state.reserved).map(() => (
-							<div className={style.profile__content__avatars__avatar}>
-								1
-							</div>
+						{userState.tokens.map(() => (
+							<div className={style.profile__content__avatars__avatar} />
+						))}
+						{range(userState.reserved - userState.tokens.length).map(() => (
+							<div className={style.profile__content__avatars__avatar} />
 						))}
 					</div>
 					<Wishlist />

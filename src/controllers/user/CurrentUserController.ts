@@ -24,6 +24,17 @@ export class CurrentUserController {
 	isBlocked = false;
 	nickname: string | null = null;
 	isInWishlist = false;
+	userState: {
+		bought: number;
+		claimed: number;
+		reserved: number;
+		tokens: number[];
+	} = {
+		bought: 0,
+		claimed: 0,
+		reserved: 0,
+		tokens: [],
+	};
 	// email: string | null = null;
 	avatarId: number | null = null;
 	unreadTransactions = 0;
@@ -126,6 +137,7 @@ export class CurrentUserController {
 			this.nickname = nickname;
 			this.avatarId = avatarId;
 			this.walletId = walletAddress;
+			this.userState = state;
 			// this.unreadTransactions = unreadTransactions;
 			console.log(state);
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
