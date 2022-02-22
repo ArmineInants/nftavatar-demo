@@ -50,10 +50,12 @@ const providers = {
 
 const getWeb3Instance = async (provider: EProviders): Promise<Web3> => {
 	try {
+		alert(`getWeb3Instance ${provider}`)
 		const web3 = await providers[provider]();
 		return web3;
 	} catch (error) {
 		console.error('getWeb3 error', error);
+		alert(`getWeb3 error ${error}`)
 		return import('web3').then((Web3) => {
 			return new Web3.default(null);
 		});
@@ -65,9 +67,11 @@ const getWeb3 = async (type: getWeb3Type, provider: EProviders): Promise<Web3> =
 		// Wait for loading completion to avoid race conditions with web3 injection timing.
 		if (type === 'addListener') {
 			window.addEventListener('load', async () => {
+				alert('addListener')
 				resolve(await getWeb3Instance(provider));
 			});
 		} else if (type === 'execute') {
+			alert('execute')
 			resolve(await getWeb3Instance(provider));
 		}
 	});
