@@ -37,6 +37,7 @@ import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
+import { isMobileOrTablet } from 'utils/responsive';
 
 configure({
 	enforceActions: 'never',
@@ -189,7 +190,8 @@ export class RootController {
 		if (preventRedirect) {
 			this.preventRedirect = preventRedirect;
 		}
-		if (web3Controller.isProviderSet) {
+
+		if (web3Controller.isProviderSet || isMobileOrTablet()) {
 			await web3Controller.resetControllerAndProvider();
 		}
 
