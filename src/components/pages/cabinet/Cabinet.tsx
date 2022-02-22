@@ -22,7 +22,11 @@ export const Cabinet = observer(() => {
 	}
 
 	if (window.location.pathname === ERoute.Cabinet)
-		return <Redirect to={getReplacedUrlById(ERoute.User, user.walletId)} />;
+		return (
+			<Redirect
+				to={getReplacedUrlById(ERoute.User, user.walletId === null ? '' : user.walletId)}
+			/>
+		);
 
 	return (
 		<ConstrainedBox wrapperClass={style.wrapper} boxClass={style.box}>

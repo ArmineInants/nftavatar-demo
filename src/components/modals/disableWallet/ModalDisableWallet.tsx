@@ -10,7 +10,7 @@ export const ModalDisableWallet: React.FC = observer(() => {
 	const { isOpenedDisabledWalletModal, disableWallet, closeDisableWalletModal } =
 		controller.wallet;
 	const { walletId } = controller.currentUser;
-	const walletString = walletId !== null ? `(${walletId.slice(0, 7)}...)` : '';
+	const walletString = !!walletId && walletId !== null ? `(${walletId.slice(0, 7)}...)` : '';
 	return (
 		<Modal
 			header={{

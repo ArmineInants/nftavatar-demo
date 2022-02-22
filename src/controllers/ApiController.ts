@@ -92,7 +92,7 @@ class ApiController {
 	}
 
 	async getUserWishlistEmail() {
-		const resp = await axiosInstance.get('/user/wishlist/email');
+		const resp = await axiosUserInstance.post('/wishlist/email', {});
 		return resp.data.result;
 	}
 
@@ -157,11 +157,11 @@ class ApiController {
 	}
 
 	async addToWishlist(email: string) {
-		return await axiosInstance.patch('/user/wishlist', { email });
+		return await axiosUserInstance.post('/wishlist', { email });
 	}
 
 	async removeFromWishlist() {
-		return await axiosInstance.patch('/user/wishlist', { email: '' });
+		return await axiosUserInstance.post('/wishlist', { email: '' });
 	}
 
 	async getUserInfoByWalletId(walletId: string) {
