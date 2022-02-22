@@ -1,255 +1,147 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
 
-.section {
-    // margin-top: 128px;
-    margin-bottom: 96px;
-    position: relative;
-    // overflow-x: hidden;
-    // overflow-y: visible;
-    @include respond-to($tablet) {
-        margin-bottom: 72px;
-        // margin-top: 40px;
-    }
-    @include respond-to($mobile) {
-        margin-bottom: 56px;
-        // margin-top: 32px;
-    }
-    .wrapper {
-        text-align: center;
-        position: relative;
-        background: rgba(34, 27, 88, 0.92);
-        padding-top: 40px;
-        @include respond-to($mobile) {
-            padding-top: 30px;
+.wishlist {
+    display: flex;
+    height: 356px;
+    margin-top: 24px;
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 25px;
+        color: white;
+        background: $bgOverlay;
+        flex: 1;
+
+        &__title {
+            font-size: 48px;
+            line-height: 50px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
         }
 
-        .titleBlock {
+        &__description {
+            max-width: 302px;
+            margin-top: 24px;
+            font-family: $fontFamilySecond;
+            font-size: 18px;
+            line-height: 28px;
+            text-align: center;
+        }
+    }
+
+    &__form {
+        position: relative;
+        min-width: 456px;
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        &__content {
             display: flex;
             flex-direction: column;
             align-items: center;
+            position: absolute;
+            right: 0;
+            bottom: 30px;
+            left: 0;
 
-            .title {
-                margin-bottom: 24px;
-            }
-
-            .description {
-                max-width: 596px;
+            &__inWishlistText {
                 color: white;
-            }
-            @include respond-to($mobile) {
-                padding: 0 15px;
-            }
-        }
-
-        .content {
-            display: flex;
-            align-items: baseline;
-            // justify-content: center;
-            position: relative;
-            margin-top: -50px;
-            // width: 1124px;
-            // height: 345px;
-            // border: 1px solid #56CCF2;
-            // background: rgba(255, 255, 255, 0.1);
-            // /* Box Glass: Type 2 */
-
-            // box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-            // backdrop-filter: blur(8px);
-            // margin-left: -16px;
-            // margin-right: -16px;
-
-            @include respond-to($tablet) {
-                align-items: flex-end;
-                margin-top: 40px;
+                font-size: 24px;
+                line-height: 26px;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                margin-top: 15px;
+                text-align: center;
+                max-width: 250px;
             }
 
-            @include respond-to($mobile) {
-                margin-top: 0px;
-            }
+            &__field {
+                margin-bottom: 15px;
 
-            .borderSvg {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-
-            }
-
-            .avatarBox {
-                width: 100%;
-            }
-            .leftBlock {
-                width: 50%;
-                position: absolute;
-                bottom: 84px;
-                left: 94px;
-                z-index: 2;
-                display: flex;
-                flex-direction: column;
-                // justify-content: flex-end;
-                // align-items: center;
-                // height: 210px;
-                // h1 {
-                //     height: 64px;
-                // }
-                @include respond-to($tablet) {
-                   width: 100%;
-                   top: unset;
-                   bottom: 80px;
-                   left: 0;
-                   justify-content: flex-end;
-                //    height: 50%;
-                   align-items: center;
-                //    padding-bottom: 110px;
-                //    height: 45%;
-                   padding-top: 0;
-                   padding: 0 12px;
-                }
-                @include respond-to($mobile) {
-                    // height: 60%;
-                    // padding-bottom: 95px;
-                }
-  
-                .connectButton {
-                    // margin: auto;
-                    // margin-top: 31px;
-                    width: 181px !important;
-                    height: 48px !important;
-                    white-space: nowrap;
-                    @include respond-to($tablet) {
-                        width: 224px !important;
-                        height: 64px !important;
-                    }
-                    @include respond-to($mobile) {
-                        width: 181px !important;
-                        height: 48px !important;
-                    }
-                    @include respond-to($watch) {
-                        font-size: 17px;
-                    }
-                }
-                .inWishlistText {
+                label {
                     color: white;
-                    text-align: left;
-                    font-size: 48px;
-                    line-height: 50px;
-                    letter-spacing: 0.02em;
                     text-transform: uppercase;
-                    margin-top: 19px;
-                    max-width: 320px;
-                    @include respond-to($tablet) {
-                        margin-bottom: 20px;
-                        text-align: center;
-                    }
-                    @include respond-to($mobile) {
-                        margin-bottom: 8px;
-                        font-size: 44px;
-                        line-height: 48px;
-                    }
+                    font-weight: bold;
+                    font-size: 12px;
+                    line-height: 150%;
+                    letter-spacing: 0.04em;
                 }
-                .emailWrap {
-                    text-align: left;
-                    margin-top: 20px;
-                    margin-bottom: 20px;
-                    label {
-                        color: white;
-                        text-transform: uppercase;
-                        font-weight: bold;
-                        font-size: 12px;
-                        line-height: 150%;
-                        letter-spacing: 0.04em;
+
+                input {
+                    margin-top: 8px !important;
+                    width: 264px;
+                    height: 48px;
+                    border-radius: 0;
+                    border: 1px solid #8E86D5;
+
+                    &::placeholder {
+                        color: #fff;
                     }
-                    input {
-                        margin-top: 8px !important;
-                        width: 264px;
-                        height: 48px;
-                        border-radius: 0;
-                        border: 1px solid #8E86D5;
-                    }
-                }
-                .buttonWrapper {
-                    display: flex;
-                    flex-direction: row;
-                    justify-content: flex-start;
-                    gap: 18px;
-                    align-items: flex-end;
-                    min-height: 54px;
-                    @include respond-to($tablet) {
-                        flex-direction: column;
-                        justify-content: center;
-                        align-items: center;
-                    }
-                    @include respond-to($mobile) {
-                        flex-direction: column;
-                        justify-content: center;
-                        align-items: center;
-                    }
-                }
-                .emailWarning {
-                    //position: absolute;
-                    //right: 0;
-                    //bottom: 0;
-                    display: flex;
-                    flex-direction: row;
-                    @include respond-to($mobile) {
-                        align-items: center;
-                    }
-                    p{
-                        display: block;
-                        overflow-wrap: break-word;
-                        margin: 0;
-                        color: white;
-                        font-style: normal;
-                        font-weight: normal;
-                        font-size: 12px;
-                        line-height: 18px;
-                        letter-spacing: 0.01em;
-                        font-family: $fontFamilySecond;
-                        text-align: left;
-                        max-width: 125px;
-                        @include respond-to($tablet) {
-                            max-width: 350px;
-                        }
-                        @include respond-to($mobile) {
-                            max-width: 185px;
-                        }
-                    }
-                    svg {
-                        min-width: 24px;
-                        min-height: 21px;
-                        margin-right: 10px;
-                    }
-                }
-                .addButton {
-                    width: 208px !important;
-                    height: 48px !important;
-                    white-space: nowrap;
-                    @include respond-to($tablet) {
-                        width: 256px !important;
-                        height: 64px !important;
-                    }
-                    @include respond-to($mobile) {
-                        width: 208px !important;
-                        height: 48px !important;
-                    }
-                    @include respond-to($watch) {
-                        font-size: 17px;
-                    }
-                }
-                .warning {
-                    font-family: $fontFamilySecond;
                 }
             }
 
+            &__addButton {
+                width: 264px !important;
+                height: 48px !important;
+                letter-spacing: 0.04em;
+            }
+        }
+    }
+
+    @include respond-to($tablet) {
+        flex-direction: column;
+        margin-top: 40px;
+
+        &__text {
+            width: 100%;
+            padding: 22px 14px;
+
+            &__title {
+                font-size: 44px;
+                line-height: 48px;
+            }
+
+            &__description {
+                margin-top: 16px;
+                max-width: unset;
+            }
         }
 
-    }
-}
+        &__form {
+            width: 100%;
 
-.box {
-    position: relative;
-    padding: 0 !important;
+            &__content__addButton {
+                width: 204px !important;
+            }
+        }
+    }
+
+    @include respond-to($mobile) {
+        &__text {
+            justify-content: flex-start;
+            padding-top: 30px;
+            min-height: 329px;
+        }
+
+        &__form {
+            margin-top: -70px;
+            min-width: unset;
+        }
+
+        &__text {
+            width: 100%;
+            padding: 30px 15px;
+        }
+    }
 }
 
