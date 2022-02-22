@@ -31,15 +31,13 @@ import { gweiCostInEth } from 'constants/eth';
 import { EReload } from 'enum/reload';
 import { web3Controller } from 'controllers/Web3Controller';
 import { EProviders, EWalletName } from 'enum/web3';
-import { isCoinbaseBrowser, isMetamaskMobileBrowser } from 'utils/browser';
+import { isCoinbaseBrowser } from 'utils/browser';
 import { getAccessToken } from 'utils/axiosjwt';
 import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
 import { isMobileOrTablet } from 'utils/responsive';
-
-import { selectedProviderStorage } from 'web3/SelectedProviderStorage';
 
 configure({
 	enforceActions: 'never',
@@ -193,13 +191,8 @@ export class RootController {
 			this.preventRedirect = preventRedirect;
 		}
 
-		alert(`provider ${selectedProviderStorage.getProvider()}`)
-
 		if (web3Controller.isProviderSet || isMobileOrTablet()) {
-			alert('Mobile reset provider')
-			alert(selectedProviderStorage.getProvider())
 			await web3Controller.resetControllerAndProvider();
-			alert(selectedProviderStorage.getProvider())
 		}
 
 		if (isCoinbaseBrowser()) {
@@ -207,10 +200,10 @@ export class RootController {
 			return;
 		}
 
-		if (isMetamaskMobileBrowser()) {
-			await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
-			return;
-		}
+		// if (isMetamaskMobileBrowser()) {
+		// 	await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
+		// 	return;
+		// }
 
 		this.registration.showInstructionsIfNotSetProvider();
 	};
