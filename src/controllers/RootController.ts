@@ -39,6 +39,8 @@ import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
 import { isMobileOrTablet } from 'utils/responsive';
 
+import { selectedProviderStorage } from 'web3/SelectedProviderStorage';
+
 configure({
 	enforceActions: 'never',
 });
@@ -191,8 +193,13 @@ export class RootController {
 			this.preventRedirect = preventRedirect;
 		}
 
+		alert(`provider ${selectedProviderStorage.getProvider()}`)
+
 		if (web3Controller.isProviderSet || isMobileOrTablet()) {
+			alert('Mobile reset provider')
+			alert(selectedProviderStorage.getProvider())
 			await web3Controller.resetControllerAndProvider();
+			alert(selectedProviderStorage.getProvider())
 		}
 
 		if (isCoinbaseBrowser()) {
