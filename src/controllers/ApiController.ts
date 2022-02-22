@@ -48,7 +48,7 @@ class ApiController {
 	async getAppSettings(): Promise<IAppSettings> {
 		let response;
 		try {
-			response = await axios.get(`${apiHostUrl}/settings/get`);
+			response = await axios.get(`${apiHostUrl}/settings-service/settings`);
 		} catch (error) {
 			return {
 				chat: {
