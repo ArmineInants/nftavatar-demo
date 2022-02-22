@@ -24,9 +24,12 @@ export const connectToWalletConnect = (): Promise<Web3> => {
 			reject(); // фикс issue walletconnect. нужен чтобы отследить cancel в модалке
 		});
 
+		alert('ENABLE')
+
 		try {
 			await provider.enable();
-		} catch (e) {
+		} catch (e: any) {
+			alert(`${e.message} ${JSON.stringify(e, null, 4)}`)
 			reject();
 		}
 
