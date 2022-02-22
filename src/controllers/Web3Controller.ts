@@ -79,8 +79,6 @@ class Web3Controller {
 		if (!this.web3 && !!provider && !this.web3InitInProgress) {
 			this.web3InitInProgress = true;
 
-			alert(`provider ${provider}`)
-
 			this.web3 = await getWeb3(this.isWindowLoaded ? 'execute' : 'addListener', provider);
 
 			if (this.web3) {
@@ -118,9 +116,7 @@ class Web3Controller {
 
 			await this.init();
 			await controller.currentUser.startAction();
-			alert(`6 ${provider}`)
 		} catch (error: any) {
-			alert(`-1 ${provider}`)
 			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
 				// controller.registration.openMetamaskLockedModal();
 				// controller.toast.makeToast('Please login to your Metamask', 'warning');

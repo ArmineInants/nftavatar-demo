@@ -43,11 +43,8 @@ export class CurrentUserController {
 	}
 
 	init = async (withoutReset?: boolean): Promise<void> => {
-		alert(`init 1`)
 		!withoutReset && this.reset();
-		alert(`init 2`)
 		if (apiController.isUserLogged()) {
-			alert(`init 3`)
 			await this.load();
 		}
 	};
@@ -161,7 +158,6 @@ export class CurrentUserController {
 		await this.sign();
 		await this.init();
 		if (!this.root.preventRedirect) {
-			alert(`st change`)
 			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
 		}
 
