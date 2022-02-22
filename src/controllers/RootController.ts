@@ -38,6 +38,7 @@ import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
 import { isMobileOrTablet } from 'utils/responsive';
+import { isMetamaskMobileBrowser } from 'utils/browser';
 
 configure({
 	enforceActions: 'never',
@@ -200,10 +201,10 @@ export class RootController {
 			return;
 		}
 
-		// if (isMetamaskMobileBrowser()) {
-		// 	await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
-		// 	return;
-		// }
+		if (isMetamaskMobileBrowser()) {
+			await web3Controller.selectProvider(EProviders.Common, EWalletName.Metamask);
+			return;
+		}
 
 		this.registration.showInstructionsIfNotSetProvider();
 	};

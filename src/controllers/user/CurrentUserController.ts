@@ -43,8 +43,11 @@ export class CurrentUserController {
 	}
 
 	init = async (withoutReset?: boolean): Promise<void> => {
+		alert(`init 1`)
 		!withoutReset && this.reset();
+		alert(`init 2`)
 		if (apiController.isUserLogged()) {
+			alert(`init 3`)
 			await this.load();
 		}
 	};
@@ -57,15 +60,21 @@ export class CurrentUserController {
 		if (!this.walletId) return;
 
 		const nonce: any = await apiController.getNonce(this.walletId);
+
+		alert(`sign1`)
 		const sign: any = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
+		alert(`sign2`)
 		await apiController.signUser(this.walletId, sign);
+		alert(`sign3`)
 		if (web3Controller.selectedWeb3Provider === null) {
 			throw new Error('provider is not selected');
 		}
 		selectedProviderStorage.setProvider(web3Controller.selectedWeb3Provider);
+		alert(`sign4`)
 		this.root.analytics.sendEvent('login', {
 			loginMethod: web3Controller.selectedWeb3Provider,
 		});
+		alert(`sign5`)
 		this.isAuthorized = true;
 	};
 
@@ -143,22 +152,33 @@ export class CurrentUserController {
 	};
 
 	startAction = async (): Promise<boolean> => {
+		alert(`st1`)
 		this.walletId = web3Controller.getCurrentWalletId();
 
 		if (!this.walletId) return false;
 
+		alert(`st2`)
+
 		const isUserRegistered = await this.checkIsUserRegistered();
 
 		if (!isUserRegistered) {
+			alert(`st3`)
 			this.root.registration.openRegistration();
 			return false;
 		}
 
+		alert(`st4`)
+
 		await this.sign();
+		alert(`st5`)
 		await this.init();
+		alert(`st6`)
 		if (!this.root.preventRedirect) {
+			alert(`st change`)
 			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
 		}
+
+		alert(`st posl`)
 
 		return true;
 	};

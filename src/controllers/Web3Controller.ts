@@ -93,22 +93,17 @@ class Web3Controller {
 	};
 
 	selectProvider = async (provider: EProviders, walletName: EWalletName | null) => {
-		alert(`1 ${provider}`)
 		controller.isGlobalLoading = true;
 		controller.closeWalletSelectionModal();
 		this.reset();
 
 		this.selectedWalletName = walletName;
 
-		alert(`2 ${provider}`)
-
 		if (provider === EProviders.Common && !window['ethereum'] && !isMobileOrTablet()) {
 			controller.registration.openMetaMaskInstructions();
 			controller.isGlobalLoading = false;
 			return;
 		}
-
-		alert(`3 ${provider}`)
 
 		this.selectedWeb3Provider = provider;
 		try {
@@ -119,10 +114,7 @@ class Web3Controller {
 				}, 15 * 1000);
 			}
 
-			alert(`4 ${provider}`)
-
 			await this.init();
-			alert(`5 ${provider}`)
 			await controller.currentUser.startAction();
 			alert(`6 ${provider}`)
 		} catch (error: any) {
