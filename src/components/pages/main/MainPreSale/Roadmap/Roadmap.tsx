@@ -116,7 +116,6 @@ const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {
 });
 
 export const Roadmap: React.FC = () => {
-	console.log('ROADMAP', ROADMAP);
 	return (
 		<section className={styles.section}>
 			<ConstrainedBox>
