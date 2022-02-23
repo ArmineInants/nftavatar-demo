@@ -192,7 +192,7 @@ export class RootController {
 			this.preventRedirect = preventRedirect;
 		}
 
-		if (web3Controller.isProviderSet || isMobileOrTablet()) {
+		if (web3Controller.isProviderSet && !isMobileOrTablet()) {
 			await web3Controller.resetControllerAndProvider();
 		}
 
