@@ -31,12 +31,14 @@ import { gweiCostInEth } from 'constants/eth';
 import { EReload } from 'enum/reload';
 import { web3Controller } from 'controllers/Web3Controller';
 import { EProviders, EWalletName } from 'enum/web3';
-import { isCoinbaseBrowser, isMetamaskMobileBrowser } from 'utils/browser';
+import { isCoinbaseBrowser } from 'utils/browser';
 import { getAccessToken } from 'utils/axiosjwt';
 import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
+import { isMobileOrTablet } from 'utils/responsive';
+import { isMetamaskMobileBrowser } from 'utils/browser';
 
 configure({
 	enforceActions: 'never',
@@ -189,7 +191,8 @@ export class RootController {
 		if (preventRedirect) {
 			this.preventRedirect = preventRedirect;
 		}
-		if (web3Controller.isProviderSet) {
+
+		if (web3Controller.isProviderSet && !isMobileOrTablet()) {
 			await web3Controller.resetControllerAndProvider();
 		}
 

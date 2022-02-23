@@ -57,6 +57,7 @@ export class CurrentUserController {
 		if (!this.walletId) return;
 
 		const nonce: any = await apiController.getNonce(this.walletId);
+
 		const sign: any = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
 		await apiController.signUser(this.walletId, sign);
 		if (web3Controller.selectedWeb3Provider === null) {
