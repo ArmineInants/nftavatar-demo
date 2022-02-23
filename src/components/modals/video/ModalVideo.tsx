@@ -42,9 +42,10 @@ export const ModalVideo: React.FC = observer(() => {
 					autoPlay
 					onLoad={setWidth}
 					loop
+					playsInline
 					// poster={timesVideoPosterModal}
 				>
-					<source src={timesVideoPath} type="video/mp4" />
+					<source src={timesVideoPath + '#t=0.1'} type="video/mp4" />
 				</video>
 			</div>
 		</Modal>
