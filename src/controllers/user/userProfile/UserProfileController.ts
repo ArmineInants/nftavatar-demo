@@ -18,6 +18,17 @@ export class UserProfileController extends PageController {
 	nickname: string | null = null;
 	avatarId: number | null = null;
 	email: string | null = null;
+	userState: {
+		bought: number;
+		claimed: number;
+		reserved: number;
+		tokens: number[];
+	} = {
+		bought: 0,
+		claimed: 0,
+		reserved: 0,
+		tokens: [],
+	};
 
 	isBlocked = false;
 
@@ -44,6 +55,7 @@ export class UserProfileController extends PageController {
 			nickname: observable,
 			email: observable,
 			avatarId: observable,
+			userState: observable,
 			isBlocked: observable,
 			getUserInfoStatus: observable,
 			getNovatarsStatus: observable,
@@ -71,6 +83,7 @@ export class UserProfileController extends PageController {
 		) {
 			this.nickname = this.root.currentUser.nickname;
 			this.avatarId = this.root.currentUser.avatarId;
+			this.userState = this.root.currentUser.userState;
 			this.isBlocked = this.root.currentUser.isBlocked;
 			this.walletId = walletId;
 
@@ -92,6 +105,7 @@ export class UserProfileController extends PageController {
 
 			this.nickname = response.data.nickname;
 			this.avatarId = response.data.avatarId;
+			this.userState = response.data.state;
 			this.isBlocked = response.data.isBlocked;
 
 			this.walletId = walletId;
@@ -165,6 +179,12 @@ export class UserProfileController extends PageController {
 		this.walletId = null;
 		this.nickname = null;
 		this.avatarId = null;
+		this.userState = {
+			bought: 0,
+			claimed: 0,
+			reserved: 0,
+			tokens: [],
+		};
 		this.totalNovatars = null;
 		this.isBlocked = false;
 		this.email = null;

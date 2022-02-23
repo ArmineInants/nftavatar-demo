@@ -2,404 +2,280 @@
 @import 'src/styles/common/mixins';
 @import 'src/styles/common/colors';
 
-.content {
-    &_hidden {
-        margin-top: -$headerHeight;
-        padding-top: $headerHeight;
-        overflow: hidden;
+.profile {
+    display: flex;
+    flex: 1;
+    margin-top: 48px;
+    margin-bottom: 72px;
 
-        @include respond-to($mobile) {
-            margin-top: -$headerHeightMobile;
-            padding-top: $headerHeightMobile;
-        }
-    }
-}
-
-.userPage {
-    padding: 32px 0 96px 0;
-    color: white;
-    background: #120C40;
-
-    &__header {
-        position: relative;
-        // display: grid;
-        // grid-template-columns: 1fr 1fr;
-        margin-bottom: 64px;
-        .ellipse1 {
-            position: absolute;
-            top: -300px;
-            left: -500px;
-            height: 861px;
-		}
-        .ellipse2 {
-            position: absolute;
-            bottom: -400px;
-            right: -500px;
-            height: 861px;
-		}
-
-        @include respond-to($tablet) {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 40px;
-            .ellipse1 {
-                position: absolute;
-                top: -300px;
-                left: -500px;
-                height: 761px;
-            }
-            .ellipse2 {
-                position: absolute;
-                bottom: -400px;
-                right: -500px;
-                height: 761px;
-            }
-        }
-
-        @include respond-to($mobile) {
-            margin-bottom: 32px;
-            .ellipse1 {
-                position: absolute;
-                top: -300px;
-                left: -500px;
-                height: 761px;
-            }
-            .ellipse2 {
-                position: absolute;
-                bottom: -400px;
-                right: -500px;
-                height: 761px;
-            }
-        }
-    }
-
-    &__balanceWrapper {
-        margin-top: 18px;
-
-        @include respond-to($tablet) {
-            margin-top: 32px;
-        }
-    }
-
-    &__userInfo {
-        display: flex;
-        margin-right: 8px;
-        flex-direction: column;
-        align-items: center;
-
-        @include respond-to($tablet) {
-            margin-bottom: unset;
-        }
-
-        @include respond-to($mobile) {
-        }
-    }
-
-    &__breadcrumbs {
-        margin-bottom: 32px;
-    }
-
-    &__blockedAlert {
-        padding: 4px 12px;
-        background: $mythical_2;
-        border-radius: 8px;
-        margin: 12px auto 24px 0;
-
-        @include respond-to($mobile) {
-            margin: 12px auto 0;
-        }
-    }
-
-    &__userButtons {
-        display: flex;
-        &>*:first-child {
-            margin-right: 20px;
-        }
-
-        // @include respond-to($mobile) {
-        //     margin-top: 24px;
-        // }
-        @include respond-to($watch) {
-            flex-direction: column;
-            align-items: center;
-            &>*:first-child {
-                margin-right: 0px;
-                margin-bottom: 20px;
-            }
-        }
-    }
-
-    &__userButton {
-        padding: 8px 16px;
-        width: 100%;
-
-        // @include respond-to($mobile) {
-        //     padding: 8px 14px;
-        // }
-    }
-
-    &__reportButton {
-        margin-top: 64px;
-        width: 176px;
-        height: 48px;
-
-        // @include respond-to($mobile) {
-        //     margin-top: 24px;
-        // }
-    }
-
-    &__avatarWrapper {
-        display: flex;
-        align-items: center;
-        width: 168px;
-        height: 168px;
-
-        // @include respond-to($mobile) {
-        //     margin-bottom: 24px;
-        // }
-    }
-
-    &__nameAndButtons {
+    &__card {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        align-self: flex-start;
         align-items: center;
-        padding: 32px 0;
-        // margin-left: 32px;
-        color: white;
-        text-align: center;
-        .myWallet {
+        padding: 48px 56px;
+        max-width: 264px;
+        border: 2px solid rgba(34, 27, 88, 0.92);
+        margin-right: 27px;
+
+        &__avatar {
+            height: 168px;
+            width: 168px;
+            border: 3px solid #251f97;
+        }
+
+        &__myWallet {
+            margin-top: 24px;
             font-size: 24px;
             line-height: 26px;
             letter-spacing: 0.02em;
             text-transform: uppercase;
-            margin-bottom: 8px;
-            // @include respond-to($mobile) {
-            //     font-size: 34px;
-            //     line-height: 36px;
-            //     margin-bottom: 16px;
-            // }
+            color: #FFFFFF;
+            white-space: nowrap;
         }
 
-        .nickname {
-            // max-width: 3150px;
-            margin-bottom: 32px;
-
-            // @include respond-to($mobile) {
-            //     max-width: 100%;
-            // }
+        &__nickname {
+            margin-top: 16px;
+            font-family: $fontFamilySecond;
+            font-size: 18px;
+            line-height: 28px;
+            color: #ACDBFD;
         }
 
-        // @include respond-to($mobile) {
-        //     margin-left: unset;
-        //     padding: unset;
-        //     text-align: center;
-        //     align-items: flex-start;
-        // }
-    }
-}
+        &__buttons {
+            display: flex;
+            flex-direction: column;
+            margin-top: 24px;
 
-.noNovatar {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    .novatarIcon {
-        width: 40px;
-        height: 51px;
-        fill: #414379;
-    }
-
-    &Title {
-        color: #FFFFFF;
-        margin-top: 28px;
-    }
-
-    &Text {
-        margin-top: 16px;
-        color: #FFFFFF;
-    }
-
-}
-
-.reservedNovatars {
-    position: relative;
-    z-index: 2;
-
-    .title {
-        padding-bottom: 48px;
-        @include respond-to($tablet) {
-            padding-bottom: 38px;
-        }
-        @include respond-to($mobile) {
-            padding-bottom: 24px;
-        }
-    }
-
-    .reservationWrapper {
-        display: grid;
-        grid-template-rows: repeat(1, 1fr);
-        grid-template-columns: 1fr 464px;
-        grid-gap: 112px;
-
-        @include respond-to($laptop) {
-            grid-gap: 64px;
-        }
-
-        @include respond-to($tablet) {
-            grid-template-rows: repeat(2, max-content);
-            grid-template-columns: repeat(1, 1fr);
-            grid-gap: 36px;
-        }
-    }
-}
-.avatarsBg {
-    position: absolute;
-    top: 100px;
-    left: 0;
-    width: 100%;
-    img {
-        width: 100%;
-    }
-}
-
-.buyBlock {
-    width: 100%;
-    max-width: 456px;
-    background: rgba(34, 27, 88, 0.92);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    margin: 127px auto 0;
-    // justify-content: space-between;
-    align-items: center;
-    position: relative;
-    // height: 358px;
-
-    @include respond-to($tablet) {
-        margin-top: 387px;
-    }
-    @include respond-to($mobile) {
-        margin-top: 264px;
-
-    }
-    // @include respond-to($watch) {
-    //     height: 670px;
-    // }
-
-    .discordBtn {
-        svg {
-            margin-right: 13px;
-            path {
-                fill: #221F5C;
+            &__firstButton,
+            &__secondButton {
+                font-weight: bold !important;
+                font-size: 16px;
+                line-height: 150%;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                width: 152px !important;
             }
-        }
-        @include respond-to($mobile) {
-           button {
-               width: 100% !important;
-           }
 
-        }
-        @include respond-to($watch) {
-            button {
-                font-size: 18px;
+            &__secondButton {
+                margin-top: 20px;
             }
         }
     }
-    h1 {
-        color: white;
-        font-size: 48px;
-        text-transform: uppercase;
-        font-weight: normal;
-        margin-bottom: 24px;
-        @include respond-to($laptop) {
-            font-size: 43px;
-        }
-        @include respond-to($tablet) {
-            font-size: 48px;
-        }
-        @include respond-to($mobile) {
-            font-size: 32px;
-            line-height: 36px;
-        }
-        @include respond-to($watch) {
-            font-size: 28px;
-            line-height: 32px;
-        }
-    }
-    p {
-        font-size: 18px;
-        line-height: 28px;
-        margin-bottom: 24px;
-        font-family: Inter;
-        color: white;
-    }
-    .avatar {
-        // position: absolute;
-        width: 100%;
-        height: auto;
-        // @include respond-to($tablet) {
-        //     height: auto;
-        //     width: 59%;
-        //     bottom: 50%;
-        // }
-        // @include respond-to($mobile) {
-        //     width: calc(100% + 66px);
-        //     left: -35px;
-        //     top: -17px;
-        //     bottom: unset;
-        
-        // }
-        // @include respond-to($watch) {
-        //     top: -6px;
-        
-        // }
-        
-    }
-    // .right {
-    //     right: 0;
-    //     left: unset;
-    //     @include respond-to($tablet) {
-    //         right: 10px;
-    //     }
-    //     @include respond-to($mobile) {
-    //         display: none;
-    //     }
-    // }
-}
-.buyTopBlock {
-    padding: 64px 50px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    width: 100%;
-    height: 100%;
-    @include respond-to($mobile) {
-        padding: 50px 16px;
-    }
-    .center {
-        width: 406px;
-        text-align: center;
+
+    &__content {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
-        @include respond-to($laptop) {
-            width: 355px;
+        flex: 1;
+
+        &__title {
+            margin-top: 48px;
+            font-size: 56px;
+            line-height: 60px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: white;
+            white-space: nowrap;
+
+            &__count {
+                margin-left: 20px;
+                color: #ACDBFD;
+            }
         }
-        @include respond-to($tablet) {
-            width: 406px;
-        }
-        @include respond-to($mobile) {
+
+        &__tabs {
+            display: flex;
             width: 100%;
+            border-bottom: 2px solid rgba(white, 0.2);
+
+            &__tab {
+                font-family: $fontFamilySecond;
+                font-size: 20px;
+                line-height: 30px;
+                color: white;
+                margin-right: 32px;
+                padding-bottom: 16px;
+                background: none;
+                border: none;
+                cursor: default;
+                white-space: nowrap;
+
+                &_active {
+                    color: $nipple_1;
+                    position: relative;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: -2px;
+                        height: 2px;
+                        background-color: $nipple_1;
+                    }
+                }
+            }
         }
-    }
-    @include respond-to($tablet) {
-        padding-bottom: 56px;
-    }
-    @include respond-to($mobile) {
-        padding: 43px 13px 40px;
+
+        &__avatars {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 261px);
+            justify-content: center;
+            gap: 27px;
+            margin-top: 35px;
+
+            &__buttonWrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(180deg, #241880 0%, rgba(34, 31, 92, 0) 100%);
+
+                &__icon {
+                    width: 18px;
+                    height: 18px;
+                    margin-right: 12px;
+                }
+
+                button {
+                    font-weight: bold !important;
+                    font-size: 16px;
+                    line-height: 150%;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                    width: 216px !important;
+                }
+            }
+
+            &__buttonWrapper,
+            &__avatar {
+                border: 3px solid #251f97;
+                height: 261px;
+            }
+        }
     }
 
+    @include respond-to($laptop) {
+        &__content {
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 230px);
+
+                &__buttonWrapper {
+                    button {
+                        width: 200px !important;
+                    }
+                }
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 230px;
+                }
+            }
+        }
+    }
+
+    @include respond-to($tablet) {
+        margin-bottom: 64px;
+
+        &__card {
+            max-width: 151px;
+            padding: 0 0 27px 0;
+
+            &__avatar {
+                margin: -2px -1px 0 -1px;
+                height: 150px;
+                width: 151px;
+            }
+
+            &__buttons {
+                &__firstButton,
+                &__secondButton {
+                    white-space: nowrap;
+                    width: 118px !important;
+                }
+            }
+        }
+
+        &__content {
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 240px);
+
+                &__buttonWrapper {
+                    &__icon {
+                        margin-right: 8px;
+                    }
+
+                    button {
+                        width: 164px !important;
+                    }
+                }
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 240px;
+                }
+            }
+        }
+    }
+
+    @include respond-to($mobile) {
+        margin-top: 32px;
+        margin-bottom: 48px;
+        flex-direction: column;
+
+        &__card {
+            padding: 0;
+            border: none;
+            margin-right: unset;
+            align-self: center;
+            max-width: unset;
+
+            &__avatar {
+                height: 168px;
+                width: 168px;
+                margin: 0;
+            }
+
+            &__buttons {
+                flex-direction: row;
+                justify-content: center;
+
+                &__secondButton {
+                    margin-top: 0;
+                    margin-left: 20px;
+                }
+            }
+        }
+
+        &__content {
+            margin-top: 49px;
+
+            &__title {
+                margin-top: 40px;
+                font-size: 44px;
+                line-height: 48px;
+
+                &__count {
+                    margin-left: 16px;
+                }
+            }
+
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 156px);
+                margin-top: 24px;
+                gap: 16px;
+
+                &__buttonWrapper {
+                    button {
+                        width: 143px !important;
+                    }
+                }
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 155px;
+                }
+            }
+        }
+    }
 }
