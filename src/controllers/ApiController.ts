@@ -186,7 +186,7 @@ class ApiController {
 	async getSupply() {
 		const response = await axiosInstance.get('/market');
 
-		return response.data;
+		return response.data.result;
 	}
 
 	async getUserSupply() {

@@ -1,4 +1,4 @@
-import { makeAutoObservable, reaction } from 'mobx';
+import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
@@ -37,18 +37,21 @@ export class HomeController {
 	onArrive(): void {
 		this.appearing.init();
 		// this.parallax.init();
-		const checkPresaleDateInterval = setInterval(() => {
-			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
-		}, 1000);
-		reaction(
-			() => this.isPresaleDateNotExpired,
-			async () => {
-				if (!this.isPresaleDateNotExpired) {
-					clearInterval(checkPresaleDateInterval);
-					await this.root.home.reserveController.onArrive();
-				}
-			}
-		);
+		// const checkPresaleDateInterval = setInterval(() => {
+		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+		// }, 1000);
+		if (!this.isPresaleDateNotExpired) {
+			this.root.home.reserveController.onArrive();
+		}
+		// reaction(
+		// 	() => this.isPresaleDateNotExpired,
+		// 	async () => {
+		// 		if (!this.isPresaleDateNotExpired) {
+		// 			clearInterval(checkPresaleDateInterval);
+		// 			await this.root.home.reserveController.onArrive();
+		// 		}
+		// 	}
+		// );
 	}
 
 	openCongratsBuyNovatar = (transactionHash: string): void => {
@@ -79,5 +82,9 @@ export class HomeController {
 
 	closeTwitterModal = () => {
 		this.isOpenedTwitterModal = false;
+	};
+
+	setPresaleDate = (date: number) => {
+		this.presaleDate = date;
 	};
 }

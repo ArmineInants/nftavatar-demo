@@ -167,7 +167,7 @@ export class RootController {
 			await this.triggerGameStartIfNeeded();
 
 			// const novatarsExpDate = await apiController.getNovatarsExpDate();
-			// const novatarsCounts = await apiController.getNovatarsSupply();
+			// const novatarsCounts = await apiController.getSupply();
 			// this.novatarsBreakTime = novatarsExpDate.data.Result.legendary * 1000;
 			// this.novatarsCounts = novatarsCounts.data;
 			this.isGlobalLoading = false;

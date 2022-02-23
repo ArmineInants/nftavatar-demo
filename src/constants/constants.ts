@@ -9,13 +9,14 @@ export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
-export const PRESALE_DATE = 1645988400000;
+// export const PRESALE_DATE = 1645988400000;
+export const PRESALE_DATE = 164598840;
 
 export const PRESALE_AMOUNTS = 5;
 
 export const STAGING_CONFIG = {
 	1: {
-		left: 0,
+		left: 10000,
 		price: 0.1,
 		sold: 0,
 		total: 10000,

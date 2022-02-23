@@ -4,7 +4,7 @@ import { controller, RootController } from '../RootController';
 import { web3Controller } from '../Web3Controller';
 import { apiController } from '../ApiController';
 
-import { convertWeiToEth } from 'utils/web3';
+// import { convertWeiToEth } from 'utils/web3';
 import { handleWeb3Error } from 'utils/handleWeb3Error';
 
 import { ERoute } from 'enum/route';
@@ -33,7 +33,7 @@ interface IUserReservedItems {
 
 export class ReservesController {
 	root: RootController;
-	presales: IPresale;
+	presale: IPresale;
 	userReservedItems: IUserReservedItems;
 	userAvailablesToBuyCount: number;
 	reservationPending: {
@@ -50,13 +50,13 @@ export class ReservesController {
 	pendingTimeout: any = null;
 	refreshInterval: any = null;
 
-	presalesLoadingStatus: EAsyncState = EAsyncState.IDLE;
+	presaleLoadingStatus: EAsyncState = EAsyncState.IDLE;
 	isFirstLoading = true;
 
 	constructor(root: RootController) {
 		this.root = root;
 
-		this.presales = STAGING_CONFIG['1'];
+		this.presale = STAGING_CONFIG['1'];
 		this.userReservedItems = {
 			count: 0,
 			isLocked: false,
@@ -69,18 +69,8 @@ export class ReservesController {
 		this.finalStageSteps = [
 			{
 				state: ESaleStageState.Pending,
-				price: 0.55,
-				quantity: 500,
-			},
-			{
-				state: ESaleStageState.Pending,
-				price: 0.6,
-				quantity: 500,
-			},
-			{
-				state: ESaleStageState.Pending,
-				price: 0.65,
-				quantity: 500,
+				price: 0.1,
+				quantity: 10000,
 			},
 			//Отключение 0.7 и 0.75 этапов
 			// {
@@ -96,15 +86,15 @@ export class ReservesController {
 		];
 
 		(window as any).setsAmount = (left: number) => {
-			this.presales.left = left;
+			this.presale.left = left;
 		};
 		(window as any).setPrice = (price: number) => {
-			this.presales.price = price;
+			this.presale.price = price;
 			this.setFinals();
 		};
 
 		reaction(
-			() => [this.presales],
+			() => [this.presale],
 			() => {
 				this.setFinals();
 			}
@@ -115,16 +105,16 @@ export class ReservesController {
 
 	setFinals = () => {
 		this.finalStageSteps.forEach((step, index) => {
-			if (this.presales.price === undefined || this.presales.left === undefined) return;
-			const condition = (Number((this.presales.price - 0.55).toFixed(2)) / 5) * 100;
+			if (this.presale.price === undefined || this.presale.left === undefined) return;
+			const condition = (Number((this.presale.price - 0.1).toFixed(2)) / 2) * 100;
 
 			if (index === condition) {
 				//TODO: откоментить, когда все протестируется
-				if (!this.presales.left) {
+				if (!this.presale.left) {
 					return (step.state = ESaleStageState.SoldOut);
 				}
 				step.state = ESaleStageState.Live;
-				step.quantity = this.presales.left;
+				step.quantity = this.presale.left;
 				return;
 			} else if (index < condition) {
 				return (step.state = ESaleStageState.SoldOut);
@@ -139,20 +129,23 @@ export class ReservesController {
 	private getPresales = async () => {
 		// const isFirst = this.isFirstLoading;
 		if (this.isFirstLoading) {
-			this.presalesLoadingStatus = EAsyncState.PENDING;
+			this.presaleLoadingStatus = EAsyncState.PENDING;
 			this.isFirstLoading = false;
 		}
 
 		try {
 			const itemsSupply = await apiController.getSupply();
 
-			const presaleFormatted = itemsSupply.presale;
+			const presale = itemsSupply.marketState.presale;
 
-			presaleFormatted.random.price = Number(itemsSupply.presale.random.price);
-			presaleFormatted.epic.price = Number(itemsSupply.presale.epic.price);
-			presaleFormatted.legendary.price = Number(itemsSupply.presale.legendary.price);
+			const presaleFormatted: any = {};
 
-			this.presales = presaleFormatted;
+			presaleFormatted.price = Number(presale.price);
+			presaleFormatted.total = Number(presale.count);
+			presaleFormatted.sold = Number(presale.reserved);
+			presaleFormatted.left = Number(presale.count) - Number(presale.reserved);
+
+			this.presale = presaleFormatted;
 
 			this.setFinals();
 			// const stagesWrapper = document.getElementById('stages-wrapper');
@@ -180,9 +173,9 @@ export class ReservesController {
 			// 	}
 			// }
 
-			this.presalesLoadingStatus = EAsyncState.IDLE;
+			this.presaleLoadingStatus = EAsyncState.IDLE;
 		} catch (e) {
-			this.presalesLoadingStatus = EAsyncState.ERROR;
+			this.presaleLoadingStatus = EAsyncState.ERROR;
 			commonNetworkError(e);
 		}
 	};
@@ -207,10 +200,10 @@ export class ReservesController {
 
 	refresh = async () => {
 		if (this.root.currentUser.isAuthorized) {
-			const itemsUserSupply = await apiController.getUserSupply();
-			this.userReservedItems = itemsUserSupply;
+			const itemsUserSupply = await apiController.getUserSelf();
+			this.userReservedItems = itemsUserSupply.state;
 
-			this.userAvailablesToBuyCount = PRESALE_AMOUNTS - itemsUserSupply.count;
+			this.userAvailablesToBuyCount = PRESALE_AMOUNTS - itemsUserSupply.reserved;
 		}
 	};
 
@@ -224,23 +217,20 @@ export class ReservesController {
 
 	private _buy = async (walletId: string, itemsAmount: number) => {
 		try {
-			const currentPrice = await web3Controller.getPresalePrice();
-			// const currentPrice = 0.1;
-			const ethPrice = parseFloat(convertWeiToEth(currentPrice));
+			// const currentPrice = await web3Controller.getPresalePrice();
+			// const ethPrice = parseFloat(convertWeiToEth(currentPrice));
+			const ethPrice = 0.1;
 			await this.setPending();
 			const results = await web3Controller.buy(walletId, itemsAmount);
 			await this.checkPending();
 			const event = {
-				transaction_id: results.transactionHash,
-				value: ethPrice * itemsAmount,
-				currency: 'USD',
-				items: [
+				transactionId: results.transactionHash,
+				transactionTotal: ethPrice * itemsAmount,
+				transactionProducts: [
 					{
-						// item_name: ` - ${dragonType}`,
-						// item_id: dragonType,
+						sku: '',
+						name: ``,
 						price: ethPrice,
-						item_category: 'Baby',
-						// item_variant: dragonType,
 						quantity: itemsAmount,
 					},
 				],
@@ -275,10 +265,10 @@ export class ReservesController {
 	// };
 
 	setPending = async () => {
-		const supply = await apiController.getUserSupply();
+		const supply = await apiController.getUserSelf();
 		this.reservationPending = {
 			pending: true,
-			itemsSnapshot: supply.count + supply.count + supply.count,
+			itemsSnapshot: supply.reserved,
 		};
 		return;
 	};
@@ -295,7 +285,7 @@ export class ReservesController {
 	checkPending = async () => {
 		try {
 			const supply = await apiController.getUserSupply();
-			const currentTotals = supply.count + supply.count + supply.count;
+			const currentTotals = supply.reserved;
 			if (this.reservationPending.itemsSnapshot === currentTotals) {
 				this.pendingTimeout = setTimeout(() => this.checkPending(), 10000);
 				return;
@@ -318,14 +308,14 @@ export class ReservesController {
 			return;
 		}
 
-		if (this.presales.left === undefined) return;
+		if (this.presale.left === undefined) return;
 
 		const { walletId } = this.root.currentUser;
 		if (walletId) {
 			await this.getPresales();
-			if (this.presales.left < 1) {
+			if (this.presale.left < 1) {
 				this.root.toast.makeToast(
-					'We are sorry, there are no s left in this reservation round',
+					'We are sorry, there are no Novatars left in this reservation round',
 					'error'
 				);
 				return;

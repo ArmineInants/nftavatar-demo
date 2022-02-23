@@ -16,14 +16,17 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
-import { PRESALE_DATE } from 'constants/constants';
+import { PRESALE_DATE, STAGING_CONFIG } from 'constants/constants';
 
 import outlineIconDesk from './components/outline-desktop.svg';
 import outlineIconTab from './components/outline-tablet.svg';
 import outlineIconMob from './components/outline-mobile.svg';
+import { numberWithSpaces } from 'utils/numbers';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
+	const { isPresaleDateNotExpired } = controller.home;
+	const { presale, reserve } = controller.home.reserveController;
 	// const [isBuying, setIsBuying] = useState(false);
 	const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
@@ -31,6 +34,10 @@ export const AvatarReservation: React.FC = observer(() => {
 	if (isInWishlist && isRegistered) {
 		time = '1:45';
 	}
+	const stageLeft =
+		isPresaleDateNotExpired || presale.left === undefined
+			? numberWithSpaces(STAGING_CONFIG['1'].left)
+			: numberWithSpaces(presale.left);
 	const avatarsLeft = 5;
 	const maxCount = 5;
 
@@ -57,7 +64,10 @@ export const AvatarReservation: React.FC = observer(() => {
 	};
 
 	const onAvatarReserve = async () => {
-		controller.toast.makeToast(`Pre-sale start: Feb 27, ${time} PM EST`, 'date');
+		if (isPresaleDateNotExpired) {
+			controller.toast.makeToast(`Pre-sale start: Feb 27, ${time} PM EST`, 'date');
+		}
+		await reserve(reservedAvatarsCount);
 	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
@@ -102,7 +112,9 @@ export const AvatarReservation: React.FC = observer(() => {
 
 						<div className={style.center}>
 							<div className={style.leftBlock}>
-								<div className={cx('body-font-20', style.description)}>10 000</div>
+								<div className={cx('body-font-20', style.description)}>
+									{stageLeft}
+								</div>
 								<div className={cx(style.novatarsLeftWrap)}>
 									Novatars
 									<br />
@@ -196,8 +208,8 @@ export const AvatarReservation: React.FC = observer(() => {
 								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 							</Button>
 							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={'accentText'}>10 000 </span>Novatars are available
-								for Pre-sale
+								<span className={'accentText'}>{stageLeft} </span>Novatars are
+								available for Pre-sale
 							</p>
 						</div>
 					</div>

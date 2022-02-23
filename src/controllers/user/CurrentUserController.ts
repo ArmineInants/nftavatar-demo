@@ -139,7 +139,6 @@ export class CurrentUserController {
 			this.walletId = walletAddress;
 			this.userState = state;
 			// this.unreadTransactions = unreadTransactions;
-			console.log(state);
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 			const email = await apiController.getUserWishlistEmail();
 
