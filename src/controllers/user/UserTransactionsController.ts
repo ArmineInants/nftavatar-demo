@@ -3,9 +3,9 @@ import { RootController } from 'controllers/RootController';
 import { PaginateController } from 'controllers/util/PaginateController';
 import { EAsyncState } from 'enum/async';
 import { ITransaction } from 'interfaces/Transaction';
-import { action, makeObservable, observable } from 'mobx';
+import {action, makeObservable, observable, toJS} from 'mobx';
 
-const TRANSACTIONS_LIMIT = 10;
+const TRANSACTIONS_LIMIT = 100;
 const SORT_BY = 'date';
 const SORT_DIRECTION = 'DESC';
 
@@ -25,6 +25,7 @@ export class UserTransactionsController extends PaginateController {
 			transactions: observable,
 			getTransactionsState: observable,
 			getTransactionsByPaginate: action,
+			totalItems: observable
 		});
 	}
 
@@ -32,6 +33,10 @@ export class UserTransactionsController extends PaginateController {
 		this.page = page;
 		await this.load(false);
 	};
+
+	get getTransactions(){
+		return toJS(this.transactions)
+	}
 
 	loadMore = async (): Promise<void> => {
 		this.page = (this.page || 1) + 1;
@@ -64,14 +69,14 @@ export class UserTransactionsController extends PaginateController {
 			);
 
 			if (append) {
-				this.transactions = this.transactions.concat(result.data.result);
+				this.transactions = this.transactions.concat(result.data.result?.data);
 			} else {
-				this.transactions = result.data.result;
+				this.transactions = result.data.result?.data.filter((item:ITransaction) => !!item.data);
 			}
 
-			this.totalItems = result.data.totalItems;
+			this.totalItems = result.data.next.total;
 
-			this.setTotalPages(result.data.totalItems);
+			this.setTotalPages(result.data.next.total);
 
 			this.getTransactionsState = EAsyncState.IDLE;
 		} catch (e) {

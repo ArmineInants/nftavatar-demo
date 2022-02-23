@@ -11,34 +11,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Link } from 'react-router-dom';
 
 export const CabinetTransactions: React.FC = observer(() => {
-	const { transactions, totalItems } = controller.transactions;
-	// const totalItems = 2;
-	// const transactions = [
-	// 	{
-	// 		date: 0,
-	// 		gender: 'male',
-	// 		txHash: 'as',
-	// 		params: [{
-	// 			id: '101',
-	// 			type: EEntityType.ADULT,
-	// 			name: '',
-	// 			profession: 'doctor',
-	// 			avatar: '',
-	// 		}],
-	// 	},
-	// 	{
-	// 		date: 0,
-	// 		gender: 'male',
-	// 		txHash: 'ad',
-	// 		params: [{
-	// 			id: '100',
-	// 			type: EEntityType.ADULT,
-	// 			name: '',
-	// 			profession: 'doctor',
-	// 			avatar: '',
-	// 		}],
-	// 	}
-	// ]
+	const {getTransactions, totalItems } = controller.transactions;
 
 	return (
 		<ConstrainedBox boxClass={styles.box}>
@@ -65,7 +38,7 @@ export const CabinetTransactions: React.FC = observer(() => {
 			>
 				{Number(totalItems) > 0 ? (
 					<>
-						<TransactionList transactions={transactions} />
+						<TransactionList transactions={getTransactions} />
 					</>
 				) : (
 					<div className={styles.noContentWrapper}>
