@@ -10,7 +10,7 @@ import wishlistTablet from './components/wishlist-tablet.png';
 import wishlistDesk from './components/wishlist.png';
 
 import style from './WhitelistBlock.module.scss';
-import {UserState} from "../../main/MainPreSale/WhitelistBlock/components/userState/UserState";
+import { UserState } from '../../main/MainPreSale/WhitelistBlock/components/userState/UserState';
 
 export const Wishlist: React.FC = observer(() => {
 	const isRegistered = controller.currentUser.isRegistered();
@@ -37,11 +37,11 @@ export const Wishlist: React.FC = observer(() => {
 	return (
 		<div className={style.wishlist}>
 			<div className={style.wishlist__text}>
-				<div className={style.wishlist__text__title}>
-					wishlist
-				</div>
+				<div className={style.wishlist__text__title}>wishlist</div>
 				<div className={style.wishlist__text__description}>
-					Join the Wishlist to get early access to the Phase 1 Sales and buy your Novatar for 0.1 ETH. You are done with the first step! Now just add your email to be included in the Wishlist.
+					Join the Wishlist to get early access to the Phase 1 Sales and buy your Novatar
+					for 0.1 ETH. You are done with the first step! Now just add your email to be
+					included in the Wishlist.
 				</div>
 			</div>
 			<div className={style.wishlist__form}>
@@ -58,28 +58,28 @@ export const Wishlist: React.FC = observer(() => {
 				<div className={style.wishlist__form__content}>
 					<UserState warning={warningShown && !!email} />
 					{isRegistered && isInWishlist ? (
-						<div  className={style.wishlist__form__content__inWishlistText}>
+						<div className={style.wishlist__form__content__inWishlistText}>
 							Your wallet is already on the wishlist
 						</div>
 					) : (
-							<>
-								<div className={style.wishlist__form__content__field}>
-									<label htmlFor={'wishlist-email'}>E-mail</label>
-									<TextField
-										value={email || ''}
-										onChange={handleChange}
-										placeholder={'example@gmail.com'}
-										theme="dark"
-									/>
-								</div>
-								<Button
-									classNames={[style.wishlist__form__content__addButton]}
-									onClick={checkWarning}
-									disabled={!email}
-								>
-									Add me to wishlist
-								</Button>
-							</>
+						<>
+							<div className={style.wishlist__form__content__field}>
+								<label htmlFor={'wishlist-email'}>E-mail</label>
+								<TextField
+									value={email || ''}
+									onChange={handleChange}
+									placeholder={'example@gmail.com'}
+									theme="dark"
+								/>
+							</div>
+							<Button
+								classNames={[style.wishlist__form__content__addButton]}
+								onClick={checkWarning}
+								disabled={!email}
+							>
+								Add me to wishlist
+							</Button>
+						</>
 					)}
 				</div>
 			</div>

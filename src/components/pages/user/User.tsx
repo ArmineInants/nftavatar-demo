@@ -34,7 +34,7 @@ export const User: React.FC = observer(() => {
 
 	const handleClickBuyAvatar = () => {
 		setTimeout(() => {
-			viewportScrollTo("avatar-reservation");
+			viewportScrollTo('avatar-reservation');
 		}, 1000);
 	};
 
@@ -59,34 +59,24 @@ export const User: React.FC = observer(() => {
 				<div className={style.profile__card}>
 					<Avatar
 						wrapperClass={style.profile__card__avatar}
-						src={
-							isBlocked ? blockedUserAvatar : getAvatarIconImageUrl(avatarId)
-						}
+						src={isBlocked ? blockedUserAvatar : getAvatarIconImageUrl(avatarId)}
 						elevation
 					/>
-					<div className={style.profile__card__myWallet}>
-						MY WALLET
-					</div>
+					<div className={style.profile__card__myWallet}>MY WALLET</div>
 					<div className={style.profile__card__nickname}>
 						{walletId
 							? `${walletId.substring(0, 4)}...${walletId.substring(
 									walletId.length - 5,
 									walletId.length
-							)}`
+							  )}`
 							: ''}
 					</div>
 					{isBlocked && (
 						<div className={style.userPage__blockedAlert}>
 							<p className="body-small-font">
 								{isCurrentUserPage
-									? langService.getTranslationByPath(
-										'user',
-										'yourAccountBlocked'
-									)
-									: langService.getTranslationByPath(
-										'user',
-										'userBlocked'
-									)}
+									? langService.getTranslationByPath('user', 'yourAccountBlocked')
+									: langService.getTranslationByPath('user', 'userBlocked')}
 							</p>
 						</div>
 					)}
@@ -128,13 +118,11 @@ export const User: React.FC = observer(() => {
 					</div>
 					<h1 className={style.profile__content__title}>
 						My Novatars
-						{
-							!!userState.reserved && (
-								<span className={style.profile__content__title__count}>
-									{userState.reserved}
-								</span>
-							)
-						}
+						{!!userState.reserved && (
+							<span className={style.profile__content__title__count}>
+								{userState.reserved}
+							</span>
+						)}
 					</h1>
 					<div className={style.profile__content__avatars}>
 						<div className={style.profile__content__avatars__buttonWrapper}>
@@ -144,7 +132,9 @@ export const User: React.FC = observer(() => {
 								to="/"
 								onClick={handleClickBuyAvatar}
 							>
-								<AvatarDefault className={style.profile__content__avatars__buttonWrapper__icon} />
+								<AvatarDefault
+									className={style.profile__content__avatars__buttonWrapper__icon}
+								/>
 								Buy an avatar
 							</Button>
 						</div>
