@@ -21,7 +21,7 @@ export const MobileBurgerMenu: React.FC<{
 }> = observer(({ isOpenedMenu, setIsOpenedMenu }) => {
 	const { gameStartHandler } = controller;
 	const { currentPage } = controller.router;
-	const { isRegistered } = controller.currentUser;
+	const { isRegistered, isInWishlist } = controller.currentUser;
 
 	useEffect(() => {
 		setIsOpenedMenu(false);
@@ -148,6 +148,12 @@ export const MobileBurgerMenu: React.FC<{
 						)}
 					</div>
 					<div className={style.mobileBurgerMenu__footer}>
+						{!!isRegistered() && !!isInWishlist && (
+							<div className={style.wishlistBlock}>
+								<div className={style.mark} />
+								You are on the wishlist
+							</div>
+						)}
 						<Socials theme="bordered" />
 					</div>
 				</ConstrainedBox>
