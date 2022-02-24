@@ -20,6 +20,7 @@ export type ITransactionObject =
 	| 'AvatarToken.ValueChanged';
 
 export interface ITransaction {
+	isReservedForAnotherUser?: boolean;
 	tnxHash: string;
 	tnxFee: string;
 	type?: ETransactionType;
