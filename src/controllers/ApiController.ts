@@ -92,7 +92,7 @@ class ApiController {
 	}
 
 	async getUserWishlistEmail() {
-		const resp = await axiosUserInstance.post('/wishlist/email', {});
+		const resp = await axiosUserInstance.get('/wishlist');
 		return resp.data.result;
 	}
 

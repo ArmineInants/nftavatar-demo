@@ -9,7 +9,7 @@ export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
-// export const PRESALE_DATE = 1645988400000;
+// export const PRESALE_DATE = 1645988400000; //real presale date, uncomment to turn on timer
 export const PRESALE_DATE = 164598840;
 
 export const PRESALE_AMOUNTS = 5;
