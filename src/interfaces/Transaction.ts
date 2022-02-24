@@ -1,11 +1,34 @@
-import { EEntityType } from 'enum/entity';
-import { ETransactionType } from 'enum/TransactionType';
+import {EEntityType} from 'enum/entity';
+import {ETransactionType} from 'enum/TransactionType';
+
+export type ITransactionObject =
+"AccessControlManager.RoleAdminChanged" |
+"AccessControlManager.RoleGranted" |
+"AvatarMarket.AvatarBought" |
+"AvatarMarket.AvatarClaimed" |
+"AvatarMarket.AvatarPresold" |
+"AvatarMarket.PresaleAllowed" |
+"AvatarMarket.PublicSaleStarted" |
+"AvatarMarket.ValueChanged" |
+"AvatarToken.AddressChanged" |
+"AvatarToken.Approval" |
+"AvatarToken.AvatarCreated" |
+"AvatarToken.AvatarGrown" |
+"AvatarToken.Revealed" |
+"AvatarToken.StringValueChanged" |
+"AvatarToken.Transfer" |
+"AvatarToken.ValueChanged"
 
 export interface ITransaction {
-	txHash: string;
+	tnxHash: string;
+	tnxFee: string;
 	type?: ETransactionType;
-	params: (ITransactionParam | ITransactionCountParam)[];
-	date: number;
+	blockNumber?: string;
+	index:number;
+	objectName: ITransactionObject;
+	data:string;
+	params?: (ITransactionParam | ITransactionCountParam)[];
+	blockTimestamp: string;
 }
 
 export type ITransactionParam = {
