@@ -78,7 +78,7 @@ class ApiController {
 
 	async getContractInfo() {
 		const resp = await axiosInstance.get(`/contract_info`);
-		return resp.data.result;
+		return resp.data.result.info;
 	}
 
 	async isUserRegistered(walletId: string) {

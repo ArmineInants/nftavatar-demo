@@ -3,12 +3,12 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "accessControl",
+        "name": "avatarToken",
         "type": "address"
       },
       {
         "internalType": "address",
-        "name": "babyToken",
+        "name": "accessControl",
         "type": "address"
       }
     ],
@@ -38,6 +38,81 @@
       }
     ],
     "name": "AddressChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "tokenId",
+        "type": "uint256"
+      }
+    ],
+    "name": "AvatarBought",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "claimer",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "tokenId",
+        "type": "uint256"
+      }
+    ],
+    "name": "AvatarClaimed",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "count",
+        "type": "uint256"
+      }
+    ],
+    "name": "AvatarPresold",
     "type": "event"
   },
   {
@@ -96,6 +171,19 @@
       {
         "indexed": false,
         "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "Paused",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "address",
         "name": "operator",
         "type": "address"
       },
@@ -110,12 +198,6 @@
         "internalType": "uint256",
         "name": "presalePrice",
         "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "enum DragonInfo.Types",
-        "name": "Type",
-        "type": "uint8"
       }
     ],
     "name": "PresaleAllowed",
@@ -133,19 +215,7 @@
       {
         "indexed": false,
         "internalType": "uint256",
-        "name": "legendaryPrice",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "Price",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "pricePrice",
+        "name": "publicPrice",
         "type": "uint256"
       }
     ],
@@ -156,87 +226,38 @@
     "anonymous": false,
     "inputs": [
       {
-        "indexed": true,
-        "internalType": "address",
-        "name": "buyer",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "to",
-        "type": "address"
+        "indexed": false,
+        "internalType": "string",
+        "name": "fieldName",
+        "type": "string"
       },
       {
         "indexed": false,
-        "internalType": "uint256",
-        "name": "tokenId",
-        "type": "uint256"
+        "internalType": "string",
+        "name": "previousValue",
+        "type": "string"
       },
       {
         "indexed": false,
-        "internalType": "enum DragonInfo.Types",
-        "name": "Type",
-        "type": "uint8"
+        "internalType": "string",
+        "name": "newValue",
+        "type": "string"
       }
     ],
-    "name": "TokenBought",
+    "name": "StringValueChanged",
     "type": "event"
   },
   {
     "anonymous": false,
     "inputs": [
       {
-        "indexed": true,
-        "internalType": "address",
-        "name": "claimer",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "to",
-        "type": "address"
-      },
-      {
         "indexed": false,
-        "internalType": "uint256",
-        "name": "tokenId",
-        "type": "uint256"
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
       }
     ],
-    "name": "TokenClaimed",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "buyer",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "to",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "count",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "enum DragonInfo.Types",
-        "name": "Type",
-        "type": "uint8"
-      }
-    ],
-    "name": "TokenPresold",
+    "name": "Unpaused",
     "type": "event"
   },
   {
@@ -266,6 +287,58 @@
   },
   {
     "inputs": [],
+    "name": "ALLOW_PRESALE_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "BAD_ADDRESS_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "BAD_AMOUNT_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "BAD_COUNT_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "CEO_ROLE",
     "outputs": [
       {
@@ -292,12 +365,64 @@
   },
   {
     "inputs": [],
+    "name": "CLAIM_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "COO_ROLE",
     "outputs": [
       {
         "internalType": "bytes32",
         "name": "",
         "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "PRESALE_COUNT_TOTAL_LIMIT_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "PRESALE_COUNT_USER_LIMIT_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "TOTAL_SUPPLY_LIMIT_ERROR",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
       }
     ],
     "stateMutability": "view",
@@ -319,18 +444,13 @@
   {
     "inputs": [
       {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
-      {
         "internalType": "uint256",
-        "name": "totalAllowedPresaleCnt",
+        "name": "presaleCount",
         "type": "uint256"
       },
       {
         "internalType": "uint256",
-        "name": "psPrice",
+        "name": "price",
         "type": "uint256"
       }
     ],
@@ -341,11 +461,6 @@
   },
   {
     "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
       {
         "internalType": "address",
         "name": "to",
@@ -365,11 +480,6 @@
   {
     "inputs": [
       {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
-      {
         "internalType": "address",
         "name": "to",
         "type": "address"
@@ -386,13 +496,7 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "name": "currentPresaleCount",
     "outputs": [
       {
@@ -429,13 +533,7 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "name": "maxBuyCount",
     "outputs": [
       {
@@ -448,13 +546,27 @@
     "type": "function"
   },
   {
-    "inputs": [
+    "inputs": [],
+    "name": "pause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "paused",
+    "outputs": [
       {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
       }
     ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "presaleMaxBuyCount",
     "outputs": [
       {
@@ -467,13 +579,7 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "name": "presalePrice",
     "outputs": [
       {
@@ -486,13 +592,7 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "name": "presaleRemainingCount",
     "outputs": [
       {
@@ -505,13 +605,7 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "name": "publicPrice",
     "outputs": [
       {
@@ -552,11 +646,6 @@
   {
     "inputs": [
       {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
-      {
         "internalType": "uint256",
         "name": "newValue",
         "type": "uint256"
@@ -569,11 +658,6 @@
   },
   {
     "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
       {
         "internalType": "uint256",
         "name": "newValue",
@@ -588,11 +672,6 @@
   {
     "inputs": [
       {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
-      {
         "internalType": "uint256",
         "name": "newValue",
         "type": "uint256"
@@ -605,11 +684,6 @@
   },
   {
     "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      },
       {
         "internalType": "uint256",
         "name": "newValue",
@@ -638,17 +712,7 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "legendaryPrice",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "Price",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "pricePrice",
+        "name": "price",
         "type": "uint256"
       }
     ],
@@ -671,13 +735,7 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "enum DragonInfo.Types",
-        "name": "drgType",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "name": "totalAllowedPresaleCount",
     "outputs": [
       {
@@ -687,6 +745,13 @@
       }
     ],
     "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "unpause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {

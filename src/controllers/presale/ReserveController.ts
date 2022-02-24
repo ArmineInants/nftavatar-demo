@@ -4,7 +4,7 @@ import { controller, RootController } from '../RootController';
 import { web3Controller } from '../Web3Controller';
 import { apiController } from '../ApiController';
 
-// import { convertWeiToEth } from 'utils/web3';
+import { convertWeiToEth } from 'utils/web3';
 import { handleWeb3Error } from 'utils/handleWeb3Error';
 
 import { ERoute } from 'enum/route';
@@ -217,10 +217,11 @@ export class ReservesController {
 
 	private _buy = async (walletId: string, itemsAmount: number) => {
 		try {
-			// const currentPrice = await web3Controller.getPresalePrice();
-			// const ethPrice = parseFloat(convertWeiToEth(currentPrice));
-			const ethPrice = 0.1;
+			const currentPrice = await web3Controller.getPresalePrice();
+			const ethPrice = parseFloat(convertWeiToEth(currentPrice));
+			// const ethPrice = 0.1;
 			await this.setPending();
+			console.log('pr', ethPrice, walletId, itemsAmount);
 			const results = await web3Controller.buy(walletId, itemsAmount);
 			await this.checkPending();
 			const event = {
