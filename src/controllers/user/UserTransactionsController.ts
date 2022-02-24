@@ -3,7 +3,7 @@ import { RootController } from 'controllers/RootController';
 import { PaginateController } from 'controllers/util/PaginateController';
 import { EAsyncState } from 'enum/async';
 import { ITransaction } from 'interfaces/Transaction';
-import {action, makeObservable, observable, toJS} from 'mobx';
+import { action, makeObservable, observable, toJS } from 'mobx';
 
 const TRANSACTIONS_LIMIT = 100;
 const SORT_BY = 'date';
@@ -25,7 +25,7 @@ export class UserTransactionsController extends PaginateController {
 			transactions: observable,
 			getTransactionsState: observable,
 			getTransactionsByPaginate: action,
-			totalItems: observable
+			totalItems: observable,
 		});
 	}
 
@@ -34,8 +34,8 @@ export class UserTransactionsController extends PaginateController {
 		await this.load(false);
 	};
 
-	get getTransactions(){
-		return toJS(this.transactions)
+	get getTransactions() {
+		return toJS(this.transactions);
 	}
 
 	loadMore = async (): Promise<void> => {
@@ -71,7 +71,9 @@ export class UserTransactionsController extends PaginateController {
 			if (append) {
 				this.transactions = this.transactions.concat(result.data.result?.data);
 			} else {
-				this.transactions = result.data.result?.data.filter((item:ITransaction) => !!item.data);
+				this.transactions = result.data.result?.data.filter(
+					(item: ITransaction) => !!item.data
+				);
 			}
 
 			this.totalItems = result.data.next.total;

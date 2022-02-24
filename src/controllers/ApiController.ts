@@ -152,8 +152,8 @@ class ApiController {
 		return resp.data.result;
 	}
 
-	async removeAccountInformation() {
-		return await axiosUserInstance.post('/account/remove');
+	async removeAccountInformation(walletAddress: string) {
+		return await axiosUserInstance.post('/account/remove', { walletAddress });
 	}
 
 	async addToWishlist(email: string) {

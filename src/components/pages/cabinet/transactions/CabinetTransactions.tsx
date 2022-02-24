@@ -11,7 +11,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Link } from 'react-router-dom';
 
 export const CabinetTransactions: React.FC = observer(() => {
-	const {getTransactions, totalItems } = controller.transactions;
+	const { getTransactions, totalItems } = controller.transactions;
 
 	return (
 		<ConstrainedBox boxClass={styles.box}>
