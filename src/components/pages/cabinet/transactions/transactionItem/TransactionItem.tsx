@@ -36,19 +36,22 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
 						{!isReserved ? (
 							transaction.objectName
 						) : (
-							<>
-								You have secured your spot for further minting of your{' '}
-								<span className={styles.underline}>Novatar! </span>
-								You will have a chance to mint your{' '}
-								<span className={styles.underline}>Novatar</span> free of charge and
-								with your preferred gas price later on.
+							transaction.isReservedForAnotherUser ? <>
+								Congratulations! You have reserved a {' '}<span className={styles.underline}>Novatar</span>{' '}
+								for {' '}{JSON.parse(transaction.data).to}{' '} wallet! View details.
+							</> : <>
+							You have secured your spot for further minting of your{' '}
+							<span className={styles.underline}>Novatar!</span>{' '}
+							You will have a chance to mint your{' '}
+							<span className={styles.underline}>Novatar</span>{' '} free of charge and
+							with your preferred gas price later on.
 							</>
 						)}
 					</p>
 					<p className="body-font-12">
 						{
 							// TODO: придумать где выполнять операции с датами
-							formatDate(+transaction.blockTimestamp * 1000, 'MMMM dd, YYY, h:mm aaa')
+							formatDate(+transaction.blockTimestamp * 1000, 'MMMM dd YYY, h:mm aaa')
 						}
 					</p>
 				</div>

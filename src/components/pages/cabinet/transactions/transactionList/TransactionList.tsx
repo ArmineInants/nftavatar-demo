@@ -12,7 +12,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
 	return (
 		<div className={styles['transaction-list']}>
 			{transactions.map((transaction) => (
-				<TransactionItem key={transaction.tnxHash} transaction={transaction} />
+				<TransactionItem key={transaction?.tnxHash} transaction={transaction} />
 			))}
 		</div>
 	);

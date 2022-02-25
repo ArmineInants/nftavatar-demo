@@ -68,12 +68,20 @@ export class UserTransactionsController extends PaginateController {
 				SORT_DIRECTION
 			);
 
+			const transactionsResponse = result.data.result?.data.filter(
+				(item: ITransaction) => !!item.data
+			).map((item:ITransaction) => {
+				const itemData = JSON.parse(item.data);
+				if(itemData.buyer !== itemData.to){
+					return {...item, isReservedForAnotherUser:true}
+				}
+				return item
+			})
+
 			if (append) {
-				this.transactions = this.transactions.concat(result.data.result?.data);
+				this.transactions = this.transactions.concat(transactionsResponse);
 			} else {
-				this.transactions = result.data.result?.data.filter(
-					(item: ITransaction) => !!item.data
-				);
+				this.transactions = transactionsResponse;
 			}
 
 			this.totalItems = result.data.next.total;
