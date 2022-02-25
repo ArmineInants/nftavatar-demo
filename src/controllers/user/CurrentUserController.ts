@@ -53,6 +53,10 @@ export class CurrentUserController {
 		makeAutoObservable(this);
 	}
 
+	initWallet = () => {
+		this.walletId = web3Controller.getCurrentWalletId();
+	};
+
 	init = async (withoutReset?: boolean): Promise<void> => {
 		!withoutReset && this.reset();
 		if (apiController.isUserLogged()) {
@@ -172,7 +176,8 @@ export class CurrentUserController {
 
 		await this.sign();
 		await this.init();
-		if (!this.root.preventRedirect && this.walletId) {
+
+		if (!this.root.preventRedirect) {
 			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
 		}
 
