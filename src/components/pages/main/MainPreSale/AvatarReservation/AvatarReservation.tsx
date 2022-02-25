@@ -228,7 +228,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 								<div className={style.counter}>
 									<BoxMinus className={style.buttonBox} />
-									<div className={style.number}>0</div>
+									<div className={style.number}>5</div>
 									<BoxPlus className={style.buttonBox} />
 								</div>
 								<p className={cx(style.youGot)}>

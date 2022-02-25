@@ -312,8 +312,10 @@ class ApiController {
 	}
 
 	async transactionStarted(hash: string) {
-		return await axiosUserInstance.post('/transactionStarted', {
-			txHash: hash,
+		return await axiosUserInstance.post('/transactions', {
+			tnxHash: hash,
+			objectName: 'AvatarMarket.AvatarPresold',
+			data: '',
 		});
 	}
 
