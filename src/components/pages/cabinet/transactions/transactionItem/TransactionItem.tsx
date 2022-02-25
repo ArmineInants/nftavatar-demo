@@ -35,13 +35,19 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
 					>
 						{!isReserved ? (
 							transaction.objectName
-						) : transaction.isReservedForAnotherUser ? (
+						) : (transaction.isReservedForAnotherUser ? (
 							<>
 								Congratulations! You have reserved a{' '}
-								<span className={styles.underline}>Novatar</span> for{' '}
-								{JSON.parse(transaction.data).to} wallet! View details.
+								<span className={styles.underline}>Novatar</span>{' '} for{' '}
+								{JSON.parse(transaction.data).to} wallet!
 							</>
-						) : (
+						) : transaction.isReservedByAnotherUser ? (
+							<>
+								Congratulations! {JSON.parse(transaction.data).buyer} wallet reserved a
+								{' '}<span className={styles.underline}>Novatar</span>{' '} for you!
+							</>
+						):
+							(
 							<>
 								You have secured your spot for further minting of your{' '}
 								<span className={styles.underline}>Novatar!</span> You will have a
@@ -49,7 +55,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
 								<span className={styles.underline}>Novatar</span> free of charge and
 								with your preferred gas price later on.
 							</>
-						)}
+						))}
 					</p>
 					<p className="body-font-12">
 						{
