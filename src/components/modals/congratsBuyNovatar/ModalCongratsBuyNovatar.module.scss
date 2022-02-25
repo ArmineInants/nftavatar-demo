@@ -4,6 +4,7 @@
 .congratsContent {
 	max-width: 100%;
 	margin-top: 40px;
+	color: white;
 	@include respond-to($laptop) {
 		margin-top: 0px;
 	}
@@ -32,7 +33,7 @@
 		margin-bottom: 32px;
 		font-size: 16px;
 		line-height: 24px;
-		color: #ADAEC1;
+		// color: #ADAEC1;
 		&> span {
 			max-width: 381px;
 			display: inline-block;
@@ -46,7 +47,7 @@
 		margin-bottom: 20px;
 		&>span {
 			margin-bottom: 13px;
-			color: #ADAEC1;
+			color: white;
 			transition: all 0.1s ease;
 		}
 		&:hover {
@@ -56,6 +57,7 @@
 		}
 	}
 	&__button {
+		margin: auto;
 		margin-bottom: 16px;
 	}
 

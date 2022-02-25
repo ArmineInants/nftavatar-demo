@@ -32,18 +32,12 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 		>
 			<div className={style.congratsContent}>
 				<h4 className={cx('headline-semi-small-font', style.congratsContent__title)}>
-					<span>Congrats Novatar rider!</span>
+					<span>CONGRATULATIONS</span>
 				</h4>
-				<p
-					className={cx(
-						'moon-font-color',
-						'body-medium-font',
-						style.congratsContent__description
-					)}
-				>
+				<p className={cx('body-medium-font', style.congratsContent__description)}>
 					<span>
-						You have successfully reserved the Novatar Novatar! Now you can check your
-						reservation in your profile.
+						You successfully bought your Novatar! Soon you will be able to mint it with
+						your preferred gas charge.
 					</span>
 				</p>
 
@@ -54,16 +48,19 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 					rel="noreferrer"
 				>
 					<span>Transaction Details</span>
-					<TransactionWrapper hash={congratsTransactionHash || ''} />
+					<TransactionWrapper
+						hash={
+							congratsTransactionHash ||
+							'0x699793d4a75806ab69f4737ec518c5616c96ef4dceb2262fa9738eccb3a076bd'
+						}
+					/>
 				</a>
 
 				<div className={style.actionWrapper}>
 					<Button
 						classNames={[style.congratsContent__button]}
-						buttonType="void"
 						size="medium"
 						fullWidth
-						icon
 						onClick={closeCongratsBuyNovatar}
 						to={getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId)}
 						// to={getReplacedUrlById(ERoute.Main, walletId === null ? '' : walletId)}

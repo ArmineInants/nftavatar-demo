@@ -9,8 +9,8 @@ interface ITransactionWrapperProps {
 export const TransactionWrapper: React.FC<ITransactionWrapperProps> = ({ hash }) => {
 	return (
 		<div className={styles.address}>
-			<span className={cx(styles.hash, 'overflow-ellipsis', 'highlight-font-color-primary')}>
-				{hash}
+			<span className={cx(styles.hash, 'overflow-ellipsis', 'accentText')}>
+				{hash || 'sdgsdgfdsdrfgzgsedgsD'}
 			</span>
 		</div>
 	);
