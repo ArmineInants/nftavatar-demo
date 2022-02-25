@@ -10,7 +10,8 @@ export const isLocal = () => {
 	return (
 		window.location.href.includes('localhost') ||
 		window.location.href.includes('192') ||
-		window.location.href.includes('ngrok')
+		window.location.href.includes('ngrok') ||
+		window.location.href.includes('127')
 	);
 };
 
