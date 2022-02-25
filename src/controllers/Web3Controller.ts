@@ -344,7 +344,7 @@ class Web3Controller {
 			return;
 		}
 
-		await controller.currentUser.logout();
+		this.walletStatus = EWalletStatus.NO_WALLET;
 	};
 
 	chainCheck = async (): Promise<void> => {

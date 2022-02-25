@@ -9,7 +9,7 @@ import { browserType } from 'utils/browser';
 import { EReload } from 'enum/reload';
 import { commonNetworkError } from 'utils/errorHandler';
 import { EProviders, EWalletName } from 'enum/web3';
-import { isMobileOrTablet } from 'utils/responsive';
+import { isAndroid, isMobileOrTablet } from 'utils/responsive';
 
 export class UserRegistrationController {
 	root: RootController;
@@ -107,7 +107,14 @@ export class UserRegistrationController {
 			if (browserType() === EBrowser.Safari || isMobileOrTablet()) {
 				const { selectProvider } = web3Controller;
 
-				selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect);
+				if (isAndroid()) {
+					const { openAndroidWalletAppWarning } = controller.home;
+					openAndroidWalletAppWarning(() =>
+						selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect)
+					);
+				} else {
+					selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect);
+				}
 
 				return;
 			}

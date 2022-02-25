@@ -22,6 +22,8 @@ export class HomeController {
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 	isOpenedTwitterModal = false;
+	isAndroidWalletAppWarningOpened = false;
+	androidWalletAppWarningCallback: () => any = () => false;
 
 	constructor(root: RootController) {
 		this.root = root;
@@ -64,6 +66,20 @@ export class HomeController {
 	closeCongratsBuyNovatar = (): void => {
 		this.congratsTransactionHash = null;
 		this.isCongratsOpen = false;
+	};
+
+	openAndroidWalletAppWarning = (callback: any): void => {
+		const notShowModal = controller.storage.getItem('NOT_SHOW_DAPP_WARNING_MODAL');
+		if (notShowModal) {
+			callback();
+		} else {
+			this.isAndroidWalletAppWarningOpened = true;
+			this.androidWalletAppWarningCallback = callback;
+		}
+	};
+
+	closeAndroidWalletAppWarning = (): void => {
+		this.isAndroidWalletAppWarningOpened = false;
 	};
 
 	openReserveNovatar = (): void => {
