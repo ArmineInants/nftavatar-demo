@@ -756,15 +756,16 @@
                 position: relative;
                 overflow: hidden;
                 height: 100%;
-                width: 100%;
+                width: 360px;
             }
         }
         .presale_card_section{
             display: flex;
             gap:24px;
             margin-top:15px;
-            &>div{
-                flex: 1;
+            &>.center > div{
+                width: 360px;
+                margin-right: 0;
             }
         }
         .center {
