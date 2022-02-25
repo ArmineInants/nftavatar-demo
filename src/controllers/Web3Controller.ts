@@ -90,15 +90,20 @@ class Web3Controller {
 		this.needInit(async () => {
 			const isPublicSaleStarted = await this.isPublicSaleStarted();
 
-			return await this.executeMethod(this.avatarMarketContract, 'buy', [address, count], {
-				value:
-					count *
-					parseFloat(
-						isPublicSaleStarted
-							? await this.getPublicPrice()
-							: await this.getPresalePrice()
-					),
-			});
+			return await this.executeMethod(
+				this.avatarMarketContract,
+				'buy',
+				[address.toLowerCase(), count],
+				{
+					value:
+						count *
+						parseFloat(
+							isPublicSaleStarted
+								? await this.getPublicPrice()
+								: await this.getPresalePrice()
+						),
+				}
+			);
 		});
 
 	initProvider = async () => {
@@ -471,7 +476,9 @@ class Web3Controller {
 		return await func(...params)
 			.send(opts)
 			.on('transactionHash', async (hash: string) => {
-				await apiController.transactionStarted(hash, JSON.stringify(data));
+				if (controller.currentUser.isAuthorized) {
+					await apiController.transactionStarted(hash, JSON.stringify(data));
+				}
 			});
 	};
 

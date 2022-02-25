@@ -61,7 +61,7 @@ export class ReservesController {
 			count: 0,
 			isLocked: false,
 		};
-		this.userAvailablesToBuyCount = 0;
+		this.userAvailablesToBuyCount = 5;
 		this.reservationPending = {
 			pending: false,
 			itemsSnapshot: null,
@@ -256,12 +256,14 @@ export class ReservesController {
 	// };
 
 	setPending = async () => {
-		const supply = await apiController.getUserSelf();
-		this.reservationPending = {
-			pending: true,
-			itemsSnapshot: supply.state.reserved,
-		};
-		return;
+		if (this.root.currentUser.isAuthorized) {
+			const supply = await apiController.getUserSelf();
+			this.reservationPending = {
+				pending: true,
+				itemsSnapshot: supply.state.reserved,
+			};
+			return;
+		}
 	};
 
 	resetPending = () => {
@@ -274,22 +276,25 @@ export class ReservesController {
 	};
 
 	checkPending = async () => {
-		try {
-			const supply = await apiController.getUserSelf();
-			const currentTotals = supply.state.reserved;
-			if (this.reservationPending.itemsSnapshot === currentTotals) {
-				this.pendingTimeout = setTimeout(() => this.checkPending(), 10000);
-				return;
+		if (this.root.currentUser.isAuthorized) {
+			try {
+				const supply = await apiController.getUserSelf();
+				const currentTotals = supply.state.reserved;
+				if (this.reservationPending.itemsSnapshot === currentTotals) {
+					this.pendingTimeout = setTimeout(() => this.checkPending(), 10000);
+					return;
+				}
+				this.resetPending();
+				await this.root.home.reserveController.refresh();
+			} catch (e: any) {
+				this.resetPending();
 			}
-			this.resetPending();
-			await this.root.home.reserveController.refresh();
-		} catch (e: any) {
-			this.resetPending();
 		}
 	};
 
 	reserve = async (itemsCount: number) => {
-		if (!this.root.currentUser.isRegistered()) {
+		console.log(this.root.currentUser.isRegistered());
+		if (!this.root.currentUser.walletId) {
 			this.root.gameStartHandler().then();
 			return;
 		}
