@@ -21,6 +21,7 @@ export type ITransactionObject =
 
 export interface ITransaction {
 	isReservedForAnotherUser?: boolean;
+	isReservedByAnotherUser?: boolean;
 	tnxHash: string;
 	tnxFee: string;
 	type?: ETransactionType;
