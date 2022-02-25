@@ -12,9 +12,15 @@ interface ILogoProps {
 	className?: string;
 	onClick?: (e: any) => void;
 	hiddenOnMobile?: boolean;
+	withWishlistText?: boolean;
 }
 
-export const Logo: React.FC<ILogoProps> = ({ className, onClick, hiddenOnMobile = false }) => (
+export const Logo: React.FC<ILogoProps> = ({
+	className,
+	onClick,
+	hiddenOnMobile = false,
+	withWishlistText = false,
+}) => (
 	<Link
 		to={ERoute.Main}
 		onClick={onClick}
@@ -23,6 +29,16 @@ export const Logo: React.FC<ILogoProps> = ({ className, onClick, hiddenOnMobile 
 		})}
 	>
 		<img className={style.logo} src={LogoIcon} alt="Novatar logo" />
-		<img className={style.logoText} src={Novatar} alt="Novatar logo" />
+		{withWishlistText ? (
+			<div className={style.rightBlock}>
+				<img className={style.logoText} src={Novatar} alt="Novatar logo" />
+				<div className={style.wishlistBlock}>
+					<div className={style.mark} />
+					You are on the wishlist
+				</div>
+			</div>
+		) : (
+			<img className={style.logoText} src={Novatar} alt="Novatar logo" />
+		)}
 	</Link>
 );
