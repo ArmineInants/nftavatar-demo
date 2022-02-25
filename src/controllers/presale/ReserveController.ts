@@ -209,7 +209,6 @@ export class ReservesController {
 		try {
 			const currentPrice = await web3Controller.getPresalePrice();
 			const ethPrice = parseFloat(convertWeiToEth(currentPrice));
-			// const ethPrice = 0.1;
 			await this.setPending();
 			const results = await web3Controller.buy(walletId, itemsAmount);
 			await this.checkPending();
@@ -293,7 +292,6 @@ export class ReservesController {
 	};
 
 	reserve = async (itemsCount: number) => {
-		console.log(this.root.currentUser.isRegistered());
 		if (!this.root.currentUser.walletId) {
 			this.root.gameStartHandler().then();
 			return;

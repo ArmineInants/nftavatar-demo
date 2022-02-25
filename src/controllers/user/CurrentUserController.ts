@@ -162,7 +162,7 @@ export class CurrentUserController {
 		}
 	};
 
-	startAction = async (): Promise<boolean> => {
+	startAction = async (preventRedirect?: boolean): Promise<boolean> => {
 		this.walletId = web3Controller.getCurrentWalletId();
 
 		if (!this.walletId) return false;
@@ -177,7 +177,7 @@ export class CurrentUserController {
 		await this.sign();
 		await this.init();
 
-		if (!this.root.preventRedirect) {
+		if (!preventRedirect && !this.root.preventRedirect) {
 			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
 		}
 
