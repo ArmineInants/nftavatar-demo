@@ -463,11 +463,15 @@ class Web3Controller {
 		}
 
 		await this.checkIfUserAbleToPay(estimatedGas);
+		const data = {
+			to: params[0] || '',
+			buyer: params[0] || '',
+		};
 
 		return await func(...params)
 			.send(opts)
 			.on('transactionHash', async (hash: string) => {
-				await apiController.transactionStarted(hash);
+				await apiController.transactionStarted(hash, JSON.stringify(data));
 			});
 	};
 
