@@ -85,6 +85,5 @@ export class HomeController {
 
 	setPresaleDate = (date: number) => {
 		this.presaleDate = date;
-		this.isPresaleDateNotExpired = false;
 	};
 }

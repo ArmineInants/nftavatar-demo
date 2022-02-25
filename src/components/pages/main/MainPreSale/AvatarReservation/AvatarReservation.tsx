@@ -27,6 +27,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 	const { presale, reserve, finalStageSteps } = controller.home.reserveController;
+	const { userState } = controller.currentUser;
 	console.log(finalStageSteps[0].state);
 	// const [isBuying, setIsBuying] = useState(false);
 	const { isInWishlist } = controller.currentUser;
@@ -39,15 +40,16 @@ export const AvatarReservation: React.FC = observer(() => {
 		isPresaleDateNotExpired || presale.left === undefined
 			? numberWithSpaces(STAGING_CONFIG['1'].left)
 			: numberWithSpaces(presale.left);
-	const avatarsLeft = 5;
+
 	const maxCount = 5;
+	const avatarsLeft = maxCount - Number(userState.reserved);
 
 	const increaseAmount = () => {
 		if (avatarsLeft && reservedAvatarsCount + 1 > avatarsLeft) {
 			return;
 		}
 		if (isRegistered) {
-			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
+			reservedAvatarsCount < avatarsLeft && setReservedAvatarsCount(reservedAvatarsCount + 1);
 
 			// if (reservedAvatarsCount === 4) {
 			// 	controller.toast.makeToast(
@@ -56,7 +58,7 @@ export const AvatarReservation: React.FC = observer(() => {
 			// 	);
 			// }
 		} else {
-			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
+			reservedAvatarsCount < avatarsLeft && setReservedAvatarsCount(reservedAvatarsCount + 1);
 		}
 	};
 
@@ -156,63 +158,84 @@ export const AvatarReservation: React.FC = observer(() => {
 								loading={'lazy'}
 							/>
 						</picture>
-						<div className={style.rightBlock}>
-							<h1 className={cx(style.title, 'headline-large-font')}> </h1>
-							<div className={style.description}>0.1 ETH</div>
-							<div className={style.stageText}>
-								<div />
-								<span className={style.lightblue}>PRE-SALE</span>
-								<div />
-							</div>
-							<div className={style.counter}>
-								<button
-									onClick={decreaseAmount}
-									className={style.controlButton}
-									disabled={reservedAvatarsCount <= 1}
-									title={
-										reservedAvatarsCount <= 1
-											? 'You cannot select less than 1 Avatar'
-											: undefined
-									}
+						{avatarsLeft ? (
+							<div className={style.rightBlock}>
+								<h1 className={cx(style.title, 'headline-large-font')}> </h1>
+								<div className={style.description}>0.1 ETH</div>
+								<div className={style.stageText}>
+									<div />
+									<span className={style.lightblue}>PRE-SALE</span>
+									<div />
+								</div>
+								<div className={style.counter}>
+									<button
+										onClick={decreaseAmount}
+										className={style.controlButton}
+										disabled={reservedAvatarsCount <= 1}
+										title={
+											reservedAvatarsCount <= 1
+												? 'You cannot select less than 1 Avatar'
+												: undefined
+										}
+									>
+										<Box className={style.buttonBox} />
+										<MinusIcon className={style.plusMinus} />
+									</button>
+									<div className={style.number}>{reservedAvatarsCount}</div>
+									<button
+										onClick={increaseAmount}
+										className={style.controlButton}
+										disabled={reservedAvatarsCount === avatarsLeft}
+										title={
+											reservedAvatarsCount === avatarsLeft
+												? `You cannot select more than ${avatarsLeft} Avatars`
+												: undefined
+										}
+									>
+										<Box className={style.buttonBox} />
+										<PlusIcon className={style.plusMinus} />
+									</button>
+								</div>
+								<p className={cx(style.warning)}>Maximum 5 Novatars</p>
+								<Button
+									classNames={[style.reserveButton]}
+									onClick={onAvatarReserve}
+									// width={264}
+									// height={64}
+									id={'reserve_avatar'}
+									// brackets
+									// disabled
+									// heightToWidth={'high'}
+									buttonType={'battery'}
+									animated
 								>
-									<Box className={style.buttonBox} />
-									<MinusIcon className={style.plusMinus} />
-								</button>
-								<div className={style.number}>{reservedAvatarsCount}</div>
-								<button
-									onClick={increaseAmount}
-									className={style.controlButton}
-									disabled={reservedAvatarsCount === maxCount}
-									title={
-										reservedAvatarsCount === maxCount
-											? `You cannot select more than ${maxCount} Avatars`
-											: undefined
-									}
-								>
-									<Box className={style.buttonBox} />
-									<PlusIcon className={style.plusMinus} />
-								</button>
+									Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
+								</Button>
+								<p className={cx('body-font-18', style.novatarsLeft)}>
+									<span className={'accentText'}>{stageLeft} </span>Novatars are
+									available for Pre-sale
+								</p>
 							</div>
-							<p className={cx(style.warning)}>Maximum 5 Novatars</p>
-							<Button
-								classNames={[style.reserveButton]}
-								onClick={onAvatarReserve}
-								// width={264}
-								// height={64}
-								id={'reserve_avatar'}
-								// brackets
-								// disabled
-								// heightToWidth={'high'}
-								buttonType={'battery'}
-								animated
-							>
-								Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
-							</Button>
-							<p className={cx('body-font-18', style.novatarsLeft)}>
-								<span className={'accentText'}>{stageLeft} </span>Novatars are
-								available for Pre-sale
-							</p>
-						</div>
+						) : (
+							<div className={style.rightBlock}>
+								<div className={style.description}>0.1 ETH</div>
+								<div className={style.stageText}>
+									<div />
+									<span className={style.lightblue}>PRE-SALE</span>
+									<div />
+								</div>
+								<div className={style.counter}>
+									<Box className={style.buttonBox} />
+									<div className={style.number}>0</div>
+									<Box className={style.buttonBox} />
+								</div>
+								<p className={cx(style.novatarsLeft)}>
+									<span className={'accentText'}>you got </span>
+									<br />5 Novatars
+								</p>
+								<p>You have reached the max limit of Novatars per wallet</p>
+							</div>
+						)}
 					</div>
 				</div>
 			</ConstrainedBox>
