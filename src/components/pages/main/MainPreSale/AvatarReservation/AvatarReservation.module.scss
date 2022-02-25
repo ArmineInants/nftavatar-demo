@@ -558,6 +558,45 @@
                     font-family: $fontFamilySecond;
                 }
             }
+            .notAvailable {
+                @include respond-to($mobile) {
+                    padding-bottom: 25px;
+                }
+                .youGot {
+                    font-size: 48px;
+                    line-height: 50px;
+                    margin-top: 40px;
+                    text-align: center;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    color: #FFFFFF;
+                    @include respond-to($tablet) {
+                        font-size: 34px;
+                        line-height: 36px;
+                    }
+                    @include respond-to($watch) {
+                        margin-top: 16px;
+                    }
+                }
+                .counter {
+                    margin-top: 16px;
+                }
+                .bottomText {
+                    font-family: Inter;
+                    font-style: normal;
+                    font-weight: normal;
+                    font-size: 20px;
+                    line-height: 30px;
+                    text-align: center;
+                    color: #FFFFFF;
+                    margin-top: 12px;
+                    max-width: 322px;
+                    @include respond-to($mobile) {
+                        font-size: 18px;
+                        max-width: 284px;
+                    }
+                }
+            }
 
         }
 

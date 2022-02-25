@@ -14,6 +14,8 @@ import { controller } from 'controllers/RootController';
 // import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
+import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
+import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
 import { STAGING_CONFIG } from 'constants/constants';
@@ -217,7 +219,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								</p>
 							</div>
 						) : (
-							<div className={style.rightBlock}>
+							<div className={cx(style.rightBlock, style.notAvailable)}>
 								<div className={style.description}>0.1 ETH</div>
 								<div className={style.stageText}>
 									<div />
@@ -225,15 +227,17 @@ export const AvatarReservation: React.FC = observer(() => {
 									<div />
 								</div>
 								<div className={style.counter}>
-									<Box className={style.buttonBox} />
+									<BoxMinus className={style.buttonBox} />
 									<div className={style.number}>0</div>
-									<Box className={style.buttonBox} />
+									<BoxPlus className={style.buttonBox} />
 								</div>
-								<p className={cx(style.novatarsLeft)}>
+								<p className={cx(style.youGot)}>
 									<span className={'accentText'}>you got </span>
 									<br />5 Novatars
 								</p>
-								<p>You have reached the max limit of Novatars per wallet</p>
+								<p className={style.bottomText}>
+									You have reached the max limit of Novatars per wallet
+								</p>
 							</div>
 						)}
 					</div>
