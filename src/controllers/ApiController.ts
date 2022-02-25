@@ -46,17 +46,6 @@ class ApiController {
 			response = await axios.get(`${apiHostUrl}/settings-service/settings`);
 		} catch (error) {
 			return {
-				chat: {
-					appId: '',
-					authKey: '',
-					authSecret: '',
-					accountKey: '',
-					config: {},
-					guest: {
-						login: '',
-						password: '',
-					},
-				},
 				coinbase: {
 					link: '',
 				},
@@ -215,7 +204,7 @@ class ApiController {
 		});
 	}
 
-	async setNovatarLikeOrDislike(id: string, userId: string) {
+	async setNovatarLikeOrDislike(id: string, userId: string) { // todo remove unused arg @userId
 		const resp = await axiosInstance.post(`/Novatar/${id}/like`);
 		return resp.data;
 	}

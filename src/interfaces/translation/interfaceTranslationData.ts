@@ -37,13 +37,6 @@ export type ITranslationData = {
 		['birthingFee']: () => React.ReactNode;
 		['transactionFee']: () => React.ReactNode;
 	};
-	['chat']: {
-		['authForWriteMessage']: () => React.ReactNode;
-		['messagePlaceholder']: () => React.ReactNode;
-		['noMessages']: () => React.ReactNode;
-		['reloadPage']: () => React.ReactNode;
-		['writeMessage']: () => React.ReactNode;
-	};
 	['common']: {
 		['accept']: () => React.ReactNode;
 		['and']: () => React.ReactNode;
@@ -124,11 +117,6 @@ export type ITranslationData = {
 	['errors']: {
 		['authorizationReportError']: () => React.ReactNode;
 		['changeSettingsError']: () => React.ReactNode;
-		['chat']: {
-			['messageSentError']: () => React.ReactNode;
-			['messageSentErrorUserBlocked']: () => React.ReactNode;
-			['registrationNeeded']: () => React.ReactNode;
-		};
 		['commonError']: () => React.ReactNode;
 		['disconnectWalletError']: () => React.ReactNode;
 		['insufficientFunds']: () => React.ReactNode;
