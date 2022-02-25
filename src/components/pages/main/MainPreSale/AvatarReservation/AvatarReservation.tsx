@@ -16,7 +16,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
-import { PRESALE_DATE, STAGING_CONFIG } from 'constants/constants';
+import { STAGING_CONFIG } from 'constants/constants';
 
 import outlineIconDesk from './components/outline-desktop.svg';
 import outlineIconTab from './components/outline-tablet.svg';
@@ -25,8 +25,9 @@ import { numberWithSpaces } from 'utils/numbers';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const { isPresaleDateNotExpired } = controller.home;
-	const { presale, reserve } = controller.home.reserveController;
+	const { isPresaleDateNotExpired, presaleDate } = controller.home;
+	const { presale, reserve, finalStageSteps } = controller.home.reserveController;
+	console.log(finalStageSteps[0].state);
 	// const [isBuying, setIsBuying] = useState(false);
 	const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
@@ -133,7 +134,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								<div className={style.timer}>
 									<Timer
 										title={''}
-										deadlineDate={PRESALE_DATE}
+										deadlineDate={presaleDate}
 										theme={'default'}
 										isReminderVisible={false}
 										showStage={false}

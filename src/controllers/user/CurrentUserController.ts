@@ -144,6 +144,10 @@ export class CurrentUserController {
 
 			this.isRegistrationComplete = true;
 			this.isInWishlist = !!email;
+			if (this.isInWishlist) {
+				const milliseconds = 15 * 60 * 1000;
+				this.root.home.presaleDate = this.root.home.presaleDate - milliseconds;
+			}
 			this.root.settings = new UserSettingsController(this.root);
 
 			return true;

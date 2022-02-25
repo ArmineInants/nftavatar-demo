@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, reaction } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
@@ -31,27 +31,26 @@ export class HomeController {
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
+
+		(window as any).stopPresaleTimer = () => this.setPresaleDate(1635304400);
 		makeAutoObservable(this);
 	}
 
 	onArrive(): void {
 		this.appearing.init();
 		// this.parallax.init();
-		// const checkPresaleDateInterval = setInterval(() => {
-		// 	this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
-		// }, 1000);
-		if (!this.isPresaleDateNotExpired) {
-			this.root.home.reserveController.onArrive();
-		}
-		// reaction(
-		// 	() => this.isPresaleDateNotExpired,
-		// 	async () => {
-		// 		if (!this.isPresaleDateNotExpired) {
-		// 			clearInterval(checkPresaleDateInterval);
-		// 			await this.root.home.reserveController.onArrive();
-		// 		}
-		// 	}
-		// );
+		const checkPresaleDateInterval = setInterval(() => {
+			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+		}, 1000);
+		reaction(
+			() => this.isPresaleDateNotExpired,
+			async () => {
+				if (!this.isPresaleDateNotExpired) {
+					clearInterval(checkPresaleDateInterval);
+					await this.root.home.reserveController.onArrive();
+				}
+			}
+		);
 	}
 
 	openCongratsBuyNovatar = (transactionHash: string): void => {
@@ -86,5 +85,6 @@ export class HomeController {
 
 	setPresaleDate = (date: number) => {
 		this.presaleDate = date;
+		this.isPresaleDateNotExpired = false;
 	};
 }

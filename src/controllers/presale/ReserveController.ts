@@ -72,21 +72,11 @@ export class ReservesController {
 				price: 0.1,
 				quantity: 10000,
 			},
-			//Отключение 0.7 и 0.75 этапов
-			// {
-			// 	state: ESaleStageState.Pending,
-			// 	price: 0.7,
-			// 	quantity: 500,
-			// },
-			// {
-			// 	state: ESaleStageState.Pending,
-			// 	price: 0.75,
-			// 	quantity: 500,
-			// },
 		];
 
-		(window as any).setsAmount = (left: number) => {
+		(window as any).setAmount = (left: number) => {
 			this.presale.left = left;
+			this.setFinals();
 		};
 		(window as any).setPrice = (price: number) => {
 			this.presale.price = price;
@@ -106,21 +96,21 @@ export class ReservesController {
 	setFinals = () => {
 		this.finalStageSteps.forEach((step, index) => {
 			if (this.presale.price === undefined || this.presale.left === undefined) return;
-			const condition = (Number((this.presale.price - 0.1).toFixed(2)) / 2) * 100;
+			// const condition = (Number((this.presale.price - 0.1).toFixed(2)) / 2) * 100;
 
-			if (index === condition) {
-				//TODO: откоментить, когда все протестируется
-				if (!this.presale.left) {
-					return (step.state = ESaleStageState.SoldOut);
-				}
-				step.state = ESaleStageState.Live;
-				step.quantity = this.presale.left;
-				return;
-			} else if (index < condition) {
+			// if (index === condition) {
+			//TODO: откоментить, когда все протестируется
+			if (!this.presale.left) {
 				return (step.state = ESaleStageState.SoldOut);
-			} else {
-				return (step.state = ESaleStageState.Pending);
 			}
+			step.state = ESaleStageState.Live;
+			step.quantity = this.presale.left;
+			return;
+			// } else if (index < condition) {
+			// 	return (step.state = ESaleStageState.SoldOut);
+			// } else {
+			// 	return (step.state = ESaleStageState.Pending);
+			// }
 		});
 	};
 
@@ -221,7 +211,6 @@ export class ReservesController {
 			const ethPrice = parseFloat(convertWeiToEth(currentPrice));
 			// const ethPrice = 0.1;
 			await this.setPending();
-			console.log('pr', ethPrice, walletId, itemsAmount);
 			const results = await web3Controller.buy(walletId, itemsAmount);
 			await this.checkPending();
 			const event = {

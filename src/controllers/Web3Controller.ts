@@ -459,7 +459,6 @@ class Web3Controller {
 	): Promise<any> => {
 		const func = contract.methods[method];
 		const opts = { from: this.getCurrentWalletId(), ...options };
-		console.log('hehehe', func(...params), opts);
 		const estimatedGas = await func(...params).estimateGas(opts);
 
 		if (estimationOnly) {
