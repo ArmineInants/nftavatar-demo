@@ -10,7 +10,6 @@ import wishlistTablet from './components/wishlist-tablet.png';
 import wishlistDesk from './components/wishlist.png';
 
 import style from './WhitelistBlock.module.scss';
-import { UserState } from '../../main/MainPreSale/WhitelistBlock/components/userState/UserState';
 
 export const Wishlist: React.FC = observer(() => {
 	const isRegistered = controller.currentUser.isRegistered();
@@ -56,7 +55,6 @@ export const Wishlist: React.FC = observer(() => {
 					/>
 				</picture>
 				<div className={style.wishlist__form__content}>
-					<UserState warning={warningShown && !!email} />
 					{isRegistered && isInWishlist ? (
 						<div className={style.wishlist__form__content__inWishlistText}>
 							Your wallet is already on the wishlist
