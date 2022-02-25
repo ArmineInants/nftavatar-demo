@@ -39,6 +39,9 @@ export class HomeController {
 	onArrive(): void {
 		this.appearing.init();
 		// this.parallax.init();
+		if (!this.isPresaleDateNotExpired) {
+			this.root.home.reserveController.onArrive();
+		}
 		const checkPresaleDateInterval = setInterval(() => {
 			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 		}, 1000);

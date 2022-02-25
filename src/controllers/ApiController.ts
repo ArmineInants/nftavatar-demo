@@ -188,12 +188,6 @@ class ApiController {
 
 		return response.data.result;
 	}
-
-	async getUserSupply() {
-		const response = await axiosInstance.get('/user/supply');
-
-		return response.data;
-	}
 	async clearUnreadTransactions() {
 		// return await axiosUserInstance.post('/user/clearUnreadTransactions');
 	}

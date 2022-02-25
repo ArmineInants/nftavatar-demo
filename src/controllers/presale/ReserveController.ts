@@ -258,7 +258,7 @@ export class ReservesController {
 		const supply = await apiController.getUserSelf();
 		this.reservationPending = {
 			pending: true,
-			itemsSnapshot: supply.reserved,
+			itemsSnapshot: supply.state.reserved,
 		};
 		return;
 	};
@@ -274,8 +274,8 @@ export class ReservesController {
 
 	checkPending = async () => {
 		try {
-			const supply = await apiController.getUserSupply();
-			const currentTotals = supply.reserved;
+			const supply = await apiController.getUserSelf();
+			const currentTotals = supply.state.reserved;
 			if (this.reservationPending.itemsSnapshot === currentTotals) {
 				this.pendingTimeout = setTimeout(() => this.checkPending(), 10000);
 				return;
