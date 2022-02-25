@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import cx from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/pages/main/MainPreSale/MainScreen/MainScreen.module.scss';
@@ -14,8 +14,9 @@ import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 // import { Timer } from './Timer/Timer';
 import { viewportScrollTo } from 'utils/viewport';
 import { controller } from 'controllers/RootController';
-import classNames from "classnames";
-import SoldImage from "static/images/sold-out.png"
+import classNames from 'classnames';
+import SoldImage from 'static/images/sold-out.png';
+import { ESaleStageState } from 'controllers/presale/ReserveController';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
@@ -26,7 +27,8 @@ const assets = {
 
 export const MainScreen: React.FC = observer(() => {
 	const { isInWishlist, isRegistered } = controller.currentUser;
-	const [status] = useState<'started' | 'notStarted' | 'finished'>('started')
+	const { finalStageSteps } = controller.home.reserveController;
+	const status = finalStageSteps[0].state;
 	let time = '2:00';
 	if (isInWishlist && isRegistered()) {
 		time = '1:45';
@@ -49,24 +51,33 @@ export const MainScreen: React.FC = observer(() => {
 
 	return (
 		<section className={style.mainScreen}>
-			<img src={SoldImage} className={style.sold_top_image} />
+			{status === ESaleStageState.SoldOut && (
+				<img src={SoldImage} className={style.sold_top_image} />
+			)}
 			<div className={style.sectionInner}>
-				{status ==='finished' && <div className={style.presale_finished_container}>
-					<div className={style.sold_image_container}>
-						<img src={SoldImage} />
-						<div className={style.main_screen_yellow_line_dad}>
-							<span className={style.yellow_black_line_text}>Next sale is coming...</span>
-							<Button
-								size='small'
-								disabled={false}
-								isLoading={false}
-								width={168}
-								height={48}
-								// brackets
-							>go to wishlist</Button>
+				{status === ESaleStageState.SoldOut && (
+					<div className={style.presale_finished_container}>
+						<div className={style.sold_image_container}>
+							<img src={SoldImage} />
+							<div className={style.main_screen_yellow_line_dad}>
+								<span className={style.yellow_black_line_text}>
+									Next sale is coming...
+								</span>
+								<Button
+									size="small"
+									disabled={false}
+									isLoading={false}
+									width={168}
+									height={48}
+									onClick={() => viewportScrollTo('wishlist-block')}
+									// brackets
+								>
+									go to wishlist
+								</Button>
+							</div>
 						</div>
 					</div>
-				</div>}
+				)}
 				<ConstrainedBox boxClass={classNames(style.box)}>
 					<div className={style.center}>
 						<h1 className={cx(style.title)}>
@@ -82,136 +93,155 @@ export const MainScreen: React.FC = observer(() => {
 								</span>
 							</span>
 						</h1>
-						<div>
-
-						</div>
-						{status === 'notStarted' && <div>
-							<p className={style.description}>
-								A limited collection of 25K NFT avatars that can age from a baby into an
-								adult
-							</p>
-							<div className={style.buttonWrapper}>
-								<Button
-									buttonType="battery"
-									size="small"
-									disabled={false}
-									onClick={() => viewportScrollTo('avatar-reservation')}
-									isLoading={false}
-									width={265}
-									height={80}
-									animated
-									// brackets
-								>
-									JOIN PRE-SALE <ArrowIcon className={style.buttonWrapper__icon}/>
-								</Button>
-								<div className={cx(style.priceBlock, style.dateBlock, 'hidden-mobile')}>
-									<div className={cx(style.accentText, 'accentText')}>
-										February 27
+						<div></div>
+						{status === ESaleStageState.Pending && (
+							<div>
+								<p className={style.description}>
+									A limited collection of 25K NFT avatars that can age from a baby
+									into an adult
+								</p>
+								<div className={style.buttonWrapper}>
+									<Button
+										buttonType="battery"
+										size="small"
+										disabled={false}
+										onClick={() => viewportScrollTo('avatar-reservation')}
+										isLoading={false}
+										width={265}
+										height={80}
+										animated
+										// brackets
+									>
+										JOIN PRE-SALE{' '}
+										<ArrowIcon className={style.buttonWrapper__icon} />
+									</Button>
+									<div
+										className={cx(
+											style.priceBlock,
+											style.dateBlock,
+											'hidden-mobile'
+										)}
+									>
+										<div className={cx(style.accentText, 'accentText')}>
+											February 27
+										</div>
+										<div className={style.secondary}>{`${time} PM EST`}</div>
 									</div>
-									<div className={style.secondary}>{`${time} PM EST`}</div>
-								</div>
-								<div className={cx(style.priceBlock, 'hidden-mobile')}>
-									<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
-									<div className={style.secondary}>for a novatar</div>
-								</div>
-								{/* <Socials
+									<div className={cx(style.priceBlock, 'hidden-mobile')}>
+										<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
+										<div className={style.secondary}>for a novatar</div>
+									</div>
+									{/* <Socials
 								listClass={style.socialLinks}
 								theme="bordered"
 								iconsList={[socialTypes.twitter, socialTypes.discord]}
 							/> */}
-							</div>
-							<div className={cx(style.inlineBlock)}>
-								<div className={cx(style.priceBlock)}>
-									<div className={cx(style.accentText, 'accentText')}>
-										February 27
+								</div>
+								<div className={cx(style.inlineBlock)}>
+									<div className={cx(style.priceBlock)}>
+										<div className={cx(style.accentText, 'accentText')}>
+											February 27
+										</div>
+										<div className={style.secondary}>{`${time} PM EST`}</div>
 									</div>
-									<div className={style.secondary}>{`${time} PM EST`}</div>
+									<div className={cx(style.priceBlock)}>
+										<div className={'accentText'}>0.1 ETH</div>
+										<div className={style.secondary}>for a Novatar</div>
+									</div>
 								</div>
-								<div className={cx(style.priceBlock)}>
-									<div className={'accentText'}>0.1 ETH</div>
-									<div className={style.secondary}>for a Novatar</div>
+								<div className={style.furtherSales}>
+									<div className={style.furtherSales__square} />
+									<span className={style.furtherSales__text}>
+										THE FINAL SALES WILL BE{' \n'}
+										<span className="accentText">A Dutch Auction</span>
+									</span>
+									<div className={style.furtherSales__square} />
 								</div>
 							</div>
-							<div className={style.furtherSales}>
-								<div className={style.furtherSales__square}/>
-								<span className={style.furtherSales__text}>
-								THE FINAL SALES WILL BE{' \n'}
-									<span className="accentText">A Dutch Auction</span>
-							</span>
-								<div className={style.furtherSales__square}/>
-							</div>
-						</div>}
+						)}
 
-						{status === "started" && <div style={{maxWidth: '465px'}}>
-							<p className={style.description}>
-								A limited collection of 25K NFT avatars that can age from a baby into an
-								adult
-							</p>
-							<div className={classNames(style.furtherSales,style.furtherSales__started)}>
-								<div className={style.furtherSales__square}/>
-								<div className={style.furtherSales__text}>
-									Get your Novatar
-								</div>
-								<div className={style.furtherSales__square}/>
-							</div>
-							<div className={style.furtherSales__started__description}>
-								The Pre-Sale is live now! Join to secure your spot!</div>
-							<div className={style.buttonWrapper}>
-								<Button
-									buttonType="battery"
-									size="small"
-									disabled={false}
-									onClick={() => viewportScrollTo('avatar-reservation')}
-									isLoading={false}
-									width={265}
-									height={80}
-									animated
-									// brackets
+						{status === ESaleStageState.Live && (
+							<div style={{ maxWidth: '465px' }}>
+								<p className={style.description}>
+									A limited collection of 25K NFT avatars that can age from a baby
+									into an adult
+								</p>
+								<div
+									className={classNames(
+										style.furtherSales,
+										style.furtherSales__started
+									)}
 								>
-									BUY NOW <ArrowIcon className={style.buttonWrapper__icon}/>
-								</Button>
-								<div className={cx(style.priceBlock, 'hidden-mobile')}>
-									<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
-									<div className={style.secondary}>for a novatar</div>
+									<div className={style.furtherSales__square} />
+									<div className={style.furtherSales__text}>Get your Novatar</div>
+									<div className={style.furtherSales__square} />
 								</div>
-							</div>
-							<div className={cx(style.inlineBlock)}>
-								<div className={cx(style.priceBlock)}>
-									<div className={cx(style.accentText, 'accentText')}>
-										February 27
+								<div className={style.furtherSales__started__description}>
+									The Pre-Sale is live now! Join to secure your spot!
+								</div>
+								<div className={style.buttonWrapper}>
+									<Button
+										buttonType="battery"
+										size="small"
+										disabled={false}
+										onClick={() => viewportScrollTo('avatar-reservation')}
+										isLoading={false}
+										width={265}
+										height={80}
+										animated
+										// brackets
+									>
+										BUY NOW <ArrowIcon className={style.buttonWrapper__icon} />
+									</Button>
+									<div className={cx(style.priceBlock, 'hidden-mobile')}>
+										<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
+										<div className={style.secondary}>for a novatar</div>
 									</div>
-									<div className={style.secondary}>{`${time} PM EST`}</div>
 								</div>
-								<div className={cx(style.priceBlock)}>
-									<div className={'accentText'}>0.1 ETH</div>
-									<div className={style.secondary}>for a Novatar</div>
+								<div className={cx(style.inlineBlock)}>
+									<div className={cx(style.priceBlock)}>
+										<div className={cx(style.accentText, 'accentText')}>
+											February 27
+										</div>
+										<div className={style.secondary}>{`${time} PM EST`}</div>
+									</div>
+									<div className={cx(style.priceBlock)}>
+										<div className={'accentText'}>0.1 ETH</div>
+										<div className={style.secondary}>for a Novatar</div>
+									</div>
+								</div>
+								<div className={style.furtherSales}>
+									<div className={style.furtherSales__square} />
+									<span className={style.furtherSales__text}>
+										THE FINAL SALES WILL BE{' \n'}
+										<span className="accentText">A Dutch Auction</span>
+									</span>
+									<div className={style.furtherSales__square} />
 								</div>
 							</div>
-							<div className={style.furtherSales}>
-								<div className={style.furtherSales__square}/>
-								<span className={style.furtherSales__text}>
-								THE FINAL SALES WILL BE{' \n'}
-									<span className="accentText">A Dutch Auction</span>
-							</span>
-								<div className={style.furtherSales__square}/>
-							</div>
-						</div>}
+						)}
 
-						{status === "finished" && <div className={style.presale_finished_container}>
-							<p className={style.description}>
-								A limited collection of 25K NFT avatars that can age from a baby into an
-								adult
-							</p>
-							<div className={classNames(style.furtherSales,style.furtherSales__finished)}>
-								<div className={style.furtherSales__square}/>
-								<span className={style.furtherSales__text}>
-								10 000 Novatars{' \n'}
-									<span className="accentText">have been sold out</span>
-							</span>
-								<div className={style.furtherSales__square}/>
+						{status === ESaleStageState.SoldOut && (
+							<div className={style.presale_finished_container}>
+								<p className={style.description}>
+									A limited collection of 25K NFT avatars that can age from a baby
+									into an adult
+								</p>
+								<div
+									className={classNames(
+										style.furtherSales,
+										style.furtherSales__finished
+									)}
+								>
+									<div className={style.furtherSales__square} />
+									<span className={style.furtherSales__text}>
+										10 000 Novatars{' \n'}
+										<span className="accentText">have been sold out</span>
+									</span>
+									<div className={style.furtherSales__square} />
+								</div>
 							</div>
-						</div>}
-
+						)}
 					</div>
 					<div>
 						<div className={style.avatarsContainer}>
