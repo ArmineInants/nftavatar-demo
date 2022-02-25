@@ -37,11 +37,9 @@ class Web3Controller {
 	// private accessControlManager: any = null;
 
 	private contractInfo: { [key: string]: string } = {};
-	private isWindowLoaded = false;
 	private checkInterval: NodeJS.Timeout | null = null;
 
 	constructor() {
-		this.windowLoadListener();
 		makeObservable(this, {
 			isRightNetwork: observable,
 			web3Inited: observable,
@@ -119,7 +117,8 @@ class Web3Controller {
 		if (!this.web3 && !!provider && !this.web3InitInProgress) {
 			this.web3InitInProgress = true;
 
-			this.web3 = await getWeb3(this.isWindowLoaded ? 'execute' : 'addListener', provider);
+			this.web3 = await getWeb3('execute', provider);
+
 			if (this.web3) {
 				await this.initWeb3Instance();
 				this.isProviderSet = await this.getProviderState();
@@ -137,6 +136,7 @@ class Web3Controller {
 		this.reset();
 
 		this.selectedWalletName = walletName;
+
 		if (provider === EProviders.Common && !window['ethereum'] && !isMobileOrTablet()) {
 			controller.registration.openMetaMaskInstructions();
 			controller.isGlobalLoading = false;
@@ -432,12 +432,6 @@ class Web3Controller {
 	async signMessage(message: string) {
 		return this.web3.eth.personal.sign(message, this.getCurrentWalletId(), message);
 	}
-
-	private windowLoadListener = (): void => {
-		window.addEventListener('load', () => {
-			this.isWindowLoaded = true;
-		});
-	};
 
 	//-------------
 	// web3 methods

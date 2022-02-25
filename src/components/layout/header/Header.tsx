@@ -16,6 +16,7 @@ import { isMobileWidth } from 'utils/responsive';
 
 export const Header: React.FC = observer(() => {
 	const { isOnTop, setIsOnTop, isOpenedMenu, setIsOpenedMenu } = controller.layout;
+	const { isRegistered, isInWishlist } = controller.currentUser;
 
 	const changeStylesWhenIsOnTop = throttle(() => {
 		const bodyCoordinates = document.body.getBoundingClientRect();
@@ -45,7 +46,11 @@ export const Header: React.FC = observer(() => {
 								setIsOpenedMenu={setIsOpenedMenu}
 							/>
 						</div>
-						<Logo className={style.logoOuther} hiddenOnMobile />
+						<Logo
+							className={style.logoOuther}
+							hiddenOnMobile
+							withWishlistText={isRegistered() && isInWishlist ? true : false}
+						/>
 						<div className={cx(style.navigationWrapper, 'hidden-tablet')}>
 							<Navigation />
 						</div>
