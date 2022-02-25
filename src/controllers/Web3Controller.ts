@@ -113,7 +113,8 @@ class Web3Controller {
 			}
 
 			await this.init();
-			await controller.currentUser.startAction();
+
+			controller.currentUser.initWallet();
 		} catch (error: any) {
 			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
 				// controller.registration.openMetamaskLockedModal();
@@ -293,6 +294,7 @@ class Web3Controller {
 			return;
 		}
 		const accounts = await this.getAccounts();
+
 		if (
 			accounts.length &&
 			accounts[0].toUpperCase() === controller.currentUser.walletId?.toUpperCase()
@@ -300,7 +302,8 @@ class Web3Controller {
 			this.walletStatus = EWalletStatus.CONNECTED;
 			return;
 		}
-		this.walletStatus = EWalletStatus.NO_WALLET;
+
+		await controller.currentUser.logout();
 	};
 
 	chainCheck = async (): Promise<void> => {
