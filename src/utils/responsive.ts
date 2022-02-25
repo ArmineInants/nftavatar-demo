@@ -12,6 +12,10 @@ export const isAndroid = (): boolean => {
 	return /(android|mobile)/i.test(navigator.userAgent);
 };
 
+export const isStrictAndroid = (): boolean => {
+	return /android/i.test(navigator.userAgent);
+};
+
 export const isMobileWidth = (): boolean => {
 	return window.innerWidth <= mobile;
 };
