@@ -215,7 +215,6 @@ export class ReservesController {
 			await this.setPending();
 			const results = await web3Controller.buy(walletId, itemsAmount);
 			await this.checkPending();
-			console.log('congrats', results);
 			const event = {
 				transactionId: results.transactionHash,
 				transactionTotal: ethPrice * itemsAmount,
