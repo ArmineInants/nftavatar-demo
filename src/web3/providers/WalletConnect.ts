@@ -5,7 +5,7 @@ import WalletConnectProvider from '@walletconnect/web3-provider';
 import { isStrictAndroid } from 'utils/responsive';
 
 export const connectToWalletConnect = (): Promise<Web3> => {
-	const displayQrCode = !isStrictAndroid();
+	const displayQrCode = !isStrictAndroid(); // empty commit for ci fix remove after
 
 	const provider = new WalletConnectProvider({
 		chainId: NETWORK_ID,
