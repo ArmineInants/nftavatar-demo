@@ -36,12 +36,22 @@ import classNames from 'classnames';
 import SoldImage from '../../../../../static/images/sold-out.png';
 import { viewportScrollTo } from '../../../../../utils/viewport';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
+import { Loader } from 'components/common/Loader/Loader';
+import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
+import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
+
+const EmptySlot: React.FC<{ isPending: boolean }> = ({ isPending }) => {
+	return <div className={style.emptyWrapper}>{isPending && <Loader />}</div>;
+};
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
-	const { presale, reserve, finalStageSteps } = controller.home.reserveController;
+	const { presale, reserve, finalStageSteps, reservationPending } =
+		controller.home.reserveController;
+	const { userState } = controller.currentUser;
+	const isPending = reservationPending.pending;
 	const status = finalStageSteps[0].state;
 	// const [isBuying, setIsBuying] = useState(false);
 	const { isInWishlist } = controller.currentUser;
@@ -54,8 +64,9 @@ export const AvatarReservation: React.FC = observer(() => {
 		isPresaleDateNotExpired || presale.left === undefined
 			? numberWithSpaces(STAGING_CONFIG['1'].left)
 			: numberWithSpaces(presale.left);
-	const avatarsLeft = 5;
+
 	const maxCount = 5;
+	const avatarsLeft = maxCount - Number(userState.reserved);
 
 	const increaseAmount = () => {
 		if (avatarsLeft && reservedAvatarsCount + 1 > avatarsLeft) {
@@ -225,10 +236,10 @@ export const AvatarReservation: React.FC = observer(() => {
 									<button
 										onClick={increaseAmount}
 										className={style.controlButton}
-										disabled={reservedAvatarsCount === maxCount}
+										disabled={reservedAvatarsCount === avatarsLeft}
 										title={
-											reservedAvatarsCount === maxCount
-												? `You cannot select more than ${maxCount} Avatars`
+											reservedAvatarsCount === avatarsLeft
+												? `You cannot select more than ${avatarsLeft} Avatars`
 												: undefined
 										}
 									>
@@ -346,63 +357,89 @@ export const AvatarReservation: React.FC = observer(() => {
 									loading={'lazy'}
 								/>
 							</picture>
-							<div className={style.rightBlock}>
-								<h1 className={cx(style.title, 'headline-large-font')}></h1>
-								<div className={style.description}>0.1 ETH</div>
-								<div className={style.stageText}>
-									<div />
-									<span className={style.lightblue}>PRE-SALE</span>
-									<div />
-								</div>
-								<div className={style.counter}>
-									<button
-										onClick={decreaseAmount}
-										className={style.controlButton}
-										disabled={reservedAvatarsCount <= 1}
-										title={
-											reservedAvatarsCount <= 1
-												? 'You cannot select less than 1 Avatar'
-												: undefined
-										}
+							{avatarsLeft ? (
+								<div className={style.rightBlock}>
+									<h1 className={cx(style.title, 'headline-large-font')}></h1>
+									<div className={style.description}>0.1 ETH</div>
+									<div className={style.stageText}>
+										<div />
+										<span className={style.lightblue}>PRE-SALE</span>
+										<div />
+									</div>
+									<div className={style.counter}>
+										<button
+											onClick={decreaseAmount}
+											className={style.controlButton}
+											disabled={reservedAvatarsCount <= 1 || isPending}
+											title={
+												reservedAvatarsCount <= 1
+													? 'You cannot select less than 1 Avatar'
+													: undefined
+											}
+										>
+											<Box className={style.buttonBox} />
+											<MinusIcon className={style.plusMinus} />
+										</button>
+										<div className={style.number}>{reservedAvatarsCount}</div>
+										<button
+											onClick={increaseAmount}
+											className={style.controlButton}
+											disabled={
+												reservedAvatarsCount === avatarsLeft || isPending
+											}
+											title={
+												reservedAvatarsCount === avatarsLeft
+													? `You cannot select more than ${avatarsLeft} Avatars`
+													: undefined
+											}
+										>
+											<Box className={style.buttonBox} />
+											<PlusIcon className={style.plusMinus} />
+										</button>
+									</div>
+									<p className={cx(style.warning)}>Maximum 5 Novatars</p>
+									<Button
+										classNames={[style.reserveButton]}
+										onClick={onAvatarReserve}
+										// width={264}
+										// height={64}
+										id={'reserve_avatar'}
+										// brackets
+										disabled={isPending}
+										// heightToWidth={'high'}
+										buttonType={'battery'}
+										animated
 									>
-										<Box className={style.buttonBox} />
-										<MinusIcon className={style.plusMinus} />
-									</button>
-									<div className={style.number}>{reservedAvatarsCount}</div>
-									<button
-										onClick={increaseAmount}
-										className={style.controlButton}
-										disabled={reservedAvatarsCount === maxCount}
-										title={
-											reservedAvatarsCount === maxCount
-												? `You cannot select more than ${maxCount} Avatars`
-												: undefined
-										}
-									>
-										<Box className={style.buttonBox} />
-										<PlusIcon className={style.plusMinus} />
-									</button>
+										Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
+									</Button>
+									<p className={cx('body-font-18', style.novatarsLeft)}>
+										<span className={'accentText'}>{stageLeft} </span>Novatars
+										are available for Pre-sale
+									</p>
+									{!!isPending && <EmptySlot isPending={true} />}
 								</div>
-								<p className={cx(style.warning)}>Maximum 5 Novatars</p>
-								<Button
-									classNames={[style.reserveButton]}
-									onClick={onAvatarReserve}
-									// width={264}
-									// height={64}
-									id={'reserve_avatar'}
-									// brackets
-									// disabled
-									// heightToWidth={'high'}
-									buttonType={'battery'}
-									animated
-								>
-									Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
-								</Button>
-								<p className={cx('body-font-18', style.novatarsLeft)}>
-									<span className={'accentText'}>{stageLeft} </span>Novatars are
-									available for Pre-sale
-								</p>
-							</div>
+							) : (
+								<div className={cx(style.rightBlock, style.notAvailable)}>
+									<div className={style.description}>0.1 ETH</div>
+									<div className={style.stageText}>
+										<div />
+										<span className={style.lightblue}>PRE-SALE</span>
+										<div />
+									</div>
+									<div className={style.counter}>
+										<BoxMinus className={style.buttonBox} />
+										<div className={style.number}>0</div>
+										<BoxPlus className={style.buttonBox} />
+									</div>
+									<p className={cx(style.youGot)}>
+										<span className={'accentText'}>you got </span>
+										<br />5 Novatars
+									</p>
+									<p className={style.bottomText}>
+										You have reached the max limit of Novatars per wallet
+									</p>
+								</div>
+							)}
 						</div>
 					</div>
 				)}
