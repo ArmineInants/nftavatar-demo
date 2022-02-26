@@ -6,15 +6,22 @@ import { Modal } from 'components/common/modal/Modal';
 import { Button } from 'components/common/buttons/Button/Button';
 import style from 'components/modals/congratsBuyNovatar/ModalCongratsBuyNovatar.module.scss';
 import { TransactionWrapper } from 'components/pages/main/MainPreSale/VerifiedAddress/components/TransactionWrapper/TransactionWrapper';
-import { getEtherscanUrl } from 'utils/url';
+import { getEtherscanUrl, getReplacedUrlById } from 'utils/url';
+import { ERoute } from 'enum/route';
 
 export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash } = controller.home;
+	const { walletId, isRegistered, startAction } = controller.currentUser;
 
 	//TODO: incorrect implementation. the modal window should not check the status of other pages. there should be a clean redirect to the profile page, and the profile page itself should check and activate its state (possibly via react prehook)
 	const onCheckProfile = () => {
 		closeCongratsBuyNovatar();
-		controller.currentUser.startAction();
+		if (isRegistered()) {
+			const route = getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId);
+			controller.router.changePage(route);
+		} else {
+			startAction();
+		}
 	};
 
 	return (
@@ -29,7 +36,6 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 			showSubmitButton={false}
 			showCancelButton={false}
 			classNames={[style['modalBox']]}
-			isDarkMode={true}
 			isTransparentHeader={true}
 			frameless
 			maxWidth={'844px'}
@@ -58,7 +64,12 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 					rel="noreferrer"
 				>
 					<span>Transaction Details</span>
-					<TransactionWrapper hash={congratsTransactionHash || ''} />
+					<TransactionWrapper
+						hash={
+							congratsTransactionHash ||
+							'0x699793d4a75806ab69f4737ec518c5616c96ef4dceb2262fa9738eccb3a076bd'
+						}
+					/>
 				</a>
 
 				<div className={style.actionWrapper}>

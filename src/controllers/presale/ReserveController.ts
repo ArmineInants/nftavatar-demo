@@ -215,7 +215,6 @@ export class ReservesController {
 			await this.setPending();
 			const results = await web3Controller.buy(walletId, itemsAmount);
 			await this.checkPending();
-			console.log('congrats', results);
 			const event = {
 				transactionId: results.transactionHash,
 				transactionTotal: ethPrice * itemsAmount,
@@ -233,6 +232,7 @@ export class ReservesController {
 			});
 
 			this.root.home.openCongratsBuyNovatar(results.transactionHash);
+			this.resetPending();
 		} catch (e) {
 			this.resetPending();
 			handleWeb3Error(e);
@@ -265,6 +265,8 @@ export class ReservesController {
 				itemsSnapshot: supply.state.reserved,
 			};
 			return;
+		} else {
+			this.reservationPending.pending = true;
 		}
 	};
 
@@ -317,7 +319,6 @@ export class ReservesController {
 				);
 				return;
 			}
-			console.log(this.root.currentUser.walletId);
 
 			await this.refresh();
 

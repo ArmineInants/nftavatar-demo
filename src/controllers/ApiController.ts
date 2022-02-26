@@ -62,6 +62,9 @@ class ApiController {
 						password: '',
 					},
 				},
+				infura: {
+					projectId: '',
+				},
 				coinbase: {
 					link: '',
 				},
