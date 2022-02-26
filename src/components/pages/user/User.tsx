@@ -118,34 +118,41 @@ export const User: React.FC = observer(() => {
 					</div>
 					<h1 className={style.profile__content__title}>
 						My Novatars
-						{!!userState.reserved && (
+						{!!userState?.reserved && (
 							<span className={style.profile__content__title__count}>
 								{userState.reserved}
 							</span>
 						)}
 					</h1>
-					<div className={style.profile__content__avatars}>
-						<div className={style.profile__content__avatars__buttonWrapper}>
-							<Button
-								buttonType="transparent"
-								accent
-								to="/"
-								onClick={handleClickBuyAvatar}
-							>
-								<AvatarDefault
-									className={style.profile__content__avatars__buttonWrapper__icon}
-								/>
-								Buy an avatar
-							</Button>
-						</div>
-						{userState.tokens.map(() => (
-							<div className={style.profile__content__avatars__avatar} />
-						))}
-						{range(userState.reserved - userState.tokens.length).map(() => (
-							<div className={style.profile__content__avatars__avatar} />
-						))}
-					</div>
-					<Wishlist />
+					{isCurrentUserPage && (
+						<>
+							<div className={style.profile__content__avatars}>
+								<div className={style.profile__content__avatars__buttonWrapper}>
+									<Button
+										buttonType="transparent"
+										accent
+										to="/"
+										onClick={handleClickBuyAvatar}
+									>
+										<AvatarDefault
+											className={
+												style.profile__content__avatars__buttonWrapper__icon
+											}
+										/>
+										Buy an avatar
+									</Button>
+								</div>
+								{userState.tokens.map(() => (
+									<div className={style.profile__content__avatars__avatar} />
+								))}
+								{!!userState &&
+									range(userState.reserved - userState.tokens.length).map(() => (
+										<div className={style.profile__content__avatars__avatar} />
+									))}
+							</div>
+							<Wishlist />
+						</>
+					)}
 				</div>
 			</div>
 		</ConstrainedBox>
