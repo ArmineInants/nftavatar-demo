@@ -76,6 +76,7 @@ export class CurrentUserController {
 		const sign = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
 
 		await apiController.signUser(this.walletId, sign);
+		await this.root.home.reserveController.refresh();
 		if (web3Controller.selectedWeb3Provider === null) {
 			throw new Error('provider is not selected');
 		}

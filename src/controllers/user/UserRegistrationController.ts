@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
-import { apiController } from 'controllers/ApiController';
+// import { apiController } from 'controllers/ApiController';
 import { UserSettingsFormController } from 'controllers/user/settings/UserSettingsFormController';
 import { EAsyncState } from 'enum/async';
 import { web3Controller } from 'controllers/Web3Controller';
@@ -42,11 +42,11 @@ export class UserRegistrationController {
 		}
 
 		try {
-			await apiController.changeSettings(
-				this.root.currentUser.walletId,
-				this.form.draftNickname,
-				this.form.draftAvatarId
-			);
+			// await apiController.changeSettings(
+			// 	this.root.currentUser.walletId,
+			// 	this.form.draftNickname,
+			// 	this.form.draftAvatarId
+			// );
 			this.root.analytics.sendEvent('sign_up');
 			await this.root.currentUser.init();
 		} catch (error) {

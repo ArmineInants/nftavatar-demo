@@ -476,7 +476,7 @@ class Web3Controller {
 		return await func(...params)
 			.send(opts)
 			.on('transactionHash', async (hash: string) => {
-				if (controller.currentUser.isAuthorized) {
+				if (controller.currentUser.isRegistered()) {
 					await apiController.transactionStarted(hash, JSON.stringify(data));
 				}
 			});
