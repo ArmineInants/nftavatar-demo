@@ -11,7 +11,7 @@ export const connectToWalletConnect = (): Promise<Web3> => {
 	const displayQrCode = !isStrictAndroid();
 
 	/**
-	 * pollingId option needs to reduce provider requests to chain.
+	 * Option @pollingId needs to reduce provider requests to chain.
 	 * more details see: gethub issue https://github.com/WalletConnect/walletconnect-monorepo/issues/357
 	 */
 	const provider = new WalletConnectProvider({
@@ -20,6 +20,18 @@ export const connectToWalletConnect = (): Promise<Web3> => {
 		infuraId,
 		pollingInterval: 9999999,
 		bridge: "https://bridge.walletconnect.org",
+		qrcodeModalOptions: {
+			mobileLinks: [
+				"metamask",
+				"ledger",
+				"trust",
+				"rainbow",
+				"argent",
+				"imtoken",
+				"pillar",
+			],
+			desktopLinks: []
+		}
 	});
 
 	const body = document.body;
