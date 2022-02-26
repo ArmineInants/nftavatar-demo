@@ -17,7 +17,8 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 	const onCheckProfile = () => {
 		closeCongratsBuyNovatar();
 		if (isRegistered()) {
-			getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId);
+			const route = getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId);
+			controller.router.changePage(route);
 		} else {
 			startAction();
 		}
