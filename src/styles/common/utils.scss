@@ -36,22 +36,6 @@ body, html {
     }
 }
 
-.show-mobile {
-    display: none !important;
-
-    @include respond-to($mobile) {
-        display: block !important;
-    }
-}
-
-.show-tablet {
-    display: none;
-
-    @include respond-to($tablet) {
-        display: block;
-    }
-}
-
 .show-laptop {
     display: none;
 
@@ -67,6 +51,23 @@ body, html {
         display: block;
     }
 }
+
+.show-tablet {
+    display: none;
+    
+    @include respond-to($tablet) {
+        display: block;
+    }
+}
+.show-mobile {
+    display: none !important;
+
+    @include respond-to($mobile) {
+        display: block !important;
+    }
+}
+
+
 
 .keyboard {
     @include respond-to($mobile){
