@@ -125,6 +125,12 @@ export const User: React.FC = observer(() => {
 							</span>
 						)}
 					</h1>
+					<p className={style.profile__content__description}>
+						Here you will see all the bought Novatars, they will appear after the
+						transaction completes on the blockchain. In case you will not see your
+						Novatar immediately after buying it, please wait a bit or follow the status
+						change of your transaction on the blockchain.
+					</p>
 					<div className={style.profile__content__avatars}>
 						<div className={style.profile__content__avatars__buttonWrapper}>
 							<div className={style.border} />
