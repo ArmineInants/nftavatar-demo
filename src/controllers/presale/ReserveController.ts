@@ -191,9 +191,12 @@ export class ReservesController {
 	refresh = async () => {
 		if (this.root.currentUser.isAuthorized) {
 			const itemsUserSupply = await apiController.getUserSelf();
-			this.userReservedItems = itemsUserSupply.state;
+			this.userReservedItems = {
+				count: itemsUserSupply.state.reserved,
+				isLocked: false,
+			};
 
-			this.userAvailablesToBuyCount = PRESALE_AMOUNTS - itemsUserSupply.reserved;
+			this.userAvailablesToBuyCount = PRESALE_AMOUNTS - itemsUserSupply.state.reserved;
 		}
 	};
 

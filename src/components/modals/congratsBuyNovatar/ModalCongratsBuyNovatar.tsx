@@ -6,40 +6,46 @@ import { Modal } from 'components/common/modal/Modal';
 import { Button } from 'components/common/buttons/Button/Button';
 import style from 'components/modals/congratsBuyNovatar/ModalCongratsBuyNovatar.module.scss';
 import { TransactionWrapper } from 'components/pages/main/MainPreSale/VerifiedAddress/components/TransactionWrapper/TransactionWrapper';
-import { getEtherscanUrl, getReplacedUrlById } from 'utils/url';
-import { ERoute } from 'enum/route';
+import { getEtherscanUrl } from 'utils/url';
+// import { ERoute } from 'enum/route';
 
 export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash } = controller.home;
-	const { walletId } = controller.currentUser;
+	// const { walletId } = controller.currentUser;
 
 	return (
 		<Modal
 			header={{
-				type: 'image',
+				type: 'text',
 				content: '',
-				classNames: style.darkHeader,
 			}}
 			isSubmitEnabled={true}
 			isOpened={isCongratsOpen}
 			onCancel={closeCongratsBuyNovatar}
 			showSubmitButton={false}
 			showCancelButton={false}
-			classNames={[style.darkModal]}
-			contentClassNames={[style.darkModalContent]}
+			classNames={[style['modalBox']]}
 			isDarkMode={true}
 			isTransparentHeader={true}
+			frameless
+			maxWidth={'844px'}
 		>
 			<div className={style.congratsContent}>
-				<h4 className={cx('headline-semi-small-font', style.congratsContent__title)}>
-					<span>CONGRATULATIONS</span>
-				</h4>
-				<p className={cx('body-medium-font', style.congratsContent__description)}>
-					<span>
-						You successfully bought your Novatar! Soon you will be able to mint it with
-						your preferred gas charge.
-					</span>
-				</p>
+				<div className={style.titleBlock}>
+					<h4 className={cx('headline-semi-small-font', style.congratsContent__title)}>
+						<span className={'accentText'}>CONGRATULATIONS</span>
+					</h4>
+					<p className={cx('body-medium-font', style.congratsContent__description)}>
+						<span>
+							You <span className={'accentText'}>successfully</span> bought your
+							Novatar!
+							<br />
+							Soon you will be able to mint it with your{' '}
+							<br className={'show-tablet'} />
+							preferred gas charge.
+						</span>
+					</p>
+				</div>
 
 				<a
 					href={getEtherscanUrl(congratsTransactionHash || '')}
@@ -48,21 +54,18 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 					rel="noreferrer"
 				>
 					<span>Transaction Details</span>
-					<TransactionWrapper
-						hash={
-							congratsTransactionHash ||
-							'0x699793d4a75806ab69f4737ec518c5616c96ef4dceb2262fa9738eccb3a076bd'
-						}
-					/>
+					<TransactionWrapper hash={congratsTransactionHash || ''} />
 				</a>
 
 				<div className={style.actionWrapper}>
 					<Button
 						classNames={[style.congratsContent__button]}
 						size="medium"
-						fullWidth
+						// fullWidth
 						onClick={closeCongratsBuyNovatar}
-						to={getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId)}
+						// to={getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId)}
+						height={64}
+						width={203}
 						// to={getReplacedUrlById(ERoute.Main, walletId === null ? '' : walletId)}
 					>
 						Check profile
