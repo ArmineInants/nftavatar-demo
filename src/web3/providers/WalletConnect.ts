@@ -3,14 +3,17 @@ import { currentProviderEvents } from 'web3/CurrentProviderEvents';
 import { NETWORK_ID } from 'web3/getWeb3';
 import WalletConnectProvider from '@walletconnect/web3-provider';
 import { isStrictAndroid } from 'utils/responsive';
+import { controller } from '../../controllers/RootController';
 
 export const connectToWalletConnect = (): Promise<Web3> => {
+	const infuraId = controller.appSettings?.infura.projectId;
+
 	const displayQrCode = !isStrictAndroid();
 
 	const provider = new WalletConnectProvider({
 		chainId: NETWORK_ID,
-		infuraId: '2fa1992d3b204dd0bda52106c0b73d58', // TODO заменить на фирменный infura
 		qrcode: displayQrCode,
+		infuraId,
 	});
 
 	const body = document.body;
