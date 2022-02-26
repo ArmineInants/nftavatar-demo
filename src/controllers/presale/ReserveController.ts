@@ -189,7 +189,7 @@ export class ReservesController {
 	};
 
 	refresh = async () => {
-		if (this.root.currentUser.isAuthorized) {
+		if (this.root.currentUser.isRegistered()) {
 			const itemsUserSupply = await apiController.getUserSelf();
 			this.userReservedItems = {
 				count: itemsUserSupply.state.reserved,
@@ -258,7 +258,7 @@ export class ReservesController {
 	// };
 
 	setPending = async () => {
-		if (this.root.currentUser.isAuthorized) {
+		if (this.root.currentUser.isRegistered()) {
 			const supply = await apiController.getUserSelf();
 			this.reservationPending = {
 				pending: true,
@@ -278,7 +278,7 @@ export class ReservesController {
 	};
 
 	checkPending = async () => {
-		if (this.root.currentUser.isAuthorized) {
+		if (this.root.currentUser.isRegistered()) {
 			try {
 				const supply = await apiController.getUserSelf();
 				const currentTotals = supply.state.reserved;
@@ -317,6 +317,7 @@ export class ReservesController {
 				);
 				return;
 			}
+			console.log(this.root.currentUser.walletId);
 
 			await this.refresh();
 

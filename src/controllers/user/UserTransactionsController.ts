@@ -1,5 +1,5 @@
 import { apiController } from 'controllers/ApiController';
-import {controller, RootController} from 'controllers/RootController';
+import { controller, RootController } from 'controllers/RootController';
 import { PaginateController } from 'controllers/util/PaginateController';
 import { EAsyncState } from 'enum/async';
 import { ITransaction } from 'interfaces/Transaction';
@@ -74,10 +74,10 @@ export class UserTransactionsController extends PaginateController {
 					const itemData = JSON.parse(item.data);
 					if (itemData.buyer !== itemData.to) {
 						const { walletId } = controller.currentUser;
-						if(itemData.buyer === walletId){
+						if (itemData.buyer === walletId) {
 							return { ...item, isReservedForAnotherUser: true };
 						}
-						if(itemData.to === walletId) {
+						if (itemData.to === walletId) {
 							return { ...item, isReservedByAnotherUser: true };
 						}
 					}
