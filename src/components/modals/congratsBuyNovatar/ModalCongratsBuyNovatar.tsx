@@ -7,11 +7,9 @@ import { Button } from 'components/common/buttons/Button/Button';
 import style from 'components/modals/congratsBuyNovatar/ModalCongratsBuyNovatar.module.scss';
 import { TransactionWrapper } from 'components/pages/main/MainPreSale/VerifiedAddress/components/TransactionWrapper/TransactionWrapper';
 import { getEtherscanUrl } from 'utils/url';
-// import { ERoute } from 'enum/route';
 
 export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash } = controller.home;
-	// const { walletId } = controller.currentUser;
 
 	return (
 		<Modal
@@ -61,12 +59,9 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 					<Button
 						classNames={[style.congratsContent__button]}
 						size="medium"
-						// fullWidth
 						onClick={closeCongratsBuyNovatar}
-						// to={getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId)}
 						height={64}
 						width={203}
-						// to={getReplacedUrlById(ERoute.Main, walletId === null ? '' : walletId)}
 					>
 						Check profile
 					</Button>
