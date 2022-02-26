@@ -30,6 +30,8 @@ export class UserProfileController extends PageController {
 		tokens: [],
 	};
 
+	maximumNovatars = 5;
+
 	isBlocked = false;
 
 	totalNovatars: number | null = null;

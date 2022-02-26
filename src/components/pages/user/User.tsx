@@ -13,7 +13,7 @@ import { viewportScrollTo } from 'utils/viewport';
 import { getAvatarIconImageUrl } from 'utils/url';
 import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
-
+import novatarChild from 'static/images/novatarChild.png';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import { ReactComponent as AvatarDefault } from 'static/icons/AvatarIcon.svg';
 import Wishlist from './Wishlist';
@@ -28,6 +28,7 @@ export const User: React.FC = observer(() => {
 		isProfileWalletEqualCurrentUserWallet,
 		copyWalletToClipboard,
 		isBlocked,
+		maximumNovatars,
 	} = controller.userProfile;
 	const { isRegistered } = controller.currentUser;
 	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
@@ -126,8 +127,15 @@ export const User: React.FC = observer(() => {
 					</h1>
 					{isCurrentUserPage && (
 						<>
+							<p className={style.profile__content__description}>
+								Here you will see all the bought Novatars, they will appear after
+								the transaction completes on the blockchain. In case you will not
+								see your Novatar immediately after buying it, please wait a bit or
+								follow the status change of your transaction on the blockchain.
+							</p>
 							<div className={style.profile__content__avatars}>
 								<div className={style.profile__content__avatars__buttonWrapper}>
+									<div className={style.border} />
 									<Button
 										buttonType="transparent"
 										accent
@@ -145,10 +153,34 @@ export const User: React.FC = observer(() => {
 								{userState.tokens.map(() => (
 									<div className={style.profile__content__avatars__avatar} />
 								))}
-								{!!userState &&
-									range(userState.reserved - userState.tokens.length).map(() => (
-										<div className={style.profile__content__avatars__avatar} />
-									))}
+								{range(userState.reserved - userState.tokens.length).map(() => (
+									<div className={style.profile__content__avatars__avatar}>
+										<div className={style.border} />
+										<img src={novatarChild} alt={'Novatar child'} />
+										<div className={style.mintSoon}>
+											<Button
+												accent
+												buttonType="default"
+												disabled={true}
+												size="small"
+											>
+												Mint soon
+											</Button>
+										</div>
+									</div>
+								))}
+								{range(maximumNovatars - userState.reserved).map(() => (
+									<div
+										className={`${style.profile__content__avatars__avatar} ${style.child} ${style.blurred}`}
+									>
+										<div className={style.border} />
+										<img
+											src={novatarChild}
+											alt={'Novatar child'}
+											className={style.blurred}
+										/>
+									</div>
+								))}
 							</div>
 							<Wishlist />
 						</>
