@@ -2,7 +2,7 @@ import { makeAutoObservable } from 'mobx';
 
 import { apiController, requestRefresh } from 'controllers/ApiController';
 import { web3Controller } from 'controllers/Web3Controller';
-import { controller, RootController } from 'controllers/RootController';
+import { RootController } from 'controllers/RootController';
 import { UserSettingsController } from 'controllers/user/settings/UserSettingsController';
 
 import { MESSAGE_TO_SIGN } from 'constants/constants';
@@ -15,7 +15,6 @@ import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
 import { selectedProviderStorage } from 'web3/SelectedProviderStorage';
 import { getRefreshToken, IAuthTokens, setAuthTokens } from 'utils/axiosjwt';
-import { EAsyncState } from 'enum/async';
 
 export class CurrentUserController {
 	root: RootController;
@@ -73,15 +72,9 @@ export class CurrentUserController {
 		if (!this.walletId) return;
 
 		const nonce: any = await apiController.getNonce(this.walletId);
-		let sign: any = undefined;
-		setTimeout(() => {
-			if (!sign) {
-				this.root.registration.registrationState = EAsyncState.IDLE;
-				this.root.registration.closeRegistration();
-				controller.toast.makeToast('Unable to sign message', 'error');
-			}
-		}, 5000);
-		sign = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
+
+		const sign = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
+
 		await apiController.signUser(this.walletId, sign);
 		await this.root.home.reserveController.refresh();
 		if (web3Controller.selectedWeb3Provider === null) {
