@@ -19,7 +19,7 @@ export class UserSettingsWalletController {
 		this.root.isGlobalLoading = true;
 		try {
 			if (this.root.currentUser.walletId === null) throw new Error('wallet ID is null');
-			await apiController.removeAccountInformation();
+			await apiController.removeAccountInformation(this.root.currentUser.walletId);
 
 			await this.root.currentUser.logout();
 			this.root.userProfile.email = null;

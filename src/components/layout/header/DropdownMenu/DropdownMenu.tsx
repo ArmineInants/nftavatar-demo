@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import cx from 'classnames';
+import { observer } from 'mobx-react-lite';
 
 import style from 'components/layout/header/DropdownMenu/DropdownMenu.module.scss';
 import { controller } from 'controllers/RootController';
@@ -49,8 +50,9 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 	);
 };
 
-export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
-	const { logout, walletId, unreadTransactions } = controller.currentUser;
+export const DropdownMenu: React.FC<{ isOpen: boolean }> = observer(({ isOpen }) => {
+	const { logout, walletId, unreadTransactions, isRegistered, startAction } =
+		controller.currentUser;
 
 	return (
 		<div className={cx(style.dropdownMenu, isOpen && style[`dropdownMenu--active`])}>
@@ -59,19 +61,28 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
 					return (
 						<MenuItem
 							key={index}
-							url={
-								path.url && path.url === ERoute.User
-									? getReplacedUrlById(
-											ERoute.User,
-											walletId === null ? '' : walletId
-									  )
-									: path.url
-							}
+							url=""
 							icon={path.icon}
 							name={path.name}
 							counter={
 								path.url === ERoute.CabinetTransactions ? unreadTransactions : 0
 							}
+							onClick={async () => {
+								if (!isRegistered()) {
+									await startAction();
+								}
+
+								if (isRegistered()) {
+									const route =
+										path.url && path.url === ERoute.User
+											? getReplacedUrlById(
+													ERoute.User,
+													walletId === null ? '' : walletId
+											  )
+											: path.url;
+									controller.router.changePage(route);
+								}
+							}}
 						/>
 					);
 				})}
@@ -84,4 +95,4 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = ({ isOpen }) => {
 			</ul>
 		</div>
 	);
-};
+});

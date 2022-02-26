@@ -9,6 +9,9 @@ import { controller } from 'controllers/RootController';
 import { langService } from 'services/LangService';
 
 import { arrayify, hexConcat, zeroPad } from 'utils/web3';
+import AvatarMarketAbi from 'abi/AvatarMarket.json';
+// import AvatarTokenAbi from 'abi/AvatarToken.json';
+// import AccessControlManagerAbi from 'abi/AccessControlManager.json';
 import { sleep } from 'utils/sleep';
 
 import { EProviders, EWalletLockStatus, EWalletName, EWalletStatus } from 'enum/web3';
@@ -29,6 +32,9 @@ class Web3Controller {
 	private currentNetworkId: string | null = null;
 	private currentAccount: any = null;
 	private accounts: any = null;
+	private avatarMarketContract: any = null;
+	// private avatarTokenContract: any = null;
+	// private accessControlManager: any = null;
 
 	private contractInfo: { [key: string]: string } = {};
 	private checkInterval: NodeJS.Timeout | null = null;
@@ -44,9 +50,8 @@ class Web3Controller {
 	}
 
 	initWeb3Instance = async () => {
-		let contractInfo;
 		try {
-			contractInfo = await apiController.getContractInfo();
+			this.contractInfo = await apiController.getContractInfo();
 		} catch (error) {
 			controller.toast.makeToast(
 				langService.getTranslationByPath('errors', 'reloadError'),
@@ -58,8 +63,48 @@ class Web3Controller {
 			);
 			return;
 		}
-		this.contractInfo = contractInfo;
+		// Предотвращаем ситуацию инициализации с преждевременным reset'ом
+		if (!this.web3) return;
+		// Get the contract instance.
+
+		this.avatarMarketContract = new this.web3.eth.Contract(
+			AvatarMarketAbi,
+			this.getContractAddress('AvatarMarket')
+		);
+		// this.avatarTokenContract = new this.web3.eth.Contract(
+		// 	AvatarTokenAbi,
+		// 	this.getContractAddress('AvatarToken')
+		// );
+		// this.accessControlManager = new this.web3.eth.Contract(
+		// 	AccessControlManagerAbi,
+		// 	this.getContractAddress('AccessControlManager')
+		// );
 	};
+
+	isPublicSaleStarted = async () =>
+		this.needInit(async () => {
+			return await this.avatarMarketContract.methods.publicSaleStarted().call();
+		});
+
+	buy = (address: string, count: number) =>
+		this.needInit(async () => {
+			const isPublicSaleStarted = await this.isPublicSaleStarted();
+
+			return await this.executeMethod(
+				this.avatarMarketContract,
+				'buy',
+				[address.toLowerCase(), count],
+				{
+					value:
+						count *
+						parseFloat(
+							isPublicSaleStarted
+								? await this.getPublicPrice()
+								: await this.getPresalePrice()
+						),
+				}
+			);
+		});
 
 	initProvider = async () => {
 		const providerFromLocalStorage = selectedProviderStorage.getProvider();
@@ -113,7 +158,8 @@ class Web3Controller {
 			}
 
 			await this.init();
-			await controller.currentUser.startAction();
+
+			controller.currentUser.initWallet();
 		} catch (error: any) {
 			if (error?.message === 'Unlock MathWallet First!' || error?.code === -32002) {
 				// controller.registration.openMetamaskLockedModal();
@@ -202,6 +248,7 @@ class Web3Controller {
 		await this.enableProvider();
 
 		// Use web3 to get the user's accounts.
+		if (!this.web3) return;
 		const accounts = await this.web3.eth.getAccounts();
 
 		this.accounts = accounts;
@@ -293,6 +340,7 @@ class Web3Controller {
 			return;
 		}
 		const accounts = await this.getAccounts();
+
 		if (
 			accounts.length &&
 			accounts[0].toUpperCase() === controller.currentUser.walletId?.toUpperCase()
@@ -300,6 +348,7 @@ class Web3Controller {
 			this.walletStatus = EWalletStatus.CONNECTED;
 			return;
 		}
+
 		this.walletStatus = EWalletStatus.NO_WALLET;
 	};
 
@@ -326,6 +375,16 @@ class Web3Controller {
 	getGasCost = async (): Promise<string> => {
 		return this.web3.eth.getGasPrice();
 	};
+
+	getPresalePrice = async () =>
+		this.needInit(async () => {
+			return await this.avatarMarketContract.methods.presalePrice().call();
+		});
+
+	getPublicPrice = async () =>
+		this.needInit(async () => {
+			return await this.avatarMarketContract.methods.publicPrice().call();
+		});
 
 	getCurrentWalletId = (): string | null => {
 		if (!this.currentAccount) return null;
@@ -386,23 +445,40 @@ class Web3Controller {
 	// web3 methods
 	//-------------
 
+	checkIfUserAbleToPay = async (priceInWei: number) => {
+		const balance = await this.web3.eth.getBalance(this.getCurrentWalletId());
+		if (balance <= priceInWei) {
+			throw new Error("{ code: -32000, message: 'insufficient funds' }");
+		}
+	};
+
 	executeMethod = async (
 		contract: any,
 		method: string,
 		params: any[],
-		options: any = {}
+		options: any = {},
+		estimationOnly = false
 	): Promise<any> => {
 		const func = contract.methods[method];
 		const opts = { from: this.getCurrentWalletId(), ...options };
 		const estimatedGas = await func(...params).estimateGas(opts);
-		const balance = await this.web3.eth.getBalance(this.getCurrentWalletId());
-		if (estimatedGas > balance) {
-			throw new Error("{ code: -32000, message: 'insufficient funds' }");
+
+		if (estimationOnly) {
+			return estimatedGas;
 		}
+
+		await this.checkIfUserAbleToPay(estimatedGas);
+		const data = {
+			to: params[0] || '',
+			buyer: params[0] || '',
+		};
+
 		return await func(...params)
 			.send(opts)
 			.on('transactionHash', async (hash: string) => {
-				await apiController.transactionStarted(hash);
+				if (controller.currentUser.isRegistered()) {
+					await apiController.transactionStarted(hash, JSON.stringify(data));
+				}
 			});
 	};
 

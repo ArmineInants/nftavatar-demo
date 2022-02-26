@@ -169,7 +169,7 @@ export class RootController {
 			await this.triggerGameStartIfNeeded();
 
 			// const novatarsExpDate = await apiController.getNovatarsExpDate();
-			// const novatarsCounts = await apiController.getNovatarsSupply();
+			// const novatarsCounts = await apiController.getSupply();
 			// this.novatarsBreakTime = novatarsExpDate.data.Result.legendary * 1000;
 			// this.novatarsCounts = novatarsCounts.data;
 			this.isGlobalLoading = false;
@@ -213,7 +213,7 @@ export class RootController {
 		this.getGasCostState = EAsyncState.PENDING;
 		try {
 			const data = await apiController.getCosts();
-			this.ethCost = data.data.ethCost;
+			this.ethCost = data.data.result.ethRate;
 		} catch (e) {
 			this.ethCost = null;
 		}

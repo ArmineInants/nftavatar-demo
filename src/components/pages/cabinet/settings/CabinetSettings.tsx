@@ -23,7 +23,7 @@ export const CabinetSettings: React.FC = observer(() => {
 		controller.settings.changeSettings();
 	};
 
-	const walletStripped = walletId !== null ? `${walletId.slice(0, 7)}` : '';
+	const walletStripped = !!walletId && walletId !== null ? `${walletId.slice(0, 7)}` : '';
 
 	return (
 		<ContentLayout

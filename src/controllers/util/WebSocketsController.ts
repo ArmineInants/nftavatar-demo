@@ -16,7 +16,7 @@ import { getApiHost } from 'utils/url';
  */
 export class WebSocketConnection {
 	id: string;
-	baseURL = getApiHost('wss') + '/api-service/v1/ws/';
+	baseURL = getApiHost('wss') + '/api/v1/ws/';
 	connectionRoute: WSConnectRoutes;
 	currentConnection: WebsocketHeartbeatJs;
 	handlers: IWSHandlersProps;

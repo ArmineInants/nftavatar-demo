@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, reaction } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
@@ -6,6 +6,7 @@ import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
 import { PRESALE_DATE } from 'constants/constants';
+import { ReservesController } from 'controllers/presale/ReserveController';
 
 export class HomeController {
 	root: RootController;
@@ -14,26 +15,47 @@ export class HomeController {
 	congratsTransactionHash: string | null = null;
 
 	appearing: HomeAppearController;
+	reserveController: ReservesController;
 	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 	isOpenedTwitterModal = false;
+	isAndroidWalletAppWarningOpened = false;
+	androidWalletAppWarningCallback: () => any = () => false;
 
 	constructor(root: RootController) {
 		this.root = root;
 		// this.parallax = new PresaleLandingParallaxController();
 		this.appearing = new HomeAppearController();
+		this.reserveController = new ReservesController(root);
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
+
+		(window as any).stopPresaleTimer = () => this.setPresaleDate(1635304400);
 		makeAutoObservable(this);
 	}
 
 	onArrive(): void {
 		this.appearing.init();
 		// this.parallax.init();
+		if (!this.isPresaleDateNotExpired) {
+			this.root.home.reserveController.onArrive();
+		}
+		const checkPresaleDateInterval = setInterval(() => {
+			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+		}, 1000);
+		reaction(
+			() => this.isPresaleDateNotExpired,
+			async () => {
+				if (!this.isPresaleDateNotExpired) {
+					clearInterval(checkPresaleDateInterval);
+					await this.root.home.reserveController.onArrive();
+				}
+			}
+		);
 	}
 
 	openCongratsBuyNovatar = (transactionHash: string): void => {
@@ -44,6 +66,20 @@ export class HomeController {
 	closeCongratsBuyNovatar = (): void => {
 		this.congratsTransactionHash = null;
 		this.isCongratsOpen = false;
+	};
+
+	openAndroidWalletAppWarning = (callback: any): void => {
+		const notShowModal = controller.storage.getItem('NOT_SHOW_DAPP_WARNING_MODAL');
+		if (notShowModal) {
+			callback();
+		} else {
+			this.isAndroidWalletAppWarningOpened = true;
+			this.androidWalletAppWarningCallback = callback;
+		}
+	};
+
+	closeAndroidWalletAppWarning = (): void => {
+		this.isAndroidWalletAppWarningOpened = false;
 	};
 
 	openReserveNovatar = (): void => {
@@ -64,5 +100,9 @@ export class HomeController {
 
 	closeTwitterModal = () => {
 		this.isOpenedTwitterModal = false;
+	};
+
+	setPresaleDate = (date: number) => {
+		this.presaleDate = date;
 	};
 }

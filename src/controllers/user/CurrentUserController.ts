@@ -24,6 +24,17 @@ export class CurrentUserController {
 	isBlocked = false;
 	nickname: string | null = null;
 	isInWishlist = false;
+	userState: {
+		bought: number;
+		claimed: number;
+		reserved: number;
+		tokens: number[];
+	} = {
+		bought: 0,
+		claimed: 0,
+		reserved: 0,
+		tokens: [],
+	};
 	// email: string | null = null;
 	avatarId: number | null = null;
 	unreadTransactions = 0;
@@ -42,6 +53,10 @@ export class CurrentUserController {
 		makeAutoObservable(this);
 	}
 
+	initWallet = () => {
+		this.walletId = web3Controller.getCurrentWalletId();
+	};
+
 	init = async (withoutReset?: boolean): Promise<void> => {
 		!withoutReset && this.reset();
 		if (apiController.isUserLogged()) {
@@ -58,8 +73,10 @@ export class CurrentUserController {
 
 		const nonce: any = await apiController.getNonce(this.walletId);
 
-		const sign: any = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
+		const sign = await web3Controller.signMessage(MESSAGE_TO_SIGN + nonce);
+
 		await apiController.signUser(this.walletId, sign);
+		await this.root.home.reserveController.refresh();
 		if (web3Controller.selectedWeb3Provider === null) {
 			throw new Error('provider is not selected');
 		}
@@ -123,17 +140,21 @@ export class CurrentUserController {
 				return false;
 			}
 
-			const { id, nickname, avatarId, unreadTransactions } = user;
+			const { walletAddress, nickname, avatarId, state } = user;
 			this.nickname = nickname;
 			this.avatarId = avatarId;
-			this.walletId = id;
-			this.unreadTransactions = unreadTransactions;
-
+			this.walletId = walletAddress;
+			this.userState = state;
+			// this.unreadTransactions = unreadTransactions;
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 			const email = await apiController.getUserWishlistEmail();
 
 			this.isRegistrationComplete = true;
 			this.isInWishlist = !!email;
+			if (this.isInWishlist) {
+				const milliseconds = 15 * 60 * 1000;
+				this.root.home.presaleDate = this.root.home.presaleDate - milliseconds;
+			}
 			this.root.settings = new UserSettingsController(this.root);
 
 			return true;
@@ -143,7 +164,7 @@ export class CurrentUserController {
 		}
 	};
 
-	startAction = async (): Promise<boolean> => {
+	startAction = async (preventRedirect?: boolean): Promise<boolean> => {
 		this.walletId = web3Controller.getCurrentWalletId();
 
 		if (!this.walletId) return false;
@@ -157,7 +178,8 @@ export class CurrentUserController {
 
 		await this.sign();
 		await this.init();
-		if (!this.root.preventRedirect) {
+
+		if (!preventRedirect && !this.root.preventRedirect) {
 			this.root.router.changePage(getEntityUrl(EEntityType.USER, this.walletId));
 		}
 
