@@ -11,6 +11,12 @@ import { getEtherscanUrl } from 'utils/url';
 export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash } = controller.home;
 
+	//TODO: incorrect implementation. the modal window should not check the status of other pages. there should be a clean redirect to the profile page, and the profile page itself should check and activate its state (possibly via react prehook)
+	const onCheckProfile = () => {
+		closeCongratsBuyNovatar();
+		controller.currentUser.startAction();
+	};
+
 	return (
 		<Modal
 			header={{
@@ -59,7 +65,7 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 					<Button
 						classNames={[style.congratsContent__button]}
 						size="medium"
-						onClick={closeCongratsBuyNovatar}
+						onClick={onCheckProfile}
 						height={64}
 						width={203}
 					>

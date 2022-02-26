@@ -66,7 +66,6 @@ export class HomeController {
 	closeCongratsBuyNovatar = (): void => {
 		this.congratsTransactionHash = null;
 		this.isCongratsOpen = false;
-		this.root.currentUser.startAction();
 	};
 
 	openAndroidWalletAppWarning = (callback: any): void => {
