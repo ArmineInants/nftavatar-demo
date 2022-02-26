@@ -36,7 +36,6 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 			showSubmitButton={false}
 			showCancelButton={false}
 			classNames={[style['modalBox']]}
-			isDarkMode={true}
 			isTransparentHeader={true}
 			frameless
 			maxWidth={'844px'}

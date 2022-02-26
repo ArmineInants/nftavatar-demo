@@ -93,8 +93,9 @@ export const AvatarReservation: React.FC = observer(() => {
 	const onAvatarReserve = async () => {
 		if (isPresaleDateNotExpired) {
 			controller.toast.makeToast(`Pre-sale start: Feb 27, ${time} PM EST`, 'date');
+		} else {
+			await reserve(reservedAvatarsCount);
 		}
-		await reserve(reservedAvatarsCount);
 	};
 	return (
 		<section className={style.section} id={'avatar-reservation'}>
