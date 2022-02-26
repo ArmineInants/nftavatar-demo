@@ -242,6 +242,10 @@ export class RootController {
 
 	fetchAppSettings = async (): Promise<void> => {
 		const data = await apiController.getAppSettings();
+
+		const infuraId = data.infura.projectId;
+		console.info(`Infura ID: ${infuraId.slice(-4)}`);
+
 		this.appSettings = data;
 	};
 
