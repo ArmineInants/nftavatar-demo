@@ -73,13 +73,14 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = observer(({ isOpen })
 								}
 
 								if (isRegistered()) {
-									window.location.href =
+									const route =
 										path.url && path.url === ERoute.User
 											? getReplacedUrlById(
 													ERoute.User,
 													walletId === null ? '' : walletId
 											  )
 											: path.url;
+									controller.router.changePage(route);
 								}
 							}}
 						/>
