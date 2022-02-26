@@ -119,66 +119,72 @@ export const User: React.FC = observer(() => {
 					</div>
 					<h1 className={style.profile__content__title}>
 						My Novatars
-						{!!userState.reserved && (
+						{!!userState?.reserved && (
 							<span className={style.profile__content__title__count}>
 								{userState.reserved}
 							</span>
 						)}
 					</h1>
-					<p className={style.profile__content__description}>
-						Here you will see all the bought Novatars, they will appear after the
-						transaction completes on the blockchain. In case you will not see your
-						Novatar immediately after buying it, please wait a bit or follow the status
-						change of your transaction on the blockchain.
-					</p>
-					<div className={style.profile__content__avatars}>
-						<div className={style.profile__content__avatars__buttonWrapper}>
-							<div className={style.border} />
-							<Button
-								buttonType="transparent"
-								accent
-								to="/"
-								onClick={handleClickBuyAvatar}
-							>
-								<AvatarDefault
-									className={style.profile__content__avatars__buttonWrapper__icon}
-								/>
-								Buy an avatar
-							</Button>
-						</div>
-						{userState.tokens.map(() => (
-							<div className={style.profile__content__avatars__avatar} />
-						))}
-						{range(userState.reserved - userState.tokens.length).map(() => (
-							<div className={style.profile__content__avatars__avatar}>
-								<div className={style.border} />
-								<img src={novatarChild} alt={'Novatar child'} />
-								<div className={style.mintSoon}>
+					{isCurrentUserPage && (
+						<>
+							<p className={style.profile__content__description}>
+								Here you will see all the bought Novatars, they will appear after
+								the transaction completes on the blockchain. In case you will not
+								see your Novatar immediately after buying it, please wait a bit or
+								follow the status change of your transaction on the blockchain.
+							</p>
+							<div className={style.profile__content__avatars}>
+								<div className={style.profile__content__avatars__buttonWrapper}>
+									<div className={style.border} />
 									<Button
+										buttonType="transparent"
 										accent
-										buttonType="default"
-										disabled={true}
-										size="small"
+										to="/"
+										onClick={handleClickBuyAvatar}
 									>
-										Mint soon
+										<AvatarDefault
+											className={
+												style.profile__content__avatars__buttonWrapper__icon
+											}
+										/>
+										Buy an avatar
 									</Button>
 								</div>
+								{userState.tokens.map(() => (
+									<div className={style.profile__content__avatars__avatar} />
+								))}
+								{range(userState.reserved - userState.tokens.length).map(() => (
+									<div className={style.profile__content__avatars__avatar}>
+										<div className={style.border} />
+										<img src={novatarChild} alt={'Novatar child'} />
+										<div className={style.mintSoon}>
+											<Button
+												accent
+												buttonType="default"
+												disabled={true}
+												size="small"
+											>
+												Mint soon
+											</Button>
+										</div>
+									</div>
+								))}
+								{range(maximumNovatars - userState.reserved).map(() => (
+									<div
+										className={`${style.profile__content__avatars__avatar} ${style.child} ${style.blurred}`}
+									>
+										<div className={style.border} />
+										<img
+											src={novatarChild}
+											alt={'Novatar child'}
+											className={style.blurred}
+										/>
+									</div>
+								))}
 							</div>
-						))}
-						{range(maximumNovatars - userState.reserved).map(() => (
-							<div
-								className={`${style.profile__content__avatars__avatar} ${style.child} ${style.blurred}`}
-							>
-								<div className={style.border} />
-								<img
-									src={novatarChild}
-									alt={'Novatar child'}
-									className={style.blurred}
-								/>
-							</div>
-						))}
-					</div>
-					<Wishlist />
+							<Wishlist />
+						</>
+					)}
 				</div>
 			</div>
 		</ConstrainedBox>
