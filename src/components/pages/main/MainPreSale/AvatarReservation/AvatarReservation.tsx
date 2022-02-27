@@ -35,16 +35,11 @@ import { numberWithSpaces } from 'utils/numbers';
 import classNames from 'classnames';
 import { viewportScrollTo } from '../../../../../utils/viewport';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
-import { Loader } from 'components/common/Loader/Loader';
 import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
 import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
 import SoldImage from './components/sold-out.png';
 import SoldImageMob from './components/sold-out-mobile.png';
 import SoldImageTab from './components/sold-out-tablet.png';
-
-const EmptySlot: React.FC<{ isPending: boolean }> = ({ isPending }) => {
-	return <div className={style.emptyWrapper}>{isPending && <Loader />}</div>;
-};
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -235,7 +230,6 @@ export const AvatarReservation: React.FC = observer(() => {
 								/>
 							</picture>
 							<div className={style.rightBlock}>
-								<h1 className={cx(style.title, 'headline-large-font')}></h1>
 								<div className={style.description}>0.1 ETH</div>
 								<div className={style.stageText}>
 									<div />
@@ -383,7 +377,6 @@ export const AvatarReservation: React.FC = observer(() => {
 							</picture>
 							{avatarsLeft ? (
 								<div className={style.rightBlock}>
-									<h1 className={cx(style.title, 'headline-large-font')}></h1>
 									<div className={style.description}>0.1 ETH</div>
 									<div className={style.stageText}>
 										<div />
@@ -433,6 +426,7 @@ export const AvatarReservation: React.FC = observer(() => {
 										// heightToWidth={'high'}
 										buttonType={'battery'}
 										animated
+										isLoading={isPending}
 									>
 										Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 									</Button>
@@ -440,7 +434,6 @@ export const AvatarReservation: React.FC = observer(() => {
 										<span className={'accentText'}>{stageLeft} </span>Novatars
 										are available for Pre-sale
 									</p>
-									{!!isPending && <EmptySlot isPending={true} />}
 								</div>
 							) : (
 								<div className={cx(style.rightBlock, style.notAvailable)}>
@@ -524,7 +517,6 @@ export const AvatarReservation: React.FC = observer(() => {
 								/>
 							</picture>
 							<div className={style.rightBlock}>
-								<h1 className={cx(style.title, 'headline-large-font')}></h1>
 								<div className={style.description}>0.1 ETH</div>
 								<div className={style.stageText}>
 									<div />

@@ -178,7 +178,7 @@ export const Button: React.FC<ButtonProps> = ({
 			{isLoading && (
 				<>
 					<Loader
-						size={24}
+						size={28}
 						className={style.button__loader}
 						color={buttonType === 'default' ? 'grey' : 'white'}
 						addonAfter={loadingSettings?.addonAfter}
