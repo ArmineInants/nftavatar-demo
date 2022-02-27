@@ -15,7 +15,9 @@ import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 import { viewportScrollTo } from 'utils/viewport';
 import { controller } from 'controllers/RootController';
 import classNames from 'classnames';
-import SoldImage from 'static/images/sold-out.png';
+import SoldImage from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out.png';
+import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-tablet.png';
+import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
@@ -50,25 +52,40 @@ export const MainScreen: React.FC = observer(() => {
 	// };
 
 	return (
-		<section className={style.mainScreen}>
+		<section className={classNames(style.mainScreen, {
+			[style.soldOut]:status === ESaleStageState.SoldOut,
+			[style.notStarted]:status === ESaleStageState.Pending,
+			[style.started]:status === ESaleStageState.Live,
+		})}>
 			{status === ESaleStageState.SoldOut && (
-				<img src={SoldImage} className={style.sold_top_image} />
+				<picture>
+					<source srcSet={SoldImageMob} media="(max-width: 767px)" />
+					<source srcSet={SoldImageTab} media="(max-width: 1279px)" />
+					<img
+						src={SoldImage}
+						alt="outline"
+						className={style.sold_top_image}
+						loading={'lazy'}
+					/>
+				</picture>
 			)}
 			<div className={style.sectionInner}>
 				{status === ESaleStageState.SoldOut && (
 					<div className={style.presale_finished_container}>
 						<div className={style.sold_image_container}>
-							<img src={SoldImage} />
+							<picture>
+								<source srcSet={SoldImageMob} media="(max-width: 767px)" />
+								<source srcSet={SoldImageTab} media="(max-width: 1279px)" />
+								<img src={SoldImage} alt="outline" loading={'lazy'} />
+							</picture>
 							<div className={style.main_screen_yellow_line_dad}>
 								<span className={style.yellow_black_line_text}>
-									Next sale is coming...
+									Next Phase is coming...
 								</span>
 								<Button
-									size="small"
+									dontSetInlineSize
 									disabled={false}
 									isLoading={false}
-									width={168}
-									height={48}
 									onClick={() => viewportScrollTo('wishlist-block')}
 									// brackets
 								>
@@ -224,7 +241,7 @@ export const MainScreen: React.FC = observer(() => {
 									<div className={style.furtherSales__square} />
 									<span className={style.furtherSales__text}>
 										10 000 Novatars{' \n'}
-										<span className="accentText">have been sold out</span>
+										<span className="accentText">are sold out</span>
 									</span>
 									<div className={style.furtherSales__square} />
 								</div>

@@ -33,16 +33,13 @@ import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
 import { numberWithSpaces } from 'utils/numbers';
 import classNames from 'classnames';
-import SoldImage from '../../../../../static/images/sold-out.png';
 import { viewportScrollTo } from '../../../../../utils/viewport';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
-import { Loader } from 'components/common/Loader/Loader';
 import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
 import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
-
-const EmptySlot: React.FC<{ isPending: boolean }> = ({ isPending }) => {
-	return <div className={style.emptyWrapper}>{isPending && <Loader />}</div>;
-};
+import SoldImage from './components/sold-out.png';
+import SoldImageMob from './components/sold-out-mobile.png';
+import SoldImageTab from './components/sold-out-tablet.png';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -98,24 +95,45 @@ export const AvatarReservation: React.FC = observer(() => {
 		}
 	};
 	return (
-		<section className={style.section} id={'avatar-reservation'}>
+		<section
+			className={classNames(style.section, {
+				[style.finished]: status === ESaleStageState.SoldOut,
+			})}
+			id={'avatar-reservation'}
+		>
 			{status === ESaleStageState.SoldOut && (
 				<>
-					<div className={style.sold_image_top}>
-						<img src={SoldImage} />
+					<div className={style.sold_out_top}>
+						<div className={style.sold_image_top}>
+							<div className={style.sold_out_text}>
+								{new Array(50).fill(0).map(() => {
+									return <div>SOLD OUT</div>;
+								})}
+							</div>
+						</div>
+						<div className={style.sold_out_lent}>
+							<div className={style.sold_out_text}>
+								{new Array(50).fill(0).map(() => {
+									return <div>SOLD OUT</div>;
+								})}
+							</div>
+						</div>
 					</div>
+
 					<div className={style.sold_image_container}>
-						<img src={SoldImage} />
+						<picture>
+							<source srcSet={SoldImageMob} media="(max-width: 767px)" />
+							<source srcSet={SoldImageTab} media="(max-width: 1279px)" />
+							<img src={SoldImage} alt="outline" loading={'lazy'} />
+						</picture>
 						<div className={style.main_screen_yellow_line_dad}>
 							<span className={style.yellow_black_line_text}>
-								Next sale is coming...
+								Next Phase is coming...
 							</span>
 							<Button
-								size="small"
+								dontSetInlineSize
 								disabled={false}
 								isLoading={false}
-								width={168}
-								height={48}
 								onClick={() => viewportScrollTo('wishlist-block')}
 								// brackets
 							>
@@ -212,7 +230,6 @@ export const AvatarReservation: React.FC = observer(() => {
 								/>
 							</picture>
 							<div className={style.rightBlock}>
-								<h1 className={cx(style.title, 'headline-large-font')}></h1>
 								<div className={style.description}>0.1 ETH</div>
 								<div className={style.stageText}>
 									<div />
@@ -295,7 +312,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 							</div>
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
-								Novatar pre-sale is <span className={'accentText'}>live</span>
+								Novatar pre-sale is <span className={cx('boldText', 'accentText')}>live</span>
 							</h1>
 
 							<p className={cx('body-font-20', style.description)}>
@@ -340,7 +357,7 @@ export const AvatarReservation: React.FC = observer(() => {
 										</div>
 										<div className={style.presale_card_container__text}>
 											pre-sale is <br />
-											<span>live</span>
+											<span className='boldText'>live</span>
 										</div>
 										{/*<img src={presaleAvatar}/>*/}
 									</div>
@@ -360,7 +377,6 @@ export const AvatarReservation: React.FC = observer(() => {
 							</picture>
 							{avatarsLeft ? (
 								<div className={style.rightBlock}>
-									<h1 className={cx(style.title, 'headline-large-font')}></h1>
 									<div className={style.description}>0.1 ETH</div>
 									<div className={style.stageText}>
 										<div />
@@ -410,6 +426,7 @@ export const AvatarReservation: React.FC = observer(() => {
 										// heightToWidth={'high'}
 										buttonType={'battery'}
 										animated
+										isLoading={isPending}
 									>
 										Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
 									</Button>
@@ -417,7 +434,6 @@ export const AvatarReservation: React.FC = observer(() => {
 										<span className={'accentText'}>{stageLeft} </span>Novatars
 										are available for Pre-sale
 									</p>
-									{!!isPending && <EmptySlot isPending={true} />}
 								</div>
 							) : (
 								<div className={cx(style.rightBlock, style.notAvailable)}>
@@ -429,7 +445,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									</div>
 									<div className={style.counter}>
 										<BoxMinus className={style.buttonBox} />
-										<div className={style.number}>0</div>
+										<div className={style.number}>5</div>
 										<BoxPlus className={style.buttonBox} />
 									</div>
 									<p className={cx(style.youGot)}>
@@ -468,13 +484,12 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 							</div>
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
-								Novatar FIRST PRE-SALE is{' '}
-								<span className={'accentText'}>sold out</span>
+								PRE-SALE is <span className={cx('boldText', 'accentText')}>sold out</span>
 							</h1>
 
 							<p className={cx('body-font-20', style.description)}>
-								CONGRATS! All the 10 000 Novatars available for the Pre-Sale are
-								SOLD OUT. Join the second sales phase to secure your spot for
+								CONGRATS! All the 10 000 Novatars available on the First Pre-Sale
+								have been SOLD OUT. Join the second Pre-Sale to secure your spot for
 								further minting with the preferred gas fee.
 							</p>
 							{/*
@@ -486,8 +501,8 @@ export const AvatarReservation: React.FC = observer(() => {
 								THE FINAL PHASE WILL BE A DUTCH AUCTION
 						*/}
 							<div className={style.furtherSales}>
-								<span>Second Phase </span>
-								will be live soon
+								<span>Second phase </span>
+								WILL BE SOON...
 							</div>
 						</div>
 						<div className={style.content}>
@@ -502,7 +517,6 @@ export const AvatarReservation: React.FC = observer(() => {
 								/>
 							</picture>
 							<div className={style.rightBlock}>
-								<h1 className={cx(style.title, 'headline-large-font')}></h1>
 								<div className={style.description}>0.1 ETH</div>
 								<div className={style.stageText}>
 									<div />
@@ -524,7 +538,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									</div>
 								</div>
 								<div className={style.sold_count}>
-									<span>10000</span>
+									<span>10 000</span>
 									Novatars sold out
 								</div>
 							</div>

@@ -48,7 +48,9 @@ class ApiController {
 	async getAppSettings(): Promise<IAppSettings> {
 		let response;
 		try {
-			response = await axios.get(`${apiHostUrl}/settings-service/settings`);
+			response = await axios.get(
+				`${apiHostUrl}/settings-service/settings&cache_bust=${new Date().getTime()}`
+			);
 		} catch (error) {
 			return {
 				chat: {
@@ -237,6 +239,7 @@ class ApiController {
 		});
 	}
 
+	// todo userId is unused variable here
 	async setNovatarLikeOrDislike(id: string, userId: string) {
 		const resp = await axiosInstance.post(`/Novatar/${id}/like`);
 		return resp.data;

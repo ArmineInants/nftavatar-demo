@@ -53,6 +53,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	lines?: boolean;
 	animated?: boolean;
 	accent?: boolean;
+	dontSetInlineSize?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -70,6 +71,7 @@ export const Button: React.FC<ButtonProps> = ({
 	bordered = false,
 	disabled = false,
 	onClick,
+
 	loadingSettings,
 	animatedArrow = false,
 	height = 48,
@@ -78,6 +80,7 @@ export const Button: React.FC<ButtonProps> = ({
 	brackets = false,
 	animated = false,
 	accent = false,
+	dontSetInlineSize = false,
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -131,7 +134,7 @@ export const Button: React.FC<ButtonProps> = ({
 
 	return wrapper(
 		<button
-			style={{ width: `${width}px`, height: `${height}px` }}
+			style={dontSetInlineSize ? {} : { width: `${width}px`, height: `${height}px` }}
 			className={cx(
 				style['button'],
 				style[`button-${buttonType}`],
@@ -175,7 +178,7 @@ export const Button: React.FC<ButtonProps> = ({
 			{isLoading && (
 				<>
 					<Loader
-						size={24}
+						size={28}
 						className={style.button__loader}
 						color={buttonType === 'default' ? 'grey' : 'white'}
 						addonAfter={loadingSettings?.addonAfter}
