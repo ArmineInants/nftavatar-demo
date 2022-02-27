@@ -728,9 +728,7 @@
 	line-height: 30px;
 	font-weight: 700;
 }
-.presale_pending_container {
 
-}
 .mainScreen.soldOut {
 	margin-bottom: 110px;
 	@include respond-to($tablet) {
@@ -738,6 +736,36 @@
 	}
 	@include respond-to($mobile) {
 		margin-bottom: 210px;
+	}
+}
+.mainScreen.notStarted {
+	.buttonWrapper {
+		justify-content: space-between;
+		@include respond-to($tablet) {
+			justify-content: center;
+		}
+
+	}
+	.furtherSales{
+		justify-content: center;
+	}
+}
+
+.mainScreen.started {
+	.price {
+		font-weight: bold;
+		font-size: 34px;
+		line-height: 30px;
+	}
+	.buttonWrapper {
+		& > button {
+			& > div {
+				margin-left: 0!important;
+				margin:auto;
+				font-weight: 700;
+			}
+
+		}
 	}
 }
 .timer {
