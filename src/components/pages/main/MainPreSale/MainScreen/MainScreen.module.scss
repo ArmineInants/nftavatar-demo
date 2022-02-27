@@ -8,61 +8,109 @@
 	position: relative;
 	margin-bottom: 132px;
 	.sold_top_image {
-		transform: matrix(-1, 0.09, 0.09, 1, 0, 0);
 		position: absolute;
-		top: -14vw;
-		width: 100vw;
+		width: 108vw;
+		top: -8vw;
+		left: -8vw;
+		transform: matrix(-1, 0.07, 0.07, 1, 0, 0);
+
+		@include respond-to($tablet) {
+			top: -10vw;
+			width: 100vw;
+		}
+		@include respond-to($mobile) {
+			top: -14vw;
+			width: 102vw;
+		}
 	}
+
 	.presale_finished_container {
 		.sold_image_container {
 			position: absolute;
-			width: 100%;
+			width: 115vw;
 			z-index: 9;
-			bottom: -97px;
+			height: 115px;
+			bottom: -50px;
+			left: -8vw;
+			transform: rotate(3.75deg);
+
+			@include respond-to($laptop) {
+
+			}
+
 			@include respond-to($tablet) {
-				bottom: -120px;
+				bottom: -175px;
 			}
 			@include respond-to($mobile) {
-				bottom: -75px;
+				bottom: -150px;
 			}
-			& > img {
+			& img {
 				width: 100%;
+				height: 100%;
 			}
 			& .yellow_black_line_text{
-				color: white ;
+				font-family: "Roboto Condensed";
+				color: #221F5C;
 				font-size: 66px;
 				font-weight: 700;
-				text-shadow: 0 0 23px;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				@include respond-to($tablet) {
-					font-size: 40px;
+					font-size: 44px;
+					line-height: 50px;
 				}
 				@include respond-to($mobile) {
-					display: none;
+					font-size: 29px;
+					line-height: 29px;
+				}
+				@include respond-to($watch) {
+					font-size: 24px;
 				}
 
 			}
 			& .main_screen_yellow_line_dad{
 				position: absolute;
 				display: flex;
-				justify-content: center;
-				width: 100%;
 				top: 50%;
-				left: 50%;
-				transform: translate(-50%,-50%) rotate(2.22deg) ;
+				transform: translateY(-50%);
+				padding: 0 calc((100% - 988px)/2);
 				align-items: center;
+				& > button {
+					margin-left: 15px;
+					font-size: 20px;
+					line-height: 30px;
+					padding: 17px 29px;
+					@include respond-to($tablet){
+						font-size: 16px;
+						padding: 9px 27px;
+					}
+				}
+				@include respond-to($laptop) {
+					padding-left: calc((100% - 950px)/2);
+				}
+				@include respond-to($tablet){
+					padding-left: calc((100% - 600px) / 2);
+				}
 				@include respond-to($mobile) {
+					width: 100%;
+					padding: 0;
+					flex-direction: column;
+					justify-content: center;
 				&>button {
-					display: none;
+					font-size: 14px;
+					padding: 5px 13px;
+					margin: 0;
 				}
 				}
 
 			}
 			& .yellow_line_button{
-				//transform: rotate(2.22deg);
-				width:197px;
-				height:64px;
+				padding: 17px 29px;
+				@include respond-to($tablet){
+					width:148px;
+					height:48px;
+				}
+
 
 			}
 		}
@@ -263,6 +311,7 @@
 				@include respond-to($mobile) {
 					margin-top: 5px;
 					display: flex;
+					justify-content: space-evenly;
 				}
 
 			}
@@ -270,6 +319,9 @@
 				display: flex;
 				align-items: center;
 				align-self: center;
+				@include respond-to($mobile) {
+					justify-content: space-between;
+				}
 
 				&__text {
 					white-space: nowrap;
@@ -365,6 +417,17 @@
 					font-weight: bold;
 					font-size: 29px;
 					line-height: 26px;
+					@include respond-to($mobile){
+						font-size: 19px;
+						white-space: nowrap;
+					}
+					@include respond-to($watch){
+						font-size: 16px;
+						//white-space: pre-wrap;
+					}
+				}
+				@include respond-to($tablet){
+					justify-content: center;
 				}
 			}
 
@@ -660,7 +723,23 @@
 		}
 	}
 }
+.big_price_text{
+	font-size: 34px;
+	line-height: 30px;
+	font-weight: 700;
+}
+.presale_pending_container {
 
+}
+.mainScreen.soldOut {
+	margin-bottom: 110px;
+	@include respond-to($tablet) {
+		margin-bottom: 280px;
+	}
+	@include respond-to($mobile) {
+		margin-bottom: 210px;
+	}
+}
 .timer {
 	margin-top: 44px;
 	display: flex;
