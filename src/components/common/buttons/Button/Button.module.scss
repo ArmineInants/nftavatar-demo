@@ -130,6 +130,7 @@
 	&__loader {
 		position: absolute;
 		display: flex;
+		z-index: 1;
 	}
 
 	.brackets-left-top,

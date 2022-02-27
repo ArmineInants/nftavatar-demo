@@ -164,7 +164,7 @@ export const User: React.FC = observer(() => {
 												disabled={true}
 												size="small"
 											>
-												Mint soon
+												Mint is soon
 											</Button>
 										</div>
 									</div>
