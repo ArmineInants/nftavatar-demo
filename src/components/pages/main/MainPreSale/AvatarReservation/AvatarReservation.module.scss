@@ -1,5 +1,6 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import "src/styles/common/animations";
 
 .section {
     margin-top: 128px;
@@ -847,6 +848,7 @@
                     display: block;
                     font-weight: bold;
                     position: relative;
+                    animation: resizeAvatar 1.5s ease-in-out both infinite;
                     &:before {
                         content: ' ';
                         width: 14px;
