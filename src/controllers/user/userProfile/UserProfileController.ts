@@ -76,7 +76,7 @@ export class UserProfileController extends PageController {
 
 	getUserInfoByWalletId = async (walletId: string): Promise<void> => {
 		this.changePageStatus(EPageStatuses.LOADING);
-
+		
 		// Если происходит попытка запросить юзера по кошельку текущего пользователя (например при заходе на свой профиль)
 		// то запрос на бек не будет выполнен, а в userProfile занесутся данные из currentUser
 		if (
@@ -88,6 +88,8 @@ export class UserProfileController extends PageController {
 			this.userState = this.root.currentUser.userState;
 			this.isBlocked = this.root.currentUser.isBlocked;
 			this.walletId = walletId;
+			await this.root.home.reserveController.refresh();
+			this.userState.reserved = this.root.home.reserveController.userReservedItems.count;
 
 			this.changePageStatus(EPageStatuses.SUCCESS);
 
@@ -107,8 +109,8 @@ export class UserProfileController extends PageController {
 
 			this.nickname = response.data.nickname;
 			this.avatarId = response.data.avatarId;
-			this.userState = response.data.state;
-			this.isBlocked = response.data.isBlocked;
+			// this.userState = response.data.state;
+			// this.isBlocked = response.data.isBlocked;
 
 			this.walletId = walletId;
 
