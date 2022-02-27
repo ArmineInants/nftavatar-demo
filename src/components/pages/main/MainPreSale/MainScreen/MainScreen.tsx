@@ -52,11 +52,11 @@ export const MainScreen: React.FC = observer(() => {
 	// };
 
 	return (
-		<section
-			className={classNames(style.mainScreen, {
-				[style.soldOut]: status === ESaleStageState.SoldOut,
-			})}
-		>
+		<section className={classNames(style.mainScreen, {
+			[style.soldOut]:status === ESaleStageState.SoldOut,
+			[style.notStarted]:status === ESaleStageState.Pending,
+			[style.started]:status === ESaleStageState.Live,
+		})}>
 			{status === ESaleStageState.SoldOut && (
 				<picture>
 					<source srcSet={SoldImageMob} media="(max-width: 767px)" />

@@ -107,7 +107,7 @@
         position: relative;
         @include respond-to($tablet){
             position: absolute;
-            top: 400px;
+            top: 300px;
         }
         @include respond-to($mobile){
             top: 425px;
@@ -915,7 +915,7 @@
             color:unset;
             h1 {
                 span {
-                    @include respond-to($laptop) {
+                    @include respond-to($mobile) {
                         display: block;
                         margin-top:15px
                     }
@@ -930,8 +930,10 @@
                 position: static;
             }
             @include respond-to($laptop) {
-                right: unset;
-                top:70px
+                right: 190px;
+            }
+            @include respond-to($tablet) {
+                right: 58px;
             }
             @include respond-to($mobile) {
                 right: unset;
@@ -1081,10 +1083,13 @@
     }
 }
 .section.finished {
+    margin-bottom: 210px;
     @include respond-to($tablet){
-        margin-bottom: 280px;
+        margin-bottom: 160px;
     }
-    margin-bottom: 280px;
+    @include respond-to($mobile){
+        margin-bottom: 100px;
+    }
 }
 .stageText {
     padding: 0 30px;

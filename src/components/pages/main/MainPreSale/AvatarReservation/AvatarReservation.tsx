@@ -107,14 +107,14 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.sold_image_top}>
 							<div className={style.sold_out_text}>
 								{new Array(50).fill(0).map(() => {
-									return <div>SOLD-OUT</div>;
+									return <div>SOLD OUT</div>;
 								})}
 							</div>
 						</div>
 						<div className={style.sold_out_lent}>
 							<div className={style.sold_out_text}>
 								{new Array(50).fill(0).map(() => {
-									return <div>SOLD-OUT</div>;
+									return <div>SOLD OUT</div>;
 								})}
 							</div>
 						</div>
@@ -312,7 +312,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 							</div>
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
-								Novatar pre-sale is <span className={'accentText'}>live</span>
+								Novatar pre-sale is <span className={cx('boldText', 'accentText')}>live</span>
 							</h1>
 
 							<p className={cx('body-font-20', style.description)}>
@@ -357,7 +357,7 @@ export const AvatarReservation: React.FC = observer(() => {
 										</div>
 										<div className={style.presale_card_container__text}>
 											pre-sale is <br />
-											<span>live</span>
+											<span className='boldText'>live</span>
 										</div>
 										{/*<img src={presaleAvatar}/>*/}
 									</div>
@@ -484,7 +484,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 							</div>
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
-								PRE-SALE is <span className={'accentText'}>sold out</span>
+								PRE-SALE is <span className={cx('boldText', 'accentText')}>sold out</span>
 							</h1>
 
 							<p className={cx('body-font-20', style.description)}>
@@ -501,8 +501,8 @@ export const AvatarReservation: React.FC = observer(() => {
 								THE FINAL PHASE WILL BE A DUTCH AUCTION
 						*/}
 							<div className={style.furtherSales}>
-								<span>Second PRE-SALE </span>
-								will be live soon
+								<span>Second phase </span>
+								WILL BE SOON...
 							</div>
 						</div>
 						<div className={style.content}>
@@ -538,7 +538,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									</div>
 								</div>
 								<div className={style.sold_count}>
-									<span>10000</span>
+									<span>10 000</span>
 									Novatars sold out
 								</div>
 							</div>
