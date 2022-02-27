@@ -74,15 +74,6 @@ export class ReservesController {
 			},
 		];
 
-		(window as any).setAmount = (left: number) => {
-			this.presale.left = left;
-			this.setFinals();
-		};
-		(window as any).setPrice = (price: number) => {
-			this.presale.price = price;
-			this.setFinals();
-		};
-
 		reaction(
 			() => [this.presale],
 			() => {

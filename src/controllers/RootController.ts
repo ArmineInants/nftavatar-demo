@@ -106,7 +106,20 @@ export class RootController {
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
 		makeAutoObservable(this);
+		this._setPresaleTestActions();
 		// document.getElementById('warmupScreen')?.remove();
+	}
+
+	protected _setPresaleTestActions() {
+		(window as any).testPtesale = {
+			setPtesaleTime: (minutes: number) =>
+				this.home.setPresaleDate(new Date().getTime() + minutes * 60000),
+			setAmount: (left: number) => {
+				this.home.setPresaleDate(new Date().getTime());
+				this.home.reserveController.presale.left = left;
+				this.home.reserveController.setFinals();
+			},
+		};
 	}
 
 	triggerGameStartIfNeeded = async (): Promise<void> => {

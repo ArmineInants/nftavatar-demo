@@ -34,7 +34,6 @@ export class HomeController {
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
 
-		(window as any).stopPresaleTimer = () => this.setPresaleDate(1635304400);
 		makeAutoObservable(this);
 	}
 
