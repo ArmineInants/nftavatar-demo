@@ -10,7 +10,10 @@ export type ITranslationData = {
 	['auth']: {
 		['coinbaseDescription']: () => React.ReactNode;
 		['createAccount']: () => React.ReactNode;
-		['createAccountDisclaimer']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+		['createAccountDisclaimer']: (
+			param1: React.ReactNode,
+			param2: React.ReactNode
+		) => React.ReactNode;
 		['downloadChrome']: () => React.ReactNode;
 		['downloadFirefox']: () => React.ReactNode;
 		['getFromChromeStore']: () => React.ReactNode;
@@ -351,7 +354,10 @@ export type ITranslationData = {
 		};
 		['filter']: {
 			['battles']: () => React.ReactNode;
-			['battlesSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['battlesSelected']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['birthday']: () => React.ReactNode;
 			['birthdaySelected']: () => React.ReactNode;
 			['goal']: () => React.ReactNode;
@@ -361,12 +367,18 @@ export type ITranslationData = {
 			['minPrice']: () => React.ReactNode;
 			['minWins']: () => React.ReactNode;
 			['onlyFirstborn']: () => React.ReactNode;
-			['priceSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['priceSelected']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['search']: () => React.ReactNode;
 			['searchById']: () => React.ReactNode;
 			['type']: () => React.ReactNode;
 			['typeAndAttributes']: () => React.ReactNode;
-			['typeAndAttributesSelected']: (param1: React.ReactNode, param2: React.ReactNode) => React.ReactNode;
+			['typeAndAttributesSelected']: (
+				param1: React.ReactNode,
+				param2: React.ReactNode
+			) => React.ReactNode;
 			['typeSelected']: (param1: React.ReactNode) => React.ReactNode;
 		};
 		['filters']: {
