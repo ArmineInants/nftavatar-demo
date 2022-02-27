@@ -42,10 +42,9 @@
             height: 100%;
         }
         & .yellow_black_line_text{
-            font-family: "Roboto Condensed";
             color: #221F5C;
             font-size: 66px;
-            font-weight: 700;
+            font-weight: bold;
             letter-spacing: 0.02em;
             text-transform: uppercase;
             white-space: nowrap;
@@ -211,7 +210,6 @@
                 }
                 &__stage {
                     //text-transform: none;
-                    font-family: 'Roboto Condensed';
                     font-style: italic;
                     font-weight: 700;
                     font-size: 24px;
@@ -1035,7 +1033,6 @@
             text-align: center;
             color: #FFFFFF;
             &>span {
-                font-family: Roboto Condensed;
                 font-style: normal;
                 font-weight: bold;
                 font-size: 76px;

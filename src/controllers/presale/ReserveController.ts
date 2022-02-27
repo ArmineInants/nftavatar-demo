@@ -68,7 +68,7 @@ export class ReservesController {
 		};
 		this.finalStageSteps = [
 			{
-				state: ESaleStageState.SoldOut,
+				state: ESaleStageState.Pending,
 				price: 0.1,
 				quantity: 10000,
 			},
