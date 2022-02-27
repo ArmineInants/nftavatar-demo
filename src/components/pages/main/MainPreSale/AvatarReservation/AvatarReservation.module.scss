@@ -486,6 +486,25 @@
                 margin-top: 10px;
             }
 
+            picture {
+                height: 670px;
+
+                @include respond-to($laptop) {
+                    height: 620px;
+                }
+
+                @include respond-to($tablet) {
+                    height: 1224px;
+                }
+
+                @include respond-to($mobile) {
+                    height: 882px;
+                }
+                @include respond-to($watch) {
+                    height: 770px;
+                }
+            }
+
             img {
                 width: 100%;
             }
