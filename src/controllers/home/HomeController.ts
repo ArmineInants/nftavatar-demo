@@ -36,6 +36,8 @@ export class HomeController {
 
 		(window as any).stopPresaleTimer = () => this.setPresaleDate(1635304400);
 		makeAutoObservable(this);
+		(window as any).setPresaleTime = (minutes: number) =>
+			this.setPresaleDate(new Date().getTime() + minutes * 60000);
 	}
 
 	onArrive(): void {
