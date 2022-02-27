@@ -48,6 +48,7 @@
             font-weight: 700;
             letter-spacing: 0.02em;
             text-transform: uppercase;
+            white-space: nowrap;
             @include respond-to($tablet) {
                 font-size: 44px;
                 line-height: 50px;
@@ -73,6 +74,7 @@
                 font-size: 20px;
                 line-height: 30px;
                 padding: 17px 29px;
+                white-space: nowrap !important;
                 @include respond-to($tablet){
                     font-size: 16px;
                     padding: 9px 27px;
@@ -123,7 +125,6 @@
         height: 100%;
         align-items: center;
         color: #221F5C;
-        font-family: Roboto Condensed;
         font-style: normal;
         font-weight: bold;
         font-size: 64px;
@@ -131,10 +132,12 @@
         letter-spacing: 0.02em;
         text-transform: uppercase;
         white-space: nowrap;
-        gap: 36px;
         @include respond-to($mobile) {
             font-size: 40px;
             line-height: 68px;
+        }
+        & > div {
+            margin-right: 36px;
         }
     }
     .sold_out_lent{

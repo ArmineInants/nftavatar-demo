@@ -49,12 +49,12 @@
 				height: 100%;
 			}
 			& .yellow_black_line_text{
-				font-family: "Roboto Condensed";
 				color: #221F5C;
 				font-size: 66px;
-				font-weight: 700;
+				font-weight: bold;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
+				white-space: nowrap;
 				@include respond-to($tablet) {
 					font-size: 44px;
 					line-height: 50px;
@@ -80,6 +80,7 @@
 					font-size: 20px;
 					line-height: 30px;
 					padding: 17px 29px;
+					white-space: nowrap !important;
 					@include respond-to($tablet){
 						font-size: 16px;
 						padding: 9px 27px;
@@ -759,9 +760,13 @@
 	}
 	.buttonWrapper {
 		& > button {
+			font-weight: bold;
+			font-size: 26px;
+			line-height: 150%;
+			letter-spacing: 0.02em;
 			& > div {
-				margin-left: 0!important;
-				margin:auto;
+				margin: auto;
+				margin-left: 12px !important;
 				font-weight: 700;
 			}
 
