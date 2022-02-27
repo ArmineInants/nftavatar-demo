@@ -25,6 +25,14 @@ export const handleWeb3Error = (e: { code: number; message: string } | any) => {
 		return;
 	}
 
+	if (e.message.search('total allowed presale exceeded') !== -1) {
+		controller.toast.makeToast(
+			'The Pre-Sale is sold out!',
+			'info'
+		);
+		return;
+	}
+
 	if (e.message.search('exceed total allowed presale count') !== -1) {
 		controller.toast.makeToast(
 			'We are sorry, there are no Novatars left in this reservation round',
