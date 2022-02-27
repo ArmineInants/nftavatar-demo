@@ -19,19 +19,11 @@ export const connectToWalletConnect = (): Promise<Web3> => {
 		qrcode: displayQrCode,
 		infuraId,
 		pollingInterval: 9999999,
-		bridge: "https://bridge.walletconnect.org",
+		bridge: 'https://bridge.walletconnect.org',
 		qrcodeModalOptions: {
-			mobileLinks: [
-				"metamask",
-				"ledger",
-				"trust",
-				"rainbow",
-				"argent",
-				"imtoken",
-				"pillar",
-			],
-			desktopLinks: []
-		}
+			mobileLinks: ['metamask', 'ledger', 'trust', 'rainbow', 'argent', 'imtoken', 'pillar'],
+			desktopLinks: [],
+		},
 	});
 
 	const body = document.body;

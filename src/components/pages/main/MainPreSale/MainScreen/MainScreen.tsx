@@ -52,17 +52,21 @@ export const MainScreen: React.FC = observer(() => {
 	// };
 
 	return (
-		<section className={classNames(style.mainScreen, {[style.soldOut]:status === ESaleStageState.SoldOut})}>
+		<section
+			className={classNames(style.mainScreen, {
+				[style.soldOut]: status === ESaleStageState.SoldOut,
+			})}
+		>
 			{status === ESaleStageState.SoldOut && (
 				<picture>
-				<source srcSet={SoldImageMob} media="(max-width: 767px)"/>
-				<source srcSet={SoldImageTab} media="(max-width: 1279px)"/>
-				<img
-				src={SoldImage}
-				alt="outline"
-				className={style.sold_top_image}
-				loading={'lazy'}
-				/>
+					<source srcSet={SoldImageMob} media="(max-width: 767px)" />
+					<source srcSet={SoldImageTab} media="(max-width: 1279px)" />
+					<img
+						src={SoldImage}
+						alt="outline"
+						className={style.sold_top_image}
+						loading={'lazy'}
+					/>
 				</picture>
 			)}
 			<div className={style.sectionInner}>
@@ -70,13 +74,9 @@ export const MainScreen: React.FC = observer(() => {
 					<div className={style.presale_finished_container}>
 						<div className={style.sold_image_container}>
 							<picture>
-								<source srcSet={SoldImageMob} media="(max-width: 767px)"/>
-								<source srcSet={SoldImageTab} media="(max-width: 1279px)"/>
-								<img
-									src={SoldImage}
-									alt="outline"
-									loading={'lazy'}
-								/>
+								<source srcSet={SoldImageMob} media="(max-width: 767px)" />
+								<source srcSet={SoldImageTab} media="(max-width: 1279px)" />
+								<img src={SoldImage} alt="outline" loading={'lazy'} />
 							</picture>
 							<div className={style.main_screen_yellow_line_dad}>
 								<span className={style.yellow_black_line_text}>
