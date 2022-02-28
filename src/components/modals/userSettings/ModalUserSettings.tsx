@@ -32,7 +32,7 @@ export const ModalUserSettings: React.FC = observer(() => {
 				<h4 className={cx('body-font-18', style.wallet)}>
 					{walletId
 						? `Wallet: ${walletId.substring(0, 4)}...${walletId.substring(
-								walletId.length - 5,
+								walletId.length - 4,
 								walletId.length
 						  )}`
 						: 'Wallet:'}
