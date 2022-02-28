@@ -98,7 +98,7 @@ export const User: React.FC = observer(() => {
 							size="small"
 							fontSize="small"
 							buttonType="transparent"
-							height={48}
+							height={50}
 						>
 							Copy wallet
 						</Button>
