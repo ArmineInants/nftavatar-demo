@@ -13,12 +13,19 @@
 .buttons {
     display: flex;
     justify-content: space-between;
-    margin-top: 16px;
-    padding-bottom: 16px;
+    margin: 16px 0;
 }
 
 .wallet {
     color: white;
+}
+
+.modalWrapper {
+    max-width: 430px !important;
+
+    @include respond-to($mobile) {
+        max-width: 328px !important;
+    }
 }
 
 .modalContent {
