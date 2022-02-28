@@ -1,4 +1,5 @@
 @import 'src/styles/common/mixins';
+@import 'src/styles/common/colors';
 
 .ModalUserSettings{
     padding: 16px 0px 40px;
@@ -7,6 +8,10 @@
     }
     @include respond-to($mobile) {
         padding-top: 70px;
+    }
+
+    .ModalUserSettingsDescription {
+        color: $cosmos_13;
     }
 }
 
