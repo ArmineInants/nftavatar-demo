@@ -31,6 +31,7 @@ import presaleAvatar from './components/presale-avatar.png';
 import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
+import avatarsSoldIcon from './components/sold-avatars-mob.png';
 import { numberWithSpaces } from 'utils/numbers';
 import classNames from 'classnames';
 import { viewportScrollTo } from '../../../../../utils/viewport';
@@ -523,7 +524,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<span className={style.lightblue}>Pre-Sale is sold out</span>
 									<div />
 								</div>
-								<div className={style.avatars_container}>
+								<div className={cx(style.avatars_container, 'hidden-mobile')}>
 									<div className={style.sold_avatar}>
 										<img src={leftSoldIcon} />
 										<div className={style.blue_blur} />
@@ -536,6 +537,9 @@ export const AvatarReservation: React.FC = observer(() => {
 										<img src={rightSoldIcon} />
 										<div className={style.blue_blur} />
 									</div>
+								</div>
+								<div className={cx(style.avatars_container, 'show-mobile')}>
+									<img src={avatarsSoldIcon} />
 								</div>
 								<div className={style.sold_count}>
 									<span>10 000</span>

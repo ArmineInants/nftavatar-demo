@@ -1007,10 +1007,12 @@
             display: flex;
             position: relative;
             margin-bottom: 32px;
+            width: 384px;
+            justify-content: space-between;
             & img {
                 width: 168px;
                 height: 168px;
-                @include respond-to($watch){
+                @include respond-to($watch) {
                     width: 148px;
                     height: 148px;
                 }
@@ -1021,6 +1023,16 @@
                 z-index: 3;
                 left: 50%;
                 transform: translateX(-50%);
+            }
+            @include respond-to($tablet) {
+                width: 421px;
+            }
+            @include respond-to($mobile) {
+                width: 89%;
+                overflow: hidden;
+                img {
+                    width: 100%;
+                }
             }
         }
 
