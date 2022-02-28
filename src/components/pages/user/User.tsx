@@ -67,7 +67,7 @@ export const User: React.FC = observer(() => {
 					<div className={style.profile__card__nickname}>
 						{walletId
 							? `${walletId.substring(0, 4)}...${walletId.substring(
-									walletId.length - 5,
+									walletId.length - 4,
 									walletId.length
 							  )}`
 							: ''}
