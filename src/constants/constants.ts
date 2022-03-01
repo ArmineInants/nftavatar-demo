@@ -16,10 +16,10 @@ export const PRESALE_AMOUNTS = 5;
 
 export const STAGING_CONFIG = {
 	1: {
-		left: 10000,
+		left: 1500,
 		price: 0.1,
 		sold: 0,
-		total: 10000,
+		total: 1500,
 	},
 };
 

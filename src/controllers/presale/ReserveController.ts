@@ -70,7 +70,7 @@ export class ReservesController {
 			{
 				state: ESaleStageState.Pending,
 				price: 0.1,
-				quantity: 10000,
+				quantity: 1500,
 			},
 		];
 

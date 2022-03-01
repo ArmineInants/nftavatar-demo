@@ -21,6 +21,7 @@ export const ModalUserSettings: React.FC = observer(() => {
 			onCancel={() => {
 				closeSettingsModal();
 			}}
+			classNames={[style.modalWrapper]}
 			contentClassNames={[style.modalContent]}
 			maxWidth={'464px'}
 			showCancelButton={false}
@@ -31,7 +32,7 @@ export const ModalUserSettings: React.FC = observer(() => {
 				<h4 className={cx('body-font-18', style.wallet)}>
 					{walletId
 						? `Wallet: ${walletId.substring(0, 4)}...${walletId.substring(
-								walletId.length - 5,
+								walletId.length - 4,
 								walletId.length
 						  )}`
 						: 'Wallet:'}
@@ -45,7 +46,7 @@ export const ModalUserSettings: React.FC = observer(() => {
 						fontSize="small"
 						buttonType={'transparent'}
 						heightToWidth="xthin"
-						height={48}
+						height={50}
 						width={350}
 					>
 						Disconnect wallet

@@ -35,8 +35,12 @@ export class UserRegistrationController {
 		this.registrationState = EAsyncState.PENDING;
 		try {
 			await this.root.currentUser.sign();
-		} catch (error) {
-			web3Controller.resetControllerAndProvider();
+		} catch (error: any) {
+			if (error?.code !== 4001) {
+				web3Controller.resetControllerAndProvider();
+			} else {
+				this.root.registration.isRegistrationOpened = false;
+			}
 			this.registrationState = EAsyncState.IDLE;
 			return;
 		}
