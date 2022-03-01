@@ -53,17 +53,6 @@ class ApiController {
 			);
 		} catch (error) {
 			return {
-				chat: {
-					appId: '',
-					authKey: '',
-					authSecret: '',
-					accountKey: '',
-					config: {},
-					guest: {
-						login: '',
-						password: '',
-					},
-				},
 				infura: {
 					projectId: '',
 				},
