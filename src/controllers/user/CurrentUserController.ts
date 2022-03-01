@@ -147,14 +147,14 @@ export class CurrentUserController {
 			this.userState = state;
 			// this.unreadTransactions = unreadTransactions;
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
-			const email = await apiController.getUserWishlistEmail();
+			// const email = await apiController.getUserWishlistEmail();
 
 			this.isRegistrationComplete = true;
-			this.isInWishlist = !!email;
-			if (this.isInWishlist) {
-				const milliseconds = 15 * 60 * 1000;
-				this.root.home.presaleDate = this.root.home.presaleDate - milliseconds;
-			}
+			// this.isInWishlist = !!email;
+			// if (this.isInWishlist) {
+			// 	const milliseconds = 15 * 60 * 1000;
+			// 	this.root.home.presaleDate = this.root.home.presaleDate - milliseconds;
+			// }
 			this.root.settings = new UserSettingsController(this.root);
 
 			return true;

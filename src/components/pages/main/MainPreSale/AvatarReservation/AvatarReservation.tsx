@@ -282,47 +282,40 @@ export const AvatarReservation: React.FC = observer(() => {
 				{status === ESaleStageState.Live && (
 					<div className={classNames(style.wrapper, style.started)}>
 						<div className={style.titleBlock}>
-							<div className={style.circle_container}>
-								<div className={style.outline__wrapper}>
-									<picture>
-										<source
-											srcSet={outlineLiveIconMob}
-											media="(max-width: 767px)"
-										/>
-										<source
-											srcSet={outlineLiveIconTab}
-											media="(max-width: 12Vector.svg79px)"
-										/>
-										<img
-											src={outlineLiveIconDesk}
-											alt="outline"
-											className={style.outline__image}
-											loading={'lazy'}
-										/>
-									</picture>
-								</div>
-							</div>
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
-								Novatar pre-sale is <span className={cx('boldText', 'accentText')}>live</span>
+								WISHLIST SALEs are {' '}
+								<span className={cx('boldText', 'accentText')}>
+									live
+									<div className={style.circle_container}>
+										<div className={style.outline__wrapper}>
+											<picture>
+												<source
+													srcSet={outlineLiveIconMob}
+													media="(max-width: 767px)"
+												/>
+												<source
+													srcSet={outlineLiveIconTab}
+													media="(max-width: 12Vector.svg79px)"
+												/>
+												<img
+													src={outlineLiveIconDesk}
+													alt="outline"
+													className={style.outline__image}
+													loading={'lazy'}
+												/>
+											</picture>
+										</div>
+									</div>
+								</span>
 							</h1>
 
 							<p className={cx('body-font-20', style.description)}>
-								Join the Novatar Pre-Sale and get your unique virtual identity.
-								Buying your Novatar NOW gives the opportunity to secure your spot
-								for further minting with the preferred gas fee.
+								Join the Wishlist Sales and get your unique virtual identity. Buying your Novatar NOW gives the opportunity to secure your spot for further minting with the preferred gas fee.
 							</p>
-							{/*
-						<div className={style.stageText}>
-							<div />
-							<span
-								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
-							>
-								THE FINAL PHASE WILL BE A DUTCH AUCTION
-						*/}
 							<div className={style.furtherSales}>
 								<div className={style.furtherSales__square} />
 								<span className={cx(style.furtherSales__text, 'accentText')}>
-									THE FINAL SALES WILL BE A DUTCH AUCTION
+								THE FINAL SALES WILL BE A DUTCH AUCTION
 								</span>
 								<div className={style.furtherSales__square} />
 							</div>
@@ -335,7 +328,7 @@ export const AvatarReservation: React.FC = observer(() => {
 										<div className={cx(style.novatarsLeftWrap)}>
 											Novatars
 											<br />
-											out of 25 000
+											available
 										</div>
 									</div>
 									<div className={style.presale_card_container}>
@@ -347,8 +340,8 @@ export const AvatarReservation: React.FC = observer(() => {
 											<div className={style.yellow_blur} />
 										</div>
 										<div className={style.presale_card_container__text}>
-											pre-sale is <br />
-											<span className='boldText'>live</span>
+											Wishlist Sales are <br />
+											<div className='boldText'><div className={style.round} />live</div>
 										</div>
 										{/*<img src={presaleAvatar}/>*/}
 									</div>
@@ -372,7 +365,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<div className={style.description}>0.1 ETH</div>
 									<div className={style.stageText}>
 										<div />
-										<span className={style.lightblue}>PRE-SALE</span>
+										<span className={style.lightblue}>Wishlist</span>
 										<div />
 									</div>
 									<div className={style.counter}>
@@ -424,7 +417,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									</Button>
 									<p className={cx('body-font-18', style.novatarsLeft)}>
 										<span className={'accentText'}>{stageLeft} </span>Novatars
-										are available for Pre-sale
+										are available
 									</p>
 								</div>
 							) : (
@@ -432,7 +425,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<div className={style.description}>0.1 ETH</div>
 									<div className={style.stageText}>
 										<div />
-										<span className={style.lightblue}>PRE-SALE</span>
+										<span className={style.lightblue}>Wishlist</span>
 										<div />
 									</div>
 									<div className={style.counter}>
