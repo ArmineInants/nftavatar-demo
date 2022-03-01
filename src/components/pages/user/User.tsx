@@ -16,7 +16,6 @@ import { langService } from 'services/LangService';
 import novatarChild from 'static/images/novatarChild.png';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import { ReactComponent as AvatarDefault } from 'static/icons/AvatarIcon.svg';
-import Wishlist from './Wishlist';
 import style from './User.module.scss';
 
 export const User: React.FC = observer(() => {
@@ -182,7 +181,6 @@ export const User: React.FC = observer(() => {
 									</div>
 								))}
 							</div>
-							<Wishlist />
 						</>
 					)}
 				</div>
