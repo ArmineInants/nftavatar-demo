@@ -41,6 +41,7 @@ const ROADMAP_STEPS_STATUSES = [
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
+	TRoadMapType.SOON,
 ];
 
 const steps = {
@@ -70,17 +71,23 @@ const steps = {
 	},
 	5: {
 		description:
+			'After the Wishlist Sales of 1 500 Novatars, we will conduct the Sales phase (coming right before the Dutch Auction). Secure your spot during the Sales Phase with an affordable price to mint your Novatar later on with your preferred gas charge.',
+		title: 'Sales Phase',
+		date: '',
+	},
+	6: {
+		description:
 			'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars. ',
 		title: 'DUTCH AUCTION',
 		date: '',
 	},
-	6: {
+	7: {
 		description:
 			'Twitter pioneered with Twitter Blue bringing hexagon-shaped NFT profile pictures. Reddit, Facebook, and Instagram didn’t wait long to make such announcements making NFT avatars a new trend. We’ve started working on Novatars before the social media giants created the hype about officially recognizing NFTs for avatars.',
 		title: 'USING YOUR NOVATAR AS A PROFILE \nPIC NFT ON TWITTER ',
 		date: '',
 	},
-	7: {
+	8: {
 		description:
 			'The Novatar has emerged as an NFT project focusing on human avatars which can serve as the new digital identity on social media and Metas. The development perspectives of the NFT sector and social media movement towards NFT inclusion into networking functionality headed by Twitter, once again prove the relevance of Novatars that emerge just in time to be showcased as verified NFT profile pictures on social networks.',
 		title: 'NOVATAR FURTHER EXPANSION',
