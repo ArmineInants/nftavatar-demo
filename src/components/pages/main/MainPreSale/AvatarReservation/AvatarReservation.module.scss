@@ -203,8 +203,8 @@
 
                 span {
                     padding-left: 10px;
+                    position: relative;
                     @include respond-to($mobile) {
-                        display: block;
                         white-space: nowrap;
                      }
                 }
@@ -794,22 +794,16 @@
     }
     .wrapper.started {
         & .circle_container {
-                top: -19px;
+                top: 0px;
                 position: absolute;
-                right: 168px;
-            @include respond-to($laptop){
-                right: 124px;
-            }
+                right: -10px;
             @include respond-to($tablet){
-                right: -18px;
+                top: -7px;
+                right: -16px;
             }
             @include respond-to($mobile){
-                right:unset;
-                top: 100px;
-            }
-            @include respond-to($watch){
-                right:unset;
-                top: 75px;
+                top: -2px;
+                right: -10px;
             }
         }
         & .outline__wrapper {
@@ -819,6 +813,13 @@
                 position: static;
                 left: unset;
                 right: 0;
+                width: 141px;
+                @include respond-to($tablet) {
+                    width: 131px;
+                }
+                @include respond-to($mobile) {
+                    width: 96px;
+                }
             }
         }
         .titleBlock {
@@ -831,12 +832,19 @@
 
                 @include respond-to($tablet) {
                     margin-bottom: 24px;
+                    padding: 0px 42px;
+                }
+                @include respond-to($mobile) {
+                    font-size: 38px;
+                    padding: 0px 30px;
+                }
+                @include respond-to($watch) {
+                    font-size: 32px;
                 }
 
                 span {
                     padding-left: 10px;
                     @include respond-to($mobile) {
-                        display: block;
                         white-space: nowrap;
                         margin-top: 15px
                     }
@@ -849,43 +857,43 @@
             height: 117px;
             background: #201A56;
             box-shadow: inset 0px 0px 21px rgba(255, 255, 255, 0.16);
+            overflow-x: clip;
+            overflow-y: visible;
+            @include respond-to($watch) {
+                width: 320px;
+            }
             &__text {
                 font-family: $fontFamilyMain;
                 position: absolute;
                 top: 26px;
-                right: 31px;
+                right: 16px;
                 font-style: normal;
                 font-weight: normal;
-                font-size: 33px;
+                font-size: 26px;
                 line-height: 26px;
                 letter-spacing: 0.02em;
                 text-transform: uppercase;
                 color: #FFFFFF;
                 text-shadow: 0px 0px 14px #000000;
-                @include respond-to($tablet){
-                    font-size: 33px;
-                    line-height: 26px;
+                @include respond-to($watch) {
+                    font-size: 24px;
                 }
-                //@include respond-to($mobile){
-                //    font-size: 33px;
-                //    line-height: 26px;
-                //}
-
-                & span {
+                    
+                & > div {
                     color: #FFC404;
                     margin-top: 13px;
                     display: block;
                     font-weight: bold;
                     position: relative;
                     animation: resizeAvatar 1.5s ease-in-out both infinite;
-                    &:before {
-                        content: ' ';
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: center;
+                    .round {
+                        margin-right: 9px;
                         width: 14px;
                         height: 14px;
                         background: #FFC404;
-                        position: absolute;
-                        left: 33px;
-                        top: 50%;
                         transform: translateY(-50%);
                         border-radius: 50%;
                     }
@@ -894,11 +902,20 @@
             .presale_card_image {
                 position: absolute;
                 z-index: 1;
-                left: 0;
+                left: -10px;
                 bottom: 0;
                 width: 168px;
                 height: 168px;
                 background-position: right top;
+                @include respond-to($tablet) {
+                    left: -34px;
+                }
+                @include respond-to($mobile) {
+                    left: -20px;
+                }
+                @include respond-to($watch) {
+                    left: -34px;
+                }
             }
             .yellow_blur {
                 width: 202px;
@@ -916,6 +933,9 @@
                 overflow: hidden;
                 height: 100%;
                 width: 360px;
+                @include respond-to($watch) {
+                    width: 320px;
+                }
             }
         }
         .presale_card_section{
@@ -925,6 +945,9 @@
             &>.center > div{
                 width: 360px;
                 margin-right: 0;
+                @include respond-to($watch) {
+                    width: 320px;
+                }
             }
         }
         .center {
@@ -933,10 +956,25 @@
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
-                background-color: $bgOverlay;
+                background: rgba(34, 27, 88, 0.92);
                 width: 100%;
                 max-width: 360px;
                 padding: 16px 24px;
+                position: relative;
+                @include respond-to($watch) {
+                    max-width: 320px;
+                }
+                &:before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-image: url('./components/sold-avatars-mob.png');
+                    background-size: cover;
+                    z-index: -1;
+                }
             }
         }
 
@@ -947,7 +985,6 @@
             h1 {
                 span {
                     @include respond-to($mobile) {
-                        display: block;
                         margin-top:15px
                     }
                 }
@@ -968,11 +1005,11 @@
             }
             @include respond-to($mobile) {
                 right: unset;
-                top:50px
+                top:40px
             }
             @include respond-to($watch) {
                 right: unset;
-                top:40px
+                top:30px
             }
         }
         .outline__wrapper{

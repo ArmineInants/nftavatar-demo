@@ -180,8 +180,7 @@ export const MainScreen: React.FC = observer(() => {
 						{status === ESaleStageState.Live && (
 							<div style={{ maxWidth: '426px', display: 'flex', flexDirection:'column', justifyContent: 'center' }}>
 								<p className={style.description}>
-									A limited collection of 25K NFT avatars that can age from a baby
-									into an adult
+									A limited collection of 25K NFT avatars that can age from a baby into an adult
 								</p>
 								<div
 									className={classNames(
@@ -194,7 +193,7 @@ export const MainScreen: React.FC = observer(() => {
 									<div className={style.furtherSales__square} />
 								</div>
 								<div className={style.furtherSales__started__description}>
-									The Wishlist Pre-Sale of 1.5K Novatars is <span>NOW LIVE!</span>
+									The Wishlist Sales of 1.5K Novatars are <span>NOW LIVE!</span>
 								</div>
 								<div className={style.buttonWrapper}>
 									<Button

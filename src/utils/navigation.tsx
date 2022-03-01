@@ -1,8 +1,6 @@
 import { ERoute } from 'enum/route';
 import { ReactComponent as TransactionsIcon } from 'static/icons/Header/TransactionsIcon.svg';
-// import SettingsIcon from 'static/icons/Header/SettingsIcon.svg';
 import { ReactComponent as ProfileIcon } from 'static/icons/Profile-icon.svg';
-// import { langService } from 'services/LangService';
 
 import { avatarPaperPath } from 'constants/static';
 
@@ -28,22 +26,11 @@ export const COMMON_PATHS: ICommonPath[] = [
 		url: ERoute.Main,
 		name: 'About',
 		blockId: 'how-it-works-section',
-		// icon: <MarketIcon />,
 	},
 	{
 		url: ERoute.Main,
 		name: 'Roadmap',
 		blockId: 'roadmap',
-		// isTargetBlank: true,
-		// isExternalUrl: true,
-	},
-	{
-		url: ERoute.Main,
-		name: 'Wishlist',
-		blockId: 'wishlist-block',
-		isWithMark: true,
-		// isTargetBlank: true,
-		// isExternalUrl: true,
 	},
 	{
 		url: avatarPaperPath as ERoute,
@@ -51,14 +38,6 @@ export const COMMON_PATHS: ICommonPath[] = [
 		isTargetBlank: true,
 		isExternalUrl: true,
 	},
-	/*	{
-		url: getGitBookUrl() as ERoute,
-		name: langService.getTranslationByPath('pages', 'guides', 'title'),
-		icon: <BookIcon />,
-		isTargetBlank: true,
-		isExternalUrl: true,
-		id: 'header-guides-button',
-	},*/
 ];
 
 export const ONLY_AUTH_PATHS: IOnlyAuthPath[] = [
