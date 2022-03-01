@@ -60,7 +60,7 @@
 					line-height: 50px;
 				}
 				@include respond-to($mobile) {
-					font-size: 29px;
+					font-size: 27px;
 					line-height: 29px;
 				}
 				@include respond-to($watch) {
