@@ -64,39 +64,11 @@
         & .main_screen_yellow_line_dad{
             position: absolute;
             display: flex;
+            justify-content: center;
+            width: 100%;
             top: 50%;
             transform: translateY(-50%);
-            padding: 0 calc((100% - 988px)/2);
             align-items: center;
-            & > button {
-                margin-left: 15px;
-                font-size: 20px;
-                line-height: 30px;
-                padding: 17px 29px;
-                white-space: nowrap !important;
-                @include respond-to($tablet){
-                    font-size: 16px;
-                    padding: 9px 27px;
-                }
-            }
-            @include respond-to($laptop) {
-                padding-left: calc((100% - 950px)/2);
-            }
-            @include respond-to($tablet){
-                padding-left: calc((100% - 600px) / 2);
-            }
-            @include respond-to($mobile) {
-                width: 100%;
-                padding: 0;
-                flex-direction: column;
-                justify-content: center;
-                &>button {
-                    font-size: 14px;
-                    padding: 5px 13px;
-                    margin: 0;
-                }
-            }
-
         }
         & .yellow_line_button{
             //transform: rotate(2.22deg);
@@ -112,10 +84,7 @@
             top: 300px;
         }
         @include respond-to($mobile){
-            top: 425px;
-        }
-        @include respond-to($watch){
-            top: 460px;
+            top: 390px;
         }
 
     }
@@ -951,6 +920,9 @@
                         margin-top:15px
                     }
                 }
+            }
+            .description {
+                max-width: unset;
             }
         }
         .circle_container{
