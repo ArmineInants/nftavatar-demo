@@ -378,6 +378,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							</picture>
 							{avatarsLeft ? (
 								<div className={style.rightBlock}>
+									<div className={cx(style.upperText, 'hidden-mobile')}>Get your novatar</div>
 									<div className={style.description}>0.1 ETH</div>
 									<div className={style.stageText}>
 										<div />
