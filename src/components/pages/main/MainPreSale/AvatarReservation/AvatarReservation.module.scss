@@ -1,5 +1,6 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import "src/styles/common/animations";
 
 .section {
     margin-top: 128px;
@@ -13,6 +14,169 @@
     @include respond-to($mobile) {
         margin-bottom: 48px;
         margin-top: 100px;
+    }
+
+    .sold_image_container {
+        position: absolute;
+        width: 112vw;
+        z-index: 9;
+        left: -6vw;
+        height: 115px;
+        bottom: -30px;
+        transform: rotate(3.75deg);
+        @include respond-to($laptop) {
+            bottom: -45px;
+        }
+        @include respond-to($tablet) {
+            bottom: -58px;
+        }
+        @include respond-to($mobile) {
+            bottom: -54px;
+
+        }
+        @include respond-to($watch) {
+            bottom: -70px;
+        }
+        & img {
+            width: 100%;
+            height: 100%;
+        }
+        & .yellow_black_line_text{
+            color: #221F5C;
+            font-size: 66px;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            @include respond-to($tablet) {
+                font-size: 44px;
+                line-height: 50px;
+            }
+            @include respond-to($mobile) {
+                font-size: 29px;
+                line-height: 29px;
+            }
+            @include respond-to($watch) {
+                font-size: 24px;
+            }
+
+        }
+        & .main_screen_yellow_line_dad{
+            position: absolute;
+            display: flex;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 0 calc((100% - 988px)/2);
+            align-items: center;
+            & > button {
+                margin-left: 15px;
+                font-size: 20px;
+                line-height: 30px;
+                padding: 17px 29px;
+                white-space: nowrap !important;
+                @include respond-to($tablet){
+                    font-size: 16px;
+                    padding: 9px 27px;
+                }
+            }
+            @include respond-to($laptop) {
+                padding-left: calc((100% - 950px)/2);
+            }
+            @include respond-to($tablet){
+                padding-left: calc((100% - 600px) / 2);
+            }
+            @include respond-to($mobile) {
+                width: 100%;
+                padding: 0;
+                flex-direction: column;
+                justify-content: center;
+                &>button {
+                    font-size: 14px;
+                    padding: 5px 13px;
+                    margin: 0;
+                }
+            }
+
+        }
+        & .yellow_line_button{
+            //transform: rotate(2.22deg);
+            width:197px;
+            height:64px;
+
+        }
+    }
+    .sold_out_top {
+        position: relative;
+        @include respond-to($tablet){
+            position: absolute;
+            top: 300px;
+        }
+        @include respond-to($mobile){
+            top: 425px;
+        }
+        @include respond-to($watch){
+            top: 460px;
+        }
+
+    }
+    .sold_out_text {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        color: #221F5C;
+        font-style: normal;
+        font-weight: bold;
+        font-size: 64px;
+        line-height: 68px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        @include respond-to($mobile) {
+            font-size: 40px;
+            line-height: 68px;
+        }
+        & > div {
+            margin-right: 36px;
+        }
+    }
+    .sold_out_lent{
+        width: 115vw;
+        height: 115px;
+        background: #FFC404;
+        box-shadow: 0px 0px 14px rgba(0, 0, 0, 0.5);
+        transform: rotate(3.4deg);
+        position: absolute;
+        top: 30px;
+        z-index: 1;
+        @include respond-to($tablet) {
+            top: -21px;
+        }
+        @include respond-to($mobile) {
+            height: 61px;
+        }
+    }
+    .sold_image_top {
+        transform: rotate(-5.1deg);
+        width: 115vw;
+        height: 115px;
+        margin-bottom: 115px;
+        margin-left: -5vw;
+        position: relative;
+        z-index: 2;
+        background-size: 100% 100%;
+        background-image: url("./components/sold-out.png");
+        @include respond-to($tablet) {
+            background-image: url("./components/sold-out-tablet.png");
+        }
+        @include respond-to($mobile) {
+            background-image: url("./components/sold-out-mobile.png");
+            height: 61px;
+        }
+        box-shadow: 0px 1px 20px 11px rgb(0 0 0 / 50%);
+        & > img {
+            width: 100%;
+        }
+
     }
     .wrapper {
         text-align: center;
@@ -46,7 +210,6 @@
                 }
                 &__stage {
                     //text-transform: none;
-                    font-family: 'Roboto Condensed';
                     font-style: italic;
                     font-weight: 700;
                     font-size: 24px;
@@ -64,7 +227,7 @@
                         line-height: 27px;
                         letter-spacing: 0.02em;
                     }
-                    
+
                 }
             }
             .stageText {
@@ -78,7 +241,7 @@
             }
 
             .description {
-                max-width: 597px;
+                max-width: 890px;
                 color: white;
                 font-family: $fontFamilySecond;
 
@@ -117,7 +280,7 @@
                     padding-top: 13px;
                     padding-bottom: 28px;
                 }
-        
+
                 .description {
                     font-size: 64px;
                     line-height: 68px;
@@ -138,14 +301,14 @@
                         line-height: 82px;
                     }
                 }
-        
+
                 &__summary {
                     margin-top: 20px;
-        
+
                     @include respond-to($mobile) {
                         margin-top: 32px;
                     }
-        
+
                     .totalRow {
                         display: flex;
                         justify-content: space-between;
@@ -153,7 +316,7 @@
                         font-size: 20px;
                         line-height: 22px;
                         color: #fff;
-        
+
                         @include respond-to($mobile) {
                             margin-top: 16px;
                         }
@@ -285,13 +448,13 @@
                         font-size: 16px;
                     }
                 }
-        
+
                 .availabilityTip {
                     font-size: 12px;
                     line-height: 18px;
                     text-align: center;
                     // color: rgba(255, 255, 255, 0.6);
-        
+
                     padding: 16px;
                     opacity: 0;
                 }
@@ -322,6 +485,25 @@
 
             @include respond-to($mobile) {
                 margin-top: 10px;
+            }
+
+            picture {
+                height: 670px;
+
+                @include respond-to($laptop) {
+                    height: 620px;
+                }
+
+                @include respond-to($tablet) {
+                    height: 1224px;
+                }
+
+                @include respond-to($mobile) {
+                    height: 882px;
+                }
+                @include respond-to($watch) {
+                    height: 770px;
+                }
             }
 
             img {
@@ -366,7 +548,7 @@
                 .title {
                     margin-bottom: 8px;
                 }
-        
+
                 .description {
                     font-size: 96px;
                     line-height: 100px;
@@ -408,7 +590,7 @@
                     justify-content: center;
                     justify-items: center;
                     align-items: center;
-        
+
                     .controlButton {
                         padding: 12px 12px;
                         background: transparent;
@@ -450,7 +632,7 @@
                             // }
                         }
                     }
-        
+
                     .number {
                         font-size: 104px;
                         line-height: 104%;
@@ -463,7 +645,7 @@
                             font-size: 80px;
                         }
                     }
-        
+
                     .price {
                         @include respond-to($mobile) {
                             margin-top: 24px;
@@ -471,26 +653,26 @@
                         @include respond-to($watch) {
                             margin-top: 24px;
                         }
-        
+
                         span {
                             font-size: 14px;
                             line-height: 20px;
                             color: rgba(255, 255, 255, 0.6);
                         }
-        
+
                         h1 {
                             margin-top: 8px;
-        
+
                             @include respond-to($mobile) {
                                 margin-top: 12px;
                             }
                         }
                     }
                 }
-        
+
                 .counterTipWrapper {
                     height: 48px;
-        
+
                     .counterTip {
                         text-align: center;
                         display: block;
@@ -501,14 +683,14 @@
                         min-height: 20px;
                     }
                 }
-        
+
                 &__summary {
                     margin-top: 20px;
-        
+
                     @include respond-to($mobile) {
                         margin-top: 32px;
                     }
-        
+
                     .totalRow {
                         display: flex;
                         justify-content: space-between;
@@ -516,13 +698,13 @@
                         font-size: 20px;
                         line-height: 22px;
                         color: #fff;
-        
+
                         @include respond-to($mobile) {
                             margin-top: 16px;
                         }
                     }
                 }
-        
+
                 .reserveButton {
                     // margin: auto;
                     margin-top: 31px;
@@ -543,13 +725,13 @@
                     }
                     // background: white;
                 }
-        
+
                 .availabilityTip {
                     font-size: 12px;
                     line-height: 18px;
                     text-align: center;
                     color: rgba(255, 255, 255, 0.6);
-        
+
                     padding: 16px;
                     opacity: 0;
                 }
@@ -558,9 +740,311 @@
                     font-family: $fontFamilySecond;
                 }
             }
+            .notAvailable {
+                @include respond-to($mobile) {
+                    padding-bottom: 25px;
+                }
+                .youGot {
+                    font-size: 48px;
+                    line-height: 50px;
+                    margin-top: 40px;
+                    text-align: center;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    color: #FFFFFF;
+                    @include respond-to($tablet) {
+                        font-size: 34px;
+                        line-height: 36px;
+                    }
+                    @include respond-to($watch) {
+                        margin-top: 16px;
+                    }
+                }
+                .counter {
+                    margin-top: 16px;
+                }
+                .bottomText {
+                    font-family: Inter;
+                    font-style: normal;
+                    font-weight: normal;
+                    font-size: 20px;
+                    line-height: 30px;
+                    text-align: center;
+                    color: #FFFFFF;
+                    margin-top: 12px;
+                    max-width: 322px;
+                    @include respond-to($mobile) {
+                        font-size: 18px;
+                        max-width: 284px;
+                    }
+                }
+            }
+
 
         }
+    }
+    .wrapper.started {
+        & .circle_container {
+                top: -19px;
+                position: absolute;
+                right: 168px;
+            @include respond-to($laptop){
+                right: 124px;
+            }
+            @include respond-to($tablet){
+                right: -18px;
+            }
+            @include respond-to($mobile){
+                right:unset;
+                top: 100px;
+            }
+            @include respond-to($watch){
+                right:unset;
+                top: 75px;
+            }
+        }
+        & .outline__wrapper {
+            width: auto;
+            height: auto;
+            & img {
+                position: static;
+                left: unset;
+                right: 0;
+            }
+        }
+        .titleBlock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 
+            .title {
+                margin-bottom: 48px;
+
+                @include respond-to($tablet) {
+                    margin-bottom: 24px;
+                }
+
+                span {
+                    padding-left: 10px;
+                    @include respond-to($mobile) {
+                        display: block;
+                        white-space: nowrap;
+                        margin-top: 15px
+                    }
+                }
+            }
+        }
+        .presale_card_container {
+            position: relative;
+            width: 360px;
+            height: 117px;
+            background: #201A56;
+            box-shadow: inset 0px 0px 21px rgba(255, 255, 255, 0.16);
+            &__text {
+                font-family: $fontFamilyMain;
+                position: absolute;
+                top: 26px;
+                right: 31px;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 33px;
+                line-height: 26px;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: #FFFFFF;
+                text-shadow: 0px 0px 14px #000000;
+                @include respond-to($tablet){
+                    font-size: 33px;
+                    line-height: 26px;
+                }
+                //@include respond-to($mobile){
+                //    font-size: 33px;
+                //    line-height: 26px;
+                //}
+
+                & span {
+                    color: #FFC404;
+                    margin-top: 13px;
+                    display: block;
+                    font-weight: bold;
+                    position: relative;
+                    animation: resizeAvatar 1.5s ease-in-out both infinite;
+                    &:before {
+                        content: ' ';
+                        width: 14px;
+                        height: 14px;
+                        background: #FFC404;
+                        position: absolute;
+                        left: 33px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        border-radius: 50%;
+                    }
+                }
+            }
+            .presale_card_image {
+                position: absolute;
+                z-index: 1;
+                left: 0;
+                bottom: 0;
+                width: 168px;
+                height: 168px;
+                background-position: right top;
+            }
+            .yellow_blur {
+                width: 202px;
+                height: 202px;
+                background: #FFC404;
+                filter: blur(30px);
+                position: absolute;
+                z-index: 6;
+                border-radius: 50%;
+                left: -39px;
+                top: 84px;
+            }
+            .presale_card {
+                position: relative;
+                overflow: hidden;
+                height: 100%;
+                width: 360px;
+            }
+        }
+        .presale_card_section{
+            display: flex;
+            gap:24px;
+            margin-top:15px;
+            &>.center > div{
+                width: 360px;
+                margin-right: 0;
+            }
+        }
+        .center {
+            gap: 24px;
+            .leftBlock {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                background-color: $bgOverlay;
+                width: 100%;
+                max-width: 360px;
+                padding: 16px 24px;
+            }
+        }
+
+    }
+    .wrapper.finished {
+        .titleBlock {
+            color:unset;
+            h1 {
+                span {
+                    @include respond-to($mobile) {
+                        display: block;
+                        margin-top:15px
+                    }
+                }
+            }
+        }
+        .circle_container{
+            top: -19px;
+            position: absolute;
+            right: 224px;
+            & img {
+                position: static;
+            }
+            @include respond-to($laptop) {
+                right: 190px;
+            }
+            @include respond-to($tablet) {
+                right: 58px;
+            }
+            @include respond-to($mobile) {
+                right: unset;
+                top:50px
+            }
+            @include respond-to($watch) {
+                right: unset;
+                top:40px
+            }
+        }
+        .outline__wrapper{
+            width: auto;
+            height: auto;
+        }
+        .furtherSales{
+            font-family: Inter,sans-serif;
+            font-style: normal;
+            font-weight: bold;
+            font-size: 24px;
+            line-height: 29px;
+            color: #fff;
+            display: block;
+            margin-top:40px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            & span {
+                color: #FFC404;
+            }
+            @include respond-to($tablet) {
+                margin-bottom: 50px;
+            }
+            @include respond-to($mobile) {
+                margin-bottom: 15px;
+            }
+        }
+        .sold_avatar{
+            position: relative;
+            overflow: hidden;
+            & .blue_blur {
+                width: 200px;
+                height: 200px;
+                background-color: #2C2240;
+                filter: blur(15px);
+                position: absolute;
+                bottom: -170px;
+            }
+        }
+        .avatars_container{
+            display: flex;
+            position: relative;
+            margin-bottom: 32px;
+            & img {
+                width: 168px;
+                height: 168px;
+                @include respond-to($watch){
+                    width: 148px;
+                    height: 148px;
+                }
+            }
+            &>div:nth-child(2) {
+                position: absolute;
+                top: 0;
+                z-index: 3;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .sold_count{
+            font-family: Inter;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 32px;
+            line-height: 28px;
+            text-align: center;
+            color: #FFFFFF;
+            &>span {
+                font-style: normal;
+                font-weight: bold;
+                font-size: 76px;
+                line-height: 50px;
+                text-align: center;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: #FFC404;
+                display: block;
+                margin-bottom: 24px;
+            }
+        }
     }
 
     .furtherSales {
@@ -619,7 +1103,15 @@
         }
     }
 }
-
+.section.finished {
+    margin-bottom: 210px;
+    @include respond-to($tablet){
+        margin-bottom: 160px;
+    }
+    @include respond-to($mobile){
+        margin-bottom: 100px;
+    }
+}
 .stageText {
     padding: 0 30px;
     font-size: 18px;
@@ -692,4 +1184,12 @@
         }
     }
 
+}
+
+.emptyWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }

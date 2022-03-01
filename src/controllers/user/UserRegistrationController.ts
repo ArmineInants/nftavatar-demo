@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
-import { apiController } from 'controllers/ApiController';
+// import { apiController } from 'controllers/ApiController';
 import { UserSettingsFormController } from 'controllers/user/settings/UserSettingsFormController';
 import { EAsyncState } from 'enum/async';
 import { web3Controller } from 'controllers/Web3Controller';
@@ -9,7 +9,7 @@ import { browserType } from 'utils/browser';
 import { EReload } from 'enum/reload';
 import { commonNetworkError } from 'utils/errorHandler';
 import { EProviders, EWalletName } from 'enum/web3';
-import { isAndroid, isMobileOrTablet } from 'utils/responsive';
+import { isMobileOrTablet, isStrictAndroid } from 'utils/responsive';
 
 export class UserRegistrationController {
 	root: RootController;
@@ -42,11 +42,11 @@ export class UserRegistrationController {
 		}
 
 		try {
-			await apiController.changeSettings(
-				this.root.currentUser.walletId,
-				this.form.draftNickname,
-				this.form.draftAvatarId
-			);
+			// await apiController.changeSettings(
+			// 	this.root.currentUser.walletId,
+			// 	this.form.draftNickname,
+			// 	this.form.draftAvatarId
+			// );
 			this.root.analytics.sendEvent('sign_up');
 			await this.root.currentUser.init();
 		} catch (error) {
@@ -107,7 +107,7 @@ export class UserRegistrationController {
 			if (browserType() === EBrowser.Safari || isMobileOrTablet()) {
 				const { selectProvider } = web3Controller;
 
-				if (isAndroid()) {
+				if (isStrictAndroid()) {
 					const { openAndroidWalletAppWarning } = controller.home;
 					openAndroidWalletAppWarning(() =>
 						selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect)

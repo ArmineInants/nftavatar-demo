@@ -99,7 +99,20 @@ export class RootController {
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
 		makeAutoObservable(this);
+		this._setPresaleTestActions();
 		// document.getElementById('warmupScreen')?.remove();
+	}
+
+	protected _setPresaleTestActions() {
+		(window as any).testPtesale = {
+			setPtesaleTime: (minutes: number) =>
+				this.home.setPresaleDate(new Date().getTime() + minutes * 60000),
+			setAmount: (left: number) => {
+				this.home.setPresaleDate(new Date().getTime());
+				this.home.reserveController.presale.left = left;
+				this.home.reserveController.setFinals();
+			},
+		};
 	}
 
 	triggerGameStartIfNeeded = async (): Promise<void> => {
@@ -196,7 +209,7 @@ export class RootController {
 		this.getGasCostState = EAsyncState.PENDING;
 		try {
 			const data = await apiController.getCosts();
-			this.ethCost = data.data.ethCost;
+			this.ethCost = data.data.result.ethRate;
 		} catch (e) {
 			this.ethCost = null;
 		}
@@ -224,7 +237,12 @@ export class RootController {
 	};
 
 	fetchAppSettings = async (): Promise<void> => {
-		this.appSettings = await apiController.getAppSettings();
+		const data = await apiController.getAppSettings();
+
+		const infuraId = data.infura.projectId;
+		console.info(`Infura ID: ${infuraId.slice(-4)}`);
+
+		this.appSettings = data;
 	};
 
 	openWalletSelectionModal = () => {

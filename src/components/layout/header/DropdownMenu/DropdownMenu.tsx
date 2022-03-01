@@ -51,7 +51,8 @@ const MenuItem: React.FC<MenuItemProps> = ({ url, icon, name, counter, onClick }
 };
 
 export const DropdownMenu: React.FC<{ isOpen: boolean }> = observer(({ isOpen }) => {
-	const { logout, walletId, unreadTransactions, isRegistered, startAction } = controller.currentUser;
+	const { logout, walletId, unreadTransactions, isRegistered, startAction } =
+		controller.currentUser;
 
 	return (
 		<div className={cx(style.dropdownMenu, isOpen && style[`dropdownMenu--active`])}>
@@ -60,7 +61,7 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = observer(({ isOpen })
 					return (
 						<MenuItem
 							key={index}
-							url=''
+							url=""
 							icon={path.icon}
 							name={path.name}
 							counter={
@@ -72,12 +73,14 @@ export const DropdownMenu: React.FC<{ isOpen: boolean }> = observer(({ isOpen })
 								}
 
 								if (isRegistered()) {
-									window.location.href = path.url && path.url === ERoute.User
-										? getReplacedUrlById(
-											ERoute.User,
-											walletId === null ? '' : walletId
-										)
-										: path.url;
+									const route =
+										path.url && path.url === ERoute.User
+											? getReplacedUrlById(
+													ERoute.User,
+													walletId === null ? '' : walletId
+											  )
+											: path.url;
+									controller.router.changePage(route);
 								}
 							}}
 						/>

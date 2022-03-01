@@ -31,6 +31,8 @@ export const WhitelistBlock: React.FC = observer(() => {
 	const checkWarning = () => {
 		if (isRegistered) {
 			controller.wallet.addWalletToWishlist();
+		} else if (controller.currentUser.walletId) {
+			controller.currentUser.startAction(true);
 		} else {
 			setWarningShown(true);
 		}

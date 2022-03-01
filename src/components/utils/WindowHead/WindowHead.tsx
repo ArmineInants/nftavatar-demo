@@ -25,9 +25,9 @@ export const WindowHead: React.FC = observer(() => {
 		[ERoute.User]: () => {
 			const isLoaded = controller.userProfile.loadingStatus === EPageStatuses.SUCCESS;
 
-			const userName = controller.userProfile.nickname;
-
-			return isLoaded ? formatTitle(userName || 'Anonymous') : document.title;
+			return isLoaded
+				? 'Novatar: 25k NFT avatars ready to become your new Meta Identity'
+				: document.title;
 		},
 		[ERoute.CabinetTransactions]: () => {
 			return formatTitle('Transactions');

@@ -110,19 +110,22 @@ export const UserState: React.FC<UserStateProps> = observer(({ warning }) => {
 			</>
 		);
 	}
-	return (
-		<div className={style.userState__startButtonWrapper}>
-			<Button
-				classNames={[style.connectButton]}
-				onClick={() => controller.gameStartHandler(true)}
-				// width={buttonWidth}
-				// height={buttonHeight}
-				// isLoading={isBuying || isLocked}
-				// id={'Reserve ' + rarity}
-				bordered={!!warning}
-			>
-				Connect wallet
-			</Button>
-		</div>
-	);
+	if (!controller.currentUser.walletId) {
+		return (
+			<div className={style.userState__startButtonWrapper}>
+				<Button
+					classNames={[style.connectButton]}
+					onClick={() => controller.gameStartHandler(true)}
+					// width={buttonWidth}
+					// height={buttonHeight}
+					// isLoading={isBuying || isLocked}
+					// id={'Reserve ' + rarity}
+					bordered={!!warning}
+				>
+					Connect wallet
+				</Button>
+			</div>
+		);
+	}
+	return <div />;
 });

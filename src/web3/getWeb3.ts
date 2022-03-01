@@ -27,7 +27,7 @@ const providers = {
 		return import(
 			/* webpackChunkName: "[WalletConnect]" */
 			'web3/providers/WalletConnect'
-			).then(async ({ connectToWalletConnect }) => {
+		).then(async ({ connectToWalletConnect }) => {
 			return connectToWalletConnect();
 		});
 	},

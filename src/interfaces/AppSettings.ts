@@ -1,4 +1,7 @@
 export interface IAppSettings {
+	infura: {
+		projectId: string;
+	};
 	coinbase: {
 		link: string;
 	};

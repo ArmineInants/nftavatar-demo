@@ -18,6 +18,19 @@ export class UserProfileController extends PageController {
 	nickname: string | null = null;
 	avatarId: number | null = null;
 	email: string | null = null;
+	userState: {
+		bought: number;
+		claimed: number;
+		reserved: number;
+		tokens: number[];
+	} = {
+		bought: 0,
+		claimed: 0,
+		reserved: 0,
+		tokens: [],
+	};
+
+	maximumNovatars = 5;
 
 	isBlocked = false;
 
@@ -44,6 +57,7 @@ export class UserProfileController extends PageController {
 			nickname: observable,
 			email: observable,
 			avatarId: observable,
+			userState: observable,
 			isBlocked: observable,
 			getUserInfoStatus: observable,
 			getNovatarsStatus: observable,
@@ -62,7 +76,7 @@ export class UserProfileController extends PageController {
 
 	getUserInfoByWalletId = async (walletId: string): Promise<void> => {
 		this.changePageStatus(EPageStatuses.LOADING);
-
+		
 		// Если происходит попытка запросить юзера по кошельку текущего пользователя (например при заходе на свой профиль)
 		// то запрос на бек не будет выполнен, а в userProfile занесутся данные из currentUser
 		if (
@@ -71,8 +85,11 @@ export class UserProfileController extends PageController {
 		) {
 			this.nickname = this.root.currentUser.nickname;
 			this.avatarId = this.root.currentUser.avatarId;
+			this.userState = this.root.currentUser.userState;
 			this.isBlocked = this.root.currentUser.isBlocked;
 			this.walletId = walletId;
+			await this.root.home.reserveController.refresh();
+			this.userState.reserved = this.root.home.reserveController.userReservedItems.count;
 
 			this.changePageStatus(EPageStatuses.SUCCESS);
 
@@ -92,7 +109,8 @@ export class UserProfileController extends PageController {
 
 			this.nickname = response.data.nickname;
 			this.avatarId = response.data.avatarId;
-			this.isBlocked = response.data.isBlocked;
+			// this.userState = response.data.state;
+			// this.isBlocked = response.data.isBlocked;
 
 			this.walletId = walletId;
 
@@ -165,6 +183,12 @@ export class UserProfileController extends PageController {
 		this.walletId = null;
 		this.nickname = null;
 		this.avatarId = null;
+		this.userState = {
+			bought: 0,
+			claimed: 0,
+			reserved: 0,
+			tokens: [],
+		};
 		this.totalNovatars = null;
 		this.isBlocked = false;
 		this.email = null;

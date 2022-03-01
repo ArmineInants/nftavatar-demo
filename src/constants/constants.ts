@@ -9,7 +9,19 @@ export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
-export const PRESALE_DATE = 1645988400000;
+export const PRESALE_DATE = 1645988400000; //real presale date, uncomment to turn on timer
+// export const PRESALE_DATE = 164598840;
+
+export const PRESALE_AMOUNTS = 5;
+
+export const STAGING_CONFIG = {
+	1: {
+		left: 10000,
+		price: 0.1,
+		sold: 0,
+		total: 10000,
+	},
+};
 
 export const CONTRACT_ADDRESSES = [
 	['novatar TOKEN', '0xC4BF56FF8000F0864C8298eA7FDbcbb7376DA357'],

@@ -27,5 +27,5 @@ export enum EWalletName {
 	Metamask = 'Metamask',
 	MathWallet = 'MathWallet',
 	Coinbase = 'Coinbase',
-	WalletConnect = 'WalletConnect'
+	WalletConnect = 'WalletConnect',
 }
