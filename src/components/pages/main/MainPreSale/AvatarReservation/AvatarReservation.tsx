@@ -34,7 +34,6 @@ import centerSoldIcon from './components/muskWoman.png';
 import avatarsSoldIcon from './components/sold-avatars-mob.png';
 import { numberWithSpaces } from 'utils/numbers';
 import classNames from 'classnames';
-import { viewportScrollTo } from '../../../../../utils/viewport';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
 import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
 import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
@@ -129,17 +128,8 @@ export const AvatarReservation: React.FC = observer(() => {
 						</picture>
 						<div className={style.main_screen_yellow_line_dad}>
 							<span className={style.yellow_black_line_text}>
-								Next Phase is coming...
+								The Wishlist is sold out!
 							</span>
-							<Button
-								dontSetInlineSize
-								disabled={false}
-								isLoading={false}
-								onClick={() => viewportScrollTo('wishlist-block')}
-								// brackets
-							>
-								go to wishlist
-							</Button>
 						</div>
 					</div>
 				</>
@@ -479,13 +469,11 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 							</div>
 							<h1 className={cx(style.title, 'headline-semi-large-font')}>
-								PRE-SALE is <span className={cx('boldText', 'accentText')}>sold out</span>
+								Wishlist is <span className={cx('boldText', 'accentText')}>sold out</span>
 							</h1>
 
 							<p className={cx('body-font-20', style.description)}>
-								CONGRATS! All the 10 000 Novatars available on the First Pre-Sale
-								have been SOLD OUT. Join the second Pre-Sale to secure your spot for
-								further minting with the preferred gas fee.
+								All the 1 500 Novatars available for the Wishlist phase have been SOLD OUT. <br className={'hidden-tablet'} />Join the further Sales phase to secure your spot for minting with the preferred gas fee. 
 							</p>
 							{/*
 						<div className={style.stageText}>
@@ -496,7 +484,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								THE FINAL PHASE WILL BE A DUTCH AUCTION
 						*/}
 							<div className={style.furtherSales}>
-								<span>Second phase </span>
+								<span>SALES </span>
 								WILL BE SOON...
 							</div>
 						</div>
@@ -515,7 +503,7 @@ export const AvatarReservation: React.FC = observer(() => {
 								<div className={style.description}>0.1 ETH</div>
 								<div className={style.stageText}>
 									<div />
-									<span className={style.lightblue}>Pre-Sale is sold out</span>
+									<span className={style.lightblue}>Wishlist is sold out</span>
 									<div />
 								</div>
 								<div className={cx(style.avatars_container, 'hidden-mobile')}>
@@ -536,7 +524,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<img src={avatarsSoldIcon} />
 								</div>
 								<div className={style.sold_count}>
-									<span>10 000</span>
+									<span>1 500</span>
 									Novatars sold out
 								</div>
 							</div>

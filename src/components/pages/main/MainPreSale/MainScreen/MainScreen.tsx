@@ -80,17 +80,8 @@ export const MainScreen: React.FC = observer(() => {
 							</picture>
 							<div className={style.main_screen_yellow_line_dad}>
 								<span className={style.yellow_black_line_text}>
-									Next Phase is coming...
+									The Wishlist is sold out!
 								</span>
-								<Button
-									dontSetInlineSize
-									disabled={false}
-									isLoading={false}
-									onClick={() => viewportScrollTo('wishlist-block')}
-									// brackets
-								>
-									go to wishlist
-								</Button>
 							</div>
 						</div>
 					</div>
@@ -228,8 +219,7 @@ export const MainScreen: React.FC = observer(() => {
 						{status === ESaleStageState.SoldOut && (
 							<div className={style.presale_finished_container}>
 								<p className={style.description}>
-									A limited collection of 25K NFT avatars that can age from a baby
-									into an adult
+									A limited collection of 25K NFT avatars that can age from a baby into an adult
 								</p>
 								<div
 									className={classNames(
@@ -239,7 +229,7 @@ export const MainScreen: React.FC = observer(() => {
 								>
 									<div className={style.furtherSales__square} />
 									<span className={style.furtherSales__text}>
-										10 000 Novatars{' \n'}
+										1 500 Novatars{' \n'}
 										<span className="accentText">are sold out</span>
 									</span>
 									<div className={style.furtherSales__square} />
