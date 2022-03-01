@@ -58,7 +58,6 @@ export class RootController {
 	transactions: UserTransactionsController;
 	wallet: UserSettingsWalletController;
 	avatars: UserSettingsAvatarsController;
-	//chat: ChatController;
 	router: RouterController;
 	analytics: AnalyticsController;
 	home: HomeController;
@@ -90,7 +89,6 @@ export class RootController {
 		this.withdrawal = new UserWithdrawalController(this);
 		this.transactions = new UserTransactionsController(this);
 		this.wallet = new UserSettingsWalletController(this);
-		//this.chat = new ChatController(this);
 		this.home = new HomeController(this);
 		this.latestUpdates = new LatestUpdatesController(this);
 		this.documents = new DocumentsController(this);
@@ -160,12 +158,7 @@ export class RootController {
 			this.isGlobalLoading = true;
 		}
 		await this.loadFonts();
-
 		this.reloadWindowIfNeeded();
-
-		// web3Controller.runChecks().then(() => {
-		// 	setInterval(web3Controller.runChecks, 600);
-		// });
 
 		try {
 			await this.fetchAppSettings();
@@ -175,11 +168,6 @@ export class RootController {
 			}
 
 			await this.triggerGameStartIfNeeded();
-
-			// const novatarsExpDate = await apiController.getNovatarsExpDate();
-			// const novatarsCounts = await apiController.getSupply();
-			// this.novatarsBreakTime = novatarsExpDate.data.Result.legendary * 1000;
-			// this.novatarsCounts = novatarsCounts.data;
 			this.isGlobalLoading = false;
 		} catch (error) {
 			console.error(error);
