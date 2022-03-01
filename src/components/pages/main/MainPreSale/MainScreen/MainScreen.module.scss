@@ -233,8 +233,9 @@
 				color: white;
 				margin: 0px 0px 40px;
 				// z-index: 3;
-				max-width: 484px;
+				max-width: 430px;
 				@include respond-to($tablet) {
+					max-width: 484px;
 					margin: 20px 17px 40px;
 					max-width: unset;
 					text-align: center;
