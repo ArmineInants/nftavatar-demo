@@ -241,7 +241,7 @@
             }
 
             .description {
-                max-width: 890px;
+                max-width: 735px;
                 color: white;
                 font-family: $fontFamilySecond;
 
@@ -541,6 +541,14 @@
                 @include respond-to($watch) {
                     padding-bottom: 70px;
                 }
+                .upperText {
+                    font-size: 26px;
+                    line-height: 26px;
+                    color: #FFFFFF;
+                    text-transform: uppercase;
+                    margin-bottom: 12px;
+                }
+
                 .novatarsLeft {
                     color: white;
                     margin-top: 10px;
@@ -586,7 +594,7 @@
                     margin-top: 6px;
                     display: grid;
                     grid-template-columns: repeat(3, max-content);
-                    grid-gap: 45px;
+                    grid-gap: 20px;
                     justify-content: center;
                     justify-items: center;
                     align-items: center;
@@ -709,6 +717,7 @@
                     // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
+                    margin-bottom: 21px;
                     // width: 264px !important;
                     // height: 64px !important;
                     // min-height: 64px;
