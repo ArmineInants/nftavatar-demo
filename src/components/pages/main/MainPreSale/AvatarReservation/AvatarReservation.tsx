@@ -183,7 +183,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<div className={cx(style.novatarsLeftWrap)}>
 										Novatars
 										<br />
-										out of 25 000
+										available
 									</div>
 								</div>
 
