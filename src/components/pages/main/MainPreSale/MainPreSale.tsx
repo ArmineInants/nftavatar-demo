@@ -16,6 +16,7 @@ import { Gallery } from './ListScroller/Gallery';
 import { SocialMedia } from './SocialMedia/SocialMedia';
 import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
 import { VerifiedAddress } from './VerifiedAddress/VerifiedAddress';
+import { SubscribeForUpdates } from './SubscribeForUpdates/SubscribeForUpdates';
 
 export const MainPreSale: React.FC = () => {
 	return (
@@ -30,6 +31,7 @@ export const MainPreSale: React.FC = () => {
 			<Gallery />
 			<SocialMedia />
 			<AvatarReservation />
+			<SubscribeForUpdates />
 			<VerifiedAddress />
 			<Roadmap />
 			<PressAboutUs />

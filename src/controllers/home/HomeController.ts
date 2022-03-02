@@ -7,6 +7,7 @@ import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
 import { PRESALE_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
+import { SubscriptionController } from 'controllers/home/SubscriptionController'
 
 export class HomeController {
 	root: RootController;
@@ -18,6 +19,7 @@ export class HomeController {
 	reserveController: ReservesController;
 	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
+	subscription: SubscriptionController;
 	gallery: HomeGalleryController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
@@ -33,6 +35,8 @@ export class HomeController {
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
+
+		this.subscription = new SubscriptionController(root);
 
 		makeAutoObservable(this);
 	}

@@ -1,0 +1,131 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/mixins";
+
+.section {
+  margin-bottom: 120px;
+
+  @include respond-to($mobile) {
+    margin-bottom: 50px;
+  }
+
+  .description {
+    margin-top: 24px;
+    font-family: $fontFamilySecond;
+    font-size: 20px;
+    line-height: 30px;
+    color: white;
+    text-align: center;
+    font-weight: 400;
+
+    @include respond-to($mobile) {
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+
+  .subscribe {
+    margin-top: 90px;
+    position: relative;
+
+    .backgroundImage {
+      img {
+        width: 100%;
+      }
+    }
+
+    .avatarsImage {
+      position: absolute;
+
+      @include respond-to($tablet) {
+        left: 0;
+        top: 0;
+        transform: translateY(-7%);
+      }
+
+      @include respond-to($mobile) {
+        left: 0;
+        top: 0;
+        transform: translateY(-19%);
+      }
+
+      @include respond-to($desktop) {
+        bottom: 0;
+        right: 0;
+      }
+
+      img {
+        width: 100%;
+      }
+    }
+
+    .subscribeFormWrapper {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+
+      @include respond-to($tablet) {
+        bottom: 52px;
+      }
+
+      @include respond-to($mobile) {
+        bottom: 32px;
+      }
+
+      @include respond-to($desktop) {
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        margin-left: 96px;
+      }
+
+      form {
+        &.error {
+          :global(span.body-micro-font) {
+            color: #F44336;
+          }
+          :global(label) {
+            color: #F44336;
+          }
+          .textField {
+            box-shadow: unset;
+            border-color: #F44336;
+          }
+        }
+        // Это правило влият на helperText у TextField, нет другого способа до него достать.
+        :global(span.body-micro-font) {
+          color: #F44336;
+          position: unset;
+          margin-left: 0;
+          font-size: 14px;
+          font-family: $fontFamilySecond;
+        }
+        :global(label) {
+          font-style: normal;
+          font-weight: bold;
+        }
+
+        .textField {
+          border: 1px solid #8E86D5;
+          border-radius: 0;
+          width: 264px;
+        }
+        button {
+          margin-left: auto;
+          margin-right: auto;
+          margin-top: 20px;
+          @include respond-to($desktop) {
+            margin-left: 0;
+          }
+        }
+      }
+    }
+
+    @include respond-to($tablet) {
+      margin-top: 71px;
+    }
+
+    @include respond-to($mobile) {
+      margin-top: 52px;
+    }
+  }
+}

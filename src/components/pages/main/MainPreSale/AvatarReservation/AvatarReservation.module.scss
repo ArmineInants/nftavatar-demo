@@ -4,6 +4,7 @@
 
 .section {
     margin-top: 128px;
+    margin-bottom: 120px;
     position: relative;
     // overflow-x: hidden;
     // overflow-y: visible;
@@ -1135,12 +1136,9 @@
     }
 }
 .section.finished {
-    margin-bottom: 210px;
-    @include respond-to($tablet){
-        margin-bottom: 160px;
-    }
+    margin-bottom: 150px;
     @include respond-to($mobile){
-        margin-bottom: 100px;
+        margin-bottom: 130px;
     }
 }
 .stageText {
