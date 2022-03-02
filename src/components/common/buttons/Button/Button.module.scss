@@ -405,6 +405,7 @@
 			height: 180px !important;
 			left: -90px;
 			top: -50px;
+			pointer-events: none;
 		}
 		&:hover {
 			svg {
