@@ -7,7 +7,7 @@ import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
 import { PRESALE_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
-import { SubscriptionController } from 'controllers/home/SubscriptionController'
+import { SubscriptionController } from 'controllers/home/SubscriptionController';
 
 export class HomeController {
 	root: RootController;
