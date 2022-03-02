@@ -25,12 +25,29 @@
 	}
 
 	.presale_finished_container {
+		.joinDiscordButtonWrapper {
+			display: flex;
+			margin-top: 40px;
+
+			@include respond-to($tablet) {
+				justify-content: center;
+			}
+
+			@include respond-to($mobile) {
+				justify-content: center;
+			}
+
+			.text {
+				font-weight: 700;
+				margin-left: .5rem;
+			}
+		}
 		.sold_image_container {
 			position: absolute;
 			width: 115vw;
 			z-index: 9;
 			height: 115px;
-			bottom: -50px;
+			bottom: -150px;
 			left: -8vw;
 			transform: rotate(3.75deg);
 
@@ -39,7 +56,7 @@
 			}
 
 			@include respond-to($tablet) {
-				bottom: -175px;
+				bottom: -150px;
 			}
 			@include respond-to($mobile) {
 				bottom: -150px;
@@ -709,9 +726,9 @@
 }
 
 .mainScreen.soldOut {
-	margin-bottom: 110px;
+	margin-bottom: 230px;
 	@include respond-to($tablet) {
-		margin-bottom: 280px;
+		margin-bottom: 230px;
 	}
 	@include respond-to($mobile) {
 		margin-bottom: 210px;

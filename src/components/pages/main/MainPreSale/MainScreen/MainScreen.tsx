@@ -8,6 +8,7 @@ import { observer } from 'mobx-react-lite';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
+import { ReactComponent as Discord } from 'static/icons/Socials/box/discord.svg';
 // import { map, range } from 'lodash';
 import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 // import { controller } from 'controllers/RootController';
@@ -19,6 +20,7 @@ import SoldImage from 'components/pages/main/MainPreSale/AvatarReservation/compo
 import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-tablet.png';
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
+import { DISCORD_LINK } from '../../../../../constants/socials';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
@@ -233,6 +235,21 @@ export const MainScreen: React.FC = observer(() => {
 										<span className="accentText">are sold out</span>
 									</span>
 									<div className={style.furtherSales__square} />
+								</div>
+								<div className={style.joinDiscordButtonWrapper}>
+									<Button
+										buttonType="battery"
+										size="small"
+										disabled={false}
+										to={DISCORD_LINK}
+										onClick={() => viewportScrollTo('avatar-reservation')}
+										isLoading={false}
+										width={265}
+										height={80}
+										animated
+									>
+										<Discord /> <span className={style.text}>JOIN DISCORD</span>
+									</Button>
 								</div>
 							</div>
 						)}
