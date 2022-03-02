@@ -20,7 +20,7 @@ import SoldImage from 'components/pages/main/MainPreSale/AvatarReservation/compo
 import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-tablet.png';
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
-import { DISCORD_LINK } from '../../../../../constants/socials'
+import { DISCORD_LINK } from '../../../../../constants/socials';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
