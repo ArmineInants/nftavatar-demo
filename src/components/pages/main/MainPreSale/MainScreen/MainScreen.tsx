@@ -195,9 +195,10 @@ export const MainScreen: React.FC = observer(() => {
 										disabled={false}
 										onClick={() => viewportScrollTo('avatar-reservation')}
 										isLoading={false}
-										width={265}
+										width={264}
 										height={80}
 										animated
+										batterySize="big"
 										// brackets
 									>
 										BUY NOW <ArrowIcon className={style.buttonWrapper__icon} />
@@ -244,7 +245,8 @@ export const MainScreen: React.FC = observer(() => {
 										to={DISCORD_LINK}
 										onClick={() => viewportScrollTo('avatar-reservation')}
 										isLoading={false}
-										width={265}
+										width={264}
+										batterySize="big"
 										height={80}
 										animated
 									>
