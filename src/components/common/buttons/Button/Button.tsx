@@ -12,6 +12,7 @@ import { Loader } from 'components/common/Loader/Loader';
 // import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
 import { ReactComponent as BatteryLeft } from './images/battery-left-yellow.svg';
 import { ReactComponent as BatteryRight } from './images/battery-right-yellow.svg';
+import { ReactComponent as BatteryRightBig } from './images/battery-right-yellow-big.svg';
 // import {
 // 	ReactComponent as white,
 // 	ReactComponent as whiteThin,
@@ -24,6 +25,7 @@ import lines from './images/lines-yellow.png';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'battery';
+	batterySize?: 'big' | 'small',
 	icon?:
 		| {
 				component: React.ReactNode;
@@ -60,6 +62,7 @@ export const Button: React.FC<ButtonProps> = ({
 	children,
 	icon = false,
 	buttonType = 'default',
+	batterySize= 'small',
 	elevation = true,
 	fullWidth = false,
 	fullHeight = false,
@@ -123,7 +126,7 @@ export const Button: React.FC<ButtonProps> = ({
 	// }
 	if (buttonType === 'battery') {
 		// Background = battery;
-		width = 226;
+		width = batterySize === 'small' ? 226 : 264;
 		height = 80;
 	}
 	if (buttonType === 'transparent') {
@@ -170,7 +173,11 @@ export const Button: React.FC<ButtonProps> = ({
 					<div className={style.background}>
 						{/* <BatteryEllipse className={style.batteryEllipse} /> */}
 						<BatteryLeft className={style.backgroundleft} />
-						<BatteryRight className={style.backgroundright} />
+						{
+							batterySize === 'big'
+								? <BatteryRightBig className={style.backgroundright} />
+								: <BatteryRight className={style.backgroundright} />
+						}
 					</div>
 				</>
 			)}
