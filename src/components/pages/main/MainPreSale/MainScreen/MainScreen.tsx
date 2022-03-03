@@ -21,8 +21,7 @@ import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/co
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 import { DISCORD_LINK } from '../../../../../constants/socials';
-import { browserType } from 'utils/browser';
-import { EBrowser } from 'enum/browser';
+import { isIos } from 'utils/responsive';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
@@ -34,7 +33,6 @@ const assets = {
 export const MainScreen: React.FC = observer(() => {
 	const { finalStageSteps } = controller.home.reserveController;
 	const status = finalStageSteps[0].state;
-	const isSafari = browserType() === EBrowser.Safari;
 
 	// const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
@@ -144,7 +142,7 @@ export const MainScreen: React.FC = observer(() => {
 									</span>
 				<div className={style.furtherSales__square} />
 			</div>
-			<div className={cx(style.joinDiscordButtonWrapper, !!isSafari && style.safariFix)}>
+			<div className={cx(style.joinDiscordButtonWrapper, !!isIos() && style.iosFix)}>
 				<Button
 					buttonType="battery"
 					size="small"
