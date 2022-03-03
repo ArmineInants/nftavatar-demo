@@ -111,7 +111,6 @@
         @include respond-to($tablet) {
             &__swiper {
                 height: 457px;
-                padding-left: 44px;
             }
 
             //:global {
@@ -123,6 +122,11 @@
             .swiperSlide {
                 width: 328px;
                 height: 388px;
+
+                &.first {
+                    width: 372px;
+                    padding-left: 44px;
+                }
 
                 &__header {
                     &__icon {
@@ -158,7 +162,6 @@
         @include respond-to($mobile) {
             &__swiper {
                 height: 331px;
-                padding-left: 16px;
             }
 
             //:global {
@@ -170,6 +173,11 @@
             .swiperSlide {
                 width: 156px;
                 height: 283px;
+
+                &.first {
+                    width: 172px;
+                    padding-left: 16px;
+                }
 
                 &__header {
                     height: 70px;
