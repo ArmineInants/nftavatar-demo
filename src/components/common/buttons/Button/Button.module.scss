@@ -368,8 +368,8 @@
 		&:before {
 			content: '';
 			position: absolute;
-			top: 0px;
-			left: 5px;
+			top: 0;
+			left: 4px;
 			height: 100%;
 			width: 96%;
 			background-image: url('./images/battery-ellipse.svg');
@@ -381,9 +381,11 @@
 			z-index: 10;
 			// animation: move-right-ellipse 4s ease-in-out both infinite; 
 		}
+
 		.background {
 			display: flex;
 			z-index: 1;
+			box-shadow: 0px 0px 28px rgba(255, 234, 167, 0.3), inset 0px 0px 8px #FFFFFF, inset 0px 0px 12px #FFC404, inset 0px 0px 32px #FFC404;
 			.backgroundleft {
 				top: 0;
 				left: 0;
@@ -395,8 +397,20 @@
 			}
 			.backgroundright {
 				position: absolute;
-				top: -28px;
-				left: -11px;
+				top: 0;
+				left: 16px;
+			}
+			.boxShadow {
+				position: absolute;
+				top: 0;
+				left: 16px;
+				width: 203px;
+				box-shadow: 0 0 28px rgb(255 234 167 / 30%), inset 0 0 120px 0 rgb(255 234 167 / 15%);
+				height: 100%;
+
+				&.big {
+					width: 240px;
+				}
 			}
 		}
 		.lines{
@@ -405,6 +419,7 @@
 			height: 180px !important;
 			left: -90px;
 			top: -50px;
+			pointer-events: none;
 		}
 		&:hover {
 			svg {
@@ -417,7 +432,7 @@
 		}
 		&.animated {
 			&:before {
-				animation: move-right-ellipse 3s ease-in-out both infinite; 
+				animation: move-right-ellipse 3s ease-in-out both infinite;
 			}
 			.background {
 				.backgroundleft {
@@ -677,12 +692,9 @@
         background-position-x: -50px;
     }
 	60% {
-        background-position-x: 160%;
-    }
-	// 50% {
-    //     transform: translateX(0px);
-    // }
+		background-position-x: 190%;
+	}
 	100% {
-        background-position-x: 160%;
+        background-position-x: 190%;
     }
 }
