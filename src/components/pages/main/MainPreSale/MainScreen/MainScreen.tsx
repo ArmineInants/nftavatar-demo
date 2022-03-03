@@ -8,7 +8,7 @@ import { observer } from 'mobx-react-lite';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
-import { ReactComponent as Discord } from 'static/icons/Socials/box/discord.svg';
+import { ReactComponent as Discord } from 'components/pages/main/MainPreSale/MainScreen/components/discord.svg';
 // import { map, range } from 'lodash';
 import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 // import { controller } from 'controllers/RootController';
