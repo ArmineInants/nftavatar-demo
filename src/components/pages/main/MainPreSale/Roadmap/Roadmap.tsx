@@ -37,7 +37,7 @@ const ROADMAP_STEPS_STATUSES = [
 	TRoadMapType.DONE,
 	TRoadMapType.DONE,
 	TRoadMapType.DONE,
-	TRoadMapType.CURRENT,
+	TRoadMapType.DONE,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
