@@ -147,7 +147,6 @@ export const MainScreen: React.FC = observer(() => {
 					size="small"
 					disabled={false}
 					to={DISCORD_LINK}
-					onClick={() => viewportScrollTo('avatar-reservation')}
 					isLoading={false}
 					width={264}
           batterySize="big"
