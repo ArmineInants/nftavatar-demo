@@ -179,7 +179,7 @@ export const PressCarousel: React.FC = () => {
 				<div className={style.pressCarousel__custom} ref={customScroller}>
 					<div className={style.pressCarousel__custom__fakeSlide} />
 					{PRESS.map((link) => (
-						<div className={style.pressCarousel__custom__slide}>
+						<div key={link.href} className={style.pressCarousel__custom__slide}>
 							<a
 								className={style.swiperSlide__content}
 								href={link.href}

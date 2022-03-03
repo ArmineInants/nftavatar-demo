@@ -61,8 +61,9 @@ export const ModalAndroidWalletAppWarning: React.FC = observer(() => {
 					desktop browser.
 				</p>
 				<div className={style.walletLinks}>
-					{walletsSuggestions.map((wallet) => (
+					{walletsSuggestions.map((wallet, index) => (
 						<Button
+							key={index}
 							buttonType="transparent"
 							classNames={[style.button]}
 							to={wallet.to}
