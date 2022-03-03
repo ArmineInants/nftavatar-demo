@@ -35,6 +35,7 @@ export class SubscriptionController {
       this.emailInputError = 'Please enter correct email address';
     } else {
       this.isLoading = true;
+      this.root.home.openSubscriptionModal();
     }
   }
 

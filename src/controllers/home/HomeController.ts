@@ -27,6 +27,8 @@ export class HomeController {
 	isAndroidWalletAppWarningOpened = false;
 	androidWalletAppWarningCallback: () => any = () => false;
 
+	isSubscriptionModalOpened = false
+
 	constructor(root: RootController) {
 		this.root = root;
 		// this.parallax = new PresaleLandingParallaxController();
@@ -59,6 +61,14 @@ export class HomeController {
 				}
 			}
 		);
+	}
+
+	openSubscriptionModal = (): void => {
+		this.isSubscriptionModalOpened = true;
+	}
+
+	closeSubscriptionModal = (): void => {
+		this.isSubscriptionModalOpened = false;
 	}
 
 	openCongratsBuyNovatar = (transactionHash: string): void => {
