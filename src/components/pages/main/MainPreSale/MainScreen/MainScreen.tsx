@@ -149,9 +149,10 @@ export const MainScreen: React.FC = observer(() => {
 					to={DISCORD_LINK}
 					onClick={() => viewportScrollTo('avatar-reservation')}
 					isLoading={false}
-					width={265}
-					height={80}
-					animated
+					width={264}
+          batterySize="big"
+          height={80}
+          animated
 				>
 					<Discord /> <span className={style.text}>JOIN DISCORD</span>
 				</Button>
@@ -184,9 +185,10 @@ export const MainScreen: React.FC = observer(() => {
 					disabled={false}
 					onClick={() => viewportScrollTo('avatar-reservation')}
 					isLoading={false}
-					width={265}
-					height={80}
-					animated
+					width={264}
+          height={80}
+          animated
+          batterySize="big"
 					// brackets
 				>
 					BUY NOW <ArrowIcon className={style.buttonWrapper__icon} />
