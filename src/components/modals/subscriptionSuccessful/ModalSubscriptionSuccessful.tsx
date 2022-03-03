@@ -9,6 +9,7 @@ import background from './components/background.png';
 import mobileBackground from './components/mobile-background.png';
 
 import styles from 'components/modals/subscriptionSuccessful/ModalSubscriptionSuccessful.module.scss';
+import { langService } from 'services/LangService'
 
 export const ModalSubscriptionSuccessful: React.FC = observer(() => {
   const { isSubscriptionModalOpened, closeSubscriptionModal } = controller.home;
@@ -32,14 +33,14 @@ export const ModalSubscriptionSuccessful: React.FC = observer(() => {
         </picture>
         <div className={styles.content}>
           <div className={styles.title}>
-            Subscription successful!
+            { langService.getTranslationByPath('subscriptionModal', 'title') }
           </div>
           <div className={styles.description}>
-            We will send you useful information about the project’s development and upcoming events. Stay tuned!
+            { langService.getTranslationByPath('subscriptionModal', 'description') }
           </div>
           <div className={styles.actions}>
             <Button onClick={closeSubscriptionModal}>
-              DONE
+              { langService.getTranslationByPath('subscriptionModal', 'doneButton') }
             </Button>
           </div>
         </div>

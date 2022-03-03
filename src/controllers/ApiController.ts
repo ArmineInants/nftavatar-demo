@@ -90,6 +90,16 @@ class ApiController {
 		return resp.data.result;
 	}
 
+	async getUserNewsletterEmail() {
+		const resp = await axiosUserInstance.get('/newsletter')
+		return resp.data.result;
+	}
+
+	async subscribeUserToNewsletter(email: string) {
+		const resp = await axiosUserInstance.post('/newsletter', { email });
+		return resp.data.result;
+	}
+
 	async getNonce(walletId: string) {
 		const resp = await axiosUserInstance.post(`/auth/signin`, { walletAddress: walletId });
 		return resp.data.result.nonce;

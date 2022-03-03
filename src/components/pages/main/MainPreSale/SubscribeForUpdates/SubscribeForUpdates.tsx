@@ -4,17 +4,22 @@ import cx from 'classnames';
 
 import { controller } from 'controllers/RootController';
 
+import { langService } from 'services/LangService';
+
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 import { TextField } from 'components/common/inputs/TextField/TextField';
 import { Button } from 'components/common/buttons/Button/Button';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
-import desktopBackground from './components/desk-background.png';
-import tabletBackground from './components/tab-background.png';
-import mobileBackground from './components/mob-background.png';
-import desktopAvatars from './components/desk-avatars.png';
-import mobileAvatars from './components/mob-avatars.png';
-import tabletAvatars from './components/tab-avatars.png';
+import desktopBackground from './components/images/desk-background.png';
+import tabletBackground from './components/images/tab-background.png';
+import mobileBackground from './components/images/mob-background.png';
+import desktopAvatars from './components/images/desk-avatars.png';
+import mobileAvatars from './components/images/mob-avatars.png';
+import tabletAvatars from './components/images/tab-avatars.png';
+
+import { ReactComponent as WarningIcon } from './components/images/warning-icon.svg';
+import { UserState } from './components/UserState/UserState';
 
 import { EWrapperStatus } from 'enum/wrapperStatus';
 
@@ -22,16 +27,20 @@ import styles from 'components/pages/main/MainPreSale/SubscribeForUpdates/Subscr
 
 export const SubscribeForUpdates: React.FC = observer(() => {
 
+  const { walletId } = controller.currentUser;
+
   const { subscription, reserveController } = controller.home;
 
   const { finalStageSteps } = reserveController;
+
   const {
     isEmailValid,
     setEmail,
     subscribe,
     email,
     emailInputError,
-    isLoading
+    isLoading,
+    isUserSubscribed
   } = subscription;
 
   const status = finalStageSteps[0].state;
@@ -50,10 +59,12 @@ export const SubscribeForUpdates: React.FC = observer(() => {
   return (
     <section className={styles.section}>
       <h1 className={cx('headline-semi-large-font')}>
-        SUBSCRIBE FOR UPDATES
+        { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'title') }
       </h1>
       <div className={styles.description}>
-        Join our subscribers list to get the latest news, updates<br/>and reminders about important events.
+        { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'description1') }
+        <br />
+        { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'description2') }
       </div>
       <ConstrainedBox>
         <div className={styles.subscribe}>
@@ -77,22 +88,48 @@ export const SubscribeForUpdates: React.FC = observer(() => {
             />
           </picture>
           <div className={styles.subscribeFormWrapper}>
-            <form onSubmit={handleSubmit} className={emailInputError ? styles.error : ''}>
-              <TextField
-                helpText={emailInputError || ''}
-                inputLabel={{ name: 'E-MAIL'}}
-                theme="dark"
-                status={emailInputError ? EWrapperStatus.Error : EWrapperStatus.Default}
-                placeholder={'example@gmail.com'}
-                classNames={[styles.textField]}
-                width={48}
-                value={email}
-                onInput={handleEmailChange}
-              />
-              <Button width={132} type={'submit'} disabled={!isEmailValid()} isLoading={isLoading}>
-                Subscribe
-              </Button>
-            </form>
+            <UserState />
+
+            {
+              !isUserSubscribed && (
+                <form onSubmit={handleSubmit} className={emailInputError ? styles.error : ''}>
+                  <TextField
+                    helpText={emailInputError || ''}
+                    inputLabel={{ name: 'E-MAIL'}}
+                    theme="dark"
+                    status={emailInputError ? EWrapperStatus.Error : EWrapperStatus.Default}
+                    placeholder={'example@gmail.com'}
+                    classNames={[styles.textField]}
+                    width={48}
+                    value={email}
+                    onInput={handleEmailChange}
+                  />
+                  <div className={styles.actions}>
+                    <Button width={132} type={'submit'} disabled={!isEmailValid() || !walletId} isLoading={isLoading}>
+                      { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'subscribeButton') }
+                    </Button>
+                    {
+                      !walletId && (
+                        <div className={styles.warning}>
+                          <WarningIcon />
+                          <span>
+                            { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'warning') }
+                          </span>
+                        </div>
+                      )
+                    }
+                  </div>
+                </form>
+              )
+            }
+
+            {
+              isUserSubscribed && (
+                <div className={styles.subscriptionSuccessful}>
+                  { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'successful') }
+                </div>
+              )
+            }
           </div>
         </div>
       </ConstrainedBox>

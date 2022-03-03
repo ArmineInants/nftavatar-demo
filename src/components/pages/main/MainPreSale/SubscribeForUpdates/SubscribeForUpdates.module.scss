@@ -64,11 +64,11 @@
       transform: translateX(-50%);
 
       @include respond-to($tablet) {
-        bottom: 52px;
+        bottom: 24px;
       }
 
       @include respond-to($mobile) {
-        bottom: 32px;
+        bottom: 20px;
       }
 
       @include respond-to($moreThanTablet) {
@@ -78,19 +78,54 @@
         margin-left: 96px;
       }
 
+      .subscriptionSuccessful {
+        font-size: 48px;
+        line-height: 50px;
+        font-family: $fontFamilyMain;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        max-width: 342px;
+        color: white;
+
+        @include respond-to($tablet) {
+          text-align: center;
+          margin-bottom: 23px;
+        }
+
+        @include respond-to($mobile) {
+          margin-bottom: 30px;
+          margin-top: 12px;
+          max-width: 325px;
+          text-align: center;
+          font-size: 34px;
+          line-height: 36px;
+        }
+      }
+
       form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @include respond-to($moreThanTablet) {
+          display: block;
+        }
+
         &.error {
           :global(span.body-micro-font) {
             color: #F44336;
           }
+
           :global(label) {
             color: #F44336;
           }
+
           .textField {
             box-shadow: unset;
             border-color: #F44336;
           }
         }
+
         // Это правило влият на helperText у TextField, нет другого способа до него достать.
         :global(span.body-micro-font) {
           color: #F44336;
@@ -99,6 +134,7 @@
           font-size: 14px;
           font-family: $fontFamilySecond;
         }
+
         :global(label) {
           font-style: normal;
           font-weight: bold;
@@ -109,12 +145,52 @@
           border-radius: 0;
           width: 264px;
         }
-        button {
-          margin-left: auto;
-          margin-right: auto;
+
+        .actions {
+          display: flex;
+          flex-direction: column;
           margin-top: 20px;
+          align-items: center;
+
           @include respond-to($moreThanTablet) {
-            margin-left: 0;
+            flex-direction: row;
+            align-items: unset;
+          }
+
+          button {
+            @include respond-to($tablet) {
+              width: 165px!important;
+            }
+          }
+        }
+      }
+
+      .warning {
+        margin-left: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        @include respond-to($tablet) {
+          margin-top: 23px;
+          margin-left: 0;
+        }
+
+        @include respond-to($mobile) {
+          margin-top: 20px;
+          margin-left: 0;
+        }
+
+        span {
+          font-size: 12px;
+          line-height: 18px;
+          font-family: $fontFamilySecond;
+          color: white;
+          white-space: nowrap;
+
+          @include respond-to($moreThanTablet) {
+            max-width: 135px;
+            white-space: unset;
           }
         }
       }
