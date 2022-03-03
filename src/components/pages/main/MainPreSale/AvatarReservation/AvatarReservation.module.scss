@@ -1112,6 +1112,11 @@
                 white-space: nowrap;
             }
         }
+        @include respond-to($watch) {
+            &__text {
+                font-size: 13px;
+            }
+        }
 
 
         &__square {
@@ -1131,6 +1136,10 @@
                 transform: rotate(45deg);
                 height: 12px;
                 width: 12px;
+                @include respond-to($watch) {
+                    height: 10px;
+                    width: 10px;
+                }
             }
         }
     }

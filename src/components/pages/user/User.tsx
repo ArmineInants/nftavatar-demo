@@ -149,11 +149,11 @@ export const User: React.FC = observer(() => {
 										Buy an avatar
 									</Button>
 								</div>
-								{userState.tokens.map(() => (
-									<div className={style.profile__content__avatars__avatar} />
+								{userState.tokens.map((_, index) => (
+									<div key={index} className={style.profile__content__avatars__avatar} />
 								))}
-								{range(userState.reserved - userState.tokens.length).map(() => (
-									<div className={style.profile__content__avatars__avatar}>
+								{range(userState.reserved - userState.tokens.length).map((_, index) => (
+									<div key={index} className={style.profile__content__avatars__avatar}>
 										<div className={style.border} />
 										<img src={novatarChild} alt={'Novatar child'} />
 										<div className={style.mintSoon}>
@@ -168,8 +168,9 @@ export const User: React.FC = observer(() => {
 										</div>
 									</div>
 								))}
-								{range(maximumNovatars - userState.reserved).map(() => (
+								{range(maximumNovatars - userState.reserved).map((_, index) => (
 									<div
+										key={index}
 										className={`${style.profile__content__avatars__avatar} ${style.child} ${style.blurred}`}
 									>
 										<div className={style.border} />

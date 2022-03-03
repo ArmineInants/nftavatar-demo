@@ -13,6 +13,7 @@
 		top: -8vw;
 		left: -8vw;
 		transform: matrix(-1, 0.07, 0.07, 1, 0, 0);
+		filter: drop-shadow(0px 0px 35px #000000);
 
 		@include respond-to($tablet) {
 			top: -10vw;
@@ -39,7 +40,9 @@
 
 			.text {
 				font-weight: 700;
-				margin-left: .5rem;
+				margin-left: 8px;
+				font-size: 26px;
+				line-height: 150%;
 			}
 		}
 		.sold_image_container {
@@ -47,19 +50,23 @@
 			width: 115vw;
 			z-index: 9;
 			height: 115px;
-			bottom: -150px;
+			bottom: -200px;
 			left: -8vw;
 			transform: rotate(3.75deg);
+			filter: drop-shadow(0px 0px 35px #000000);
 
 			@include respond-to($laptop) {
 
 			}
 
 			@include respond-to($tablet) {
-				bottom: -150px;
+				bottom: -170px;
 			}
 			@include respond-to($mobile) {
-				bottom: -150px;
+				bottom: -170px;
+			}
+			@include respond-to($watch) {
+				bottom: -160px;
 			}
 			& img {
 				width: 100%;
@@ -244,7 +251,7 @@
 				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
 				font-style: normal;
 				font-weight: normal;
-				font-size: 25px;
+				font-size: 28px;
 				line-height: 34px;
 				// text-align: center;
 				color: white;
@@ -726,12 +733,12 @@
 }
 
 .mainScreen.soldOut {
-	margin-bottom: 230px;
+	margin-bottom: 290px;
 	@include respond-to($tablet) {
-		margin-bottom: 230px;
+		margin-bottom: 250px;
 	}
 	@include respond-to($mobile) {
-		margin-bottom: 210px;
+		margin-bottom: 230px;
 	}
 }
 .mainScreen.notStarted {
