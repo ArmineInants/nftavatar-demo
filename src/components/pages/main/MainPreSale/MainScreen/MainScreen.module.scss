@@ -255,17 +255,16 @@
 				line-height: 34px;
 				// text-align: center;
 				color: white;
-				margin: 0px 0px 40px;
+				margin: 0 0 40px;
 				// z-index: 3;
-				max-width: 430px;
+				max-width: 456px;
 				@include respond-to($tablet) {
-					max-width: 484px;
+					max-width: 617px;
 					margin: 20px 17px 40px;
-					max-width: unset;
 					text-align: center;
 				}
 				@include respond-to($mobile) {
-					margin: 4px 0px 20px;
+					margin: 4px 0 20px;
 					font-size: 22px;
 					line-height: 30px;
 				}
