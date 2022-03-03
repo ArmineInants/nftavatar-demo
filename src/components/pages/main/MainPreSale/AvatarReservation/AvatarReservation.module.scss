@@ -24,6 +24,8 @@
         height: 115px;
         bottom: -30px;
         transform: rotate(3.75deg);
+        -webkit-box-shadow: 0px 0px 35px 0px #000000; 
+        box-shadow: 0px 0px 35px 0px #000000;
         @include respond-to($laptop) {
             bottom: -45px;
         }
@@ -43,18 +45,20 @@
         }
         & .yellow_black_line_text{
             color: #221F5C;
-            font-size: 66px;
+            font-size: 55px;
+            line-height: 50px;
             font-weight: bold;
             letter-spacing: 0.02em;
             text-transform: uppercase;
             white-space: nowrap;
             @include respond-to($tablet) {
-                font-size: 44px;
+                font-size: 43px;
                 line-height: 50px;
             }
             @include respond-to($mobile) {
                 font-size: 27px;
-                line-height: 29px;
+                line-height: 50px;
+                letter-spacing: unset;
             }
             @include respond-to($watch) {
                 font-size: 24px;
@@ -1111,6 +1115,11 @@
                 white-space: nowrap;
             }
         }
+        @include respond-to($watch) {
+            &__text {
+                font-size: 13px;
+            }
+        }
 
 
         &__square {
@@ -1130,6 +1139,10 @@
                 transform: rotate(45deg);
                 height: 12px;
                 width: 12px;
+                @include respond-to($watch) {
+                    height: 10px;
+                    width: 10px;
+                }
             }
         }
     }

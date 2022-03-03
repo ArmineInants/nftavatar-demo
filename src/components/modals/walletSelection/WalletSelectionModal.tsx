@@ -118,8 +118,9 @@ export const WalletSelectionModal: React.FC = observer(() => {
 			description={langService.getTranslationByPath('authorization', 'chooseMethod')}
 		>
 			<div>
-				{wallets.map((wallet) => (
+				{wallets.map((wallet, index) => (
 					<Button
+						key={index}
 						buttonType="transparent"
 						classNames={[style.button]}
 						onClick={wallet.onClick}

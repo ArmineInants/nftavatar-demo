@@ -6,13 +6,15 @@
 	padding-top: $headerHeight;
 	overflow: visible;
 	position: relative;
-	margin-bottom: 132px;
+	margin-bottom: 53px;
 	.sold_top_image {
 		position: absolute;
 		width: 108vw;
 		top: -8vw;
 		left: -8vw;
 		transform: matrix(-1, 0.07, 0.07, 1, 0, 0);
+		-webkit-box-shadow: 0px 0px 35px 0px #000000; 
+		box-shadow: 0px 0px 35px 0px #000000;
 
 		@include respond-to($tablet) {
 			top: -10vw;
@@ -25,24 +27,53 @@
 	}
 
 	.presale_finished_container {
+		.joinDiscordButtonWrapper {
+			display: flex;
+			margin-top: 40px;
+
+			@include respond-to($tablet) {
+				justify-content: center;
+			}
+
+			@include respond-to($mobile) {
+				justify-content: center;
+			}
+
+			.text {
+				font-weight: bold;
+				margin-left: 8px;
+				font-size: 26px;
+				line-height: 150%;
+			}
+		}
+		.iosFix {
+			.text {
+				letter-spacing: -0.1em;
+			}
+		}
 		.sold_image_container {
 			position: absolute;
 			width: 115vw;
 			z-index: 9;
 			height: 115px;
-			bottom: -50px;
+			bottom: -200px;
 			left: -8vw;
 			transform: rotate(3.75deg);
+			-webkit-box-shadow: 0px 0px 35px 0px #000000; 
+			box-shadow: 0px 0px 35px 0px #000000;
 
 			@include respond-to($laptop) {
 
 			}
 
 			@include respond-to($tablet) {
-				bottom: -175px;
+				bottom: -170px;
 			}
 			@include respond-to($mobile) {
-				bottom: -150px;
+				bottom: -170px;
+			}
+			@include respond-to($watch) {
+				bottom: -160px;
 			}
 			& img {
 				width: 100%;
@@ -50,18 +81,20 @@
 			}
 			& .yellow_black_line_text{
 				color: #221F5C;
-				font-size: 66px;
+				font-size: 55px;
+				line-height: 50px;
 				font-weight: bold;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				white-space: nowrap;
 				@include respond-to($tablet) {
-					font-size: 44px;
+					font-size: 43px;
 					line-height: 50px;
 				}
 				@include respond-to($mobile) {
 					font-size: 27px;
-					line-height: 29px;
+					line-height: 50px;
+					letter-spacing: unset;
 				}
 				@include respond-to($watch) {
 					font-size: 24px;
@@ -231,17 +264,16 @@
 				line-height: 34px;
 				// text-align: center;
 				color: white;
-				margin: 0px 0px 40px;
+				margin: 0 0 40px;
 				// z-index: 3;
-				max-width: 430px;
+				max-width: 456px;
 				@include respond-to($tablet) {
-					max-width: 484px;
+					max-width: 617px;
 					margin: 20px 17px 40px;
-					max-width: unset;
 					text-align: center;
 				}
 				@include respond-to($mobile) {
-					margin: 4px 0px 20px;
+					margin: 4px 0 20px;
 					font-size: 22px;
 					line-height: 30px;
 				}
@@ -709,12 +741,12 @@
 }
 
 .mainScreen.soldOut {
-	margin-bottom: 110px;
+	margin-bottom: 290px;
 	@include respond-to($tablet) {
-		margin-bottom: 280px;
+		margin-bottom: 250px;
 	}
 	@include respond-to($mobile) {
-		margin-bottom: 210px;
+		margin-bottom: 230px;
 	}
 }
 .mainScreen.notStarted {

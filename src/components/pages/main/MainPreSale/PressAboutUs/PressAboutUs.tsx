@@ -38,8 +38,8 @@ export const PressAboutUs: React.FC = () => {
 						speed={1000}
 						cssMode
 					>
-						{PRESS.map((link) => (
-							<SwiperSlide key={link.href} className={styles.swiperSlide}>
+						{PRESS.map((link, index) => (
+							<SwiperSlide key={link.href} className={`${styles.swiperSlide} ${isMobileOrTabletWidth() && index === 0 ? styles.first : '' }`}>
 								<div className={styles.swiperSlide__header}>
 									<img
 										className={styles.swiperSlide__header__icon}
