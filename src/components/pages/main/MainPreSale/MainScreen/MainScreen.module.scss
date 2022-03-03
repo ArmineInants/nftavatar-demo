@@ -86,6 +86,7 @@
 				@include respond-to($mobile) {
 					font-size: 27px;
 					line-height: 29px;
+					letter-spacing: unset;
 				}
 				@include respond-to($watch) {
 					font-size: 24px;
