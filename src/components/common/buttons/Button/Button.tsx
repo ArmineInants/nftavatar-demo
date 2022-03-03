@@ -178,6 +178,7 @@ export const Button: React.FC<ButtonProps> = ({
 								? <BatteryRightBig className={style.backgroundright} />
 								: <BatteryRight className={style.backgroundright} />
 						}
+						<div className={`${style.boxShadow} ${batterySize === 'big' ? style.big : ''}`} />
 					</div>
 				</>
 			)}
