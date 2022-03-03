@@ -45,18 +45,19 @@
         }
         & .yellow_black_line_text{
             color: #221F5C;
-            font-size: 66px;
+            font-size: 55px;
+            line-height: 50px;
             font-weight: bold;
             letter-spacing: 0.02em;
             text-transform: uppercase;
             white-space: nowrap;
             @include respond-to($tablet) {
-                font-size: 44px;
+                font-size: 43px;
                 line-height: 50px;
             }
             @include respond-to($mobile) {
                 font-size: 27px;
-                line-height: 29px;
+                line-height: 50px;
             }
             @include respond-to($watch) {
                 font-size: 24px;
