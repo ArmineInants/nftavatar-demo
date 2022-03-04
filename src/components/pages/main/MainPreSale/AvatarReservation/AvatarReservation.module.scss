@@ -85,7 +85,7 @@
         position: relative;
         @include respond-to($tablet){
             position: absolute;
-            top: 300px;
+            top: 335px;
         }
         @include respond-to($mobile){
             top: 390px;
@@ -130,9 +130,10 @@
         top: 30px;
         z-index: 1;
         @include respond-to($tablet) {
-            top: -21px;
+            top: -52px;
         }
         @include respond-to($mobile) {
+            top: -29px;
             height: 61px;
         }
     }
