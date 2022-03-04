@@ -109,6 +109,14 @@
             line-height: 68px;
         }
         & > div {
+            &.firstSoldOut {
+                @include respond-to($tablet) {
+                    margin-left: -110px;
+                }
+                @include respond-to($mobile) {
+                    margin-left: -70px;
+                }
+            }
             margin-right: 36px;
         }
     }
