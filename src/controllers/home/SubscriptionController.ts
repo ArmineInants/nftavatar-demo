@@ -1,7 +1,8 @@
 import { makeAutoObservable, reaction, runInAction } from 'mobx'
 import { RootController } from 'controllers/RootController';
-import { langService } from 'services/LangService'
-import { apiController } from 'controllers/ApiController'
+import { langService } from 'services/LangService';
+import { apiController } from 'controllers/ApiController';
+import { EWrapperStatus } from 'enum/wrapperStatus';
 
 export class SubscriptionController {
   root: RootController;
@@ -12,7 +13,9 @@ export class SubscriptionController {
 
   isUserSubscribed = false
 
-  emailInputError = '';
+  emailInputState: EWrapperStatus = EWrapperStatus.Default;
+
+  emailHelpText = 'test';
 
   isLoading = false;
 
@@ -29,7 +32,8 @@ export class SubscriptionController {
 
   setEmail = (value: string) => {
     this.email = value;
-    this.emailInputError = '';
+    this.emailHelpText = '';
+    this.emailInputState = EWrapperStatus.Default;
   }
 
   openSubscriptionModal = () => {
@@ -42,9 +46,12 @@ export class SubscriptionController {
 
   subscribe = async () => {
     if (!this.isEmailValid()) {
-      runInAction(() => this.emailInputError = langService.getTranslationByPath(
-        'preSale', 'MainPage', 'subscribeForUpdate', 'incorrectEmail'
-      ))
+      runInAction(() => {
+        this.emailInputState = EWrapperStatus.Error;
+        this.emailHelpText = langService.getTranslationByPath(
+          'preSale', 'MainPage', 'subscribeForUpdate', 'incorrectEmail'
+        );
+      })
       return;
     }
 
@@ -58,9 +65,12 @@ export class SubscriptionController {
       }
     } catch (e: any) {
       if (e.hasOwnProperty('response') && e.response.status === 409) {
-        runInAction(() => this.emailInputError = langService.getTranslationByPath(
-          'preSale', 'MainPage', 'subscribeForUpdate', 'emailAlreadyExist'
-        ))
+        runInAction(() => {
+          this.emailInputState = EWrapperStatus.Warning;
+          this.emailHelpText = langService.getTranslationByPath(
+            'preSale', 'MainPage', 'subscribeForUpdate', 'emailAlreadyExist'
+          );
+        })
       } else {
         this.root.toast.makeToast(
           langService.getTranslationByPath('errors', 'reloadError'),

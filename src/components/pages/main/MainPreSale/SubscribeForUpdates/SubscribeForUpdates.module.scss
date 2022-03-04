@@ -111,38 +111,7 @@
           display: block;
         }
 
-        &.error {
-          :global(span.body-micro-font) {
-            color: #F44336;
-          }
-
-          :global(label) {
-            color: #F44336;
-          }
-
-          .textField {
-            box-shadow: unset;
-            border-color: #F44336;
-          }
-        }
-
-        // Это правило влият на helperText у TextField, нет другого способа до него достать.
-        :global(span.body-micro-font) {
-          color: #F44336;
-          position: unset;
-          margin-left: 0;
-          font-size: 14px;
-          font-family: $fontFamilySecond;
-        }
-
-        :global(label) {
-          font-style: normal;
-          font-weight: bold;
-        }
-
         .textField {
-          border: 1px solid #8E86D5;
-          border-radius: 0;
           width: 264px;
         }
 

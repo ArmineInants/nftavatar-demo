@@ -21,8 +21,6 @@ import tabletAvatars from './components/images/tab-avatars.png';
 import { ReactComponent as WarningIcon } from './components/images/warning-icon.svg';
 import { UserState } from './components/UserState/UserState';
 
-import { EWrapperStatus } from 'enum/wrapperStatus';
-
 import styles from 'components/pages/main/MainPreSale/SubscribeForUpdates/SubscribeForUpdates.module.scss';
 
 export const SubscribeForUpdates: React.FC = observer(() => {
@@ -38,11 +36,12 @@ export const SubscribeForUpdates: React.FC = observer(() => {
     setEmail,
     subscribe,
     email,
-    emailInputError,
+    emailHelpText,
+    emailInputState,
     isLoading,
     isUserSubscribed
   } = subscription;
-
+//
   const status = finalStageSteps[0].state;
 
   if (status !== ESaleStageState.SoldOut) return <></>;
@@ -91,13 +90,13 @@ export const SubscribeForUpdates: React.FC = observer(() => {
             <UserState />
 
             {
-              !isUserSubscribed && (
-                <form onSubmit={handleSubmit} className={emailInputError ? styles.error : ''}>
+              isUserSubscribed && (
+                <form onSubmit={handleSubmit} className={styles.emailInputState}>
                   <TextField
-                    helpText={emailInputError || ''}
+                    helpText={emailHelpText}
                     inputLabel={{ name: 'E-MAIL'}}
                     theme="dark"
-                    status={emailInputError ? EWrapperStatus.Error : EWrapperStatus.Default}
+                    status={emailInputState}
                     placeholder={'example@gmail.com'}
                     classNames={[styles.textField]}
                     width={48}
@@ -124,7 +123,7 @@ export const SubscribeForUpdates: React.FC = observer(() => {
             }
 
             {
-              isUserSubscribed && (
+              !isUserSubscribed && (
                 <div className={styles.subscriptionSuccessful}>
                   { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'successful') }
                 </div>
