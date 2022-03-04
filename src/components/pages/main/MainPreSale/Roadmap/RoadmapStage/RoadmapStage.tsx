@@ -4,13 +4,13 @@ import cx from 'classnames';
 import { IRoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
 import styles from 'components/pages/main/MainPreSale/Roadmap/RoadmapStage/RoadmapStage.module.scss';
 
-export const RoadmapStage: React.FC<IRoadmapStage> = ({ label, title, description, status }) => {
+export const RoadmapStage: React.FC<IRoadmapStage> = ({ label, title, description, status, increased }) => {
 	return (
 		<div className={cx(styles.phase, styles[`phase${status}`])}>
 			<div className={styles.label}>
 				{label}
 				<div className={styles.wrapperCheck}>
-					<div className={styles.check} />
+					<div className={`${styles.check} ${increased ? styles.big : ''}`} />
 				</div>
 			</div>
 			<div className={styles.content}>
