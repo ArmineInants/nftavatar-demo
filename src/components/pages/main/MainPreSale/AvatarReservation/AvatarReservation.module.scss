@@ -85,7 +85,7 @@
         position: relative;
         @include respond-to($tablet){
             position: absolute;
-            top: 300px;
+            top: 335px;
         }
         @include respond-to($mobile){
             top: 390px;
@@ -109,6 +109,14 @@
             line-height: 68px;
         }
         & > div {
+            &.firstSoldOut {
+                @include respond-to($tablet) {
+                    margin-left: -110px;
+                }
+                @include respond-to($mobile) {
+                    margin-left: -70px;
+                }
+            }
             margin-right: 36px;
         }
     }
@@ -122,9 +130,10 @@
         top: 30px;
         z-index: 1;
         @include respond-to($tablet) {
-            top: -21px;
+            top: -52px;
         }
         @include respond-to($mobile) {
+            top: -29px;
             height: 61px;
         }
     }
@@ -884,7 +893,8 @@
                     left: -34px;
                 }
                 @include respond-to($mobile) {
-                    left: -20px;
+                    width: 140px;
+                    left: 0;
                 }
                 @include respond-to($watch) {
                     left: -34px;
@@ -1148,7 +1158,7 @@
     }
 }
 .section.finished {
-    margin-bottom: 210px;
+    margin-bottom: 80px;
     @include respond-to($tablet){
         margin-bottom: 160px;
     }

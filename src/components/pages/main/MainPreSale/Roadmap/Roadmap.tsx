@@ -23,6 +23,7 @@ export interface IRoadmapStage {
 	title: string;
 	label: string;
 	description?: string;
+	increased?: boolean;
 	status: TRoadMapType;
 }
 
@@ -65,9 +66,10 @@ const steps = {
 	},
 	4: {
 		description:
-			'Only 1 500 Novatars are available for the Wishlist Sales stage. You can now secure your spot and get your unique Novatar. Don’t miss the opportunity to use your avatar as a profile pic NFT on Twitter and other social media platforms.',
+			'Only 1 500 Novatars were available for the Wishlist Sales stage. Lucky owners got their Novatars and now they can use them as profile pic NFTs on Twitter and other social media platforms.',
 		title: 'Wishlist',
 		date: '',
+		increased: true,
 	},
 	5: {
 		description:
