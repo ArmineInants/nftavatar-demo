@@ -884,20 +884,16 @@
             .presale_card_image {
                 position: absolute;
                 z-index: 1;
-                left: -10px;
+                left: 0;
                 bottom: 0;
-                width: 168px;
-                height: 168px;
-                background-position: right top;
+                width: 170px;
+
                 @include respond-to($tablet) {
-                    left: -34px;
+                    width: 130px;
                 }
+
                 @include respond-to($mobile) {
-                    width: 140px;
-                    left: 0;
-                }
-                @include respond-to($watch) {
-                    left: -34px;
+                    width: 145px;
                 }
             }
             .yellow_blur {
