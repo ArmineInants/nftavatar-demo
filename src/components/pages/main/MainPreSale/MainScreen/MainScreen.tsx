@@ -21,7 +21,7 @@ import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/co
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 import { DISCORD_LINK } from '../../../../../constants/socials';
-import { isIos } from 'utils/responsive';
+import { isIos, isSafari } from 'utils/responsive';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
@@ -142,7 +142,9 @@ export const MainScreen: React.FC = observer(() => {
 									</span>
 				<div className={style.furtherSales__square} />
 			</div>
-			<div className={cx(style.joinDiscordButtonWrapper, !!isIos() && style.iosFix)}>
+			<div className={cx(style.joinDiscordButtonWrapper, !!isIos() && style.iosFix, {
+				[style.safariFix]: isSafari(),
+			})}>
 				<Button
 					buttonType="battery"
 					size="small"
