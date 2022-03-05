@@ -893,7 +893,8 @@
                     left: -34px;
                 }
                 @include respond-to($mobile) {
-                    left: -20px;
+                    width: 140px;
+                    left: 0;
                 }
                 @include respond-to($watch) {
                     left: -34px;
