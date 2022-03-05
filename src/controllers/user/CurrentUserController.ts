@@ -71,7 +71,9 @@ export class CurrentUserController {
 	sign = async (): Promise<void> => {
 		if (!this.walletId) return;
 
-		const sign = await web3Controller.signMessage(MESSAGE_TO_SIGN);
+		const nonce: any = await apiController.getNonce(this.walletId);
+
+		const sign = await web3Controller.signMessage(`${MESSAGE_TO_SIGN} (${nonce})`);
 
 		await apiController.signUser(this.walletId, sign);
 		await this.root.home.reserveController.refresh();
