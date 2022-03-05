@@ -21,7 +21,7 @@ import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/co
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 import { DISCORD_LINK } from '../../../../../constants/socials';
-import { isIos } from 'utils/responsive';
+import { isIos, isSafari } from 'utils/responsive';
 // import { PRESALE_DATE } from 'constants/constants';
 // import { Socials, socialTypes } from 'components/common/Socials/Socials';
 
@@ -142,7 +142,9 @@ export const MainScreen: React.FC = observer(() => {
 									</span>
 				<div className={style.furtherSales__square} />
 			</div>
-			<div className={cx(style.joinDiscordButtonWrapper, !!isIos() && style.iosFix)}>
+			<div className={cx(style.joinDiscordButtonWrapper, !!isIos() && style.iosFix, {
+				[style.safariFix]: isSafari(),
+			})}>
 				<Button
 					buttonType="battery"
 					size="small"
@@ -161,50 +163,52 @@ export const MainScreen: React.FC = observer(() => {
 	)
 
 	const LiveBlock = () => (
-		<div style={{ maxWidth: '426px', display: 'flex', flexDirection:'column', justifyContent: 'center' }}>
+		<div style={{ display: 'flex', flexDirection:'column', justifyContent: 'center' }}>
 			<p className={style.description}>
 				A limited collection of 25K NFT avatars that can age from a baby into an adult
 			</p>
-			<div
-				className={classNames(
-					style.furtherSales,
-					style.furtherSales__started
-				)}
-			>
-				<div className={style.furtherSales__square} />
-				<div className={style.furtherSales__text}>Get your Novatar</div>
-				<div className={style.furtherSales__square} />
-			</div>
-			<div className={style.furtherSales__started__description}>
-				The Wishlist Sales of 1.5K Novatars are <span>NOW LIVE!</span>
-			</div>
-			<div className={style.buttonWrapper}>
-				<Button
-					buttonType="battery"
-					size="small"
-					disabled={false}
-					onClick={() => viewportScrollTo('avatar-reservation')}
-					isLoading={false}
-					width={264}
-          height={80}
-          animated
-          batterySize="big"
-					// brackets
+			<div style={{ maxWidth: '426px' }}>
+				<div
+					className={classNames(
+						style.furtherSales,
+						style.furtherSales__started
+					)}
 				>
-					BUY NOW <ArrowIcon className={style.buttonWrapper__icon} />
-				</Button>
-				<div className={cx(style.priceBlock, 'hidden-mobile')}>
-					<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
-					<div className={style.secondary}>for a novatar</div>
+					<div className={style.furtherSales__square} />
+					<div className={style.furtherSales__text}>Get your Novatar</div>
+					<div className={style.furtherSales__square} />
 				</div>
-			</div>
-			<div className={style.furtherSales}>
-				<div className={style.furtherSales__square} />
-				<span className={style.furtherSales__text}>
+				<div className={style.furtherSales__started__description}>
+					The Wishlist Sales of 1.5K Novatars are <span>NOW LIVE!</span>
+				</div>
+				<div className={style.buttonWrapper}>
+					<Button
+						buttonType="battery"
+						size="small"
+						disabled={false}
+						onClick={() => viewportScrollTo('avatar-reservation')}
+						isLoading={false}
+						width={264}
+						height={80}
+						animated
+						batterySize="big"
+						// brackets
+					>
+						BUY NOW <ArrowIcon className={style.buttonWrapper__icon} />
+					</Button>
+					<div className={cx(style.priceBlock, 'hidden-mobile')}>
+						<div className={cx(style.price, 'accentText')}>0.1 ETH</div>
+						<div className={style.secondary}>for a novatar</div>
+					</div>
+				</div>
+				<div className={style.furtherSales}>
+					<div className={style.furtherSales__square} />
+					<span className={style.furtherSales__text}>
 										THE FINAL SALES WILL BE{' \n'}
-					<span className="accentText">A Dutch Auction</span>
+						<span className="accentText">A Dutch Auction</span>
 									</span>
-				<div className={style.furtherSales__square} />
+					<div className={style.furtherSales__square} />
+				</div>
 			</div>
 		</div>
 	)

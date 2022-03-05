@@ -110,6 +110,11 @@
             transform: rotate(45deg);
             background-color: #4F6AAB;
             margin-bottom: 5px;
+
+            &.big {
+                min-width: 26px;
+                min-height: 26px;
+            }
         }
     }
 

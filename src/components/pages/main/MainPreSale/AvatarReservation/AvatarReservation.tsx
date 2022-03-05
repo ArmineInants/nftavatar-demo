@@ -107,7 +107,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.sold_image_top}>
 							<div className={style.sold_out_text}>
 								{new Array(50).fill(0).map((_, index) => {
-									return <div key={index}>SOLD OUT</div>;
+									return <div key={index} className={index === 0 ? style.firstSoldOut : ''}>SOLD OUT</div>;
 								})}
 							</div>
 						</div>
