@@ -2,16 +2,16 @@
 @import "src/styles/common/variables";
 
 .section {
-    margin-top: 81px;
+    padding-top: 81px;
 
     @include respond-to($laptop) {
         padding-top: 50px;
     }
     @include respond-to($tablet) {
-        padding-top: 30px;
+        padding-top: 51px;
     }
     @include respond-to($mobile) {
-        padding-top: 12px;
+        padding-top: 31px;
     }
 
     .wrapper {
@@ -34,7 +34,7 @@
     }
 
     .content {
-        max-width: 464px;
+        max-width: 648px;
         z-index: 1;
 
         @include respond-to($tablet) {

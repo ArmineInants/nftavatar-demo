@@ -2,23 +2,20 @@ import React, { useEffect, useState } from 'react';
 import cx from 'classnames';
 import { useSwiper } from 'swiper/react/swiper-react';
 import { range } from 'lodash';
+import { isMobileOrTabletWidth } from 'utils/responsive';
 
 import style from './Controls.module.scss';
 
 interface ControlsProps {
 	totalSlides: number;
-	slidesPerView: number;
 	totalSlidesPerView: number;
 }
 
-export const Controls: React.FC<ControlsProps> = ({
-	totalSlides,
-	totalSlidesPerView,
-	slidesPerView,
-}) => {
+export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerView }) => {
 	const swiper = useSwiper();
 	const [activeIndex, setActiveIndex] = useState(0);
-	const totalSnapGrid = totalSlides / totalSlidesPerView;
+	const totalSnapGrid = Math.ceil(totalSlides / totalSlidesPerView);
+	const isLastSlideIncomplete = !!(totalSlides % totalSlidesPerView);
 	const viewSnapGrid = totalSnapGrid > 6 ? 6 : totalSnapGrid;
 	let activePoint = Math.floor(activeIndex / (totalSnapGrid / 6));
 	if (activePoint === viewSnapGrid - 1 && activeIndex !== totalSnapGrid - 1) {
@@ -29,9 +26,14 @@ export const Controls: React.FC<ControlsProps> = ({
 	}
 
 	useEffect(() => {
-		swiper.on('snapIndexChange', () => {
-			// @ts-ignore
-			setActiveIndex(swiper.snapIndex);
+		swiper.on('snapIndexChange', (swiperEvent) => {
+			if (isMobileOrTabletWidth() && isLastSlideIncomplete && swiperEvent.progress > 0.98) {
+				// @ts-ignore
+				setActiveIndex(swiper.snapIndex + 1);
+			} else {
+				// @ts-ignore
+				setActiveIndex(swiper.snapIndex);
+			}
 		});
 	}, []);
 

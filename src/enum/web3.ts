@@ -11,6 +11,7 @@ export enum EWalletLockStatus {
 }
 
 export enum EProviders {
+	WalletConnect = 'WalletConnect',
 	MEWConnect = 'MEWConnect',
 	Portis = 'Portis',
 	Fortmatic = 'Fortmatic',
@@ -26,4 +27,5 @@ export enum EWalletName {
 	Metamask = 'Metamask',
 	MathWallet = 'MathWallet',
 	Coinbase = 'Coinbase',
+	WalletConnect = 'WalletConnect',
 }

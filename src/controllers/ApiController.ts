@@ -12,7 +12,12 @@ import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
 
 const apiHostUrl = getApiHost('https');
-const apiUrl = apiHostUrl + '/api-service/v1';
+const apiUserUrl = apiHostUrl + '/user/v1';
+const apiUrl = apiHostUrl + '/api/v1';
+
+const axiosUserInstance = axios.create({
+	baseURL: apiUserUrl,
+});
 
 const axiosInstance = axios.create({
 	baseURL: apiUrl,
@@ -23,8 +28,8 @@ export const requestRefresh: TokenRefreshRequest = async (
 ): Promise<IAuthTokens | string> => {
 	let response;
 	try {
-		response = await axios.post(`${apiUrl}/auth/refresh_token`, {
-			refresh_token: refreshToken,
+		response = await axios.post(`${apiUserUrl}/auth/exchange`, {
+			token: refreshToken,
 		});
 	} catch (error) {
 		controller.currentUser.logout().then();
@@ -33,29 +38,23 @@ export const requestRefresh: TokenRefreshRequest = async (
 	}
 
 	return {
-		accessToken: response.data.access_token,
-		refreshToken: response.data.refresh_token,
+		accessToken: response.data.result.access,
+		refreshToken: response.data.result.refresh,
 	};
 };
-applyAuthTokenInterceptor(axiosInstance, { requestRefresh });
+applyAuthTokenInterceptor(axiosUserInstance, { requestRefresh });
 
 class ApiController {
 	async getAppSettings(): Promise<IAppSettings> {
 		let response;
 		try {
-			response = await axios.get(`${apiHostUrl}/settings-service/settings`);
+			response = await axios.get(
+				`${apiHostUrl}/settings-service/settings&cache_bust=${new Date().getTime()}`
+			);
 		} catch (error) {
 			return {
-				chat: {
-					appId: '',
-					authKey: '',
-					authSecret: '',
-					accountKey: '',
-					config: {},
-					guest: {
-						login: '',
-						password: '',
-					},
+				infura: {
+					projectId: '',
 				},
 				coinbase: {
 					link: '',
@@ -73,27 +72,27 @@ class ApiController {
 
 	async getContractInfo() {
 		const resp = await axiosInstance.get(`/contract_info`);
-		return resp.data.result;
+		return resp.data.result.info;
 	}
 
 	async isUserRegistered(walletId: string) {
-		const resp = await axiosInstance.get(`/user/is_registered/${walletId}`);
-		return resp.data.result;
+		const resp = await axiosUserInstance.get(`/info/user/${walletId}`);
+		return !!resp.data.result;
 	}
 
 	async getUserSelf() {
-		const resp = await axiosInstance.get('/user/self');
+		const resp = await axiosUserInstance.get('/account/self');
 		return resp.data.result;
 	}
 
 	async getUserWishlistEmail() {
-		const resp = await axiosInstance.get('/user/wishlist/email');
+		const resp = await axiosUserInstance.get('/wishlist');
 		return resp.data.result;
 	}
 
 	async getNonce(walletId: string) {
-		const resp = await axiosInstance.post(`/auth/${walletId}/nonce`);
-		return resp.data.nonce;
+		const resp = await axiosUserInstance.post(`/auth/signin`, { walletAddress: walletId });
+		return resp.data.result.nonce;
 	}
 
 	async signUser(walletId: string, sign: string) {
@@ -101,13 +100,21 @@ class ApiController {
 			return true;
 		}
 
-		const resp = await axiosInstance.post(`/auth/sign`, { address: walletId, sign });
-		if (!resp.data || !resp.data.access_token || !resp.data.refresh_token) {
+		const resp = await axiosUserInstance.post(`/auth/verify`, {
+			walletAddress: walletId,
+			sign,
+		});
+		if (
+			!resp.data ||
+			!resp.data.result ||
+			!resp.data.result.access ||
+			!resp.data.result.refresh
+		) {
 			throw new Error('Incorrect response payload');
 		}
 		setAuthTokens({
-			accessToken: resp.data.access_token,
-			refreshToken: resp.data.refresh_token,
+			accessToken: resp.data.result.access,
+			refreshToken: resp.data.result.refresh,
 		});
 		return true;
 	}
@@ -128,52 +135,58 @@ class ApiController {
 	) {
 		// TODO: типизировать реквесты и респонсы
 		const requestData: any = {
-			walletId,
+			walletAddress: walletId,
 			nickname,
 			//email,
 		};
 		if (avatarId) {
 			requestData['avatarId'] = avatarId;
 		}
-		const resp = await axiosInstance.patch(`/user/settings`, requestData);
-		return resp.data;
+		const resp = await axiosUserInstance.post(`/account/update`, requestData);
+		return resp.data.result;
 	}
 
-	async removeAccountInformation() {
-		return await axiosInstance.post('/user/wallet/remove-account');
+	async removeAccountInformation(walletAddress: string) {
+		return await axiosUserInstance.post('/account/remove', { walletAddress });
 	}
 
 	async addToWishlist(email: string) {
-		return await axiosInstance.patch('/user/wishlist', { email });
+		return await axiosUserInstance.post('/wishlist', { email });
 	}
 
 	async removeFromWishlist() {
-		return await axiosInstance.patch('/user/wishlist', { email: '' });
+		return await axiosUserInstance.post('/wishlist', { email: '' });
 	}
 
 	async getUserInfoByWalletId(walletId: string) {
-		return await axiosInstance.get(`/user/${walletId}`);
+		return await axiosUserInstance.get(`/info/user/${walletId}`);
 	}
 
 	async changeAvatar(file: File) {
 		const formData = new FormData();
 		formData.set('avatar', file);
 
-		return await axiosInstance.post('/user/upload-avatar', formData);
+		return await axiosUserInstance.post('/user/upload-avatar', formData);
 	}
 
 	async getUserBalance() {
-		// return await axiosInstance.get('/user/balance');
+		return await axiosUserInstance.get('/account/balance');
 	}
 
 	async getCosts() {
 		return await axiosInstance.get('/costs');
 	}
+
+	async getSupply() {
+		const response = await axiosInstance.get('/market');
+
+		return response.data.result;
+	}
 	async clearUnreadTransactions() {
-		// return await axiosInstance.post('/user/clearUnreadTransactions');
+		// return await axiosUserInstance.post('/user/clearUnreadTransactions');
 	}
 	async withdrawalBalance() {
-		// return await axiosInstance.post('/user/withdraw');
+		// return await axiosUserInstance.post('/user/withdraw');
 	}
 
 	async getTransactionsByPaginate(
@@ -182,8 +195,8 @@ class ApiController {
 		sortBy: string,
 		sortDirection: string
 	) {
-		return await axiosInstance.get(
-			`/user/transactions?from=${from}&limit=${limit}&sortBy=${sortBy}&sortDirection=${sortDirection}`
+		return await axiosUserInstance.get(
+			`/account/transactions?from=${from}&limit=${limit}&sortBy=${sortBy}&sortDirection=${sortDirection}`
 		);
 	}
 
@@ -197,7 +210,7 @@ class ApiController {
 		return await axios.get(`${process.env.PUBLIC_URL}/latest-updates.json`);
 	}
 
-	// Дракон +++
+	// Adult +++
 
 	async getNovatarSelf(id: string) {
 		return axiosInstance.get(`/Novatar/${id}`);
@@ -215,6 +228,7 @@ class ApiController {
 		});
 	}
 
+	// todo userId is unused variable here
 	async setNovatarLikeOrDislike(id: string, userId: string) {
 		const resp = await axiosInstance.post(`/Novatar/${id}/like`);
 		return resp.data;
@@ -222,10 +236,6 @@ class ApiController {
 
 	async putNovatarToArena(NovatarId: string) {
 		return axiosInstance.post(`/arena/add/${NovatarId}`);
-	}
-
-	async withdrawNovatarFromArena(NovatarId: string) {
-		return axiosInstance.post(`/arena/remove/${NovatarId}`);
 	}
 
 	async putNovatarOnSale(
@@ -275,15 +285,6 @@ class ApiController {
 		});
 	}
 
-	async breedNovatars(firstNovatarId: string, secondNovatarId: string) {
-		const response = await axiosInstance.post(`/Novatar/breed`, {
-			firstNovatarId,
-			secondNovatarId,
-		});
-
-		if (response.data.success) return true;
-	}
-
 	async buyNovatar(NovatarId: string, user: string) {
 		const response = await axiosInstance.post(`/Novatar/buy`, {
 			NovatarId,
@@ -299,21 +300,19 @@ class ApiController {
 		});
 	}
 
-	// Дракон ---
-
 	async reportUser(walletId: string, text: string) {
-		return await axiosInstance.post(`/user/${walletId}/claim`, {
+		return await axiosUserInstance.post(`/user/${walletId}/claim`, {
 			description: text,
 		});
 	}
 
-	async transactionStarted(hash: string) {
-		return await axiosInstance.post('/transactionStarted', {
-			txHash: hash,
+	async transactionStarted(hash: string, data: string) {
+		return await axiosUserInstance.post('/account/transactions', {
+			tnxHash: hash,
+			objectName: 'AvatarMarket.AvatarPresold',
+			data,
 		});
 	}
-
-	// яйцо +++
 
 	async getNovatar(novatarId: string) {
 		return await axiosInstance.get(`/novatar/${novatarId}`);
@@ -344,8 +343,6 @@ class ApiController {
 
 		return response.data;
 	}
-
-	// яйцо ---
 }
 
 export const apiController = new ApiController();

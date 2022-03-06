@@ -1,5 +1,6 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import "src/styles/common/animations";
 
 .section {
     margin-top: 128px;
@@ -13,6 +14,151 @@
     @include respond-to($mobile) {
         margin-bottom: 48px;
         margin-top: 100px;
+    }
+
+    .sold_image_container {
+        position: absolute;
+        width: 112vw;
+        z-index: 9;
+        left: -6vw;
+        height: 115px;
+        bottom: -30px;
+        transform: rotate(3.75deg);
+        -webkit-box-shadow: 0px 0px 35px 0px #000000; 
+        box-shadow: 0px 0px 35px 0px #000000;
+        @include respond-to($laptop) {
+            bottom: -45px;
+        }
+        @include respond-to($tablet) {
+            bottom: -58px;
+        }
+        @include respond-to($mobile) {
+            bottom: -54px;
+
+        }
+        @include respond-to($watch) {
+            bottom: -70px;
+        }
+        & img {
+            width: 100%;
+            height: 100%;
+        }
+        & .yellow_black_line_text{
+            color: #221F5C;
+            font-size: 55px;
+            line-height: 50px;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            @include respond-to($tablet) {
+                font-size: 43px;
+                line-height: 50px;
+            }
+            @include respond-to($mobile) {
+                font-size: 27px;
+                line-height: 50px;
+                letter-spacing: unset;
+            }
+            @include respond-to($watch) {
+                font-size: 24px;
+            }
+
+        }
+        & .main_screen_yellow_line_dad{
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            align-items: center;
+        }
+        & .yellow_line_button{
+            //transform: rotate(2.22deg);
+            width:197px;
+            height:64px;
+
+        }
+    }
+    .sold_out_top {
+        position: relative;
+        @include respond-to($tablet){
+            position: absolute;
+            top: 335px;
+        }
+        @include respond-to($mobile){
+            top: 390px;
+        }
+
+    }
+    .sold_out_text {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        color: #221F5C;
+        font-style: normal;
+        font-weight: bold;
+        font-size: 64px;
+        line-height: 68px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        @include respond-to($mobile) {
+            font-size: 40px;
+            line-height: 68px;
+        }
+        & > div {
+            &.firstSoldOut {
+                @include respond-to($tablet) {
+                    margin-left: -110px;
+                }
+                @include respond-to($mobile) {
+                    margin-left: -70px;
+                }
+            }
+            margin-right: 36px;
+        }
+    }
+    .sold_out_lent{
+        width: 115vw;
+        height: 115px;
+        background: #FFC404;
+        box-shadow: 0px 0px 14px rgba(0, 0, 0, 0.5);
+        transform: rotate(3.4deg);
+        position: absolute;
+        top: 30px;
+        z-index: 1;
+        @include respond-to($tablet) {
+            top: -52px;
+        }
+        @include respond-to($mobile) {
+            top: -29px;
+            height: 61px;
+        }
+    }
+    .sold_image_top {
+        transform: rotate(-5.1deg);
+        width: 115vw;
+        height: 115px;
+        margin-bottom: 115px;
+        margin-left: -5vw;
+        position: relative;
+        z-index: 2;
+        background-size: 100% 100%;
+        background-image: url("./components/sold-out.png");
+        @include respond-to($tablet) {
+            background-image: url("./components/sold-out-tablet.png");
+        }
+        @include respond-to($mobile) {
+            background-image: url("./components/sold-out-mobile.png");
+            height: 61px;
+        }
+        box-shadow: 0px 1px 20px 11px rgb(0 0 0 / 50%);
+        & > img {
+            width: 100%;
+        }
+
     }
     .wrapper {
         text-align: center;
@@ -39,14 +185,13 @@
 
                 span {
                     padding-left: 10px;
+                    position: relative;
                     @include respond-to($mobile) {
-                        display: block;
                         white-space: nowrap;
                      }
                 }
                 &__stage {
                     //text-transform: none;
-                    font-family: 'Roboto Condensed';
                     font-style: italic;
                     font-weight: 700;
                     font-size: 24px;
@@ -64,7 +209,7 @@
                         line-height: 27px;
                         letter-spacing: 0.02em;
                     }
-                    
+
                 }
             }
             .stageText {
@@ -78,7 +223,7 @@
             }
 
             .description {
-                max-width: 597px;
+                max-width: 735px;
                 color: white;
                 font-family: $fontFamilySecond;
 
@@ -117,7 +262,7 @@
                     padding-top: 13px;
                     padding-bottom: 28px;
                 }
-        
+
                 .description {
                     font-size: 64px;
                     line-height: 68px;
@@ -138,14 +283,14 @@
                         line-height: 82px;
                     }
                 }
-        
+
                 &__summary {
                     margin-top: 20px;
-        
+
                     @include respond-to($mobile) {
                         margin-top: 32px;
                     }
-        
+
                     .totalRow {
                         display: flex;
                         justify-content: space-between;
@@ -153,7 +298,7 @@
                         font-size: 20px;
                         line-height: 22px;
                         color: #fff;
-        
+
                         @include respond-to($mobile) {
                             margin-top: 16px;
                         }
@@ -198,18 +343,18 @@
                         }
                     }
 
-                    .novatarsLeft {
-                        color: white;
-                        text-align: left;
-                        margin-left: 9px;
-                        @include respond-to($mobile) {
-                            font-style: normal;
-                            font-weight: normal;
-                            font-size: 17px;
-                            line-height: 30px;
-                            letter-spacing: 0.02em;
-                            margin: 0;
-                        }
+                }
+                .novatarsLeft {
+                    color: white !important;
+                    text-align: left;
+                    margin-left: 9px;
+                    @include respond-to($mobile) {
+                        font-style: normal;
+                        font-weight: normal;
+                        font-size: 17px;
+                        line-height: 30px;
+                        letter-spacing: 0.02em;
+                        margin: 0;
                     }
                 }
                 .rightBlock {
@@ -252,7 +397,7 @@
                     }
                 }
                 .novatarsLeft {
-                    color: white;
+                    color: white !important;
                     font-size: 18px;
                     line-height: 30px;
                     letter-spacing: 0.02em;
@@ -271,7 +416,7 @@
                 .novatarsLeftWrap {
                     display: flex;
                     align-items: center;
-                    white-space: pre-wrap;
+                    white-space: nowrap;
                     text-align: left;
                     margin-left: 9px;
 
@@ -285,22 +430,25 @@
                         font-size: 16px;
                     }
                 }
-        
+
                 .availabilityTip {
                     font-size: 12px;
                     line-height: 18px;
                     text-align: center;
-                    color: rgba(255, 255, 255, 0.6);
-        
+                    // color: rgba(255, 255, 255, 0.6);
+
                     padding: 16px;
                     opacity: 0;
                 }
 
-                .warning {
-                    font-family: $fontFamilySecond;
-                }
             }
             ///
+        }
+        .warning {
+            font-family: $fontFamilySecond;
+            color: #fff;
+            font-size: 12px;
+            line-height: 18px;
         }
 
         .content {
@@ -319,6 +467,25 @@
 
             @include respond-to($mobile) {
                 margin-top: 10px;
+            }
+
+            picture {
+                height: 670px;
+
+                @include respond-to($laptop) {
+                    height: 620px;
+                }
+
+                @include respond-to($tablet) {
+                    height: 1224px;
+                }
+
+                @include respond-to($mobile) {
+                    height: 882px;
+                }
+                @include respond-to($watch) {
+                    height: 770px;
+                }
             }
 
             img {
@@ -356,10 +523,22 @@
                 @include respond-to($watch) {
                     padding-bottom: 70px;
                 }
+                .upperText {
+                    font-size: 26px;
+                    line-height: 26px;
+                    color: #FFFFFF;
+                    text-transform: uppercase;
+                    margin-bottom: 12px;
+                }
+
+                .novatarsLeft {
+                    color: white;
+                    margin-top: 10px;
+                }
                 .title {
                     margin-bottom: 8px;
                 }
-        
+
                 .description {
                     font-size: 96px;
                     line-height: 100px;
@@ -397,11 +576,11 @@
                     margin-top: 6px;
                     display: grid;
                     grid-template-columns: repeat(3, max-content);
-                    grid-gap: 45px;
+                    grid-gap: 20px;
                     justify-content: center;
                     justify-items: center;
                     align-items: center;
-        
+
                     .controlButton {
                         padding: 12px 12px;
                         background: transparent;
@@ -410,8 +589,8 @@
                         display: flex;
                         justify-content: center;
                         align-items: center;
-                        width: 48px;
-                        height: 48px;
+                        width: 104px;
+                        height: 104px;
                         cursor: pointer;
                         transition: 0.4s;
                         position: relative;
@@ -434,8 +613,16 @@
                                 transform: none;
                             }
                         }
+                        .plusMinus {
+                            width: 20px;
+                            height: 20px;
+                            z-index: 1;
+                            // path {
+                            //     fill: white !important;
+                            // }
+                        }
                     }
-        
+
                     .number {
                         font-size: 104px;
                         line-height: 104%;
@@ -448,7 +635,7 @@
                             font-size: 80px;
                         }
                     }
-        
+
                     .price {
                         @include respond-to($mobile) {
                             margin-top: 24px;
@@ -456,26 +643,26 @@
                         @include respond-to($watch) {
                             margin-top: 24px;
                         }
-        
+
                         span {
                             font-size: 14px;
                             line-height: 20px;
                             color: rgba(255, 255, 255, 0.6);
                         }
-        
+
                         h1 {
                             margin-top: 8px;
-        
+
                             @include respond-to($mobile) {
                                 margin-top: 12px;
                             }
                         }
                     }
                 }
-        
+
                 .counterTipWrapper {
                     height: 48px;
-        
+
                     .counterTip {
                         text-align: center;
                         display: block;
@@ -486,14 +673,14 @@
                         min-height: 20px;
                     }
                 }
-        
+
                 &__summary {
                     margin-top: 20px;
-        
+
                     @include respond-to($mobile) {
                         margin-top: 32px;
                     }
-        
+
                     .totalRow {
                         display: flex;
                         justify-content: space-between;
@@ -501,17 +688,18 @@
                         font-size: 20px;
                         line-height: 22px;
                         color: #fff;
-        
+
                         @include respond-to($mobile) {
                             margin-top: 16px;
                         }
                     }
                 }
-        
+
                 .reserveButton {
                     // margin: auto;
                     margin-top: 31px;
                     white-space: nowrap;
+                    margin-bottom: 21px;
                     // width: 264px !important;
                     // height: 64px !important;
                     // min-height: 64px;
@@ -528,13 +716,13 @@
                     }
                     // background: white;
                 }
-        
+
                 .availabilityTip {
                     font-size: 12px;
                     line-height: 18px;
                     text-align: center;
                     color: rgba(255, 255, 255, 0.6);
-        
+
                     padding: 16px;
                     opacity: 0;
                 }
@@ -543,9 +731,365 @@
                     font-family: $fontFamilySecond;
                 }
             }
+            .notAvailable {
+                @include respond-to($mobile) {
+                    padding-bottom: 25px;
+                }
+                .youGot {
+                    font-size: 48px;
+                    line-height: 50px;
+                    margin-top: 40px;
+                    text-align: center;
+                    letter-spacing: 0.02em;
+                    text-transform: uppercase;
+                    color: #FFFFFF;
+                    @include respond-to($tablet) {
+                        font-size: 34px;
+                        line-height: 36px;
+                    }
+                    @include respond-to($watch) {
+                        margin-top: 16px;
+                    }
+                }
+                .counter {
+                    margin-top: 16px;
+                }
+                .bottomText {
+                    font-family: Inter;
+                    font-style: normal;
+                    font-weight: normal;
+                    font-size: 20px;
+                    line-height: 30px;
+                    text-align: center;
+                    color: #FFFFFF;
+                    margin-top: 12px;
+                    max-width: 322px;
+                    @include respond-to($mobile) {
+                        font-size: 18px;
+                        max-width: 284px;
+                    }
+                }
+            }
+
 
         }
+    }
+    .wrapper.started {
+        & .circle_container {
+                top: 0px;
+                position: absolute;
+                right: -10px;
+            @include respond-to($tablet){
+                top: -7px;
+                right: -16px;
+            }
+            @include respond-to($mobile){
+                top: -2px;
+                right: -10px;
+            }
+        }
+        & .outline__wrapper {
+            width: auto;
+            height: auto;
+            & img {
+                position: static;
+                left: unset;
+                right: 0;
+                width: 141px;
+                @include respond-to($tablet) {
+                    width: 131px;
+                }
+                @include respond-to($mobile) {
+                    width: 96px;
+                }
+            }
+        }
+        .titleBlock {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 
+            .title {
+                margin-bottom: 48px;
+
+                @include respond-to($tablet) {
+                    margin-bottom: 24px;
+                    padding: 0px 42px;
+                }
+                @include respond-to($mobile) {
+                    font-size: 38px;
+                    padding: 0px 30px;
+                }
+                @include respond-to($watch) {
+                    font-size: 32px;
+                }
+
+                span {
+                    padding-left: 10px;
+                    @include respond-to($mobile) {
+                        white-space: nowrap;
+                        margin-top: 15px
+                    }
+                }
+            }
+        }
+        .presale_card_container {
+            position: relative;
+            width: 360px;
+            height: 117px;
+            background: #201A56;
+            box-shadow: inset 0px 0px 21px rgba(255, 255, 255, 0.16);
+            overflow-x: clip;
+            overflow-y: visible;
+            @include respond-to($watch) {
+                width: 320px;
+            }
+            &__text {
+                font-family: $fontFamilyMain;
+                position: absolute;
+                top: 26px;
+                right: 16px;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 26px;
+                line-height: 26px;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: #FFFFFF;
+                text-shadow: 0px 0px 14px #000000;
+                @include respond-to($watch) {
+                    font-size: 24px;
+                }
+                    
+                & > div {
+                    color: #FFC404;
+                    margin-top: 13px;
+                    display: block;
+                    font-weight: bold;
+                    position: relative;
+                    animation: resizeAvatar 1.5s ease-in-out both infinite;
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: center;
+                    .round {
+                        margin-right: 9px;
+                        width: 14px;
+                        height: 14px;
+                        background: #FFC404;
+                        transform: translateY(-50%);
+                        border-radius: 50%;
+                    }
+                }
+            }
+            .presale_card_image {
+                position: absolute;
+                z-index: 1;
+                left: -10px;
+                bottom: 0;
+                width: 168px;
+                height: 168px;
+                background-position: right top;
+                @include respond-to($tablet) {
+                    left: -34px;
+                }
+                @include respond-to($mobile) {
+                    width: 140px;
+                    left: 0;
+                }
+                @include respond-to($watch) {
+                    left: -34px;
+                }
+            }
+            .yellow_blur {
+                width: 202px;
+                height: 202px;
+                background: #FFC404;
+                filter: blur(30px);
+                position: absolute;
+                z-index: 6;
+                border-radius: 50%;
+                left: -39px;
+                top: 84px;
+            }
+            .presale_card {
+                position: relative;
+                overflow: hidden;
+                height: 100%;
+                width: 360px;
+                @include respond-to($watch) {
+                    width: 320px;
+                }
+            }
+        }
+        .presale_card_section{
+            display: flex;
+            gap:24px;
+            margin-top:15px;
+            &>.center > div{
+                width: 360px;
+                margin-right: 0;
+                @include respond-to($watch) {
+                    width: 320px;
+                }
+            }
+        }
+        .center {
+            gap: 24px;
+            .leftBlock {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                background: rgba(34, 27, 88, 0.92);
+                width: 100%;
+                max-width: 360px;
+                padding: 16px 24px;
+                position: relative;
+                @include respond-to($watch) {
+                    max-width: 320px;
+                }
+                &:before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-image: url('./components/sold-avatars-mob.png');
+                    background-size: 110%;
+                    background-position: center;
+                    z-index: -1;
+                }
+            }
+        }
+
+    }
+    .wrapper.finished {
+        .titleBlock {
+            color:unset;
+            h1 {
+                span {
+                    @include respond-to($mobile) {
+                        margin-top:15px
+                    }
+                }
+            }
+            .description {
+                max-width: unset;
+            }
+        }
+        .circle_container{
+            top: -19px;
+            position: absolute;
+            right: 224px;
+            & img {
+                position: static;
+            }
+            @include respond-to($laptop) {
+                right: 190px;
+            }
+            @include respond-to($tablet) {
+                right: 58px;
+            }
+            @include respond-to($mobile) {
+                right: unset;
+                top:40px
+            }
+            @include respond-to($watch) {
+                right: unset;
+                top:30px
+            }
+        }
+        .outline__wrapper{
+            width: auto;
+            height: auto;
+        }
+        .furtherSales{
+            font-family: Inter,sans-serif;
+            font-style: normal;
+            font-weight: bold;
+            font-size: 24px;
+            line-height: 29px;
+            color: #fff;
+            display: block;
+            margin-top:40px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            & span {
+                color: #FFC404;
+            }
+            @include respond-to($tablet) {
+                margin-bottom: 50px;
+            }
+            @include respond-to($mobile) {
+                margin-bottom: 15px;
+            }
+        }
+        .sold_avatar{
+            position: relative;
+            overflow: hidden;
+            & .blue_blur {
+                width: 200px;
+                height: 200px;
+                background-color: #2C2240;
+                filter: blur(15px);
+                position: absolute;
+                bottom: -170px;
+            }
+        }
+        .avatars_container{
+            display: flex;
+            position: relative;
+            margin-bottom: 32px;
+            width: 384px;
+            justify-content: space-between;
+            & img {
+                width: 168px;
+                height: 168px;
+                @include respond-to($watch) {
+                    width: 148px;
+                    height: 148px;
+                }
+            }
+            &>div:nth-child(2) {
+                position: absolute;
+                top: 0;
+                z-index: 3;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            @include respond-to($tablet) {
+                width: 421px;
+            }
+            @include respond-to($mobile) {
+                width: 89%;
+                overflow: hidden;
+                img {
+                    width: 100%;
+                }
+            }
+        }
+
+        .sold_count{
+            font-family: Inter;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 32px;
+            line-height: 28px;
+            text-align: center;
+            color: #FFFFFF;
+            &>span {
+                font-style: normal;
+                font-weight: bold;
+                font-size: 76px;
+                line-height: 50px;
+                text-align: center;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: #FFC404;
+                display: block;
+                margin-bottom: 24px;
+            }
+        }
     }
 
     .furtherSales {
@@ -564,7 +1108,6 @@
             letter-spacing: 0.02em;
             text-transform: uppercase;
             text-align: center;
-            color: $nipple_1;
         }
 
         @include respond-to($tablet) {
@@ -582,6 +1125,11 @@
                 white-space: nowrap;
             }
         }
+        @include respond-to($watch) {
+            &__text {
+                font-size: 13px;
+            }
+        }
 
 
         &__square {
@@ -597,21 +1145,33 @@
             &::before {
                 content: "";
                 display: block;
-                background: #56CCF2;
+                background: #FFC404;
                 transform: rotate(45deg);
                 height: 12px;
                 width: 12px;
+                @include respond-to($watch) {
+                    height: 10px;
+                    width: 10px;
+                }
             }
         }
     }
 }
-
+.section.finished {
+    margin-bottom: 80px;
+    @include respond-to($tablet){
+        margin-bottom: 160px;
+    }
+    @include respond-to($mobile){
+        margin-bottom: 100px;
+    }
+}
 .stageText {
     padding: 0 30px;
     font-size: 18px;
     line-height: 28px;
     text-transform: uppercase;
-    color: #56CCF2;
+    color: #FFC404;
     margin-bottom: 16px;
     display: flex;
     justify-content: center;
@@ -625,7 +1185,7 @@
     div {
         width: 10px;
         height: 10px;
-        background-color: $nipple_1;
+        background-color: #FFC404;
         transform: rotate(45deg);
         margin: 0 10px;
         flex-shrink: 0;
@@ -644,9 +1204,6 @@
     color: #F498FB;
 }
 
-.lightblue {
-    color: $nipple_1;
-}
 .outline {
     &__wrapper {
         position: relative;
@@ -681,4 +1238,12 @@
         }
     }
 
+}
+
+.emptyWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }

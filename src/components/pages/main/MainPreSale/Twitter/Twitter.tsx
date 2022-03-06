@@ -7,22 +7,17 @@ import block from './components/Border.svg';
 import blockTablet from './components/Border-tablet.svg';
 import blockMob from './components/Border-mob.svg';
 import twitterImg from './components/twitter_logo.png';
-// import eclipse from 'static/images/MainPage/pre-sale-eclipse/eclipse-round.svg';
-
-// import { ReactComponent as TwitterIoon } from 'static/icons/Socials/dark/twitter.svg';
-
-// import { langService } from 'services/LangService';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { langService } from 'services/LangService';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
-import { PRESALE_DATE } from 'constants/constants';
+// import { PRESALE_DATE } from 'constants/constants';
 import { Button } from 'components/common/buttons/Button/Button';
 import { controller } from 'controllers/RootController';
 
 export const Twitter: React.FC = observer(() => {
-	const { openTwitterModal } = controller.home;
+	const { openTwitterModal, presaleDate } = controller.home;
 
 	return (
 		<section className={style.section}>
@@ -83,7 +78,7 @@ export const Twitter: React.FC = observer(() => {
 							<div className={style.timer}>
 								<Timer
 									title={''}
-									deadlineDate={PRESALE_DATE}
+									deadlineDate={presaleDate}
 									theme={'bobble'}
 									// onClick={() => ''}
 									isReminderVisible={false}

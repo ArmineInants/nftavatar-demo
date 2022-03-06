@@ -14,6 +14,7 @@ import Torus from 'static/icons/Wallets/Torus.svg';
 import MathWallet from 'static/icons/Wallets/MathWallet.svg';
 import Metamask from 'static/icons/Wallets/Metamask.svg';
 import Coinbase from 'static/icons/Wallets/Coinbase.svg';
+import WalletConnectIcon from 'static/icons/Wallets/WalletConnect.svg';
 import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 
 export const WalletSelectionModal: React.FC = observer(() => {
@@ -24,6 +25,12 @@ export const WalletSelectionModal: React.FC = observer(() => {
 
 	if (!isMobileOrTablet()) {
 		wallets = [
+			{
+				onClick: () => selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect),
+				icon: WalletConnectIcon,
+				iconAlt: 'WalletConnect icon',
+				text: EWalletName.WalletConnect,
+			},
 			{
 				onClick: () => selectProvider(EProviders.Common, EWalletName.Metamask),
 				icon: Metamask,
@@ -63,6 +70,12 @@ export const WalletSelectionModal: React.FC = observer(() => {
 		];
 	} else {
 		wallets = [
+			{
+				onClick: () => selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect),
+				icon: WalletConnectIcon,
+				iconAlt: 'WalletConnect icon',
+				text: EWalletName.WalletConnect,
+			},
 			{
 				onClick: () =>
 					(window.location.href = appSettings ? appSettings.metamask.link : ''),
@@ -105,8 +118,9 @@ export const WalletSelectionModal: React.FC = observer(() => {
 			description={langService.getTranslationByPath('authorization', 'chooseMethod')}
 		>
 			<div>
-				{wallets.map((wallet) => (
+				{wallets.map((wallet, index) => (
 					<Button
+						key={index}
 						buttonType="transparent"
 						classNames={[style.button]}
 						onClick={wallet.onClick}

@@ -39,9 +39,10 @@ export const UserState: React.FC = observer(() => {
 		  )}`
 		: langService.getTranslationByPath('common', 'anonymous');
 	const { avatarId } = controller.currentUser;
-	const { walletStatus } = web3Controller;
 
-	if (controller.currentUser.isRegistered()) {
+	const { walletStatus, getCurrentWalletId } = web3Controller;
+
+	if (getCurrentWalletId()) {
 		return (
 			<>
 				<WindowHandler event={EWindowEvent.click} callback={closeWhenClickAway} />
@@ -92,6 +93,7 @@ export const UserState: React.FC = observer(() => {
 				heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
 				width={isMobileWidth() ? 120 : undefined}
 				animated
+				accent
 			>
 				<div className="hidden-mobile">
 					{langService.getTranslationText(

@@ -15,11 +15,11 @@
         "getFromFirefoxStore": "Get from Firefox Add-ons Store",
         "installationDone": "Done, I installed!",
         "mathwalletDescription": "The perfect place is in a secure wallet like MathWallet. This will also act as your login to the game (no extra password needed).",
-        "metamaskDescription": "The perfect place is in a secure wallet like MetaMask. This will also act as your login to the game (no extra password needed).",
+        "metamaskDescription": "This wallet also acts as your login to Novatar",
         "onlyChromeOrFirefox": "You can only play Novatar on a desktop browser like Chrome or Firefox",
         "openWithCoinbase": "Open with Coinbase Wallet",
         "playWithCoinbase": "Play with Coinbase Wallet",
-        "wannaPlay": "Wanna play?",
+        "wannaPlay": "Wanna connect?",
         "wrongBrowser": "Safari doesn't support MetaMask"
     },
     "authorization": {

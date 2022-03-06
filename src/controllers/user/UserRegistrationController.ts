@@ -1,14 +1,15 @@
 import { makeAutoObservable } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
-import { apiController } from 'controllers/ApiController';
+// import { apiController } from 'controllers/ApiController';
 import { UserSettingsFormController } from 'controllers/user/settings/UserSettingsFormController';
 import { EAsyncState } from 'enum/async';
 import { web3Controller } from 'controllers/Web3Controller';
-import { isMobileOrTablet } from 'utils/responsive';
 import { EBrowser } from 'enum/browser';
 import { browserType } from 'utils/browser';
 import { EReload } from 'enum/reload';
 import { commonNetworkError } from 'utils/errorHandler';
+import { EProviders, EWalletName } from 'enum/web3';
+import { isMobileOrTablet, isStrictAndroid } from 'utils/responsive';
 
 export class UserRegistrationController {
 	root: RootController;
@@ -17,6 +18,7 @@ export class UserRegistrationController {
 	form: UserSettingsFormController;
 
 	isMetamaskInstructionsOpened = false;
+	isOpenedMetamaskLockedModal = false;
 	isBrowserNotSupportedOpened = false;
 	registrationState: EAsyncState = EAsyncState.IDLE;
 
@@ -33,18 +35,22 @@ export class UserRegistrationController {
 		this.registrationState = EAsyncState.PENDING;
 		try {
 			await this.root.currentUser.sign();
-		} catch (error) {
-			web3Controller.resetControllerAndProvider();
+		} catch (error: any) {
+			if (error?.code !== 4001) {
+				web3Controller.resetControllerAndProvider();
+			} else {
+				this.root.registration.isRegistrationOpened = false;
+			}
 			this.registrationState = EAsyncState.IDLE;
 			return;
 		}
 
 		try {
-			await apiController.changeSettings(
-				this.root.currentUser.walletId,
-				this.form.draftNickname,
-				this.form.draftAvatarId
-			);
+			// await apiController.changeSettings(
+			// 	this.root.currentUser.walletId,
+			// 	this.form.draftNickname,
+			// 	this.form.draftAvatarId
+			// );
 			this.root.analytics.sendEvent('sign_up');
 			await this.root.currentUser.init();
 		} catch (error) {
@@ -75,6 +81,14 @@ export class UserRegistrationController {
 		this.isMetamaskInstructionsOpened = false;
 	};
 
+	openMetamaskLockedModal = (): void => {
+		this.isOpenedMetamaskLockedModal = true;
+	};
+
+	closeMetamaskLockedModal = (): void => {
+		this.isOpenedMetamaskLockedModal = false;
+	};
+
 	openBrowserNotSupported = (): void => {
 		this.isBrowserNotSupportedOpened = true;
 	};
@@ -94,8 +108,18 @@ export class UserRegistrationController {
 
 	showInstructionsIfNotSetProvider = (): void => {
 		if (!web3Controller.isProviderSet) {
-			if (browserType() === EBrowser.Safari && !isMobileOrTablet()) {
-				this.openBrowserNotSupported();
+			if (browserType() === EBrowser.Safari || isMobileOrTablet()) {
+				const { selectProvider } = web3Controller;
+
+				if (isStrictAndroid()) {
+					const { openAndroidWalletAppWarning } = controller.home;
+					openAndroidWalletAppWarning(() =>
+						selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect)
+					);
+				} else {
+					selectProvider(EProviders.WalletConnect, EWalletName.WalletConnect);
+				}
+
 				return;
 			}
 

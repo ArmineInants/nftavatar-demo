@@ -18,6 +18,8 @@ import { ModalUserSettings } from 'components/modals/userSettings/ModalUserSetti
 import { ModalGallery } from 'components/modals/gallery/ModalGallery';
 import { ModalTwitter } from 'components/modals/twitter/ModalTwitter';
 import { ModalCongratsWishlist } from 'components/modals/congratsWishlist/ModalCongratsWishlist';
+import { ModalMetamaskLocked } from 'components/modals/metamaskLocked/ModalMetamaskLocked';
+import { ModalAndroidWalletAppWarning } from 'components/modals/androidWalletAppWarning/ModalAndroidWalletAppWarning';
 
 export const ModalNest: React.FC = () => {
 	return (
@@ -38,6 +40,8 @@ export const ModalNest: React.FC = () => {
 			<ModalUserSettings />
 			<ModalTwitter />
 			<ModalCongratsWishlist />
+			<ModalMetamaskLocked />
+			<ModalAndroidWalletAppWarning />
 			<Toast />
 			<Backdrop />
 		</div>

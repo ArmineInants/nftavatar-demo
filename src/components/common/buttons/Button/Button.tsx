@@ -10,8 +10,9 @@ import { Loader } from 'components/common/Loader/Loader';
 // import { ReactComponent as transparentXThin } from './images/transparent-xthin.svg';
 // import { ReactComponent as transparentHigh } from './images/transparent-high.svg';
 // import { ReactComponent as transparentXHigh } from './images/transparent-xhigh.svg';
-import { ReactComponent as BatteryLeft } from './images/battery-left.svg';
-import { ReactComponent as BatteryRight } from './images/battery-right.svg';
+import { ReactComponent as BatteryLeft } from './images/battery-left-yellow.svg';
+import { ReactComponent as BatteryRight } from './images/battery-right-yellow.svg';
+import { ReactComponent as BatteryRightBig } from './images/battery-right-yellow-big.svg';
 // import {
 // 	ReactComponent as white,
 // 	ReactComponent as whiteThin,
@@ -20,10 +21,11 @@ import { ReactComponent as BatteryRight } from './images/battery-right.svg';
 // import { ReactComponent as whiteXThin } from './images/white-xthin.svg';
 // import { ReactComponent as whiteHigh } from './images/white-high.svg'; //replace when will have in design
 import { ReactComponent as BracketsIcon } from './images/brackets.svg';
-// import lines from './images/lines.png';
+import lines from './images/lines-yellow.png';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'battery';
+	batterySize?: 'big' | 'small',
 	icon?:
 		| {
 				component: React.ReactNode;
@@ -52,12 +54,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 	brackets?: boolean;
 	lines?: boolean;
 	animated?: boolean;
+	accent?: boolean;
+	dontSetInlineSize?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
 	children,
 	icon = false,
 	buttonType = 'default',
+	batterySize= 'small',
 	elevation = true,
 	fullWidth = false,
 	fullHeight = false,
@@ -69,6 +74,7 @@ export const Button: React.FC<ButtonProps> = ({
 	bordered = false,
 	disabled = false,
 	onClick,
+
 	loadingSettings,
 	animatedArrow = false,
 	height = 48,
@@ -76,6 +82,8 @@ export const Button: React.FC<ButtonProps> = ({
 	heightToWidth = 'default',
 	brackets = false,
 	animated = false,
+	accent = false,
+	dontSetInlineSize = false,
 	...props
 }) => {
 	const wrapper = (button: React.ReactElement) => {
@@ -118,7 +126,7 @@ export const Button: React.FC<ButtonProps> = ({
 	// }
 	if (buttonType === 'battery') {
 		// Background = battery;
-		width = 226;
+		width = batterySize === 'small' ? 226 : 264;
 		height = 80;
 	}
 	if (buttonType === 'transparent') {
@@ -129,7 +137,7 @@ export const Button: React.FC<ButtonProps> = ({
 
 	return wrapper(
 		<button
-			style={{ width: `${width}px`, height: `${height}px` }}
+			style={dontSetInlineSize ? {} : { width: `${width}px`, height: `${height}px` }}
 			className={cx(
 				style['button'],
 				style[`button-${buttonType}`],
@@ -157,20 +165,28 @@ export const Button: React.FC<ButtonProps> = ({
 				// 		height: `${height}px`,
 				// 	}}
 				// />
-				<div className={style.button__background} />
+				<div className={cx(style.button__background, !!accent && style.accent)} />
 			)}
 			{buttonType === 'battery' && (
-				<div className={style.background}>
-					{/* <BatteryEllipse className={style.batteryEllipse} /> */}
-					<BatteryLeft className={style.backgroundleft} />
-					<BatteryRight className={style.backgroundright} />
-				</div>
+				<>
+					<img src={lines} alt={''} className={style.lines} />
+					<div className={style.background}>
+						{/* <BatteryEllipse className={style.batteryEllipse} /> */}
+						<BatteryLeft className={style.backgroundleft} />
+						{
+							batterySize === 'big'
+								? <BatteryRightBig className={style.backgroundright} />
+								: <BatteryRight className={style.backgroundright} />
+						}
+						<div className={`${style.boxShadow} ${batterySize === 'big' ? style.big : ''}`} />
+					</div>
+				</>
 			)}
 
 			{isLoading && (
 				<>
 					<Loader
-						size={24}
+						size={28}
 						className={style.button__loader}
 						color={buttonType === 'default' ? 'grey' : 'white'}
 						addonAfter={loadingSettings?.addonAfter}

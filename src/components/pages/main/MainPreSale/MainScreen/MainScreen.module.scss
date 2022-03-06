@@ -6,6 +6,126 @@
 	padding-top: $headerHeight;
 	overflow: visible;
 	position: relative;
+	margin-bottom: 53px;
+	.sold_top_image {
+		position: absolute;
+		width: 108vw;
+		top: -8vw;
+		left: -8vw;
+		transform: matrix(-1, 0.07, 0.07, 1, 0, 0);
+		-webkit-box-shadow: 0px 0px 35px 0px #000000; 
+		box-shadow: 0px 0px 35px 0px #000000;
+
+		@include respond-to($tablet) {
+			top: -10vw;
+			width: 100vw;
+		}
+		@include respond-to($mobile) {
+			top: -14vw;
+			width: 102vw;
+		}
+	}
+
+	.presale_finished_container {
+		.joinDiscordButtonWrapper {
+			display: flex;
+			margin-top: 40px;
+
+			@include respond-to($tablet) {
+				justify-content: center;
+			}
+
+			@include respond-to($mobile) {
+				justify-content: center;
+			}
+
+			.text {
+				font-weight: bold;
+				margin-left: 8px;
+				font-size: 26px;
+				line-height: 150%;
+			}
+		}
+		.iosFix {
+			.text {
+				letter-spacing: -0.1em;
+			}
+		}
+		.safariFix {
+			.text {
+				letter-spacing: -0.05em;
+			}
+		}
+		.sold_image_container {
+			position: absolute;
+			width: 115vw;
+			z-index: 9;
+			height: 115px;
+			bottom: -200px;
+			left: -8vw;
+			transform: rotate(3.75deg);
+			-webkit-box-shadow: 0px 0px 35px 0px #000000;
+			box-shadow: 0px 0px 35px 0px #000000;
+
+			@include respond-to($laptop) {
+
+			}
+
+			@include respond-to($tablet) {
+				bottom: -170px;
+			}
+			@include respond-to($mobile) {
+				bottom: -170px;
+			}
+			@include respond-to($watch) {
+				bottom: -160px;
+			}
+			& img {
+				width: 100%;
+				height: 100%;
+			}
+			& .yellow_black_line_text{
+				color: #221F5C;
+				font-size: 55px;
+				line-height: 50px;
+				font-weight: bold;
+				letter-spacing: 0.02em;
+				text-transform: uppercase;
+				white-space: nowrap;
+				@include respond-to($tablet) {
+					font-size: 43px;
+					line-height: 50px;
+				}
+				@include respond-to($mobile) {
+					font-size: 27px;
+					line-height: 50px;
+					letter-spacing: unset;
+				}
+				@include respond-to($watch) {
+					font-size: 24px;
+				}
+
+			}
+			& .main_screen_yellow_line_dad{
+				position: absolute;
+				display: flex;
+				justify-content: center;
+				width: 100%;
+				top: 50%;
+				transform: translateY(-50%);
+				align-items: center;
+			}
+			& .yellow_line_button{
+				padding: 17px 29px;
+				@include respond-to($tablet){
+					width:148px;
+					height:48px;
+				}
+
+
+			}
+		}
+	}
 
 	.blurred {
 		display: flex;
@@ -70,7 +190,7 @@
 		@include respond-to($laptop) {
 			padding: 28px 0 0 0;
 		}
-		
+
 		@include respond-to($tablet) {
 			padding: 31px 0 0 0;
 		}
@@ -149,16 +269,16 @@
 				line-height: 34px;
 				// text-align: center;
 				color: white;
-				margin: 0px 0px 40px;
+				margin: 0 0 40px;
 				// z-index: 3;
-				max-width: 484px;
+				max-width: 456px;
 				@include respond-to($tablet) {
+					max-width: 617px;
 					margin: 20px 17px 40px;
-					max-width: unset;
 					text-align: center;
 				}
 				@include respond-to($mobile) {
-					margin: 4px 0px 20px;
+					margin: 4px 0 20px;
 					font-size: 22px;
 					line-height: 30px;
 				}
@@ -180,7 +300,11 @@
 					font-weight: normal;
 					font-size: 16px;
 					margin-top: 12px;
+					white-space: nowrap;
 				}
+			}
+			.price {
+				white-space: nowrap;
 			}
 			.inlineBlock {
 				display: none;
@@ -198,6 +322,7 @@
 				@include respond-to($mobile) {
 					margin-top: 5px;
 					display: flex;
+					justify-content: space-evenly;
 				}
 
 			}
@@ -205,6 +330,9 @@
 				display: flex;
 				align-items: center;
 				align-self: center;
+				@include respond-to($mobile) {
+					justify-content: space-between;
+				}
 
 				&__text {
 					white-space: nowrap;
@@ -221,10 +349,32 @@
 					@include respond-to($mobile) {
 						white-space: pre-wrap;
 					}
+					&.furtherSales__subtitle{
+						margin-bottom: 24px;
+						font-style: normal;
+						font-weight: normal;
+						font-size: 18px;
+						line-height: 28px;
+						&__bold {
+							font-weight: 600;
+						}
+					}
+					&_top{
+						font-size: 26px;
+						line-height: 26px;
+						font-weight: bold;
+						font-style: normal;
+						color: #FFFFFF;
+						text-align: center;
+
+						@include respond-to($mobile) {
+							white-space: pre-wrap;
+						}
+						margin-bottom: 8px;
+					}
 
 					span {
 						font-weight: 700;
-						color: $nipple_1;
 					}
 				}
 
@@ -242,17 +392,66 @@
 					&::before {
 						content: "";
 						display: block;
-						background: #56CCF2;
+						background: #FFC404;
 						transform: rotate(45deg);
 						height: 12px;
 						width: 12px;
 					}
 				}
 			}
+			.furtherSales__started {
+				justify-content: center;
+				margin-bottom: 8px;
+				.furtherSales__text {
+					font-style: normal;
+					font-weight: bold;
+					font-size: 26px;
+					line-height: 26px;
+					text-align: center;
+				}
+				&__description {
+					font-family: $fontFamilyMain;
+					font-style: normal;
+					font-weight: normal;
+					font-size: 18px;
+					line-height: 28px;
+					text-transform: uppercase;
+					color: #FFFFFF;
+					margin-bottom: 24px;
+					text-align: center;
+
+					span {
+						font-weight: bold;
+					}
+
+				}
+			}
+			.furtherSales__finished {
+				.furtherSales__text {
+					font-style: normal;
+					font-weight: bold;
+					font-size: 29px;
+					line-height: 26px;
+					@include respond-to($mobile){
+						font-size: 19px;
+						white-space: nowrap;
+					}
+					@include respond-to($watch){
+						font-size: 16px;
+						//white-space: pre-wrap;
+					}
+				}
+				@include respond-to($tablet){
+					justify-content: center;
+				}
+			}
+
+
 			.buttonWrapper {
 				padding-bottom: 40px;
 				display: flex;
 				align-items: center;
+				justify-content: space-between;
 
 				&__icon {
 					width: 28px;
@@ -327,7 +526,7 @@
 				// line-height: 150%;
 				// text-transform: uppercase;
 				// width: 264px;
-				// // color: #56CCF2;
+				// // color: #FFC404;
 				// margin-left: 15px;
 				button {
 					padding: 0;
@@ -344,7 +543,7 @@
 						.btnIcon {
 							width: auto !important;
 						}
-							
+
 					}
 					@include respond-to($watch) {
 						width: 288px !important;
@@ -354,7 +553,7 @@
 						.btnIcon {
 							width: auto !important;
 						}
-							
+
 					}
 				}
 				@include respond-to($tablet) {
@@ -391,7 +590,7 @@
 				}
 				// transform: translateY(100%);
 			}
-			
+
 			.title {
 				position: relative;
 				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
@@ -504,9 +703,10 @@
 				// 	}
 				// }
 			}
-			.blueText {
-				color: #56CCF2;
+			.accentText {
+				// color: #FFC404;
 				display: inline;
+				white-space: nowrap;
 			}
 
 			.viewPromo {
@@ -539,7 +739,55 @@
 		}
 	}
 }
+.big_price_text{
+	font-size: 34px;
+	line-height: 30px;
+	font-weight: 700;
+}
 
+.mainScreen.soldOut {
+	margin-bottom: 290px;
+	@include respond-to($tablet) {
+		margin-bottom: 250px;
+	}
+	@include respond-to($mobile) {
+		margin-bottom: 230px;
+	}
+}
+.mainScreen.notStarted {
+	.buttonWrapper {
+		justify-content: space-between;
+		@include respond-to($tablet) {
+			justify-content: center;
+		}
+
+	}
+	.furtherSales{
+		justify-content: center;
+	}
+}
+
+.mainScreen.started {
+	.price {
+		font-weight: bold;
+		font-size: 34px;
+		line-height: 30px;
+	}
+	.buttonWrapper {
+		& > button {
+			font-weight: bold;
+			font-size: 26px;
+			line-height: 150%;
+			letter-spacing: 0.02em;
+			& > div {
+				margin: auto;
+				margin-left: 12px !important;
+				font-weight: 700;
+			}
+
+		}
+	}
+}
 .timer {
 	margin-top: 44px;
 	display: flex;
@@ -564,118 +812,118 @@
 }
 
 .navigationWrapper {
-    display: flex;
-    justify-content: center;
-    margin-top: 24px;
-    height: 26px;
+	display: flex;
+	justify-content: center;
+	margin-top: 24px;
+	height: 26px;
 
-    .navigationButton {
-        display: flex;
-        position: relative;
-        width: 23px;
-        height: 23px;
-        align-items: center;
-        justify-content: center;
-        opacity: 0.3;
-        cursor: not-allowed;
+	.navigationButton {
+		display: flex;
+		position: relative;
+		width: 23px;
+		height: 23px;
+		align-items: center;
+		justify-content: center;
+		opacity: 0.3;
+		cursor: not-allowed;
 
-        svg {
-            transition: fill 0.2s ease-in;
-        }
+		svg {
+			transition: fill 0.2s ease-in;
+		}
 
-        &:hover {
-            svg {
-                fill: #56CCF2 !important;
-            }
-        }
+		&:hover {
+			svg {
+				fill: #FFC404 !important;
+			}
+		}
 
-        &.navActive {
-            opacity: 1;
-            cursor: pointer;
-        }
+		&.navActive {
+			opacity: 1;
+			cursor: pointer;
+		}
 
 
-        &.navLeft {
-            transform: rotate(180deg);
-        }
+		&.navLeft {
+			transform: rotate(180deg);
+		}
 
-    }
+	}
 
-    .progressBarVisible {
-        // width: 164px;
-        height: 100%;
-        overflow: hidden;
-        transition: all 0.5s;
-    }
+	.progressBarVisible {
+		// width: 164px;
+		height: 100%;
+		overflow: hidden;
+		transition: all 0.5s;
+	}
 
-    .progressBar {
-        padding: 0px 24px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: auto;
-        height: 100%;
-        transition: transform 0.5s;
-        // @include respond-to($mobile) {
-        // 	padding: -0.5px 24px;
-        // }
+	.progressBar {
+		padding: 0px 24px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: auto;
+		height: 100%;
+		transition: transform 0.5s;
+		// @include respond-to($mobile) {
+		// 	padding: -0.5px 24px;
+		// }
 
-        .progressPoint {
-            width: 9px;
-            height: 9px;
-            transform: rotate(45deg);
-            background-color: rgba(69, 142, 201, 0.5);
-            margin: 0 10px;
-            transition: background-color 0.2s ease-in;
+		.progressPoint {
+			width: 9px;
+			height: 9px;
+			transform: rotate(45deg);
+			background-color: rgba(69, 142, 201, 0.5);
+			margin: 0 10px;
+			transition: background-color 0.2s ease-in;
 
-            // &:hover {
-            //     background-color: #458EC9;
-            // }
+			// &:hover {
+			//     background-color: #458EC9;
+			// }
 
-            &.activeProgressPoint {
-                width: 14px;
-                height: 14px;
-                max-width: 14px;
-                max-height: 14px;
-                background-color: #56CCF2;
-            }
-        }
-    }
+			&.activeProgressPoint {
+				width: 14px;
+				height: 14px;
+				max-width: 14px;
+				max-height: 14px;
+				background-color: #FFC404;
+			}
+		}
+	}
 
-    // @include respond-to($tablet) {
-    // 	display: none;
-    // }
+	// @include respond-to($tablet) {
+	// 	display: none;
+	// }
 }
 
 @keyframes move-right-down {
-    0% {
-        transform: translate(0px, 0px);
-    }
-    50% {
-        transform: translate(8px, 8px);
-    }
+	0% {
+		transform: translate(0px, 0px);
+	}
+	50% {
+		transform: translate(8px, 8px);
+	}
 	100% {
-        transform: translate(0px, 0px);
-    }
+		transform: translate(0px, 0px);
+	}
 }
 
 @keyframes move-left-up {
-    0% {
-        transform: rotate(180deg) translate(0px, 0px);
-    }
-    50% {
-        transform: rotate(180deg) translate(8px, 8px);
-    }
+	0% {
+		transform: rotate(180deg) translate(0px, 0px);
+	}
+	50% {
+		transform: rotate(180deg) translate(8px, 8px);
+	}
 	100% {
-        transform: rotate(180deg) translate(0px, 0px);
-    }
+		transform: rotate(180deg) translate(0px, 0px);
+	}
 }
 
 @keyframes appearBottom {
-    0% {
-        transform: translateY(100%);
-    }
-    100% {
-        transform: translateY(0%);
-    }
+	0% {
+		transform: translateY(100%);
+	}
+	100% {
+		transform: translateY(0%);
+	}
 }

@@ -11,41 +11,51 @@ import { ERoute } from 'enum/route';
 
 export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash } = controller.home;
-	const { walletId } = controller.currentUser;
+	const { walletId, isRegistered, startAction } = controller.currentUser;
+
+	//TODO: incorrect implementation. the modal window should not check the status of other pages. there should be a clean redirect to the profile page, and the profile page itself should check and activate its state (possibly via react prehook)
+	const onCheckProfile = () => {
+		closeCongratsBuyNovatar();
+		if (isRegistered()) {
+			const route = getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId);
+			controller.router.changePage(route);
+		} else {
+			startAction();
+		}
+	};
 
 	return (
 		<Modal
 			header={{
-				type: 'image',
+				type: 'text',
 				content: '',
-				classNames: style.darkHeader,
 			}}
 			isSubmitEnabled={true}
 			isOpened={isCongratsOpen}
 			onCancel={closeCongratsBuyNovatar}
 			showSubmitButton={false}
 			showCancelButton={false}
-			classNames={[style.darkModal]}
-			contentClassNames={[style.darkModalContent]}
-			isDarkMode={true}
+			classNames={[style['modalBox']]}
 			isTransparentHeader={true}
+			frameless
+			maxWidth={'844px'}
 		>
 			<div className={style.congratsContent}>
-				<h4 className={cx('headline-semi-small-font', style.congratsContent__title)}>
-					<span>Congrats Novatar rider!</span>
-				</h4>
-				<p
-					className={cx(
-						'moon-font-color',
-						'body-medium-font',
-						style.congratsContent__description
-					)}
-				>
-					<span>
-						You have successfully reserved the Novatar Novatar! Now you can check your
-						reservation in your profile.
-					</span>
-				</p>
+				<div className={style.titleBlock}>
+					<h4 className={cx('headline-semi-small-font', style.congratsContent__title)}>
+						<span className={'accentText'}>CONGRATULATIONS</span>
+					</h4>
+					<p className={cx('body-medium-font', style.congratsContent__description)}>
+						<span>
+							You <span className={'accentText'}>successfully</span> bought your
+							Novatar!
+							<br />
+							Soon you will be able to mint it with your{' '}
+							<br className={'show-tablet'} />
+							preferred gas charge.
+						</span>
+					</p>
+				</div>
 
 				<a
 					href={getEtherscanUrl(congratsTransactionHash || '')}
@@ -54,19 +64,21 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 					rel="noreferrer"
 				>
 					<span>Transaction Details</span>
-					<TransactionWrapper hash={congratsTransactionHash || ''} />
+					<TransactionWrapper
+						hash={
+							congratsTransactionHash ||
+							'0x699793d4a75806ab69f4737ec518c5616c96ef4dceb2262fa9738eccb3a076bd'
+						}
+					/>
 				</a>
 
 				<div className={style.actionWrapper}>
 					<Button
 						classNames={[style.congratsContent__button]}
-						buttonType="void"
 						size="medium"
-						fullWidth
-						icon
-						onClick={closeCongratsBuyNovatar}
-						to={getReplacedUrlById(ERoute.User, walletId === null ? '' : walletId)}
-						// to={getReplacedUrlById(ERoute.Main, walletId === null ? '' : walletId)}
+						onClick={onCheckProfile}
+						height={64}
+						width={203}
 					>
 						Check profile
 					</Button>

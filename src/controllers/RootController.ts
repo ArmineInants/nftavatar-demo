@@ -15,11 +15,9 @@ import { ShareController } from 'controllers/util/ShareController';
 import { ToastController } from 'controllers/util/ToastController';
 import { LayoutController } from 'controllers/util/LayoutController';
 import { ModalController } from 'controllers/util/ModalController';
-import { WebSocketsController } from 'controllers/util/WebSocketsController';
 
 import { EAsyncState } from 'enum/async';
 
-//import { ChatController } from 'controllers/chat/ChatController';
 import { HomeController } from 'controllers/home/HomeController';
 import { LatestUpdatesController } from 'controllers/latestUpdates/LatestUpdatesController';
 
@@ -37,6 +35,7 @@ import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
+import { isMobileOrTablet } from 'utils/responsive';
 
 configure({
 	enforceActions: 'never',
@@ -59,10 +58,8 @@ export class RootController {
 	transactions: UserTransactionsController;
 	wallet: UserSettingsWalletController;
 	avatars: UserSettingsAvatarsController;
-	//chat: ChatController;
 	router: RouterController;
 	analytics: AnalyticsController;
-	websockets: WebSocketsController;
 	home: HomeController;
 	latestUpdates: LatestUpdatesController;
 	documents: DocumentsController;
@@ -83,7 +80,6 @@ export class RootController {
 		/* Util */
 		this.share = new ShareController(this);
 		this.toast = new ToastController();
-		this.websockets = new WebSocketsController(this);
 		this.modal = new ModalController();
 
 		/* Pages */
@@ -93,7 +89,6 @@ export class RootController {
 		this.withdrawal = new UserWithdrawalController(this);
 		this.transactions = new UserTransactionsController(this);
 		this.wallet = new UserSettingsWalletController(this);
-		//this.chat = new ChatController(this);
 		this.home = new HomeController(this);
 		this.latestUpdates = new LatestUpdatesController(this);
 		this.documents = new DocumentsController(this);
@@ -104,7 +99,20 @@ export class RootController {
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
 		makeAutoObservable(this);
+		this._setPresaleTestActions();
 		// document.getElementById('warmupScreen')?.remove();
+	}
+
+	protected _setPresaleTestActions() {
+		(window as any).testPtesale = {
+			setPtesaleTime: (minutes: number) =>
+				this.home.setPresaleDate(new Date().getTime() + minutes * 60000),
+			setAmount: (left: number) => {
+				this.home.setPresaleDate(new Date().getTime());
+				this.home.reserveController.presale.left = left;
+				this.home.reserveController.setFinals();
+			},
+		};
 	}
 
 	triggerGameStartIfNeeded = async (): Promise<void> => {
@@ -150,12 +158,7 @@ export class RootController {
 			this.isGlobalLoading = true;
 		}
 		await this.loadFonts();
-
 		this.reloadWindowIfNeeded();
-
-		// web3Controller.runChecks().then(() => {
-		// 	setInterval(web3Controller.runChecks, 600);
-		// });
 
 		try {
 			await this.fetchAppSettings();
@@ -165,11 +168,6 @@ export class RootController {
 			}
 
 			await this.triggerGameStartIfNeeded();
-
-			// const novatarsExpDate = await apiController.getNovatarsExpDate();
-			// const novatarsCounts = await apiController.getNovatarsSupply();
-			// this.novatarsBreakTime = novatarsExpDate.data.Result.legendary * 1000;
-			// this.novatarsCounts = novatarsCounts.data;
 			this.isGlobalLoading = false;
 		} catch (error) {
 			console.error(error);
@@ -189,7 +187,8 @@ export class RootController {
 		if (preventRedirect) {
 			this.preventRedirect = preventRedirect;
 		}
-		if (web3Controller.isProviderSet) {
+
+		if (web3Controller.isProviderSet && !isMobileOrTablet()) {
 			await web3Controller.resetControllerAndProvider();
 		}
 
@@ -210,7 +209,7 @@ export class RootController {
 		this.getGasCostState = EAsyncState.PENDING;
 		try {
 			const data = await apiController.getCosts();
-			this.ethCost = data.data.ethCost;
+			this.ethCost = data.data.result.ethRate;
 		} catch (e) {
 			this.ethCost = null;
 		}
@@ -239,6 +238,10 @@ export class RootController {
 
 	fetchAppSettings = async (): Promise<void> => {
 		const data = await apiController.getAppSettings();
+
+		const infuraId = data.infura.projectId;
+		console.info(`Infura ID: ${infuraId.slice(-4)}`);
+
 		this.appSettings = data;
 	};
 

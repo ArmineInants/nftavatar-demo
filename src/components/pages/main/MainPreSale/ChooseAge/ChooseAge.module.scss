@@ -188,6 +188,16 @@
     position: relative;
 }
 
+.sliderBoxWrap {
+    width: calc(100% + 220px);
+    height: calc(100% + 120px);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+
+}
+
 .sliderBox {
     width: 100%;
     height: 100%;
@@ -232,13 +242,13 @@
         .commentBlock {
             text-shadow: none;
             position: absolute;
-            bottom: calc(100% + 42px);
-            left: 0px;
+            bottom: calc(100% + 0px);
+            left: 52px;
             text-align: left;
             display: flex;
             align-items: flex-end;
             @include respond-to($mobile) {
-                left: -90px;
+                left: -45px;
                 .commentLine {
                     display: none;
                 }
@@ -286,7 +296,7 @@
             width: 100px;
             height: 620px;
             position: absolute;
-            left: -54px;
+            left: -52px;
             top: -30px;
             display: flex;
             justify-content: center;
@@ -294,12 +304,12 @@
             z-index: 10;
             cursor: move;
             .slideLine {
-                width: 8px;
+                width: 4px;
                 height: 620px;
                 background-color: white;
                 z-index: 4;
                 position: relative;
-                left: 10px;
+                left: 8px;
             }
             .blueLine {
                 width: 12px;
@@ -453,13 +463,13 @@
 
 @keyframes leftRightmove {
     0% {
-        margin-left: -4px;
+        margin-left: -2px;
     }
     50% {
-        margin-left: 4px;
+        margin-left: 2px;
     }
     100% {
-        margin-left: -4px;
+        margin-left: -2px;
     }
 }
 

@@ -1,29 +1,88 @@
 @import 'src/styles/common/variables';
 @import 'src/styles/common/mixins';
 
+.modalBox {
+	width: auto;
+}
+
 .congratsContent {
-	max-width: 100%;
-	margin-top: 40px;
-	@include respond-to($laptop) {
-		margin-top: 0px;
-	}
+	background-color: #0B114F;
+	max-width: 744px;
+	margin: 0px !important;
+	color: white;
+	padding: 0 32px 37px 57px;
+	width: 744px;
+	height: 555px;
+	position: relative;
+	background-position: center top;
+	background-size: auto 335px;
+	z-index: -1;
+	background-image: url('./components/congratsBg.jpg');
+	background-repeat: no-repeat;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	z-index: 10;
+
 	@include respond-to($tablet) {
-		max-width: 460px;
+		background-image: url('./components/congratsBg-tablet.jpg');
+		max-width: 504px;
+		width: 504px;
+		height: 555px;
+		margin-right: 20px;
+	}
+	@include respond-to($mobile) {
+		background-image: url('./components/congratsBg-mob.jpg');
+		max-width: 328px;
+		width: 328px;
+		height: 555px;
+		padding: 0 0px 37px 0px;
+	}
+	@include respond-to($watch) {
+		max-width: 278px;
+		width: 278px;
+	}
+	.titleBlock {
+		align-self: flex-end;
+		margin-bottom: 100px;
+		@include respond-to($tablet) {
+			margin-bottom: 80px;
+		}
+		@include respond-to($mobile) {
+			margin-bottom: 60px;
+			align-self: center;
+		}
+	}
+
+	picture {
+		position: absolute;
+		top: 0;
+		left: 0;
 		width: 100%;
+		img {
+			width: 100%;
+		}
 	}
 	&__title {
-		text-align: center;
 		margin-bottom: 16px;
-		color: #fff;
-		display: flex;
-		justify-content: center;
-
-		& > span {
-			max-width: 220px;
-			display: flex;
-			@include respond-to($mobile) {
-				max-width: 180px;
-			}
+		font-size: 48px;
+		line-height: 50px;
+		text-align: center;
+		font-weight: bold;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		@include respond-to($tablet) {
+			font-size: 38px;
+			line-height: 50px;
+		}
+		@include respond-to($mobile) {
+			font-size: 37px;
+			line-height: 50px;
+		}
+		@include respond-to($watch) {
+			font-size: 28px;
+			line-height: 50px;
 		}
 	}
 
@@ -32,10 +91,9 @@
 		margin-bottom: 32px;
 		font-size: 16px;
 		line-height: 24px;
-		color: #ADAEC1;
-		&> span {
-			max-width: 381px;
-			display: inline-block;
+		font-family: Inter;
+		@include respond-to($watch) {
+			font-size: 14px;
 		}
 	}
 	.transactionHashWrapper {
@@ -44,10 +102,14 @@
 		align-items: center;
 		flex-direction: column;
 		margin-bottom: 20px;
+		width: 100%;
 		&>span {
-			margin-bottom: 13px;
-			color: #ADAEC1;
+			margin-bottom: 8px;
+			color: white;
 			transition: all 0.1s ease;
+			font-size: 18px;
+			line-height: 28px;
+			text-transform: uppercase;
 		}
 		&:hover {
 			&>span {
@@ -56,7 +118,13 @@
 		}
 	}
 	&__button {
-		margin-bottom: 16px;
+		margin: auto;
+		font-weight: bold !important;
+		font-size: 20px;
+		line-height: 150%;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		color: #221F5C;
 	}
 
 	&__doneButton {
@@ -104,40 +172,5 @@
 		&:after {
 			bottom: 0%;
 		}
-	}
-}
-
-.darkHeader {
-	background-color: transparent !important;
-	@include respond-to($mobile) {
-		background-color: transparent !important;
-	}
-}
-
-.darkModalContent {
-	max-width: 460px;
-	&>img {
-		max-width: 260px !important;
-	}
-	@include respond-to($mobile){
-		max-width: 100%;
-		justify-content: center;
-		display: flex;
-		align-items: center;
-		flex-direction: column;
-		padding-bottom: 20px;
-		margin-top: 0 !important;
-	}
-	z-index: 5;
-	// padding-bottom: 48px;
-	-webkit-overflow-scrolling: touch;
-	scrollbar-width: none;
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
-
-	@include respond-to($laptop) {
-		margin-top: 10px;
 	}
 }

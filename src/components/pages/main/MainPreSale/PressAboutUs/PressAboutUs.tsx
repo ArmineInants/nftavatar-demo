@@ -38,8 +38,8 @@ export const PressAboutUs: React.FC = () => {
 						speed={1000}
 						cssMode
 					>
-						{PRESS.map((link) => (
-							<SwiperSlide key={link.href} className={styles.swiperSlide}>
+						{PRESS.map((link, index) => (
+							<SwiperSlide key={link.href} className={`${styles.swiperSlide} ${isMobileOrTabletWidth() && index === 0 ? styles.first : '' }`}>
 								<div className={styles.swiperSlide__header}>
 									<img
 										className={styles.swiperSlide__header__icon}
@@ -58,18 +58,15 @@ export const PressAboutUs: React.FC = () => {
 										buttonType="transparent"
 										size="small"
 										heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
-										// widht={isMobileWidth() ? 148 : 168}
+										width={isMobileWidth() ? 114 : 183}
 									>
 										see more
 									</Button>
 								</div>
 							</SwiperSlide>
 						))}
-						<Controls
-							totalSlides={PRESS.length}
-							slidesPerView={slidesPerView}
-							totalSlidesPerView={slidesPerView}
-						/>
+						<span slot="wrapper-end" className={styles.swiperEnd} />
+						<Controls totalSlides={PRESS.length} totalSlidesPerView={slidesPerView} />
 					</Swiper>
 				</div>
 			</Wrapper>

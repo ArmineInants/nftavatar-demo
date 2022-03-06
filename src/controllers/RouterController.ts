@@ -1,10 +1,13 @@
 import { customHistory } from 'utils/history';
 import { Location } from 'history';
-import { RootController } from 'controllers/RootController';
+import { controller, RootController } from 'controllers/RootController';
 import { ERoute } from 'enum/route';
 import { match, matchPath } from 'react-router-dom';
 import { makeAutoObservable } from 'mobx';
 import { IParamsResult } from 'interfaces/Navigation';
+
+import { isMobileOrTablet } from 'utils/responsive';
+import { web3Controller } from 'controllers/Web3Controller';
 
 enum EPageListenerTypes {
 	OnArrive = 'onPageArrive',
@@ -19,6 +22,17 @@ type IPageListeners = {
 	[k in ERoute]?: {
 		[key in EPageListenerTypes]?: IPageListener;
 	};
+};
+
+const triggerGameStartIfMetamaskMobile = async (root: RootController): Promise<void> => {
+	if (window.ethereum && isMobileOrTablet()) {
+		//Чтобы подписка метамаска в приложении не открывалась после логаута
+		const isUserLogout = controller.storage.getItem('userLogout');
+
+		const accounts = await web3Controller.getAccounts();
+
+		!accounts.length && !isUserLogout && (await root.gameStartHandler());
+	}
 };
 
 const getPageListeners = (root: RootController): IPageListeners => ({
@@ -40,7 +54,10 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	[ERoute.User]: {
 		onPageArrive: async (match: IMatchResult) => {
 			// root.router.changePage(ERoute.Main);
-			if (match?.params.id) {
+
+			// тригерим авторизацию если юзер зашел с метамаска мобильного
+			await triggerGameStartIfMetamaskMobile(root);
+			if (match?.params.id && match?.params.id !== 'null') {
 				await root.userProfile.getUserInfoByWalletId(match.params.id);
 			}
 		},
@@ -53,6 +70,9 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 		onPageArrive: async () => {
 			root.home.onArrive();
 
+			// тригерим авторизацию если юзер зашел с метамаска мобильного
+			await triggerGameStartIfMetamaskMobile(root);
+
 			root.getCosts();
 		},
 		onPageLeave: () => {
@@ -61,6 +81,9 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.LatestUpdates]: {
 		onPageArrive: async () => {
+			// тригерим авторизацию если юзер зашел с метамаска мобильного
+			await triggerGameStartIfMetamaskMobile(root);
+
 			await root.latestUpdates.getLatestUpdates();
 		},
 		onPageLeave: () => {
@@ -70,11 +93,17 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 
 	[ERoute.PrivacyPolicy]: {
 		onPageArrive: async (_, params) => {
+			// тригерим авторизацию если юзер зашел с метамаска мобильного
+			await triggerGameStartIfMetamaskMobile(root);
+
 			await root.documents.getPrivacyPolicy();
 		},
 	},
 	[ERoute.TermsOfUse]: {
 		onPageArrive: async (_, params) => {
+			// тригерим авторизацию если юзер зашел с метамаска мобильного
+			await triggerGameStartIfMetamaskMobile(root);
+
 			await root.documents.getTermsOfUse();
 		},
 	},
