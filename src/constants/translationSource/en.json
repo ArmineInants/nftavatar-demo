@@ -596,6 +596,16 @@
                     }
                 },
                 "title": "Roadmap"
+            },
+            "subscribeForUpdate": {
+                "description1": "Join our subscribers list to get the latest news, updates",
+                "description2": "and reminders about important events.",
+                "emailAlreadyExist": "This email is already on the list",
+                "incorrectEmail": "Please enter correct email address",
+                "subscribeButton": "Subscribe",
+                "successful": "subscription successful!",
+                "title": "SUBSCRIBE FOR UPDATES",
+                "warning": "Connect your wallet first, to get subscribed!"
             }
         },
         "MainScreen": {
@@ -680,6 +690,11 @@
         "orCopy": "or copy link",
         "text": "Share this with your Community",
         "title": "Share"
+    },
+    "subscriptionModal": {
+        "description": "We will send you useful information about the project’s development and upcoming events. Stay tuned!",
+        "doneButton": "DONE",
+        "title": "Subscription successful!"
     },
     "transaction": {
         "inProgress": "Transaction in progress",
