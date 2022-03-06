@@ -91,7 +91,7 @@ export class ReservesController {
 
 			// if (index === condition) {
 			//TODO: откоментить, когда все протестируется
-			if (!this.presale.left) {
+			if (this.presale.left <= 0) {
 				return (step.state = ESaleStageState.SoldOut);
 			}
 			step.state = ESaleStageState.Live;
