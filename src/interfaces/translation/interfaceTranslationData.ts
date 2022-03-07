@@ -599,6 +599,16 @@ export type ITranslationData = {
 				};
 				['title']: () => React.ReactNode;
 			};
+			['subscribeForUpdate']: {
+				['description1']: () => React.ReactNode;
+				['description2']: () => React.ReactNode;
+				['emailAlreadyExist']: () => React.ReactNode;
+				['incorrectEmail']: () => React.ReactNode;
+				['subscribeButton']: () => React.ReactNode;
+				['successful']: () => React.ReactNode;
+				['title']: () => React.ReactNode;
+				['warning']: () => React.ReactNode;
+			};
 		};
 		['MainScreen']: {
 			['mintTimerTitle']: () => React.ReactNode;
@@ -681,6 +691,11 @@ export type ITranslationData = {
 	['share']: {
 		['orCopy']: () => React.ReactNode;
 		['text']: () => React.ReactNode;
+		['title']: () => React.ReactNode;
+	};
+	['subscriptionModal']: {
+		['description']: () => React.ReactNode;
+		['doneButton']: () => React.ReactNode;
 		['title']: () => React.ReactNode;
 	};
 	['transaction']: {
