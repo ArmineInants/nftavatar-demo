@@ -1,10 +1,10 @@
-import { makeAutoObservable, reaction, runInAction } from 'mobx'
+import { makeAutoObservable, reaction, runInAction } from 'mobx';
 import { RootController } from 'controllers/RootController';
 import { langService } from 'services/LangService';
 import { apiController } from 'controllers/ApiController';
 import { EWrapperStatus } from 'enum/wrapperStatus';
 
-export class SubscriptionController {
+export class UserSubscriptionController {
   root: RootController;
 
   email = '';

@@ -2,24 +2,45 @@
 @import "src/styles/common/mixins";
 
 .section {
-  margin-bottom: 120px;
 
-  @include respond-to($mobile) {
-    margin-bottom: 50px;
-  }
+  display: flex;
+  background: $bgOverlay;
 
-  .description {
-    margin-top: 24px;
-    font-family: $fontFamilySecond;
-    font-size: 20px;
-    line-height: 30px;
-    color: white;
-    text-align: center;
-    font-weight: 400;
+  .textBlock {
 
-    @include respond-to($mobile) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    .title {
+      font-size: 48px;
+      line-height: 50px;
+      color: white;
+      text-align: center;
+      padding: 0 45px;
+    }
+
+    .description {
+      padding: 0 35px;
+      margin-top: 24px;
+      font-family: $fontFamilySecond;
       font-size: 18px;
       line-height: 28px;
+      color: white;
+      text-align: center;
+      font-weight: 400;
+
+      @include respond-to($tablet) {
+        margin-top: 16px;
+        font-size: 18px;
+        line-height: 28px;
+      }
+
+      @include respond-to($mobile) {
+        font-size: 18px;
+        line-height: 28px;
+      }
     }
   }
 
@@ -28,31 +49,6 @@
     position: relative;
 
     .backgroundImage {
-      img {
-        width: 100%;
-      }
-    }
-
-    .avatarsImage {
-      position: absolute;
-
-      @include respond-to($tablet) {
-        left: 0;
-        top: 0;
-        transform: translateY(-7%);
-      }
-
-      @include respond-to($mobile) {
-        left: 0;
-        top: 0;
-        transform: translateY(-19%);
-      }
-
-      @include respond-to($moreThanTablet) {
-        bottom: 0;
-        right: 0;
-      }
-
       img {
         width: 100%;
       }

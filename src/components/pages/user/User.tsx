@@ -17,6 +17,7 @@ import novatarChild from 'static/images/novatarChild.png';
 import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import { ReactComponent as AvatarDefault } from 'static/icons/AvatarIcon.svg';
 import style from './User.module.scss';
+import { SubscribeForUpdates } from 'components/pages/user/SubscribeForUpdates/SubscribeForUpdates'
 
 export const User: React.FC = observer(() => {
 	const {
@@ -184,6 +185,9 @@ export const User: React.FC = observer(() => {
 							</div>
 						</>
 					)}
+					<div className={style.subscribeForUpdates}>
+						<SubscribeForUpdates />
+					</div>
 				</div>
 			</div>
 		</ConstrainedBox>
