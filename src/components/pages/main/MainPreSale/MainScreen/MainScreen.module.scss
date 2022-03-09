@@ -13,7 +13,8 @@
 		top: -8vw;
 		left: -8vw;
 		transform: matrix(-1, 0.07, 0.07, 1, 0, 0);
-		filter: drop-shadow(0px 0px 35px #000000);
+		-webkit-box-shadow: 0px 0px 35px 0px #000000; 
+		box-shadow: 0px 0px 35px 0px #000000;
 
 		@include respond-to($tablet) {
 			top: -10vw;
@@ -39,10 +40,20 @@
 			}
 
 			.text {
-				font-weight: 700;
+				font-weight: bold;
 				margin-left: 8px;
 				font-size: 26px;
 				line-height: 150%;
+			}
+		}
+		.iosFix {
+			.text {
+				letter-spacing: -0.1em;
+			}
+		}
+		.safariFix {
+			.text {
+				letter-spacing: -0.05em;
 			}
 		}
 		.sold_image_container {
@@ -53,7 +64,8 @@
 			bottom: -200px;
 			left: -8vw;
 			transform: rotate(3.75deg);
-			filter: drop-shadow(0px 0px 35px #000000);
+			-webkit-box-shadow: 0px 0px 35px 0px #000000;
+			box-shadow: 0px 0px 35px 0px #000000;
 
 			@include respond-to($laptop) {
 
@@ -74,18 +86,20 @@
 			}
 			& .yellow_black_line_text{
 				color: #221F5C;
-				font-size: 66px;
+				font-size: 55px;
+				line-height: 50px;
 				font-weight: bold;
 				letter-spacing: 0.02em;
 				text-transform: uppercase;
 				white-space: nowrap;
 				@include respond-to($tablet) {
-					font-size: 44px;
+					font-size: 43px;
 					line-height: 50px;
 				}
 				@include respond-to($mobile) {
 					font-size: 27px;
-					line-height: 29px;
+					line-height: 50px;
+					letter-spacing: unset;
 				}
 				@include respond-to($watch) {
 					font-size: 24px;
@@ -255,17 +269,16 @@
 				line-height: 34px;
 				// text-align: center;
 				color: white;
-				margin: 0px 0px 40px;
+				margin: 0 0 40px;
 				// z-index: 3;
-				max-width: 430px;
+				max-width: 456px;
 				@include respond-to($tablet) {
-					max-width: 484px;
+					max-width: 617px;
 					margin: 20px 17px 40px;
-					max-width: unset;
 					text-align: center;
 				}
 				@include respond-to($mobile) {
-					margin: 4px 0px 20px;
+					margin: 4px 0 20px;
 					font-size: 22px;
 					line-height: 30px;
 				}
