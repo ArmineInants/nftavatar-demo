@@ -36,6 +36,7 @@ import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
 import { isMobileOrTablet } from 'utils/responsive';
+import { UserSubscriptionController } from 'controllers/user/UserSubscriptionController';
 
 configure({
 	enforceActions: 'never',
@@ -52,6 +53,7 @@ export class RootController {
 	userProfile: UserProfileController;
 	registration: UserRegistrationController;
 	settings: UserSettingsController;
+	subscription: UserSubscriptionController;
 	withdrawal: UserWithdrawalController;
 	share: ShareController;
 	toast: ToastController;
@@ -88,6 +90,7 @@ export class RootController {
 		this.settings = new UserSettingsController(this);
 		this.withdrawal = new UserWithdrawalController(this);
 		this.transactions = new UserTransactionsController(this);
+		this.subscription = new UserSubscriptionController(this);
 		this.wallet = new UserSettingsWalletController(this);
 		this.home = new HomeController(this);
 		this.latestUpdates = new LatestUpdatesController(this);

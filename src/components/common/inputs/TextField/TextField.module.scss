@@ -36,14 +36,17 @@
 .text-field {
     box-sizing: border-box;
     width: 100%;
-    border-radius: 12px;
     padding: 11px 16px;
     transition: 0.2s;
+	border: 1px solid transparent;
+	font-size: 16px;
+	line-height: 24px;
+	font-family: $fontFamilySecond;
 
 	$textFieldContext: &;
 
 	&--dark {
-		border: none;
+		border-color: #8E86D5;
 		background-color: #282160;
 		color: #fff;
 		caret-color: #fff;
@@ -53,7 +56,7 @@
 		}
 
 		&:focus {
-			border-color: #8E86D5;
+			border-color: #56CCF2;
 			// box-shadow: 0px 0px 0px 3px #8E86D5;
 		}
 	
@@ -66,7 +69,6 @@
 	}
 
 	&--light {
-		border: 1px solid $rain_400;
 		background-color: #fff;
 		caret-color: $textPrimary_1000;
 

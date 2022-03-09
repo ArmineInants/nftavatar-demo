@@ -600,6 +600,7 @@ export type ITranslationData = {
 				['title']: () => React.ReactNode;
 			};
 			['subscribeForUpdate']: {
+				['description']: () => React.ReactNode;
 				['description1']: () => React.ReactNode;
 				['description2']: () => React.ReactNode;
 				['emailAlreadyExist']: () => React.ReactNode;

@@ -1,0 +1,58 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.modal {
+  max-width: 430px;
+  background-color: #0B114F;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include respond-to($mobile) {
+    max-width: 360px;
+  }
+  @include respond-to($watch) {
+    max-width: 320px;
+  }
+
+  .content {
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 40px;
+
+    @include respond-to($mobile) {
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 48px;
+    }
+
+    .title {
+      margin-top: 16px;
+      font-family: $fontFamilyMain;
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    .description {
+      margin-top: 16px;
+      font-family: $fontFamilySecond;
+      font-size: 16px;
+      line-height: 24px;
+      color: $cosmos_13;
+    }
+
+    .actions {
+      margin-top: 40px;
+
+      button {
+        width: 100%!important;
+      }
+
+      @include respond-to($mobile) {
+        margin-top: 24px;
+      }
+
+    }
+  }
+}
