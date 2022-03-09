@@ -5,6 +5,14 @@
 
   display: flex;
   background: $bgOverlay;
+  height: 390px;
+  @include respond-to($laptop) {
+    height: 350px;
+  }
+  @include respond-to($tablet) {
+    height: unset;
+    flex-direction: column;
+  }
 
   .textBlock {
 
@@ -12,6 +20,9 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    @include respond-to($tablet) {
+      padding: 32px 0px;
+    }
 
     .title {
       font-size: 48px;
@@ -19,6 +30,16 @@
       color: white;
       text-align: center;
       padding: 0 45px;
+      @include respond-to($laptop) {
+        font-size: 45px;
+        padding: 0 35px;
+      }
+      @include respond-to($tablet) {
+        font-size: 34px;
+      }
+      @include respond-to($mobile) {
+        font-size: 44px;
+      }
     }
 
     .description {
@@ -30,6 +51,9 @@
       color: white;
       text-align: center;
       font-weight: 400;
+      @include respond-to($laptop) {
+        padding: 0 16px;
+      }
 
       @include respond-to($tablet) {
         margin-top: 16px;
@@ -45,10 +69,16 @@
   }
 
   .subscribe {
-    margin-top: 90px;
     position: relative;
 
     .backgroundImage {
+      @include respond-to($laptop) {
+        height: 100%;
+      }
+      @include respond-to($tablet) {
+        width: 100%;
+        height: auto;
+      }
       img {
         width: 100%;
       }
@@ -56,22 +86,21 @@
 
     .subscribeFormWrapper {
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 21px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 164px;
+      @include respond-to($laptop) {
+        height: 158px;
+      }
 
       @include respond-to($tablet) {
         bottom: 24px;
-      }
-
-      @include respond-to($mobile) {
-        bottom: 20px;
-      }
-
-      @include respond-to($moreThanTablet) {
-        top: 50%;
-        left: 0;
-        transform: translateY(-50%);
-        margin-left: 96px;
+        height: 174px;
       }
 
       .subscriptionSuccessful {
@@ -103,12 +132,11 @@
         flex-direction: column;
         align-items: center;
 
-        @include respond-to($moreThanTablet) {
-          display: block;
-        }
-
         .textField {
           width: 264px;
+          @include respond-to($watch) {
+            width: 248px;
+          }
         }
 
         .actions {
@@ -159,14 +187,6 @@
           }
         }
       }
-    }
-
-    @include respond-to($tablet) {
-      margin-top: 71px;
-    }
-
-    @include respond-to($mobile) {
-      margin-top: 52px;
     }
   }
 }

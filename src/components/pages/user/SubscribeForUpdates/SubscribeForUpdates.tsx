@@ -9,8 +9,8 @@ import { TextField } from 'components/common/inputs/TextField/TextField';
 import { Button } from 'components/common/buttons/Button/Button';
 
 import desktopBackground from './components/images/desk-bg.png';
-import tabletBackground from './components/images/tab-background.png';
-import mobileBackground from './components/images/mob-background.png';
+import tabletBackground from './components/images/tab-bg.png';
+import mobileBackground from './components/images/mob-bg.png';
 
 import { ReactComponent as WarningIcon } from './components/images/warning-icon.svg';
 
@@ -23,14 +23,12 @@ export const SubscribeForUpdates: React.FC = observer(() => {
   const { subscription } = controller;
 
   const {
-    isEmailValid,
     setEmail,
     subscribe,
     email,
     emailHelpText,
     emailInputState,
     isLoading,
-    isUserSubscribed
   } = subscription;
 
 
@@ -51,13 +49,12 @@ export const SubscribeForUpdates: React.FC = observer(() => {
         </div>
         <div className={styles.description}>
           <span>
-            { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'description1') }&nbsp;
-            { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'description2') }
+            { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'description') }
           </span>
         </div>
       </div>
 
-      <div>
+      <div className={styles.subscribe}>
         <picture>
           <source srcSet={mobileBackground} media="(max-width: 767px)" />
           <source srcSet={tabletBackground} media="(max-width: 1279px)" />
@@ -70,44 +67,34 @@ export const SubscribeForUpdates: React.FC = observer(() => {
         </picture>
         <div className={styles.subscribeFormWrapper}>
           {
-            isUserSubscribed && (
-              <form onSubmit={handleSubmit} className={styles.emailInputState}>
-                <TextField
-                  helpText={emailHelpText}
-                  inputLabel={{ name: 'E-MAIL'}}
-                  theme="dark"
-                  status={emailInputState}
-                  placeholder={'example@gmail.com'}
-                  classNames={[styles.textField]}
-                  width={48}
-                  value={email}
-                  onInput={handleEmailChange}
-                />
-                <div className={styles.actions}>
-                  <Button width={132} type={'submit'} disabled={!isEmailValid() || !walletId} isLoading={isLoading}>
-                    { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'subscribeButton') }
-                  </Button>
-                  {
-                    !walletId && (
-                      <div className={styles.warning}>
-                        <WarningIcon />
-                        <span>
-                            { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'warning') }
-                          </span>
-                      </div>
-                    )
-                  }
-                </div>
-              </form>
-            )
-          }
-
-          {
-            false && (
-              <div className={styles.subscriptionSuccessful}>
-                { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'successful') }
+            <form onSubmit={handleSubmit} className={styles.emailInputState}>
+              <TextField
+                helpText={emailHelpText}
+                inputLabel={{ name: 'E-MAIL'}}
+                theme="dark"
+                status={emailInputState}
+                placeholder={'example@gmail.com'}
+                classNames={[styles.textField]}
+                width={48}
+                value={email}
+                onInput={handleEmailChange}
+              />
+              <div className={styles.actions}>
+                <Button width={132} type={'submit'} disabled={!walletId || !email} isLoading={isLoading}>
+                  { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'subscribeButton') }
+                </Button>
+                {
+                  !walletId && (
+                    <div className={styles.warning}>
+                      <WarningIcon />
+                      <span>
+                          { langService.getTranslationByPath('preSale', 'MainPage', 'subscribeForUpdate', 'warning') }
+                        </span>
+                    </div>
+                  )
+                }
               </div>
-            )
+            </form>
           }
         </div>
       </div>

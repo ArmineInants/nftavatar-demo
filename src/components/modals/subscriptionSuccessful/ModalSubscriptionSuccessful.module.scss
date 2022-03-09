@@ -10,7 +10,10 @@
   align-items: center;
 
   @include respond-to($mobile) {
-    max-width: unset;
+    max-width: 360px;
+  }
+  @include respond-to($watch) {
+    max-width: 320px;
   }
 
   .content {

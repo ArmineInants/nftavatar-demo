@@ -12,7 +12,7 @@ import styles from 'components/modals/subscriptionSuccessful/ModalSubscriptionSu
 import { langService } from 'services/LangService'
 
 export const ModalSubscriptionSuccessful: React.FC = observer(() => {
-  const { isSubscriptionModalOpened, closeSubscriptionModal } = controller.home;
+  const { isSubscriptionModalOpened, closeSubscriptionModal } = controller.subscription;
 
   return (
     <Modal
