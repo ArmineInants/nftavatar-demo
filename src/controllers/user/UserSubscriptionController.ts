@@ -31,6 +31,12 @@ export class UserSubscriptionController {
     this.emailInputState = EWrapperStatus.Default;
   }
 
+  resetEmail = () => {
+    this.email = '';
+    this.emailHelpText = '';
+    this.emailInputState = EWrapperStatus.Default;
+  }
+
   openSubscriptionModal = () => {
     this.isSubscriptionModalOpened = true;
   }
