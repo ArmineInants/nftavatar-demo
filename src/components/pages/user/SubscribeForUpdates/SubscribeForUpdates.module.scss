@@ -166,12 +166,6 @@
             flex-direction: row;
             align-items: unset;
           }
-
-          button {
-            @include respond-to($tablet) {
-              width: 165px!important;
-            }
-          }
         }
       }
 
