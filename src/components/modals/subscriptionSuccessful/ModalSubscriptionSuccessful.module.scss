@@ -15,6 +15,17 @@
   @include respond-to($watch) {
     max-width: 320px;
   }
+  picture {
+    width: 430px;
+    height: 390px;
+    img {
+      width: 100%;
+    }
+     @include respond-to($mobile) {
+      width: 360px;
+      height: 346px;
+     }
+  }
 
   .content {
     padding-left: 40px;
