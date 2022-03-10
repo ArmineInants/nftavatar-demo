@@ -28,6 +28,7 @@ import outlineFinishedIconMob from './components/outline-finished-mobile.svg';
 import outlineIconTab from './components/outline-tablet.svg';
 import outlineIconMob from './components/outline-mobile.svg';
 import presaleAvatar from './components/presale-avatar.png';
+import desktopPresaleAvatar from './components/desk-presale-avatar.png';
 import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
@@ -332,10 +333,11 @@ export const AvatarReservation: React.FC = observer(() => {
 										</div>
 									</div>
 									<div className={style.presale_card_container}>
-										<div
-											className={style.presale_card_image}
-											style={{ backgroundImage: `url(${presaleAvatar})` }}
-										></div>
+										<picture>
+											<source srcSet={presaleAvatar} media="(max-width: 767px)" />
+											<source srcSet={presaleAvatar} media="(max-width: 1279px)" />
+											<img src={desktopPresaleAvatar} className={style.presale_card_image} alt={'Presale Avatar'} />
+										</picture>
 										<div className={style.presale_card}>
 											<div className={style.yellow_blur} />
 										</div>
@@ -343,7 +345,6 @@ export const AvatarReservation: React.FC = observer(() => {
 											Wishlist Sales are <br />
 											<div className='boldText'><div className={style.round} />live</div>
 										</div>
-										{/*<img src={presaleAvatar}/>*/}
 									</div>
 								</div>
 							</div>
