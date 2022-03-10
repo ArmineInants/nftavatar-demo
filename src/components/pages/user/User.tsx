@@ -183,11 +183,11 @@ export const User: React.FC = observer(() => {
 									</div>
 								))}
 							</div>
+							<div className={style.subscribeForUpdates}>
+								<SubscribeForUpdates />
+							</div>
 						</>
 					)}
-					<div className={style.subscribeForUpdates}>
-						<SubscribeForUpdates />
-					</div>
 				</div>
 			</div>
 		</ConstrainedBox>
