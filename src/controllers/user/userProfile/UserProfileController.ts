@@ -192,6 +192,7 @@ export class UserProfileController extends PageController {
 		this.totalNovatars = null;
 		this.isBlocked = false;
 		this.email = null;
+		this.root.subscription.resetEmail();
 	};
 
 	setEmail = (email: string): void => {

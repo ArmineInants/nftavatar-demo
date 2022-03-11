@@ -1,8 +1,11 @@
-import React from 'react';
-import cx from 'classnames';
-import { Tooltip, TooltipProps } from 'components/common/Tooltip/Tooltip';
-import { EWrapperStatus } from 'enum/wrapperStatus';
-import style from 'components/common/inputs/TextWrapper/TextWrapper.module.scss';
+import React from 'react'
+import cx from 'classnames'
+import { Tooltip, TooltipProps } from 'components/common/Tooltip/Tooltip'
+import { EWrapperStatus } from 'enum/wrapperStatus'
+
+import { ReactComponent as WarningIcon } from './components/warning-icon.svg'
+
+import style from 'components/common/inputs/TextWrapper/TextWrapper.module.scss'
 
 export interface TextWrapperProps extends TooltipProps {
 	status?: EWrapperStatus;
@@ -26,13 +29,8 @@ export const TextWrapper: React.FC<TextWrapperProps> = ({
 	return (
 		<div className={cx(style['text-wrapper'], status && style[`text-wrapper--${status}`])}>
 			{inputLabel && (
-				<div className={cx(style['label-wrapper'], 'body-small-font')}>
-					<label
-						className={cx(
-							wrapperTheme === 'light' ? 'primary-font-color' : 'sky-font-color',
-							'body-small-font'
-						)}
-					>
+				<div className={style.labelWrapper}>
+					<label className={style.label}>
 						{inputLabel.name}
 					</label>
 					{inputLabel.isRequired && (
@@ -54,9 +52,9 @@ export const TextWrapper: React.FC<TextWrapperProps> = ({
 			)}
 			{children}
 			{helpText && (
-				<span className={cx(style['text-wrapper__help-text'], 'body-micro-font')}>
-					{helpText}
-				</span>
+				<div className={style.helpText}>
+					{ status === EWrapperStatus.Warning && <WarningIcon />} {helpText}
+				</div>
 			)}
 		</div>
 	);
