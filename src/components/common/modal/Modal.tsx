@@ -1,4 +1,4 @@
-import React, { createRef, useEffect, useRef, useState } from 'react';
+import React, { createRef, useEffect, useRef } from 'react';
 import cx from 'classnames';
 import style from 'components/common/modal/Modal.module.scss';
 import { Button } from 'components/common/buttons/Button/Button';
@@ -9,7 +9,6 @@ import { langService } from 'services/LangService';
 import { controller } from 'controllers/RootController';
 import { isMobileWidth } from 'utils/responsive';
 import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
-import { ERoute } from 'enum/route';
 
 interface IModalProps {
 	isOpened: boolean;
@@ -69,16 +68,10 @@ export const Modal: React.FC<IModalProps> = ({
 	const {
 		addOnCancelMethod,
 		removeOnCancelMethod,
-		closeLastModal,
-		openedModals,
-		addOpenedModal,
-		removeOpenedModal,
+		closeAllModals,
 	} = controller.modal;
 	const modalWrapperRef = useRef(null);
 	const modalContentRef = createRef<HTMLDivElement>();
-	const [currentPage, setCurrentPage] = useState<ERoute | string>(
-		controller.router.currentPage
-	);
 
 	useEffect(() => {
 		if (isOpened) {
@@ -99,21 +92,15 @@ export const Modal: React.FC<IModalProps> = ({
 		const body = document.body;
 
 		if (isOpened) {
-			addOpenedModal(header.content);
-		}
-
-		if (openedModals.includes(header.content)) {
 			body.classList.add('modal-open');
 			disableBodyScroll(modalContentRef.current as any);
-		} else if (openedModals.length < 1) {
+		} else {
 			body.classList.remove('modal-open');
 			clearAllBodyScrollLocks();
 		}
 
-		return () => {
-			removeOpenedModal(header.content);
-		};
-	}, [isOpened, openedModals]);
+		modalContentRef.current?.scrollTo({ top: 0 });
+	}, [isOpened]);
 
 	const closeWithClickAway = (e: any) => {
 		if (modalWrapperRef.current && e.target.contains(modalWrapperRef.current)) {
@@ -122,19 +109,7 @@ export const Modal: React.FC<IModalProps> = ({
 	};
 
 	useEffect(() => {
-		if (isOpened) {
-			setCurrentPage(controller.router.currentPage);
-		}
-
-		return () => {
-			setCurrentPage('');
-		};
-	}, [isOpened]);
-
-	useEffect(() => {
-		if (currentPage !== controller.router.currentPage) {
-			closeLastModal();
-		}
+		closeAllModals();
 	}, [controller.router.currentPage]);
 
 	if (!isOpened) return null;

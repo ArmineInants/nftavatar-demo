@@ -17,18 +17,4 @@ export class ModalController {
 			this.onCancelMethods[i]();
 		}
 	};
-
-	public closeLastModal = (): void => {
-		this.onCancelMethods.length && this.onCancelMethods[this.onCancelMethods.length - 1]();
-	};
-
-	public addOpenedModal = (element: React.ReactElement | string): void => {
-		this.openedModals.push(element);
-	};
-
-	public removeOpenedModal = (element: React.ReactElement | string): void => {
-		this.openedModals = this.openedModals.filter((el) => {
-			return el !== element;
-		});
-	};
 }
