@@ -16,4 +16,8 @@ export class ModalController {
 			this.onCancelMethods[i]();
 		}
 	};
+
+	public closeLastModal = (): void => {
+		this.onCancelMethods.length && this.onCancelMethods[this.onCancelMethods.length - 1]();
+	};
 }
