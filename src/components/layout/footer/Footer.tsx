@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
 							<li className={style.usefulLinks__list__item}>
 								<Link
 									to={ERoute.Main}
-									onClick={() => viewportScrollTo('how-it-works')}
+									onClick={() => viewportScrollTo('how-it-works-section')}
 								>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
