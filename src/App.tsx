@@ -35,7 +35,6 @@ const App: React.FC = observer(() => {
 	const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
 
 	useEffect(() => {
-		console.log(currentPage)
 		closeAllModals();
 		window.scrollTo({
 			top: 0,
