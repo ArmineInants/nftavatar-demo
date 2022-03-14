@@ -1,6 +1,5 @@
 export class ModalController {
 	private onCancelMethods: (() => void)[] = [];
-	openedModals: (React.ReactElement | string)[] = [];
 
 	public addOnCancelMethod = (method: () => void): void => {
 		if (this.onCancelMethods.includes(method))

@@ -74,18 +74,11 @@ export const Modal: React.FC<IModalProps> = ({
 	const modalContentRef = createRef<HTMLDivElement>();
 
 	useEffect(() => {
-		if (isOpened) {
-			addOnCancelMethod(onCancel);
-		}
+		addOnCancelMethod(onCancel);
 
 		return () => {
 			removeOnCancelMethod(onCancel);
 		};
-	}, [isOpened]);
-
-
-	useEffect(() => {
-		modalContentRef.current?.scrollTo({ top: 0 });
 	}, []);
 
 	useEffect(() => {
