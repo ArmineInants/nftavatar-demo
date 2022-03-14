@@ -65,7 +65,11 @@ export const Modal: React.FC<IModalProps> = ({
 	contentClassNames = [],
 	isTransparentHeader = false,
 }) => {
-	const { addOnCancelMethod, removeOnCancelMethod } = controller.modal;
+	const {
+		addOnCancelMethod,
+		removeOnCancelMethod,
+		closeAllModals,
+	} = controller.modal;
 	const modalWrapperRef = useRef(null);
 	const modalContentRef = createRef<HTMLDivElement>();
 
@@ -96,6 +100,10 @@ export const Modal: React.FC<IModalProps> = ({
 			onCancel();
 		}
 	};
+
+	useEffect(() => {
+		closeAllModals();
+	}, [controller.router.currentPage]);
 
 	if (!isOpened) return null;
 
