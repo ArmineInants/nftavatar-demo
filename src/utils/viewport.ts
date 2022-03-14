@@ -19,11 +19,10 @@ export const elementInViewport = (el: any) => {
 };
 
 export const viewportScrollTo = (elementId: string) => {
-	const el = document.getElementById(elementId);
-	if (!el) return;
-	// el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-	// const bodyCoordinates = document.body.getBoundingClientRect();
-	// const coordinates = el.getBoundingClientRect();
-
-	window.scrollTo(0, el.offsetTop - 100);
+	setTimeout(() => {
+		const el = document.getElementById(elementId);
+		if (!el) return;
+	
+		window.scrollTo(0, el.offsetTop - 100);
+	}, 0);
 };
