@@ -19,6 +19,12 @@ export enum ESaleStageState {
 	SoldOut,
 }
 
+export enum ESalePhaseTitle {
+	phase1 = 'Phase 1',
+	phase2 = 'Phase 2',
+	auction = 'Dutch Auction',
+}
+
 interface IPresale {
 	left: number | undefined;
 	price: number | undefined;
@@ -29,6 +35,14 @@ interface IPresale {
 interface IUserReservedItems {
 	count: number;
 	isLocked: boolean;
+}
+
+export interface IPhase {
+	title: ESalePhaseTitle;
+	state: ESaleStageState;
+	startPrice: number;
+	quantity: number;
+
 }
 
 export class ReservesController {
@@ -46,6 +60,7 @@ export class ReservesController {
 		price: number;
 		quantity: number;
 	}[];
+	phases: {[key: number]: IPhase};
 
 	pendingTimeout: any = null;
 	refreshInterval: any = null;
@@ -72,7 +87,72 @@ export class ReservesController {
 				price: 0.1,
 				quantity: 1500,
 			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.11,
+				quantity: 500,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.12,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.13,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.14,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.15,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.16,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.17,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.18,
+				quantity: 1000,
+			},
+			{
+				state: ESaleStageState.Pending,
+				price: 0.19,
+				quantity: 1000,
+			},
 		];
+		this.phases = {
+			1: {
+				title: ESalePhaseTitle.phase1,
+				state: ESaleStageState.Live,
+				startPrice: 0.1,
+				quantity: 1500,
+			},
+			2: {
+				title: ESalePhaseTitle.phase2,
+				state: ESaleStageState.Pending,
+				startPrice: 0.2,
+				quantity: 500,
+			},
+			3: {
+				title: ESalePhaseTitle.auction,
+				state: ESaleStageState.Pending,
+				startPrice: 0.8,
+				quantity: 1000,
+			},
+		}
 
 		reaction(
 			() => [this.presale],
@@ -87,21 +167,21 @@ export class ReservesController {
 	setFinals = () => {
 		this.finalStageSteps.forEach((step, index) => {
 			if (this.presale.price === undefined || this.presale.left === undefined) return;
-			// const condition = (Number((this.presale.price - 0.1).toFixed(2)) / 2) * 100;
+			const condition = (Number((this.presale.price - 0.1).toFixed(2)) / 10) * 100;
 
-			// if (index === condition) {
-			//TODO: откоментить, когда все протестируется
-			if (this.presale.left <= 0) {
+			if (index === condition) {
+				//TODO: откоментить, когда все протестируется
+				if (this.presale.left <= 0) {
+					return (step.state = ESaleStageState.SoldOut);
+				}
+				step.state = ESaleStageState.Live;
+				step.quantity = this.presale.left;
+				return;
+			} else if (index < condition) {
 				return (step.state = ESaleStageState.SoldOut);
+			} else {
+				return (step.state = ESaleStageState.Pending);
 			}
-			step.state = ESaleStageState.Live;
-			step.quantity = this.presale.left;
-			return;
-			// } else if (index < condition) {
-			// 	return (step.state = ESaleStageState.SoldOut);
-			// } else {
-			// 	return (step.state = ESaleStageState.Pending);
-			// }
 		});
 	};
 

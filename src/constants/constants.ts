@@ -21,6 +21,12 @@ export const STAGING_CONFIG = {
 		sold: 0,
 		total: 1500,
 	},
+	2: {
+		left: 1500,
+		price: 0.1,
+		sold: 0,
+		total: 1500,
+	},
 };
 
 export const CONTRACT_ADDRESSES = [
