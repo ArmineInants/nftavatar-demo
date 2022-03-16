@@ -598,6 +598,7 @@
                 "title": "Roadmap"
             },
             "subscribeForUpdate": {
+                "description": "Join our subscribers list to get the latest news, updates and reminders about important events.",
                 "description1": "Join our subscribers list to get the latest news, updates",
                 "description2": "and reminders about important events.",
                 "emailAlreadyExist": "This email is already on the list",
