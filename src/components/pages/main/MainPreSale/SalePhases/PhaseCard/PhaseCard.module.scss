@@ -26,10 +26,9 @@
         bottom: -4px;
         z-index: 0;
         border-radius: 20px;
-        background: linear-gradient(180deg, #FFFFFF 0%, #120C40 100%);
-
-
+        background: linear-gradient(180deg, #FFFFFF 82.29%, rgba(255, 255, 255, 0.15) 100%);
     }
+
     .cardInner {
         position: absolute;
         top: 0;
@@ -119,7 +118,7 @@
 
 .live {
     .border {
-        background: linear-gradient(180deg, #FFC404 0%, #120C40 100%);
+        background: linear-gradient(180deg, #FFC404 61.98%, rgba(255, 196, 4, 0.15) 100%);
     }
     .avatarWrap {
         background-image: url('../components/ellipse-yellow.png');
