@@ -1,0 +1,219 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+@mixin wrapperMixin() {
+    border-radius: 20px;
+    width: 100%;
+
+    padding: 10px 16px 23px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@mixin priceMixin($top) {
+    font-size: 42px;
+    line-height: 110%;
+    font-style: italic;
+    font-weight: 600;
+    z-index: 3;
+
+
+    background: -webkit-linear-gradient(#FFFFFF, #A9AAC0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    position: relative;
+
+    top: $top;
+
+    .eth {
+        font-size: 16px;
+        margin-right: 1px;
+
+        margin-left: -5px;
+        text-shadow: none;
+    }
+}
+
+@mixin quantityWrapper($titleColor) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    &__title {
+        color: $titleColor;
+
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 110%;
+        font-style: italic;
+    }
+
+    &__amount {
+        font-style: italic;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 110%;
+        width: 45px;
+        text-align: center;
+
+        // margin-right: 1px;
+        span {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    &__amountsWrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        margin-bottom: -3px;
+
+        &__rarity {
+            font-style: italic;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 110%;
+
+            color: #FFFFFF;
+
+            margin-top: 8px;
+        }
+
+        p {
+            font-size: 12px;
+            line-height: 18px;
+            color: #FFFFFF;
+
+            span {
+                color: #7AC033;
+            }
+        }
+    }
+
+    &__lastSoldOut {
+        margin-bottom: 21px;
+        margin-top: 37px;
+    }
+}
+
+.wrapper {
+    @include wrapperMixin();
+
+    background: #0B0E42;
+    background: rgba(34, 27, 88, 0.92);
+    border-radius: 12px;
+    color: white;
+
+    justify-content: space-between;
+
+    width: 72px;
+    height: 97px;
+
+    .soldOutImage {
+        width: 100%;
+    }
+
+    .price {
+        @include priceMixin(25px);
+    }
+
+    .quantityWrapper {
+        @include quantityWrapper(#765FA3);
+    }
+}
+
+.liveWrapper {
+    @include wrapperMixin();
+
+    .price {
+        font-size: 42px;
+        line-height: 110%;
+        font-style: italic;
+        font-weight: 600;
+        z-index: 3;
+        position: relative;
+        top: 25px;
+        text-shadow: #e7a780 1px 1px 0px;
+        color: white;
+        .eth {
+            background: linear-gradient(90deg, #FFFFFF, #ffc7a7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 16px;
+            padding-right: 1px;
+            margin-left: -5px;
+            text-shadow: none;
+        }
+    }
+
+    .liveText {
+        color: #5B2100;
+
+        font-style: italic;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 110%;
+
+        margin-top: 16px
+    }
+
+    .quantityWrapper {
+        @include quantityWrapper(rgba(255, 255, 255, 0.6));
+
+        margin-top: 16px;
+    }
+}
+
+@keyframes move-up-down {
+    0% {
+        transform: translate(0px, 0px);
+    }
+    50% {
+        transform: translate(0px, -5px);
+    }
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+.forMainPage {
+    .wrapper {
+        width: 150px;
+    }
+
+    .liveWrapper {
+        width: 150px;
+    }
+
+    .price {
+        font-size: 32px;
+        top: 25px;
+
+        .eth {
+            font-size: 12px;
+        }
+    }
+    .soldOutImage {
+        top: -10px;
+        img {
+            width: 115px;
+        }
+    }
+    .liveWrapper {
+        .price {
+            font-size: 42px;
+            .eth {
+                font-size: 16px;
+            }
+        }
+    }
+}

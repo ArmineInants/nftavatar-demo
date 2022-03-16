@@ -12,7 +12,7 @@ import { controller } from 'controllers/RootController';
 const pointsCount = 3;
 
 export const SalePhases: React.FC = () => {
-	const {phases} = controller.home.reserveController;
+	const {phases, activePhaseSteps, phase2steps} = controller.home.reserveController;
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
@@ -86,8 +86,8 @@ export const SalePhases: React.FC = () => {
 					<ConstrainedBox boxClass={style.box}>
 						<div className={style.wrapper}>
 							<div className={style.phasesWrap} ref={sliderContentWrapper}>
-								<PhaseCard phase={phases[1]} />
-								<PhaseCard phase={phases[2]} />
+								<PhaseCard phase={phases[1]} stages={activePhaseSteps} />
+								<PhaseCard phase={phases[2]} stages={phase2steps} />
 								<PhaseCard phase={phases[3]} />
 							</div>
 						</div>

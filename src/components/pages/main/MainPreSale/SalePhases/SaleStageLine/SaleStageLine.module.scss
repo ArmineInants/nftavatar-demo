@@ -1,0 +1,40 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.scrollWrapper {
+    display: block;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 26px 30px 42px;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    width: 100%;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(10, 72px);
+    grid-gap: 16px;
+    z-index: 2;
+
+    align-items: flex-end;
+
+    position: relative;
+
+    .ethStepsContainer {
+        position: absolute;
+
+        bottom: -45px;
+        left: 65px;
+
+        &__1 {
+            position: relative;
+            left: 8px;
+        }
+    }
+}

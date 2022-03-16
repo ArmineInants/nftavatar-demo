@@ -155,8 +155,114 @@ $cardPaddingTopMobile: 20px;
 .phasesWrap {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding-top: 48px;
+    @include respond-to($tablet) {
+        width: 1290px;
+    }
+    @include respond-to('(max-width: 1179px)') {
+        width: 1220px;
+    }
+    @include respond-to('(max-width: 1030px)') {
+        width: 1150px;
+    }
+    @include respond-to('(max-width: 880px)') {
+        width: 1090px;
+    }
+    @include respond-to('(max-width: 800px)') {
+        width: 1060px;
+    }
+
+
+    @include respond-to($mobile) {
+        width: 1220px;
+        padding-top: $cardPaddingTopMobile;
+    }
+    @include respond-to('(max-width: 700px)') {
+        width: 1150px;
+    }
+    @include respond-to('(max-width: 600px)') {
+        width: 1100px;
+    }
+    @include respond-to('(max-width: 500px)') {
+        width: 1050px;
+    }
+    @include respond-to($mobile) {
+        width: 1030px;
+    }
+}
+
+.navigation {
+    @include respond-to($mobile) {
+        position: absolute;
+        top: calc(#{$cardHeightMobile} + #{$cardPaddingTopMobile} + 32px);
+    }
+}
+
+.navigationWrapper {
+    margin-top: 26px;
+    display: flex;
+    justify-content: center;
+
+    .navigationButton {
+        display: flex;
+        position: relative;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.3;
+        cursor: not-allowed;
+
+        svg {
+            transition: fill 0.2s ease-in;
+        }
+
+        &:hover {
+            svg {
+                fill: #56CCF2 !important;
+            }
+        }
+
+        &.navActive {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+
+        &.navLeft {
+            transform: rotate(180deg);
+        }
+
+    }
+
+    .progressBar {
+        padding: 0px 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .progressPoint {
+            width: 12px;
+            height: 12px;
+            transform: rotate(45deg);
+            background-color: rgba(69, 142, 201, 0.5);
+            margin: 0 10px;
+            transition: background-color 0.2s ease-in;
+
+            &:hover {
+                background-color: #458EC9;
+            }
+
+            &.activeProgressPoint {
+                width: 18px;
+                height: 18px;
+                max-width: 18px;
+                max-height: 18px;
+                background: #56CCF2;
+            }
+        }
+    }
 }
 
 

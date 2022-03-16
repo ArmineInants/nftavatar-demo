@@ -31,8 +31,8 @@ const assets = {
 };
 
 export const MainScreen: React.FC = observer(() => {
-	const { finalStageSteps } = controller.home.reserveController;
-	const status = finalStageSteps[0].state;
+	const { activePhaseSteps } = controller.home.reserveController;
+	const status = activePhaseSteps[0].state;
 
 	// const [currentImage, setCurrentImage] = useState(1);
 	// const { openVideoModal } = controller.home.video;
