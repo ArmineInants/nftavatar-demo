@@ -27,6 +27,7 @@ const App: React.FC = observer(() => {
 	const { isRegistered } = controller.currentUser;
 	const { isRightNetwork } = web3Controller;
 	const { removeItem } = controller.storage;
+	const { closeAllModals } = controller.modal;
 
 	//Чтобы подписка метамаска в приложении не открывалась после логаута
 	window.onload = () => removeItem('userLogout');
@@ -34,6 +35,7 @@ const App: React.FC = observer(() => {
 	const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
 
 	useEffect(() => {
+		closeAllModals();
 		window.scrollTo({
 			top: 0,
 		});
