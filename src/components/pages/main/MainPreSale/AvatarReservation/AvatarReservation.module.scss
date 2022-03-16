@@ -1302,12 +1302,21 @@
     border: 4px solid #FFC404;
     box-shadow: 0 0 14px rgba(255, 196, 4, 0.5), 0 0 30px #FFC404;
     border-radius: 20px;
-    overflow: hidden;
     margin-top: 64px;
+    position: relative;
 
-    &__image {
-        margin: -2px;
-        height: calc(100% + 4px);
+    &__illustration {
+        border: 4px solid #FFC404;
+        border-right: none;
+        margin: -4px;
+        overflow: hidden;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+
+        &__image {
+            margin: -2px;
+            height: calc(100% + 4px);
+        }
     }
 
     &__content {
@@ -1315,8 +1324,9 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 100%;
+        flex: 1;
         color: #fff;
+        z-index: 2;
 
         .upperText {
             font-style: normal;
@@ -1446,14 +1456,32 @@
         }
     }
 
+    &__blur {
+        position: absolute;
+        right: -62px;
+        bottom: -129px;
+        background: rgba(124, 24, 160, 0.3);
+        filter: blur(200px);
+        width: 518px;
+        height: 518px;
+    }
+
     @include respond-to($tablet) {
         flex-direction: column;
         height: unset;
 
-        &__image {
-            margin: 0 -2px;
-            width: calc(100% + 4px);
-            height: unset;
+        &__illustration {
+            border: 4px solid #FFC404;
+            border-bottom: none;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border-bottom-left-radius: 0;
+
+            &__image {
+                margin: 0 -2px;
+                width: calc(100% + 4px);
+                height: unset;
+            }
         }
 
         &__content {
@@ -1462,6 +1490,12 @@
             .reserveButton {
                 margin-top: 38px;
             }
+        }
+
+        &__blur {
+            position: absolute;
+            right: -6px;
+            bottom: -76px;
         }
     }
 
