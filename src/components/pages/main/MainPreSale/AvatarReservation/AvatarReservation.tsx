@@ -62,6 +62,7 @@ export const AvatarReservation: React.FC = observer(() => {
 		isPresaleDateNotExpired || presale.left === undefined
 			? numberWithSpaces(STAGING_CONFIG['1'].left)
 			: numberWithSpaces(presale.left);
+	const date = 'March 20';
 
 	const maxCount = 5;
 	const avatarsLeft = maxCount - Number(userState.reserved);
@@ -90,7 +91,7 @@ export const AvatarReservation: React.FC = observer(() => {
 
 	const onAvatarReserve = async () => {
 		if (isPresaleDateNotExpired) {
-			controller.toast.makeToast(`Pre-sale start: Feb 27, ${time} PM EST`, 'date');
+			controller.toast.makeToast(`Phase 1 start: ${date}, ${time} PM EST`, 'date');
 		} else {
 			await reserve(reservedAvatarsCount);
 		}
@@ -218,7 +219,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									<>
 										<div className={style.rightBlock__header}>
 											<span className={'accentText'}>
-												March 20
+												{date}
 											</span>
 											{` ${time} PM EST`}
 										</div>
@@ -283,7 +284,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							0.1 ETH
 						</div>
 						{
-							!avatarsLeft ? (
+							avatarsLeft ? (
 								<>
 									<div className={style.counter}>
 										<button
