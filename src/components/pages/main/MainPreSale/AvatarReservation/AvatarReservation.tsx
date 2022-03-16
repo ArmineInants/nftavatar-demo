@@ -174,10 +174,10 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.title__status}>
 							{props.status}
 							<picture className={style.title__status__outline}>
-								<source srcSet={outlineIconMob} media="(max-width: 767px)" />
-								<source srcSet={outlineIconTab} media="(max-width: 1279px)" />
+								<source srcSet={props.outlineMobile} media="(max-width: 767px)" />
+								<source srcSet={props.outlineTablet} media="(max-width: 1279px)" />
 								<img
-									src={outlineIconDesk}
+									src={props.outline}
 									alt="outline"
 									className={classNames(style.title__status__outline__icon)}
 									loading={'lazy'}
@@ -224,13 +224,13 @@ export const AvatarReservation: React.FC = observer(() => {
 										</div>
 										<div className={style.timer}>
 											<Timer
-													title={''}
-													deadlineDate={presaleDate}
-													theme={'default'}
-													isReminderVisible={false}
-													showStage={false}
-													noBackground={true}
-													compact={true}
+												title={''}
+												deadlineDate={presaleDate}
+												theme="default"
+												isReminderVisible={false}
+												showStage={false}
+												noBackground
+												compact
 											/>
 										</div>
 									</>
@@ -275,79 +275,89 @@ export const AvatarReservation: React.FC = observer(() => {
 							/>
 						</picture>
 					</div>
-					{
-						avatarsLeft ? (
-							<div className={style.block__content}>
-								<div className={style.upperText}>
-									Get your novatar
-								</div>
-								<div className={style.price}>0.1 ETH</div>
-								<div className={style.counter}>
-									<button
+					<div className={style.block__content}>
+						<div className={style.upperText}>
+							Get your novatar
+						</div>
+						<div className={style.price}>
+							0.1 ETH
+						</div>
+						{
+							!avatarsLeft ? (
+								<>
+									<div className={style.counter}>
+										<button
 											onClick={decreaseAmount}
 											className={style.controlButton}
 											disabled={reservedAvatarsCount <= 1 || isPending}
 											title={
 												reservedAvatarsCount <= 1
-														? 'You cannot select less than 1 Avatar'
-														: undefined
+													? 'You cannot select less than 1 Avatar'
+													: undefined
 											}
-									>
-										<Box className={style.buttonBox} />
-										<MinusIcon className={style.plusMinus} />
-									</button>
-									<div className={style.number}>{reservedAvatarsCount}</div>
-									<button
+										>
+											<Box className={style.buttonBox} />
+											<MinusIcon className={style.plusMinus} />
+										</button>
+										<div className={style.number}>{reservedAvatarsCount}</div>
+										<button
 											onClick={increaseAmount}
 											className={style.controlButton}
 											disabled={
-													reservedAvatarsCount === avatarsLeft || isPending
+												reservedAvatarsCount === avatarsLeft || isPending
 											}
 											title={
 												reservedAvatarsCount === avatarsLeft
-														? `You cannot select more than ${avatarsLeft} Avatars`
-														: undefined
+													? `You cannot select more than ${avatarsLeft} Avatars`
+													: undefined
 											}
+										>
+											<Box className={style.buttonBox} />
+											<PlusIcon className={style.plusMinus} />
+										</button>
+									</div>
+									<p className={style.warning}>
+										Maximum 5 Novatars
+									</p>
+									<Button
+										classNames={[style.reserveButton]}
+										onClick={onAvatarReserve}
+										id={'reserve_avatar'}
+										disabled={isPending}
+										buttonType={'battery'}
+										animated
+										isLoading={isPending}
 									>
-										<Box className={style.buttonBox} />
-										<PlusIcon className={style.plusMinus} />
-									</button>
-								</div>
-								<p className={style.warning}>Maximum 5 Novatars</p>
-								<Button
-									classNames={[style.reserveButton]}
-									onClick={onAvatarReserve}
-									id={'reserve_avatar'}
-									disabled={isPending}
-									buttonType={'battery'}
-									animated
-									isLoading={isPending}
-								>
-									Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
-								</Button>
-								<p className={style.novatarsLeft}>
-									<span className={'accentText'}>{stageLeft} </span>Novatars
-									are available
-								</p>
-							</div>
-						) : (
-							<div className={classNames(style.rightBlock, style.notAvailable)}>
-								<div className={style.description}>0.1 ETH</div>
-								<div className={style.counter}>
-									<BoxMinus className={style.buttonBox} />
-									<div className={style.number}>5</div>
-									<BoxPlus className={style.buttonBox} />
-								</div>
-								<p className={style.youGot}>
-									<span className={'accentText'}>you got </span>
-									<br />5 Novatars
-								</p>
-								<p className={style.bottomText}>
-									You have reached the max limit of Novatars per wallet
-								</p>
-							</div>
-						)
-					}
+										Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
+									</Button>
+									<p className={style.novatarsLeft}>
+										<span className={'accentText'}>{stageLeft} </span>
+										Novatars
+										are available
+									</p>
+								</>
+							) : (
+								<>
+									<div className={style.counter}>
+										<BoxMinus />
+										<div className={style.number}>
+											5
+										</div>
+										<BoxPlus />
+									</div>
+									<p className={style.warning}>Maximum 5 Novatars</p>
+									<p className={style.youGot}>
+										<span className={'accentText'}>you got </span>
+										<br />
+										5 Novatars
+									</p>
+									<p className={style.bottomText}>
+										You have reached the max limit of Novatars per wallet
+									</p>
+								</>
+							)
+						}
+					</div>
 					<div className={style.block__blur} />
 				</div>
 				{status === ESaleStageState.SoldOut && (
