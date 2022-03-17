@@ -208,13 +208,6 @@ $cardPaddingTopMobile: 20px;
     }
 }
 
-.navigation {
-    @include respond-to($mobile) {
-        position: absolute;
-        top: calc(#{$cardHeightMobile} + #{$cardPaddingTopMobile} + 32px);
-    }
-}
-
 .navigationWrapper {
     margin-top: 26px;
     display: flex;

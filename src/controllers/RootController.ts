@@ -145,6 +145,10 @@ export class RootController {
 					});
 				}
 
+			},
+			setPhaseSoldout: () => {
+				this.home.reserveController.activePhase = '2';
+				this.home.reserveController.setFinals();
 			}
 		};
 	}
