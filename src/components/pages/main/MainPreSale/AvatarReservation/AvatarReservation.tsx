@@ -17,7 +17,7 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as Box } from './components/mini-box.svg';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
-import { STAGING_CONFIG } from 'constants/constants';
+// import { STAGING_CONFIG } from 'constants/constants';
 
 import outlineIconDesk from './components/outline-desktop.svg';
 import outlineLiveIconDesk from './components/outline-live-dektop.svg';
@@ -45,23 +45,22 @@ export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
-	const { presale, reserve, activePhaseSteps, reservationPending } =
+	const { reserve, currentSale, reservationPending } =
 		controller.home.reserveController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
-	const status = activePhaseSteps[0].state;
-	// const [isBuying, setIsBuying] = useState(false);
+	console.log('currentSale', { ...currentSale });
+	const status: any = 1;
+	// const status = currentSale.state;
 	const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
 	let time = '2:00';
 	if (isInWishlist && isRegistered) {
 		time = '1:45';
 	}
-	const stageLeft =
-		isPresaleDateNotExpired || presale.left === undefined
-			? numberWithSpaces(STAGING_CONFIG['1'].left)
-			: numberWithSpaces(presale.left);
+	const stageLeft = numberWithSpaces(currentSale.quantity);
 	const date = 'March 20';
+	const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Live;
 
 	const maxCount = 5;
 	const avatarsLeft = maxCount - Number(userState.reserved);
@@ -90,7 +89,10 @@ export const AvatarReservation: React.FC = observer(() => {
 
 	const onAvatarReserve = async () => {
 		if (isPresaleDateNotExpired) {
-			controller.toast.makeToast(`Phase 1 start: ${date}, ${time} PM EST`, 'date');
+			controller.toast.makeToast(isSoon
+				? 'The sales will start soon, stay tuned!'
+				: `Phase 1 start: ${date}, ${time} PM EST`, 'date'
+			);
 		} else {
 			await reserve(reservedAvatarsCount);
 		}
@@ -205,9 +207,19 @@ export const AvatarReservation: React.FC = observer(() => {
 									{stageLeft}
 								</div>
 								<div className={style.leftBlock__content__label}>
-									Novatars
-									<br />
-									are available
+									{isSoon ? (
+										<>
+											Novatars will be
+											<br />
+											available soon...
+										</>
+									) : (
+										<>
+											Novatars
+											<br />
+											are available
+										</>
+									)}
 								</div>
 							</div>
 						</div>
@@ -280,7 +292,7 @@ export const AvatarReservation: React.FC = observer(() => {
 							Get your novatar
 						</div>
 						<div className={style.price}>
-							0.1 ETH
+							{`${currentSale.price} ETH`}
 						</div>
 						{
 							avatarsLeft ? (
@@ -328,12 +340,14 @@ export const AvatarReservation: React.FC = observer(() => {
 										animated
 										isLoading={isPending}
 									>
-										Total {(0.1 * reservedAvatarsCount).toFixed(1)} ETH
+										Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH
 									</Button>
 									<p className={style.novatarsLeft}>
 										<span className={'accentText'}>{stageLeft} </span>
-										Novatars
-										are available
+										{isSoon
+											? 'Novatars will be available soon...'
+											: 'Novatars are available'
+										}
 									</p>
 								</>
 							) : (
@@ -415,7 +429,9 @@ export const AvatarReservation: React.FC = observer(() => {
 								/>
 							</picture>
 							<div className={style.rightBlock}>
-								<div className={style.description}>0.1 ETH</div>
+								<div className={style.description}>
+									{`${currentSale.price} ETH`}
+								</div>
 								<div className={style.stageText}>
 									<div />
 									<span className={style.lightblue}>Wishlist is sold out</span>
