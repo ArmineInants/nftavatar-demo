@@ -16,14 +16,32 @@ import { observer } from 'mobx-react-lite';
 const pointsCount = 3;
 
 export const SalePhases: React.FC = observer(() => {
-	const {phases, phase1steps, phase2steps} = controller.home.reserveController;
+	const {phases, phase1steps, phase2steps, activePhase} = controller.home.reserveController;
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
-	// const slideContentWidth = 1032;
+	const activePhaseWrapper = useRef<HTMLDivElement>(null);
+	const passivePhaseWrapper = useRef<HTMLDivElement>(null);
 
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
 	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
+
+	useEffect(() => {
+		const stagesWrapper = sliderElement.current;
+		const liveWrapper = activePhaseWrapper.current;
+		if (liveWrapper && stagesWrapper && onMobile && activePhase !== '1' ) {
+			let containerWidth = 360;
+			if (window.innerWidth < 360) {
+				containerWidth = 0;
+			}
+			stagesWrapper.scrollTo({
+				left:
+					window.innerWidth / 2 +
+					liveWrapper.offsetWidth / 2 -
+					containerWidth / 2,
+			});
+		}
+	}, [activePhaseWrapper.current, sliderElement.current, activePhase]);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!sliderElement?.current) return;
@@ -90,16 +108,20 @@ export const SalePhases: React.FC = observer(() => {
 					<ConstrainedBox boxClass={style.box}>
 						<div className={style.wrapper}>
 							<div className={style.phasesWrap} ref={sliderContentWrapper}>
-								<PhaseCard
-									phase={phases[1]}
-									stages={phase1steps}
-									image={phaseFirstIllustration}
-								/>
-								<PhaseCard
-									phase={phases[2]}
-									stages={phase2steps}
-									image={phaseSecondIllustration}
-								/>
+								<div ref={activePhase === '1' ? activePhaseWrapper : passivePhaseWrapper}>
+									<PhaseCard
+										phase={phases[1]}
+										stages={phase1steps}
+										image={phaseFirstIllustration}
+									/>
+								</div>
+								<div ref={activePhase === '2' ? activePhaseWrapper : passivePhaseWrapper}>
+									<PhaseCard
+										phase={phases[2]}
+										stages={phase2steps}
+										image={phaseSecondIllustration}
+									/>
+								</div>
 								<DutchAuctionCard
 									phase={phases[3]}
 								/>
