@@ -25,8 +25,7 @@ const assets = {
 
 export const MainScreen: React.FC = observer(() => {
 	const { finalStageSteps } = controller.home.reserveController;
-	let status = finalStageSteps[0].state;
-	status = 1;
+	const status = finalStageSteps[0].state;
 
 	const Square = () => <div className={style.square} />;
 
