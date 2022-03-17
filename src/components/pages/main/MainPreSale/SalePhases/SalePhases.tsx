@@ -11,11 +11,12 @@ import DutchAuctionCard from './DutchAuctionCard';
 import phaseFirstIllustration from './components/phase-1.png';
 import phaseSecondIllustration from './components/phase-2.png';
 import { controller } from 'controllers/RootController';
+import { observer } from 'mobx-react-lite';
 
 const pointsCount = 3;
 
-export const SalePhases: React.FC = () => {
-	const {phases, activePhaseSteps, phase2steps} = controller.home.reserveController;
+export const SalePhases: React.FC = observer(() => {
+	const {phases, phase1steps, phase2steps} = controller.home.reserveController;
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
@@ -91,7 +92,7 @@ export const SalePhases: React.FC = () => {
 							<div className={style.phasesWrap} ref={sliderContentWrapper}>
 								<PhaseCard
 									phase={phases[1]}
-									stages={activePhaseSteps}
+									stages={phase1steps}
 									image={phaseFirstIllustration}
 								/>
 								<PhaseCard
@@ -149,4 +150,4 @@ export const SalePhases: React.FC = () => {
 			</div>
 		</section>
 	);
-};
+});
