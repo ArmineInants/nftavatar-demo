@@ -157,9 +157,25 @@ $cardPaddingTopMobile: 20px;
     flex-direction: row;
     justify-content: flex-start;
     padding-top: 48px;
+
+    & > div {
+        width: 360px;
+    }
+
+    @include respond-to($laptop) {
+        & > div {
+            width: 330px;
+        }
+    }
+
     @include respond-to($tablet) {
         width: 1290px;
+
+        & > div {
+            width: 328px;
+        }
     }
+
     @include respond-to('(max-width: 1179px)') {
         width: 1220px;
     }

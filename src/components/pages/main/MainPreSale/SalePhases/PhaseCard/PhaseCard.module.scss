@@ -5,18 +5,11 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 360px;
     height: 636px;
     text-align: center;
     color: white;
     border: 4px solid transparent;
     margin-right: 28px;
-    @include respond-to($laptop) {
-        width: 330px;
-    }
-    @include respond-to($tablet) {
-        width: 328px !important;
-    }
 
     .border {
         position: absolute;
@@ -67,19 +60,14 @@
         background-image: url('../components/ellipse-white.png');
         background-size: cover;
         position: relative;
-        &:after {
-            content: '';
+
+        .image {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('../components/phase1-avatar.png');
-            background-size: contain;
-            background-position: center;
-            background-repeat: no-repeat;
         }
-
     }
     .bottomBlock {
         display: flex;
@@ -110,7 +98,9 @@
         letter-spacing: 0.02em;
         text-transform: uppercase;
     }
-
+    .soldoutLine {
+        display: none;
+    }
 }
 .soon {
     opacity: 0.4;
@@ -128,29 +118,32 @@
     }
 }
 .soldout {
-    &:before {
-        content: '';
-        position: absolute;
-        top: -4px;
-        left: -4px;
-        width: 261.33px;
-        height: 40.32px;
-        border-top-left-radius: 20px;
-        z-index: 3;
-        background-image: url('../components/soldout-line1.png');
-        background-size: cover;
+    .avatarWrap {
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('../components/soldout-lines.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
     }
-    &:after {
-        content: '';
+    .soldoutLine {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         position: absolute;
-        bottom: -4px;
-        right: -4px;
-        width: calc(100% + 8px);
-        height: 19.38px;
-        border-bottom-right-radius: 20px;
-        border-bottom-left-radius: 20px;
+        left: 0;
+        right: 0;
+        height: 46px;
         z-index: 3;
-        background-image: url('../components/soldout-line2.png');
+        background-image: url('../components/soldout-line.png');
         background-size: cover;
+        filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.7));
+        color: #221F5C;
     }
 }
