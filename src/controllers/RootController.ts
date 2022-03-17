@@ -37,6 +37,7 @@ import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
 import { isMobileOrTablet } from 'utils/responsive';
 import { UserSubscriptionController } from 'controllers/user/UserSubscriptionController';
+import { ESaleStageState } from './presale/ReserveController';
 
 configure({
 	enforceActions: 'never',
@@ -115,6 +116,34 @@ export class RootController {
 				this.home.reserveController.presale.left = left;
 				this.home.reserveController.setFinals();
 			},
+			setState: (index: number, isLive: boolean) => {
+				this.home.reserveController.activePhaseSteps.forEach((step: any, ind) => {
+					if (ind < index) {
+						step.state = ESaleStageState.SoldOut;
+						step.isActive = false;
+					}
+					if (ind === index) {
+						step.state = isLive ? ESaleStageState.Live : ESaleStageState.Pending;
+						step.isActive = true;
+					}
+					if (ind > index) {
+						step.state = ESaleStageState.Pending;
+						step.isActive = false;
+					}
+				})
+				const stagesWrapper = document.getElementById('stages-wrapper');
+				const liveWrapper = document.getElementById('liveWrapper');
+				if (stagesWrapper && liveWrapper) {
+					stagesWrapper.scrollTo({
+						left:
+							liveWrapper.offsetLeft +
+							stagesWrapper.offsetLeft +
+							liveWrapper.offsetWidth / 2 -
+							stagesWrapper.offsetWidth / 2,
+					});
+				}
+
+			}
 		};
 	}
 

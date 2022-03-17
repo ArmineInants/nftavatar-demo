@@ -131,6 +131,11 @@
             width: 83px;
             height: 98px;
             margin-right: 24px;
+
+            & > span:first-child {
+                font-size: 25px;
+                line-height: 50px;
+            }
             &:last-child {
                 margin-right: 0;
             }
