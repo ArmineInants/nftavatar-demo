@@ -8,11 +8,12 @@ import { map, range, throttle } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { PhaseCard } from './PhaseCard/PhaseCard';
 import { controller } from 'controllers/RootController';
+import { observer } from 'mobx-react-lite';
 
 const pointsCount = 3;
 
-export const SalePhases: React.FC = () => {
-	const {phases, activePhaseSteps, phase2steps} = controller.home.reserveController;
+export const SalePhases: React.FC = observer(() => {
+	const {phases, phase1steps, phase2steps} = controller.home.reserveController;
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
@@ -86,7 +87,7 @@ export const SalePhases: React.FC = () => {
 					<ConstrainedBox boxClass={style.box}>
 						<div className={style.wrapper}>
 							<div className={style.phasesWrap} ref={sliderContentWrapper}>
-								<PhaseCard phase={phases[1]} stages={activePhaseSteps} />
+								<PhaseCard phase={phases[1]} stages={phase1steps} />
 								<PhaseCard phase={phases[2]} stages={phase2steps} />
 								<PhaseCard phase={phases[3]} />
 							</div>
@@ -136,4 +137,4 @@ export const SalePhases: React.FC = () => {
 			</div>
 		</section>
 	);
-};
+});
