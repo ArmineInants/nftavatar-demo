@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import { observer } from 'mobx-react-lite';
+import { format, fromUnixTime } from 'date-fns';
 
 import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 import { viewportScrollTo } from 'utils/viewport';
@@ -24,16 +25,21 @@ const assets = {
 };
 
 export const MainScreen: React.FC = observer(() => {
-	const { finalStageSteps } = controller.home.reserveController;
-	const status = finalStageSteps[0].state;
+	const { currentSale } = controller.home.reserveController;
+	const { presaleDate } = controller.home;
+	const status = currentSale.state;
+	// const status:any = 1;
+	const date = format(fromUnixTime(presaleDate), 'd MMMM');
+	const time = format(fromUnixTime(presaleDate), 'h:mm');
+	// const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Pending;
 
 	const Square = () => <div className={style.square} />;
 
 	return (
 		<section className={classNames(style.mainScreen, {
-			[style.soldOut]:status === ESaleStageState.SoldOut,
-			[style.notStarted]:status === ESaleStageState.Pending,
-			[style.started]:status === ESaleStageState.Live,
+			[style.soldOut]: status === ESaleStageState.SoldOut,
+			[style.notStarted]: status === ESaleStageState.Pending,
+			[style.started]: status === ESaleStageState.Live,
 		})}>
 			<picture>
 				<source srcSet={SoldImageMob} media="(max-width: 767px)" />
@@ -89,7 +95,7 @@ export const MainScreen: React.FC = observer(() => {
 											<Square />
 										</div>
 										<div className={style.center__info__yourNovatar__secondRow}>
-											The Sales of 500 Novatars are
+											{`The Sales of ${currentSale.quantity} Novatars are`}
 											<div className={style.center__info__yourNovatar__secondRow__live}>
 												{' NOW LIVE!'}
 											</div>
@@ -121,8 +127,8 @@ export const MainScreen: React.FC = observer(() => {
 									<>
 										<InfoCard
 											icon={<CalendarIcon />}
-											firstLabel="March 20"
-											secondLabel="2:00 PM EST"
+											firstLabel={date}
+											secondLabel={`${time} PM EST`}
 											className={style.center__info__dateBlock}
 										/>
 										<InfoCard
@@ -133,7 +139,7 @@ export const MainScreen: React.FC = observer(() => {
 													className={style.center__info__novatarMini}
 												/>
 											)}
-											firstLabel="0.11 ETH"
+											firstLabel={`${currentSale.price} ETH`}
 											secondLabel="for a Novatar"
 											className={style.center__info__priceBlock}
 										/>
