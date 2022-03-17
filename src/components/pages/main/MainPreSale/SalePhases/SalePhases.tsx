@@ -7,6 +7,9 @@ import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 import { map, range, throttle } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { PhaseCard } from './PhaseCard/PhaseCard';
+import DutchAuctionCard from './DutchAuctionCard';
+import phaseFirstIllustration from './components/phase-1.png';
+import phaseSecondIllustration from './components/phase-2.png';
 import { controller } from 'controllers/RootController';
 
 const pointsCount = 3;
@@ -86,9 +89,19 @@ export const SalePhases: React.FC = () => {
 					<ConstrainedBox boxClass={style.box}>
 						<div className={style.wrapper}>
 							<div className={style.phasesWrap} ref={sliderContentWrapper}>
-								<PhaseCard phase={phases[1]} stages={activePhaseSteps} />
-								<PhaseCard phase={phases[2]} stages={phase2steps} />
-								<PhaseCard phase={phases[3]} />
+								<PhaseCard
+									phase={phases[1]}
+									stages={activePhaseSteps}
+									image={phaseFirstIllustration}
+								/>
+								<PhaseCard
+									phase={phases[2]}
+									stages={phase2steps}
+									image={phaseSecondIllustration}
+								/>
+								<DutchAuctionCard
+									phase={phases[3]}
+								/>
 							</div>
 						</div>
 					</ConstrainedBox>
