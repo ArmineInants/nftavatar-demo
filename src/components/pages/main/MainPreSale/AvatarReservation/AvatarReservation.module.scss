@@ -564,10 +564,15 @@
             }
         }
 
-        .leftBlock {
-            flex: 1;
-            position: relative;
+        .leftBlock,
+        .rightBlock {
             height: 117px;
+            min-height: 117px;
+            flex: 1;
+        }
+
+        .leftBlock {
+            position: relative;
 
             background-image: url('./components/three-avatars.png');
             background-size: cover;
@@ -621,8 +626,6 @@
             flex-direction: column;
             margin-left: 12px;
             justify-content: space-between;
-            flex: 1;
-            height: 117px;
 
             &__header {
                 display: flex;
@@ -731,12 +734,6 @@
         }
 
         .center {
-            .leftBlock,
-            .rightBlock {
-                height: 117px;
-                min-height: 117px;
-            }
-
             .rightBlock {
                 display: flex;
                 flex-direction: row;
