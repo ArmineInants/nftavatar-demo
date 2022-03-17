@@ -115,9 +115,11 @@ export class RootController {
 				this.home.setPresaleDate(new Date().getTime());
 				this.home.reserveController.presale.left = left;
 				this.home.reserveController.setFinals();
+				this.home.reserveController.centalizeSalesCards();
 			},
 			setState: (index: number, isLive: boolean) => {
-				this.home.reserveController.activePhaseSteps.forEach((step: any, ind) => {
+				const activePhaseSteps = this.home.reserveController.activePhase === '1' ? this.home.reserveController.phase1steps : this.home.reserveController.phase2steps;
+				activePhaseSteps.forEach((step: any, ind) => {
 					if (ind < index) {
 						step.state = ESaleStageState.SoldOut;
 						step.isActive = false;
@@ -189,6 +191,7 @@ export class RootController {
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
+		await this.home.reserveController.getPresales();
 		await this.loadFonts();
 		this.reloadWindowIfNeeded();
 
