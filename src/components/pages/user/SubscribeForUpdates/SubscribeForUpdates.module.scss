@@ -1,0 +1,205 @@
+@import "src/styles/common/variables";
+@import "src/styles/common/mixins";
+
+.section {
+
+  display: flex;
+  background: $bgOverlay;
+  height: 390px;
+  @include respond-to($laptop) {
+    height: 350px;
+  }
+  @include respond-to($tablet) {
+    height: unset;
+    flex-direction: column;
+  }
+
+  .textBlock {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: calc(100% - 456px);
+    @include respond-to($laptop) {
+      width: calc(100% - 408px);
+    }
+    @include respond-to($tablet) {
+      width: 100%;
+      padding: 32px 0px;
+    }
+
+    .title {
+      font-size: 48px;
+      line-height: 50px;
+      color: white;
+      text-align: center;
+      padding: 0 45px;
+      @include respond-to($laptop) {
+        font-size: 45px;
+        padding: 0 35px;
+      }
+      @include respond-to($tablet) {
+        font-size: 34px;
+      }
+      @include respond-to($mobile) {
+        font-size: 44px;
+      }
+    }
+
+    .description {
+      padding: 0 35px;
+      margin-top: 24px;
+      font-family: $fontFamilySecond;
+      font-size: 18px;
+      line-height: 28px;
+      color: white;
+      text-align: center;
+      font-weight: 400;
+      @include respond-to($laptop) {
+        padding: 0 16px;
+      }
+
+      @include respond-to($tablet) {
+        margin-top: 16px;
+        font-size: 18px;
+        line-height: 28px;
+      }
+
+      @include respond-to($mobile) {
+        font-size: 18px;
+        line-height: 28px;
+      }
+    }
+  }
+
+  .subscribe {
+    position: relative;
+    height: 390px;
+    width: 456px;
+    @include respond-to($laptop) {
+      height: 350px;
+      width: 408px;
+    }
+    @include respond-to($tablet) {
+      width: 100%;
+      height: 415px;
+    }
+    @include respond-to($mobile) {
+      height: 546px;
+    }
+    @include respond-to($watch) {
+      height: 435px;
+    }
+
+    .backgroundImage {
+      width: 100%;
+      height: 100%;
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .subscribeFormWrapper {
+      position: absolute;
+      bottom: 21px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 164px;
+      @include respond-to($laptop) {
+        height: 158px;
+      }
+
+      @include respond-to($tablet) {
+        bottom: 24px;
+        height: 162px;
+      }
+
+      .subscriptionSuccessful {
+        font-size: 48px;
+        line-height: 50px;
+        font-family: $fontFamilyMain;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        max-width: 342px;
+        color: white;
+
+        @include respond-to($tablet) {
+          text-align: center;
+          margin-bottom: 23px;
+        }
+
+        @include respond-to($mobile) {
+          margin-bottom: 30px;
+          margin-top: 12px;
+          max-width: 325px;
+          text-align: center;
+          font-size: 34px;
+          line-height: 36px;
+        }
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+
+        .textField {
+          width: 264px;
+          @include respond-to($watch) {
+            width: 248px;
+          }
+        }
+
+        .actions {
+          display: flex;
+          flex-direction: column;
+          margin-top: 20px;
+          align-items: center;
+
+          @include respond-to($moreThanTablet) {
+            flex-direction: row;
+            align-items: unset;
+          }
+        }
+      }
+
+      .warning {
+        margin-left: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        @include respond-to($tablet) {
+          margin-top: 23px;
+          margin-left: 0;
+        }
+
+        @include respond-to($mobile) {
+          margin-top: 20px;
+          margin-left: 0;
+        }
+
+        span {
+          font-size: 12px;
+          line-height: 18px;
+          font-family: $fontFamilySecond;
+          color: white;
+          white-space: nowrap;
+
+          @include respond-to($moreThanTablet) {
+            max-width: 135px;
+            white-space: unset;
+          }
+        }
+      }
+    }
+  }
+}

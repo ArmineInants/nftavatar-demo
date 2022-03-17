@@ -1,0 +1,61 @@
+import React from 'react';
+
+import style from 'components/pages/main/MainPreSale/SalePhases/SaleStage/SaleStage.module.scss';
+import soldout from './assets/soldOut-badge.png';
+
+
+import cx from 'classnames';
+import { ESaleStageState } from 'controllers/presale/ReserveController';
+import { numberWithSpaces } from 'utils/numbers';
+
+interface ISaleStage {
+	state: ESaleStageState;
+	price: number;
+	quantity: number;
+	isActive?: boolean;
+	title?: string;
+	forMainPage?: boolean;
+}
+
+export const SaleStage: React.FC<ISaleStage> = ({
+	state,
+	price,
+	quantity,
+	isActive,
+	title,
+}) => {
+	if (state === ESaleStageState.Live || isActive) {
+		return (
+			<div
+				className={cx(style.wrapper, style.liveWrapper)}
+			>
+				<div className={style.title}>
+					{state === ESaleStageState.Pending && isActive ? <div className={style.soon}>{title || 'Soon'}</div> : <div className={style.liveTitle}><div className={style.round} />live</div>}
+				</div>
+				<div>
+					<div className={style.amount}>{numberWithSpaces(quantity)}</div>
+					<div className={style.novatars}>Novatars</div>
+				</div>
+				<div className={style.price}>{price} <span className={style.priceText}>Price</span></div>
+			</div>
+		);
+	}
+
+	return (
+		<div className={cx(style.wrapper)}>
+			{state === ESaleStageState.SoldOut &&
+				<div className={style.soldOutImage}>
+					<img className={style.soldOutImage} src={soldout} alt={'sold out'} />
+				</div>
+			}
+			{state === ESaleStageState.Pending &&
+				<div className={style.soon}>Soon...</div>
+			}
+			<div>
+				<div className={style.amount}>{numberWithSpaces(quantity)}</div>
+				<div className={style.novatars}>Novatars</div>
+			</div>
+			<div className={style.price}>{price} <span className={style.priceText}>Price</span></div>
+		</div>
+	);
+};
