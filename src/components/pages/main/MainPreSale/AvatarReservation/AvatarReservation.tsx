@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
+import { fromUnixTime, format } from 'date-fns';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
 
@@ -49,17 +50,16 @@ export const AvatarReservation: React.FC = observer(() => {
 		controller.home.reserveController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
-	console.log('currentSale', { ...currentSale });
-	const status: any = 1;
-	// const status = currentSale.state;
-	const { isInWishlist } = controller.currentUser;
+	const status = currentSale.state;
+	// const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
-	let time = '2:00';
-	if (isInWishlist && isRegistered) {
-		time = '1:45';
-	}
+	// let time = '2:00';
+	// if (isInWishlist && isRegistered) {
+	// 	time = '1:45';
+	// }
 	const stageLeft = numberWithSpaces(currentSale.quantity);
-	const date = 'March 20';
+	const date = format(fromUnixTime(presaleDate), 'd MMMM');
+	const time = format(fromUnixTime(presaleDate), 'h:mm');
 	const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Pending;
 
 	const maxCount = 5;
