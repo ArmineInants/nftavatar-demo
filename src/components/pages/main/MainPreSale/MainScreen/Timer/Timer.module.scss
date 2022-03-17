@@ -239,7 +239,9 @@
         max-height: 47.3px;
         height: 47.3px;
         &__compact {
-            height: 27px; 
+            height: 27px;
+            margin-top: 10px;
+            margin-bottom: 12px;
         }
         @include respond-to($watch) {
             min-height: 44px;
