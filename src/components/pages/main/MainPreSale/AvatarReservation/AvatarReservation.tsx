@@ -60,7 +60,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	}
 	const stageLeft = numberWithSpaces(currentSale.quantity);
 	const date = 'March 20';
-	const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Live;
+	const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Pending;
 
 	const maxCount = 5;
 	const avatarsLeft = maxCount - Number(userState.reserved);
