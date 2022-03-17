@@ -128,7 +128,9 @@ export class ReservesController {
 		const activePhaseSteps = this.activePhase === '1' ? this.phase1steps : this.phase2steps;
 		activePhaseSteps.forEach((step, index) => {
 			if (this.presale.price === undefined || this.presale.left === undefined) return;
-			const condition: any = (Number((this.presale.price / 1000000000000000 - 0.1).toFixed(2)) / 10) * 100;
+			const ethPrice = this.presale.price / 1000000000000000;
+			// const ethPrice = 0.16;
+			const condition: any = (Number((ethPrice - 0.1).toFixed(2)) / 10) * 1000;
 			if (index === condition) {
 				//TODO: откоментить, когда все протестируется
 				if (this.presale.left <= 0) {
@@ -140,6 +142,7 @@ export class ReservesController {
 				step.isActive = true;
 				step.state = ESaleStageState.Live;
 				step.quantity = this.presale.left;
+				this.currentSale = step;
 				return;
 			} else if (index < condition) {
 				step.quantity = STEPS_CONFIG[this.activePhase][index].quantity;
@@ -150,6 +153,9 @@ export class ReservesController {
 				step.title = '';
 				step.isActive = index - 1 === condition && this.presale.left <= 0 ? true : false;
 				step.state = ESaleStageState.Pending;
+				if (step.isActive) {
+					this.currentSale = step;
+				}
 				return;
 			}
 		});
@@ -157,7 +163,6 @@ export class ReservesController {
 			this.phases['1'].state = ESaleStageState.SoldOut;
 			this.phases['2'].state = ESaleStageState.Live;
 			this.activePhase = '2';
-			console.log('hhheehehe', this.phases['1'].state)
 		}
 	};
 
@@ -177,7 +182,7 @@ export class ReservesController {
 
 	isMoreThanOne = (itemsAmount: number) => itemsAmount > 1;
 
-	private getPresales = async () => {
+	public getPresales = async () => {
 		const isFirst = this.isFirstLoading;
 		if (this.isFirstLoading) {
 			this.presaleLoadingStatus = EAsyncState.PENDING;
