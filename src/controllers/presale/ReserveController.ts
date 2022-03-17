@@ -49,6 +49,8 @@ export interface IPhaseStep {
 	state: ESaleStageState;
 	price: number;
 	quantity: number;
+	isActive?: boolean;
+	title?: string;
 }
 
 export class ReservesController {
@@ -91,17 +93,18 @@ export class ReservesController {
 				quantity: 1500,
 			},
 			{
-				state: ESaleStageState.Live,
+				state: ESaleStageState.SoldOut,
 				price: 0.11,
 				quantity: 500,
+				title: '',
 			},
 			{
-				state: ESaleStageState.Pending,
+				state: ESaleStageState.SoldOut,
 				price: 0.12,
 				quantity: 1000,
 			},
 			{
-				state: ESaleStageState.Pending,
+				state: ESaleStageState.Live,
 				price: 0.13,
 				quantity: 1000,
 			},
@@ -223,30 +226,30 @@ export class ReservesController {
 		this.activePhaseSteps.forEach((step, index) => {
 			if (this.presale.price === undefined || this.presale.left === undefined) return;
 			// const condition = (Number(((this.root.convertGweiToEth(this.presale.price) || 0) - 0.1).toFixed(2)) / 10) * 100;
-			const condition = (Number((step.price - 0.1).toFixed(2)) / 10) * 100;
-			console.log(index, condition, this.presale.price, this.root.convertGweiToEth(this.presale.price) )
+			// const condition = (Number((step.price - 0.1).toFixed(2)) / 10) * 100;
+			// console.log(index, condition, this.presale.price, this.root.convertGweiToEth(this.presale.price) )
 
-			if (index === condition) {
-				//TODO: откоментить, когда все протестируется
-				if (this.presale.left <= 0) {
-					return (step.state = ESaleStageState.SoldOut);
-				}
-				step.state = ESaleStageState.Live;
-				step.quantity = this.presale.left;
-				return;
-			} else if (index < condition) {
-				return (step.state = ESaleStageState.SoldOut);
-			} else {
-				console.log('pending')
-				return (step.state = ESaleStageState.Pending);
-			}
+			// if (index === condition) {
+			// 	//TODO: откоментить, когда все протестируется
+			// 	if (this.presale.left <= 0) {
+			// 		return (step.state = ESaleStageState.SoldOut);
+			// 	}
+			// 	step.state = ESaleStageState.Live;
+			// 	step.quantity = this.presale.left;
+			// 	return;
+			// } else if (index < condition) {
+			// 	return (step.state = ESaleStageState.SoldOut);
+			// } else {
+			// 	console.log('pending')
+			// 	return (step.state = ESaleStageState.Pending);
+			// }
 		});
 	};
 
 	isMoreThanOne = (itemsAmount: number) => itemsAmount > 1;
 
 	private getPresales = async () => {
-		// const isFirst = this.isFirstLoading;
+		const isFirst = this.isFirstLoading;
 		if (this.isFirstLoading) {
 			this.presaleLoadingStatus = EAsyncState.PENDING;
 			this.isFirstLoading = false;
@@ -267,30 +270,19 @@ export class ReservesController {
 			this.presale = presaleFormatted;
 
 			this.setFinals();
-			// const stagesWrapper = document.getElementById('stages-wrapper');
-			// const stagesWrapperMain = document.getElementById('stages-wrapper-main');
-			// const liveWrapperMain = document.getElementById('liveWrapper-main');
-			// if (isFirst) {
-			// 	if (stagesWrapper && liveWrapperMain) {
-			// 		stagesWrapper.scrollTo({
-			// 			left:
-			// 				liveWrapperMain.offsetLeft +
-			// 				stagesWrapper.offsetLeft +
-			// 				liveWrapperMain.offsetWidth / 2 -
-			// 				stagesWrapper.offsetWidth / 2 -
-			// 				500,
-			// 		});
-			// 	}
-			// 	if (stagesWrapperMain && liveWrapperMain) {
-			// 		stagesWrapperMain.scrollTo({
-			// 			left:
-			// 				liveWrapperMain.offsetLeft +
-			// 				stagesWrapperMain.offsetLeft +
-			// 				liveWrapperMain.offsetWidth / 2 -
-			// 				stagesWrapperMain.offsetWidth / 2,
-			// 		});
-			// 	}
-			// }
+			const stagesWrapper = document.getElementById('stages-wrapper');
+			const liveWrapper = document.getElementById('liveWrapper');
+			if (isFirst) {
+				if (stagesWrapper && liveWrapper) {
+					stagesWrapper.scrollTo({
+						left:
+							liveWrapper.offsetLeft +
+							stagesWrapper.offsetLeft +
+							liveWrapper.offsetWidth / 2 -
+							stagesWrapper.offsetWidth / 2,
+					});
+				}
+			}
 
 			this.presaleLoadingStatus = EAsyncState.IDLE;
 		} catch (e) {

@@ -1,45 +1,145 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/SalePhases/SaleStageLine/SaleStageLine.module.scss';
 
 import { observer } from 'mobx-react-lite';
 import { SaleStage } from '../SaleStage/SaleStage';
-import { ESaleStageState } from 'controllers/presale/ReserveController';
+import { ESaleStageState, IPhaseStep } from 'controllers/presale/ReserveController';
+import { clamp, map, range, throttle } from 'lodash';
+import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
+import { isMobileOrTabletWidth } from 'utils/responsive';
+import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 interface ISaleStageLine {
-	stages: {
-		state: ESaleStageState;
-		price: number;
-		quantity: number;
-	}[];
+	stages: IPhaseStep[];
 	forMainPage?: boolean;
 }
 
+const pointsCount = 4;
+
 export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMainPage }) => {
+	const sliderElement = useRef<HTMLDivElement>(null);
+	const sliderContentWrapper = useRef<HTMLDivElement>(null);
+
+	const [currentActivePoint, setCurrentActivePoint] = useState(0);
+	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
+	const [showNavigation, setShowNavigation] = useState(false);
+	useEffect(() => {
+		if (sliderContentWrapper.current && sliderElement.current && sliderContentWrapper.current.scrollWidth > sliderElement.current.offsetWidth) {
+			setShowNavigation(true);
+		}
+	}, [sliderContentWrapper.current, sliderElement.current]);
+
+	const slide = (side: 'left' | 'right') => {
+		if (!sliderElement?.current) return;
+		const currentScroll = sliderElement.current.scrollLeft;
+		const scrollWidth = (sliderContentWrapper.current?.scrollWidth || 0) / (pointsCount);
+		const newScroll =
+			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
+		sliderElement.current.scrollTo({
+			top: 0,
+			left: newScroll,
+			behavior: 'smooth',
+		});
+	};
+
+	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
+		setCurrentActivePoint(activePoint);
+		setCurrentScrollLeft(scrollLeft);
+	}, 50);
+
+	const onScroll = (e: any) => {
+		const scrollLeft = e.target.scrollLeft;
+
+		const scrollableWidth = (sliderContentWrapper.current?.scrollWidth || 0) / (pointsCount);
+
+		const percent = (scrollLeft / scrollableWidth) * 100;
+		const pointPercent = 100 / (pointsCount - 3);
+		const currentActivePoint = scrollLeft === 0 ? 0 : Math.floor(percent / pointPercent) + 1;
+		throttledSetCurrentActivePoint(clamp(currentActivePoint, 0, pointsCount), scrollLeft);
+	};
 
 
 	return (
-		<div
-			className={cx(style.scrollWrapper, { [style.notFullScreen]: !!forMainPage })}
-			id={forMainPage ? 'stages-wrapper-main' : 'stages-wrapper'}
-		>
-			<div className={style.wrapper}>
-				{stages.map((stage) => (
-					<SaleStage
-						key={stage.price}
-						state={stage.state}
-						price={stage.price}
-						quantity={stage.quantity}
-						forMainPage={forMainPage}
-					/>
-				))}
+		<>
+			<div
+				className={cx(style.scrollWrapper, { [style.notFullScreen]: !!forMainPage })}
+				id={'stages-wrapper'}
+				ref={sliderElement}
+				onScroll={onScroll}
+			>
+				<div className={style.wrapper} ref={sliderContentWrapper}>
+					<div className={style.fakeItem} />
+					{stages.map((stage, index) => (
+						<div className={style.stageBox}  id={stage.state === ESaleStageState.Live || stage.isActive ? 'liveWrapper' : ''}>
+							{stage.state === ESaleStageState.SoldOut &&
+								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last)}>
+									<div className={style.ethPrice}>+0.01 Eth</div>
+									<div className={cx(style.ethStepBorder)} />
+								</div>
+							}
+							{(stage.state === ESaleStageState.Live || stage.isActive) && !!index &&
+								<div className={style.ethStepContainer}>
+									<div className={style.ethPrice}></div>
+									<div className={cx(style.ethStepBorder, style.ethActiveStepBorder)} />
+								</div>
+							}
+							<SaleStage
+								key={stage.price}
+								state={stage.state}
+								price={stage.price}
+								quantity={stage.quantity}
+								isActive={stage.isActive}
+								title={stage.title}
+								forMainPage={forMainPage}
+							/>
+						</div>
+					))}
+					<div className={style.fakeItem} />
+				</div>
 
-				{/* <div className={style.ethStepsContainer}>
-					<img src={ethStep} className={style.ethStepsContainer__1} alt={''} />
-					<img src={ethStep} alt={''} />
-				</div> */}
 			</div>
-		</div>
+			{!isMobileOrTabletWidth() && !!showNavigation  && (
+				<ConstrainedBox wrapperClass={style.navigation}>
+					<div className={style.navigationWrapper}>
+						<div
+							className={cx(
+								style.navigationButton,
+								style.navLeft,
+								currentScrollLeft > 0 && style.navActive
+							)}
+							onClick={() => slide('left')}
+						>
+							<ArrowIcon />
+						</div>
+						<div className={style.progressBar}>
+							{map(range(pointsCount), (i) => {
+								return (
+									<div
+										key={i}
+										className={cx(
+											style.progressPoint,
+											currentActivePoint === i &&
+												style.activeProgressPoint
+										)}
+									/>
+								);
+							})}
+						</div>
+						<div
+							className={cx(
+								style.navigationButton,
+								style.navRight,
+								currentActivePoint < pointsCount - 1 && style.navActive
+							)}
+							onClick={() => slide('right')}
+						>
+							<ArrowIcon />
+						</div>
+					</div>
+				</ConstrainedBox>
+			)}
+		</>
 	);
 });

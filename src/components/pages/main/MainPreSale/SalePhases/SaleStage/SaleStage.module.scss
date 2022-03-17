@@ -3,111 +3,19 @@
 @import "src/styles/common/animations";
 
 @mixin wrapperMixin() {
-    border-radius: 20px;
+    border-radius: 12px;
     width: 100%;
-
-    padding: 10px 16px 23px;
     position: relative;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-@mixin priceMixin($top) {
-    font-size: 42px;
-    line-height: 110%;
-    font-style: italic;
-    font-weight: 600;
-    z-index: 3;
-
-
-    background: -webkit-linear-gradient(#FFFFFF, #A9AAC0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    position: relative;
-
-    top: $top;
-
-    .eth {
-        font-size: 16px;
-        margin-right: 1px;
-
-        margin-left: -5px;
-        text-shadow: none;
-    }
-}
-
-@mixin quantityWrapper($titleColor) {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    &__title {
-        color: $titleColor;
-
-        font-weight: 600;
-        font-size: 14px;
-        line-height: 110%;
-        font-style: italic;
-    }
-
-    &__amount {
-        font-style: italic;
-        font-weight: 600;
-        font-size: 20px;
-        line-height: 110%;
-        width: 45px;
-        text-align: center;
-
-        // margin-right: 1px;
-        span {
-            display: block;
-            width: 100%;
-            text-align: center;
-        }
-    }
-
-    &__amountsWrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        margin-bottom: -3px;
-
-        &__rarity {
-            font-style: italic;
-            font-weight: 600;
-            font-size: 14px;
-            line-height: 110%;
-
-            color: #FFFFFF;
-
-            margin-top: 8px;
-        }
-
-        p {
-            font-size: 12px;
-            line-height: 18px;
-            color: #FFFFFF;
-
-            span {
-                color: #7AC033;
-            }
-        }
-    }
-
-    &__lastSoldOut {
-        margin-bottom: 21px;
-        margin-top: 37px;
-    }
+    justify-content: space-between;
+    overflow: hidden;
+    text-transform: uppercase;
 }
 
 .wrapper {
     @include wrapperMixin();
-
     background: #0B0E42;
     background: rgba(34, 27, 88, 0.92);
     border-radius: 12px;
@@ -117,103 +25,123 @@
 
     width: 72px;
     height: 97px;
+    .title {
+        height: 19px;
+    }
 
     .soldOutImage {
         width: 100%;
+        height: 19px;
+        position: relative;
+        overflow: visible;
+        img {
+            position: absolute;
+            width: 100%;
+            height: auto;
+            top: 0;
+            left: 0;
+        }
+    }
+    .amount {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 20px;
+        margin-bottom: 4px;
+    }
+    .novatars {
+        font-weight: 300;
+        font-size: 12px;
+        line-height: 13px;
     }
 
     .price {
-        @include priceMixin(25px);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+        height: 20px;
+        width: 100%;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 20px;
+        text-align: center;
+        text-transform: uppercase;
+        .priceText {
+            font-weight: 300;
+        }
     }
-
-    .quantityWrapper {
-        @include quantityWrapper(#765FA3);
+    .soon {
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 11px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 10px;
     }
 }
 
 .liveWrapper {
     @include wrapperMixin();
+    width: 110px;
+    height: 145px;
+    background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
+    box-shadow: 0px 8px 36px rgba(234, 84, 0, 0.54), 0px 8px 36px #7240EC, inset -1px -1px 2px rgba(23, 3, 48, 0.3), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
 
-    .price {
-        font-size: 42px;
-        line-height: 110%;
-        font-style: italic;
-        font-weight: 600;
-        z-index: 3;
-        position: relative;
-        top: 25px;
-        text-shadow: #e7a780 1px 1px 0px;
-        color: white;
-        .eth {
-            background: linear-gradient(90deg, #FFFFFF, #ffc7a7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 16px;
-            padding-right: 1px;
-            margin-left: -5px;
-            text-shadow: none;
-        }
+    .amount {
+        font-weight: 700;
+        font-size: 46px;
+        line-height: 83%;
+        text-align: center;
+        letter-spacing: -0.04em;
+        background: linear-gradient(92.09deg, #FFFFFF 10.84%, #E1BED5 92.87%);
+        text-fill-color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .novatars {
+        font-size: 14px;
     }
 
-    .liveText {
-        color: #5B2100;
-
-        font-style: italic;
-        font-weight: 600;
+    .price {
+        height: 35px;
+        width: 100%;
+        font-size: 18px;
+        line-height: 35px;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+        .priceText {
+            font-size: 18px;
+        }
+    }
+    .title{
+        margin-top: 12px;
+    }
+    .soon {
+        margin-top: 0;
+        font-weight: 700;
         font-size: 20px;
-        line-height: 110%;
-
-        margin-top: 16px
+        line-height: 20px;
+        text-align: center;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #221F5C 0%, #2A258F 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
     }
-
-    .quantityWrapper {
-        @include quantityWrapper(rgba(255, 255, 255, 0.6));
-
-        margin-top: 16px;
-    }
-}
-
-@keyframes move-up-down {
-    0% {
-        transform: translate(0px, 0px);
-    }
-    50% {
-        transform: translate(0px, -5px);
-    }
-    100% {
-        transform: translate(0px, 0px);
-    }
-}
-
-.forMainPage {
-    .wrapper {
-        width: 150px;
-    }
-
-    .liveWrapper {
-        width: 150px;
-    }
-
-    .price {
-        font-size: 32px;
-        top: 25px;
-
-        .eth {
-            font-size: 12px;
-        }
-    }
-    .soldOutImage {
-        top: -10px;
-        img {
-            width: 115px;
-        }
-    }
-    .liveWrapper {
-        .price {
-            font-size: 42px;
-            .eth {
-                font-size: 16px;
-            }
+    .liveTitle {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 20px;
+        .round {
+            width: 8px;
+            height: 8px;
+            background: #FF0404;
+            margin-right: 4px;
+            border-radius: 50%;
         }
     }
 }
