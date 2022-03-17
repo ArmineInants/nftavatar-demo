@@ -205,6 +205,7 @@ class Web3Controller {
 		const accounts = await this.getAccounts();
 		const selectedAddress = accounts.length ? accounts[0] : null;
 		this.currentAccount = selectedAddress;
+		controller.currentUser.walletId = this.currentAccount;
 		return this.currentAccount;
 	};
 

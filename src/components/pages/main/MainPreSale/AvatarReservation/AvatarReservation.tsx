@@ -45,12 +45,11 @@ export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
-	const { presale, reserve, finalStageSteps, reservationPending } =
+	const { presale, reserve, activePhaseSteps, reservationPending } =
 		controller.home.reserveController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
-	const status: ESaleStageState = 1; //|| finalStageSteps[0].state;
-	finalStageSteps;
+	const status = activePhaseSteps[0].state;
 	// const [isBuying, setIsBuying] = useState(false);
 	const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
