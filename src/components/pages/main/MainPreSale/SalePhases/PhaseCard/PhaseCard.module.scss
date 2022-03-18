@@ -53,13 +53,17 @@
         justify-content: space-between;
         align-items: center;
         padding-bottom: 24px;
+        padding-top: 213px;
     }
     .avatarWrap {
         height: 226px;
+        min-height: 226px;
         width: 100%;
         background-image: url('../components/ellipse-white.png');
         background-size: cover;
-        position: relative;
+        position: absolute;
+        top: 0;
+        left: 0;
 
         .image {
             position: absolute;
@@ -67,6 +71,7 @@
             left: 0;
             width: 100%;
             height: 100%;
+            object-fit: cover;
         }
     }
     .bottomBlock {
@@ -109,6 +114,9 @@
 .live {
     .border {
         background: linear-gradient(180deg, #FFC404 61.98%, rgba(255, 196, 4, 0.15) 100%);
+    }
+    .content {
+        padding-top: 190px;
     }
     .avatarWrap {
         background-image: url('../components/ellipse-yellow.png');
