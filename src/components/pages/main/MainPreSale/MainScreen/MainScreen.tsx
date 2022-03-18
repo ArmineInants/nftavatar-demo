@@ -18,6 +18,7 @@ import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
 import style from './MainScreen.module.scss';
 import novatarMini from './components/novatar-mini.png';
 import InfoCard from './InfoCard';
+// import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 
 const assets = {
 	video: mainScreenVideoPath,
@@ -169,6 +170,9 @@ export const MainScreen: React.FC = observer(() => {
 								{' phases'}
 							</div>
 						</div>
+						{/* <div className={style.stageLineWrapper}>
+							<SaleStageLine stages={activePhaseSteps} id={'main'} />
+						</div> */}
 					</div>
 				</ConstrainedBox>
 			</div>
