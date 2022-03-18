@@ -112,10 +112,14 @@ export class RootController {
 			setPtesaleTime: (minutes: number) =>
 				this.home.setPresaleDate(new Date().getTime() + minutes * 60000),
 			setAmount: (left: number) => {
-				this.home.setPresaleDate(new Date().getTime());
+				// this.home.setPresaleDate(new Date().getTime());
 				this.home.reserveController.presale.left = left;
 				this.home.reserveController.setFinals();
-				this.home.reserveController.centalizeSalesCards();
+			},
+			setPrice: (price: number) => {
+				// this.home.setPresaleDate(new Date().getTime());
+				this.home.reserveController.presale.price = price;
+				this.home.reserveController.setFinals();
 			},
 			setState: (index: number, isLive: boolean) => {
 				const activePhaseSteps = this.home.reserveController.activePhase === '1' ? this.home.reserveController.phase1steps : this.home.reserveController.phase2steps;

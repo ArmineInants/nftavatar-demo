@@ -125,12 +125,9 @@ export class ReservesController {
 	}
 
 	setFinals = () => {
-		const activePhaseSteps = this.activePhase === '1' ? this.phase1steps : this.phase2steps;
-		activePhaseSteps.forEach((step, index) => {
+		this.activePhaseSteps.forEach((step, index) => {
 			if (this.presale.price === undefined || this.presale.left === undefined) return;
-			const ethPrice = this.presale.price / 1000000000000000;
-			// const ethPrice = 0.16;
-			const condition: any = (Number((ethPrice - 0.1).toFixed(2)) / 10) * 1000;
+			const condition: any = (Number((this.presale.price - 0.1).toFixed(2)) / 10) * 1000;
 			if (index === condition) {
 				//TODO: откоментить, когда все протестируется
 				if (this.presale.left <= 0) {
@@ -159,31 +156,17 @@ export class ReservesController {
 				return;
 			}
 		});
-		if (activePhaseSteps[activePhaseSteps.length - 1].state === ESaleStageState.SoldOut) {
+		if (this.activePhaseSteps[this.activePhaseSteps.length - 1].state === ESaleStageState.SoldOut) {
 			this.phases['1'].state = ESaleStageState.SoldOut;
 			this.phases['2'].state = ESaleStageState.Live;
 			this.activePhase = '2';
+			this.phase2steps[0].isActive = true;
 		}
 	};
-
-	centalizeSalesCards = () => {
-		const stagesWrapper = document.getElementById('stages-wrapper');
-		const liveWrapper = document.getElementById('liveWrapper');
-		if (stagesWrapper && liveWrapper) {
-			stagesWrapper.scrollTo({
-				left:
-					liveWrapper.offsetLeft +
-					stagesWrapper.offsetLeft +
-					liveWrapper.offsetWidth / 2 -
-					stagesWrapper.offsetWidth / 2,
-			});
-		}
-	}
 
 	isMoreThanOne = (itemsAmount: number) => itemsAmount > 1;
 
 	public getPresales = async () => {
-		const isFirst = this.isFirstLoading;
 		if (this.isFirstLoading) {
 			this.presaleLoadingStatus = EAsyncState.PENDING;
 			this.isFirstLoading = false;
@@ -196,7 +179,7 @@ export class ReservesController {
 
 			const presaleFormatted: any = {};
 
-			presaleFormatted.price = Number(presale.price);
+			presaleFormatted.price = Number(convertWeiToEth(presale.price)) * 1000;
 			presaleFormatted.total = Number(presale.count);
 			presaleFormatted.sold = Number(presale.reserved);
 			presaleFormatted.left = Number(presale.count) - Number(presale.reserved);
@@ -204,9 +187,6 @@ export class ReservesController {
 			this.presale = presaleFormatted;
 
 			this.setFinals();
-			if (isFirst) {
-				this.centalizeSalesCards();
-			}
 
 			this.presaleLoadingStatus = EAsyncState.IDLE;
 		} catch (e) {
