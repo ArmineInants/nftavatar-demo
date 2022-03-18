@@ -10,13 +10,19 @@ import { handleWeb3Error } from 'utils/handleWeb3Error';
 import { ERoute } from 'enum/route';
 import { EAsyncState } from 'enum/async';
 
-import { STAGING_CONFIG, PRESALE_AMOUNTS } from 'constants/constants';
+import { STAGING_CONFIG, PRESALE_AMOUNTS, STEPS_CONFIG } from 'constants/constants';
 import { commonNetworkError } from 'utils/errorHandler';
 
 export enum ESaleStageState {
 	Pending,
 	Live,
 	SoldOut,
+}
+
+export enum ESalePhaseTitle {
+	phase1 = 'Phase 1',
+	phase2 = 'Phase 2',
+	auction = 'Dutch Auction',
 }
 
 interface IPresale {
@@ -31,6 +37,23 @@ interface IUserReservedItems {
 	isLocked: boolean;
 }
 
+export interface IPhase {
+	title: ESalePhaseTitle;
+	state: ESaleStageState;
+	startPrice: number;
+	quantity: number;
+
+}
+
+export interface IPhaseStep {
+	state: ESaleStageState;
+	price: number;
+	quantity: number;
+	isActive?: boolean;
+	title?: string;
+	isSoon?: boolean;
+}
+
 export class ReservesController {
 	root: RootController;
 	presale: IPresale;
@@ -40,12 +63,12 @@ export class ReservesController {
 		itemsSnapshot: number | null;
 		pending: boolean;
 	};
-
-	finalStageSteps: {
-		state: ESaleStageState;
-		price: number;
-		quantity: number;
-	}[];
+	activePhase: '1' | '2';
+	activePhaseSteps: IPhaseStep[];
+	phase1steps: IPhaseStep[];
+	phase2steps: IPhaseStep[];
+	phases: {[key: number]: IPhase};
+	currentSale: IPhaseStep;
 
 	pendingTimeout: any = null;
 	refreshInterval: any = null;
@@ -66,13 +89,31 @@ export class ReservesController {
 			pending: false,
 			itemsSnapshot: null,
 		};
-		this.finalStageSteps = [
-			{
-				state: ESaleStageState.SoldOut,
-				price: 0.1,
+		this.activePhase = '1';
+		this.currentSale = STEPS_CONFIG[this.activePhase][1];
+		this.activePhaseSteps = STEPS_CONFIG[this.activePhase];
+		this.phase1steps = STEPS_CONFIG['1'];
+		this.phase2steps = STEPS_CONFIG['2'];
+		this.phases = {
+			1: {
+				title: ESalePhaseTitle.phase1,
+				state: ESaleStageState.Live,
+				startPrice: 0.1,
 				quantity: 1500,
 			},
-		];
+			2: {
+				title: ESalePhaseTitle.phase2,
+				state: ESaleStageState.Pending,
+				startPrice: 0.2,
+				quantity: 500,
+			},
+			3: {
+				title: ESalePhaseTitle.auction,
+				state: ESaleStageState.Pending,
+				startPrice: 0.8,
+				quantity: 1000,
+			},
+		}
 
 		reaction(
 			() => [this.presale],
@@ -85,30 +126,54 @@ export class ReservesController {
 	}
 
 	setFinals = () => {
-		this.finalStageSteps.forEach((step, index) => {
-			if (this.presale.price === undefined || this.presale.left === undefined) return;
-			// const condition = (Number((this.presale.price - 0.1).toFixed(2)) / 2) * 100;
-
-			// if (index === condition) {
-			//TODO: откоментить, когда все протестируется
-			if (this.presale.left <= 0) {
-				return (step.state = ESaleStageState.SoldOut);
+		this.activePhaseSteps.forEach((step, index) => {
+			if (this.presale.price === undefined || this.presale.left === undefined || this.root.home.isPresaleDateNotExpired || this.activePhase !== '1') return;
+			const condition: any = (Number((this.presale.price - 0.1).toFixed(2)) / 10) * 1000;
+			if (index === condition) {
+				//TODO: откоментить, когда все протестируется
+				if (this.presale.left <= 0) {
+					step.quantity = STEPS_CONFIG[this.activePhase][index].quantity;
+					step.isActive = false;
+					step.state = ESaleStageState.SoldOut;
+					return;
+				}
+				step.isActive = true;
+				step.state = ESaleStageState.Live;
+				step.quantity = this.presale.left;
+				if (!this.root.home.isPresaleDateNotExpired) {
+					this.currentSale = step;
+					this.currentSale.isSoon = false;
+				}
+				return;
+			} else if (index < condition) {
+				step.quantity = STEPS_CONFIG[this.activePhase][index].quantity;
+				step.isActive = false;
+				step.state = ESaleStageState.SoldOut;
+				return;
+			} else {
+				step.title = '';
+				step.isActive = index - 1 === condition && this.presale.left <= 0 ? true : false;
+				step.state = ESaleStageState.Pending;
+				if (!this.root.home.isPresaleDateNotExpired && step.isActive) {
+					this.currentSale = {...step};
+					this.currentSale.state  = ESaleStageState.Live;
+					this.currentSale.isSoon = true;
+				}
+				return;
 			}
-			step.state = ESaleStageState.Live;
-			step.quantity = this.presale.left;
-			return;
-			// } else if (index < condition) {
-			// 	return (step.state = ESaleStageState.SoldOut);
-			// } else {
-			// 	return (step.state = ESaleStageState.Pending);
-			// }
 		});
+		if (this.activePhaseSteps[this.activePhaseSteps.length - 1].state === ESaleStageState.SoldOut) {
+			this.phases['1'].state = ESaleStageState.SoldOut;
+			this.phases['2'].state = ESaleStageState.Live;
+			this.activePhase = '2';
+			this.phase2steps[0].isActive = true;
+			this.currentSale = this.phase2steps[0];
+		}
 	};
 
 	isMoreThanOne = (itemsAmount: number) => itemsAmount > 1;
 
-	private getPresales = async () => {
-		// const isFirst = this.isFirstLoading;
+	public getPresales = async () => {
 		if (this.isFirstLoading) {
 			this.presaleLoadingStatus = EAsyncState.PENDING;
 			this.isFirstLoading = false;
@@ -121,7 +186,7 @@ export class ReservesController {
 
 			const presaleFormatted: any = {};
 
-			presaleFormatted.price = Number(presale.price);
+			presaleFormatted.price = Number(convertWeiToEth(presale.price));
 			presaleFormatted.total = Number(presale.count);
 			presaleFormatted.sold = Number(presale.reserved);
 			presaleFormatted.left = Number(presale.count) - Number(presale.reserved);
@@ -129,30 +194,6 @@ export class ReservesController {
 			this.presale = presaleFormatted;
 
 			this.setFinals();
-			// const stagesWrapper = document.getElementById('stages-wrapper');
-			// const stagesWrapperMain = document.getElementById('stages-wrapper-main');
-			// const liveWrapperMain = document.getElementById('liveWrapper-main');
-			// if (isFirst) {
-			// 	if (stagesWrapper && liveWrapperMain) {
-			// 		stagesWrapper.scrollTo({
-			// 			left:
-			// 				liveWrapperMain.offsetLeft +
-			// 				stagesWrapper.offsetLeft +
-			// 				liveWrapperMain.offsetWidth / 2 -
-			// 				stagesWrapper.offsetWidth / 2 -
-			// 				500,
-			// 		});
-			// 	}
-			// 	if (stagesWrapperMain && liveWrapperMain) {
-			// 		stagesWrapperMain.scrollTo({
-			// 			left:
-			// 				liveWrapperMain.offsetLeft +
-			// 				stagesWrapperMain.offsetLeft +
-			// 				liveWrapperMain.offsetWidth / 2 -
-			// 				stagesWrapperMain.offsetWidth / 2,
-			// 		});
-			// 	}
-			// }
 
 			this.presaleLoadingStatus = EAsyncState.IDLE;
 		} catch (e) {
@@ -167,7 +208,7 @@ export class ReservesController {
 			await this.getPresales();
 			this.refreshInterval = setInterval(async () => {
 				await this.getPresales();
-			}, 20000);
+			}, 200000); //TODO: replace with 20000 when tests complete
 		}
 
 		await this.refresh();
