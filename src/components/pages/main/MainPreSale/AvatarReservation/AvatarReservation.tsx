@@ -234,17 +234,15 @@ export const AvatarReservation: React.FC = observer(() => {
 											</span>
 											{` ${time} PM EST`}
 										</div>
-										<div className={style.timer}>
-											<Timer
-												title={''}
-												deadlineDate={presaleDate}
-												theme="default"
-												isReminderVisible={false}
-												showStage={false}
-												noBackground
-												compact
-											/>
-										</div>
+										<Timer
+											title={''}
+											deadlineDate={presaleDate}
+											theme="default"
+											isReminderVisible={false}
+											showStage={false}
+											noBackground
+											compact
+										/>
 									</>
 								)
 							}

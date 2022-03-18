@@ -8,12 +8,8 @@
     flex-direction: column;
     // background: #0C0E4E;
     border-radius: 16px;
-    padding: 20px 16px;
     //margin-top: 28px;
     position: relative;
-    &__compact{
-        padding: 20px 50px 0 50px;
-    }
 
     @include respond-to($mobile) {
         max-width: initial;
@@ -134,7 +130,7 @@
 
             & > span:first-child {
                 font-size: 25px;
-                line-height: 50px;
+                line-height: 46px;
             }
             &:last-child {
                 margin-right: 0;
