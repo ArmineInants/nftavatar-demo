@@ -8,12 +8,8 @@
     flex-direction: column;
     // background: #0C0E4E;
     border-radius: 16px;
-    padding: 20px 16px;
     //margin-top: 28px;
     position: relative;
-    &__compact{
-        padding: 20px 50px 0 50px;
-    }
 
     @include respond-to($mobile) {
         max-width: initial;
@@ -131,6 +127,11 @@
             width: 83px;
             height: 98px;
             margin-right: 24px;
+
+            & > span:first-child {
+                font-size: 25px;
+                line-height: 46px;
+            }
             &:last-child {
                 margin-right: 0;
             }
@@ -234,7 +235,9 @@
         max-height: 47.3px;
         height: 47.3px;
         &__compact {
-            height: 27px; 
+            height: 27px;
+            margin-top: 10px;
+            margin-bottom: 12px;
         }
         @include respond-to($watch) {
             min-height: 44px;
