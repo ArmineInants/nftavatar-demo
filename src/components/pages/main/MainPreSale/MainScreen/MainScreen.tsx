@@ -18,6 +18,7 @@ import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
 import style from './MainScreen.module.scss';
 import novatarMini from './components/novatar-mini.png';
 import InfoCard from './InfoCard';
+import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 
 const assets = {
 	video: mainScreenVideoPath,
@@ -25,7 +26,7 @@ const assets = {
 };
 
 export const MainScreen: React.FC = observer(() => {
-	const { currentSale } = controller.home.reserveController;
+	const { currentSale, activePhaseSteps } = controller.home.reserveController;
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
 	// const status:any = 1;
@@ -179,6 +180,9 @@ export const MainScreen: React.FC = observer(() => {
 								{' phases'}
 							</div>
 						</div>
+					</div>
+					<div>
+						<SaleStageLine stages={activePhaseSteps} id={'main'} />
 					</div>
 				</ConstrainedBox>
 			</div>

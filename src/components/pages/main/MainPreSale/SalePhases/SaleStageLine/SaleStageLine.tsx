@@ -14,11 +14,12 @@ import { controller } from 'controllers/RootController';
 
 interface ISaleStageLine {
 	stages: IPhaseStep[];
+	id?: string;
 	forMainPage?: boolean;
 }
-const centalizeSalesCards = () => {
-	const stagesWrapper = document.getElementById('stages-wrapper');
-	const liveWrapper = document.getElementById('liveWrapper');
+const centalizeSalesCards = (id?: string) => {
+	const stagesWrapper = document.getElementById(`stages-wrapper${id || ''}`);
+	const liveWrapper = document.getElementById(`liveWrapper${id || ''}`);
 	if (stagesWrapper && liveWrapper) {
 		stagesWrapper.scrollLeft = 0;
 		stagesWrapper.scrollTo({
@@ -33,7 +34,7 @@ const centalizeSalesCards = () => {
 
 const pointsCount = 4;
 
-export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMainPage }) => {
+export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMainPage, id }) => {
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const activeElement = useRef<HTMLDivElement>(null);
@@ -50,7 +51,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 
 	useEffect(() => {
 		if (sliderElement.current && activeElement.current) {
-			centalizeSalesCards();
+			centalizeSalesCards(id);
 		}
 	}, [activeElement.current, controller.home.reserveController.presale.price]);
 
@@ -88,14 +89,14 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 		<>
 			<div
 				className={cx(style.scrollWrapper, { [style.notFullScreen]: !!forMainPage })}
-				id={'stages-wrapper'}
+				id={`stages-wrapper${id || ''}`}
 				ref={sliderElement}
 				onScroll={onScroll}
 			>
 				<div className={style.wrapper} ref={sliderContentWrapper}>
 					<div className={style.fakeItem} />
 					{stages.map((stage, index) => (
-						<div className={style.stageBox}  id={stage.state === ESaleStageState.Live || stage.isActive ? 'liveWrapper' : ''}>
+						<div className={style.stageBox}  id={stage.state === ESaleStageState.Live || stage.isActive ? `liveWrapper${id || ''}` : ''}>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
 								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last)}>
 									<div className={style.ethPrice}>+0.01 Eth</div>

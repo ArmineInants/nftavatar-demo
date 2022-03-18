@@ -186,7 +186,7 @@ export class ReservesController {
 
 			const presaleFormatted: any = {};
 
-			presaleFormatted.price = Number(convertWeiToEth(presale.price)) * 1000;
+			presaleFormatted.price = Number(convertWeiToEth(presale.price));
 			presaleFormatted.total = Number(presale.count);
 			presaleFormatted.sold = Number(presale.reserved);
 			presaleFormatted.left = Number(presale.count) - Number(presale.reserved);
