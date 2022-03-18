@@ -148,16 +148,6 @@ export const MainScreen: React.FC = observer(() => {
 								)
 							}
 						</div>
-						<div className={style.furtherSales}>
-							<div className={style.furtherSales__square} />
-							<div className={style.furtherSales__text}>
-								THE FINAL SALES WILL BE
-								<span className="accentText">
-									{' A Dutch Auction'}
-								</span>
-							</div>
-							<div className={style.furtherSales__square} />
-						</div>
 					</div>
 					<div className={style.avatarsContainer}>
 						<video
