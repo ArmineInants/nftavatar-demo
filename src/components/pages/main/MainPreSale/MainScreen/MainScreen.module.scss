@@ -368,6 +368,7 @@
 				grid-area: salesPhases;
 				display: flex;
 				flex-direction: column;
+				align-items: center;
 				white-space: pre-wrap;
 				margin-top: 72px;
 
@@ -599,6 +600,16 @@
 			}
 		}
 	}
+}
+
+.stageLineWrapper {
+	width: 100%;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	// & > div {
+	// 	justify-content: center;
+	// }
 }
 
 @keyframes move-right-down {
