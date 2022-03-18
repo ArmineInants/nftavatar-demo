@@ -23,7 +23,7 @@ export const PhaseCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]; image: s
                 <div className={style.bottomBlock}>
                     <div className={style.phaseTitle}>
                         <div className={style.soldoutLine}>
-                            phase 2 is sold out
+                            {`${phase.title} is sold out`}
                         </div>
                         {phase.title}
                     </div>
