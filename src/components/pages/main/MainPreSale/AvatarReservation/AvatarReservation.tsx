@@ -46,7 +46,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
-	const { reserve, currentSale, reservationPending } =
+	const { reserve, currentSale, reservationPending, activePhase } =
 		controller.home.reserveController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
@@ -60,7 +60,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	const stageLeft = numberWithSpaces(currentSale.quantity);
 	const date = format(fromUnixTime(presaleDate), 'd MMMM');
 	const time = format(fromUnixTime(presaleDate), 'h:mm');
-	const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Pending;
+	const isSoon = currentSale.isSoon;
 
 	const maxCount = 5;
 	const avatarsLeft = maxCount - Number(userState.reserved);
@@ -91,7 +91,7 @@ export const AvatarReservation: React.FC = observer(() => {
 		if (isPresaleDateNotExpired) {
 			controller.toast.makeToast(isSoon
 				? 'The sales will start soon, stay tuned!'
-				: `Phase 1 start: ${date}, ${time} PM EST`, 'date'
+				: `Phase ${activePhase} start: ${date}, ${time} PM EST`, 'date'
 			);
 		} else {
 			await reserve(reservedAvatarsCount);
@@ -102,7 +102,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	switch (status) {
 		case ESaleStageState.Live: {
 			props = {
-				title: 'Phase 1 Sales is',
+				title: `Phase ${activePhase} Sales is`,
 				status: 'live',
 				outline: outlineLiveIconDesk,
 				outlineTablet: outlineLiveIconTab,
@@ -112,7 +112,7 @@ export const AvatarReservation: React.FC = observer(() => {
 		}
 		case ESaleStageState.Pending: {
 			props = {
-				title: 'Phase 1 is',
+				title: 	`Phase ${activePhase} is`,
 				status: 'coming',
 				outline: outlineIconDesk,
 				outlineTablet: outlineIconTab,
@@ -260,7 +260,7 @@ export const AvatarReservation: React.FC = observer(() => {
 										</div>
 										<div className={style.rightBlock__liveContent}>
 											<div className={style.rightBlock__liveContent__text}>
-												Phase 1 is
+												Phase {activePhase} is
 												<div className={style.rightBlock__liveContent__text__live}>
 													live
 												</div>
