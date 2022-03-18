@@ -160,11 +160,14 @@ $cardPaddingTopMobile: 20px;
 
     & > div {
         width: 360px;
+        min-width: 360px;
+        margin-right: 28px;
     }
 
     @include respond-to($laptop) {
         & > div {
             width: 330px;
+            min-width: 330px;
         }
     }
 
@@ -173,6 +176,8 @@ $cardPaddingTopMobile: 20px;
 
         & > div {
             width: 328px;
+            min-width: 328px;
+            margin-right: 20px;
         }
     }
 
