@@ -51,6 +51,7 @@ export interface IPhaseStep {
 	quantity: number;
 	isActive?: boolean;
 	title?: string;
+	isSoon?: boolean;
 }
 
 export class ReservesController {
@@ -126,7 +127,7 @@ export class ReservesController {
 
 	setFinals = () => {
 		this.activePhaseSteps.forEach((step, index) => {
-			if (this.presale.price === undefined || this.presale.left === undefined) return;
+			if (this.presale.price === undefined || this.presale.left === undefined || this.root.home.isPresaleDateNotExpired || this.activePhase !== '1') return;
 			const condition: any = (Number((this.presale.price - 0.1).toFixed(2)) / 10) * 1000;
 			if (index === condition) {
 				//TODO: откоментить, когда все протестируется
@@ -139,7 +140,10 @@ export class ReservesController {
 				step.isActive = true;
 				step.state = ESaleStageState.Live;
 				step.quantity = this.presale.left;
-				this.currentSale = step;
+				if (!this.root.home.isPresaleDateNotExpired) {
+					this.currentSale = step;
+					this.currentSale.isSoon = false;
+				}
 				return;
 			} else if (index < condition) {
 				step.quantity = STEPS_CONFIG[this.activePhase][index].quantity;
@@ -150,8 +154,10 @@ export class ReservesController {
 				step.title = '';
 				step.isActive = index - 1 === condition && this.presale.left <= 0 ? true : false;
 				step.state = ESaleStageState.Pending;
-				if (step.isActive) {
-					this.currentSale = step;
+				if (!this.root.home.isPresaleDateNotExpired && step.isActive) {
+					this.currentSale = {...step};
+					this.currentSale.state  = ESaleStageState.Live;
+					this.currentSale.isSoon = true;
 				}
 				return;
 			}
@@ -161,6 +167,7 @@ export class ReservesController {
 			this.phases['2'].state = ESaleStageState.Live;
 			this.activePhase = '2';
 			this.phase2steps[0].isActive = true;
+			this.currentSale = this.phase2steps[0];
 		}
 	};
 
@@ -201,7 +208,7 @@ export class ReservesController {
 			await this.getPresales();
 			this.refreshInterval = setInterval(async () => {
 				await this.getPresales();
-			}, 20000);
+			}, 200000); //TODO: replace with 20000 when tests complete
 		}
 
 		await this.refresh();
