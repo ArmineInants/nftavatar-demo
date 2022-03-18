@@ -10,10 +10,25 @@ import { clamp, map, range, throttle } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { isMobileOrTabletWidth } from 'utils/responsive';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { controller } from 'controllers/RootController';
 
 interface ISaleStageLine {
 	stages: IPhaseStep[];
 	forMainPage?: boolean;
+}
+const centalizeSalesCards = () => {
+	const stagesWrapper = document.getElementById('stages-wrapper');
+	const liveWrapper = document.getElementById('liveWrapper');
+	if (stagesWrapper && liveWrapper) {
+		stagesWrapper.scrollLeft = 0;
+		stagesWrapper.scrollTo({
+			left:
+				liveWrapper.offsetLeft +
+				stagesWrapper.offsetLeft +
+				liveWrapper.offsetWidth / 2 -
+				stagesWrapper.offsetWidth / 2,
+		});
+	}
 }
 
 const pointsCount = 4;
@@ -21,6 +36,8 @@ const pointsCount = 4;
 export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMainPage }) => {
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
+	const activeElement = useRef<HTMLDivElement>(null);
+	const passiveElement = useRef<HTMLDivElement>(null);
 
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
 	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
@@ -30,6 +47,12 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 			setShowNavigation(true);
 		}
 	}, [sliderContentWrapper.current, sliderElement.current]);
+
+	useEffect(() => {
+		if (sliderElement.current && activeElement.current) {
+			centalizeSalesCards();
+		}
+	}, [activeElement.current, controller.home.reserveController.presale.price]);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!sliderElement?.current) return;
@@ -72,7 +95,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				<div className={style.wrapper} ref={sliderContentWrapper}>
 					<div className={style.fakeItem} />
 					{stages.map((stage, index) => (
-						<div className={style.stageBox}  id={stage?.state === ESaleStageState.Live || stage?.isActive ? 'liveWrapper' : ''}>
+						<div className={style.stageBox}  id={stage.state === ESaleStageState.Live || stage.isActive ? 'liveWrapper' : ''}>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
 								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last)}>
 									<div className={style.ethPrice}>+0.01 Eth</div>
@@ -85,15 +108,17 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 									<div className={cx(style.ethStepBorder, style.ethActiveStepBorder)} />
 								</div>
 							}
-							<SaleStage
-								key={stage.price}
-								state={stage.state}
-								price={stage.price}
-								quantity={stage.quantity}
-								isActive={stage.isActive}
-								title={stage.title}
-								forMainPage={forMainPage}
-							/>
+							<div ref={stage.isActive ? activeElement : passiveElement}>
+								<SaleStage
+									key={stage.price}
+									state={stage.state}
+									price={stage.price}
+									quantity={stage.quantity}
+									isActive={stage.isActive}
+									title={stage.title}
+									forMainPage={forMainPage}
+								/>
+							</div>
 						</div>
 					))}
 					<div className={style.fakeItem} />

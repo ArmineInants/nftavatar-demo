@@ -12,7 +12,7 @@ import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 
 export const SalePhases: React.FC = observer(() => {
-	const {phases, phase1steps, phase2steps, activePhase} = controller.home.reserveController;
+	const {phases, activePhaseSteps, phase2steps, activePhase} = controller.home.reserveController;
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const activePhaseWrapper = useRef<HTMLDivElement>(null);
@@ -51,7 +51,7 @@ export const SalePhases: React.FC = observer(() => {
 								<div ref={activePhase === '1' ? activePhaseWrapper : passivePhaseWrapper}>
 									<PhaseCard
 										phase={phases[1]}
-										stages={phase1steps}
+										stages={activePhaseSteps}
 										image={phaseFirstIllustration}
 									/>
 								</div>
