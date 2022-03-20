@@ -29,10 +29,8 @@ export const MainScreen: React.FC = observer(() => {
 	const { currentSale, activePhaseSteps, phase2steps, activePhase } = controller.home.reserveController;
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
-	// const status:any = 1;
 	const date = format(fromUnixTime(presaleDate), 'd MMMM');
 	const time = format(fromUnixTime(presaleDate), 'h:mm');
-	// const isSoon = currentSale.isActive && currentSale.state === ESaleStageState.Pending;
 
 	const Square = () => <div className={style.square} />;
 
