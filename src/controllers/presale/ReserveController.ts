@@ -128,7 +128,7 @@ export class ReservesController {
 	setFinals = () => {
 		this.activePhaseSteps.forEach((step, index) => {
 			if (this.presale.price === undefined || this.presale.left === undefined || this.root.home.isPresaleDateNotExpired || this.activePhase !== '1') return;
-			const condition: any = (Number((this.presale.price - 0.1).toFixed(2)) / 10) * 1000;
+			const condition: any = Math.floor((Number((this.presale.price - 0.1).toFixed(2)) / 10) * 1000);
 			if (index === condition) {
 				//TODO: откоментить, когда все протестируется
 				if (this.presale.left <= 0) {
