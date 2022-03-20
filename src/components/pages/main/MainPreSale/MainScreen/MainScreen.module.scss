@@ -602,14 +602,48 @@
 	}
 }
 
-.stageLineWrapper {
+.stagesBox {
+	height: 250px;
+}
+
+.stagesWrap {
+	margin-top: 24px;
 	width: 100%;
 	overflow: hidden;
 	display: flex;
-	justify-content: center;
-	// & > div {
-	// 	justify-content: center;
-	// }
+	flex-direction: column;
+	align-items: center;
+	position: relative;
+	& > div {
+		max-width: 970px;
+		justify-content: center;
+	}
+	@include respond-to($tablet) {
+		&::before {
+			content: '';
+			position: absolute;
+			width: 224px;
+			height: 70px;
+			left: -110px;
+			bottom: 50%;
+
+			background: linear-gradient(180deg, #120C40 61.46%, rgba(18, 12, 64, 0) 100%);
+			transform: rotate(-90deg);
+			z-index: 10;
+		}
+		&::after {
+			content: '';
+			position: absolute;
+			width: 224px;
+			height: 70px;
+			right: -110px;
+			bottom: 50%;
+
+			background: linear-gradient(180deg, #120C40 61.46%, rgba(18, 12, 64, 0) 100%);
+			transform: rotate(90deg);
+			z-index: 10;
+		}
+	}
 }
 
 @keyframes move-right-down {

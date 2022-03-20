@@ -10,7 +10,6 @@ import { clamp, map, range, throttle } from 'lodash';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { isMobileOrTabletWidth } from 'utils/responsive';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { controller } from 'controllers/RootController';
 
 interface ISaleStageLine {
 	stages: IPhaseStep[];
@@ -53,7 +52,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 		if (sliderElement.current && activeElement.current) {
 			centalizeSalesCards(id);
 		}
-	}, [activeElement.current, controller.home.reserveController.presale.price]);
+	}, [activeElement.current]);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!sliderElement?.current) return;

@@ -109,7 +109,7 @@ export class RootController {
 	protected _setPresaleTestActions() {
 		(window as any).testPtesale = {
 			setPresaleTime: (minutes: number) =>
-				this.home.setPresaleDate(new Date().getTime() + minutes * 60000),
+				this.home.setPresaleDate(new Date().getTime() + (minutes || 0) * 60000),
 			setAmount: (left: number) => {
 				this.home.reserveController.presale.left = left;
 				this.home.reserveController.setFinals();
