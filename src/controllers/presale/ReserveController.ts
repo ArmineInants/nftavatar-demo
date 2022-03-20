@@ -99,19 +99,19 @@ export class ReservesController {
 				title: ESalePhaseTitle.phase1,
 				state: ESaleStageState.Live,
 				startPrice: 0.1,
-				quantity: 1500,
+				quantity: 10000,
 			},
 			2: {
 				title: ESalePhaseTitle.phase2,
 				state: ESaleStageState.Pending,
 				startPrice: 0.2,
-				quantity: 500,
+				quantity: 10000,
 			},
 			3: {
 				title: ESalePhaseTitle.auction,
 				state: ESaleStageState.Pending,
 				startPrice: 0.8,
-				quantity: 1000,
+				quantity: 5000,
 			},
 		}
 
