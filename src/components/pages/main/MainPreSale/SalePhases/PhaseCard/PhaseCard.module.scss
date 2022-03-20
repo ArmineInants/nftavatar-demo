@@ -52,7 +52,7 @@
         justify-content: space-between;
         align-items: center;
         padding-bottom: 24px;
-        padding-top: 240px;
+        padding-top: 216px;
     }
     .avatarWrap {
         height: 226px;
@@ -114,9 +114,6 @@
     .border {
         background: linear-gradient(180deg, #FFC404 61.98%, rgba(255, 196, 4, 0.15) 100%);
     }
-    .content {
-        padding-top: 216px;
-    }
     .avatarWrap {
         background-image: url('../components/ellipse-yellow.png');
     }
@@ -146,6 +143,7 @@
         position: absolute;
         left: 0;
         right: 0;
+        bottom: 126px;
         height: 46px;
         z-index: 3;
         background-image: url('../components/soldout-line.png');

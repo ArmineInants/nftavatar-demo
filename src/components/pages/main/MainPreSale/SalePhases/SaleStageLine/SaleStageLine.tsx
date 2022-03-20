@@ -97,7 +97,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 					{stages.map((stage, index) => (
 						<div className={style.stageBox}  id={stage.state === ESaleStageState.Live || stage.isActive ? `liveWrapper${id || ''}` : ''}>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
-								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last)}>
+								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last, (stages[index + 1].state === ESaleStageState.SoldOut) && index === stages.length - 2 && style.lastSold)}>
 									<div className={style.ethPrice}>+0.01 Eth</div>
 									<div className={cx(style.ethStepBorder)} />
 								</div>
