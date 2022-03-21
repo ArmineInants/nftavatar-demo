@@ -181,7 +181,6 @@
 				&__info {
 					display: flex;
 					align-items: center;
-					column-gap: 31px;
 					margin-top: 40px;
 
 					&__button {
@@ -197,6 +196,11 @@
 
 					&__novatarMini {
 						width: 100%;
+					}
+
+					&__dateBlock,
+					&__priceBlock {
+						margin-left: 32px;
 					}
 				}
 			}
@@ -283,36 +287,7 @@
 				@include respond-to($watch) {
 					font-size: 42px;
 				}
-				// span {
-				// 	display: block;
-				// }
 
-
-				// &::after,
-				// &::before {
-				// 	content: '';
-				// 	position: absolute;
-				// 	background-image: url('../../../../../static/icons/Brackets.svg');
-				// 	width: 62px;
-				// 	height: 65px;
-				// }
-
-				// &::after {
-				// 	bottom: -15px;
-				// 	right: -5px;
-				// 	animation: move-right-down 2s ease-in-out infinite alternate;
-				// 	// -webkit-animation: move-right-down 2s ease-in-out infinite alternate;
-				// 	// -moz-animation: move-right-down 2s ease-in-out infinite alternate;
-				// }
-
-				// &::before {
-				// 	left: -35px;
-				// 	top: -35px;
-				// 	transform: rotate(180deg);
-				// 	animation: move-left-up 2s ease-in-out infinite alternate;
-				// 	// -webkit-animation: move-left-up 2s ease-in-out infinite alternate;
-				// 	// -moz-animation: move-left-up 2s ease-in-out infinite alternate;
-				// }
 				.subtitle {
 					overflow-y: hidden;
 					font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
@@ -342,22 +317,6 @@
 						font-size: 36px;
 					}
 				}
-
-				// @include respond-to($tablet) {
-				// 	// width: 700px;
-				// 	//font-size: 64px;
-				// 	//line-height: 70px;
-
-				// 	&::after {
-				// 		right: -16px;
-				// 		bottom: -16px;
-				// 	}
-
-				// 	&::before {
-				// 		top: -16px;
-				// 		left: -16px;
-				// 	}
-				// }
 			}
 			.accentText {
 				display: inline;
@@ -475,6 +434,7 @@
 
 						&__dateBlock {
 							grid-area: dateBlock;
+							margin-left: 0;
 						}
 
 						&__priceBlock {
@@ -580,6 +540,10 @@
 							}
 						}
 					}
+
+					&__button {
+						margin-left: 32px;
+					}
 				}
 			}
 
@@ -593,6 +557,7 @@
 
 						&__button {
 							margin-top: 24px;
+							margin-left: auto;
 						}
 					}
 				}
