@@ -936,6 +936,7 @@
         border-top-left-radius: 20px;
         border-bottom-left-radius: 20px;
         min-width: 200px;
+        max-width: 648px;
 
         &__image {
             margin: -2px;
@@ -1129,6 +1130,7 @@
             border-top-left-radius: 20px;
             border-top-right-radius: 20px;
             border-bottom-left-radius: 0;
+            max-width: unset;
 
             &__image {
                 margin: 0 -2px;
