@@ -498,14 +498,13 @@
 					margin-top: 48px;
 
 					&__title {
-						flex-direction: column;
 						justify-content: center;
 						position: relative;
-						font-size: 34px;
+						font-size: 28px;
 						line-height: 36px;
 
 						&__phases {
-							margin-top: 9px;
+							white-space: pre;
 						}
 
 						&::before,
