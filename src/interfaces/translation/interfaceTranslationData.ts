@@ -339,6 +339,10 @@ export type ITranslationData = {
 	['layout']: {
 		['startAction']: () => React.ReactNode;
 	};
+	['maintenance']: {
+		['description']: () => React.ReactNode;
+		['title']: () => React.ReactNode;
+	};
 	['marketplace']: {
 		['attributes']: {
 			['gen']: () => React.ReactNode;
