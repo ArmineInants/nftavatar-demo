@@ -164,11 +164,11 @@ export class RootController {
 			this.isGlobalLoading = true;
 		}
 		await this.home.reserveController.getPresales();
+		await this.fetchAppSettings();
 		await this.loadFonts();
 		this.reloadWindowIfNeeded();
 
 		try {
-			await this.fetchAppSettings();
 			web3Controller.init().then();
 			if (getAccessToken()) {
 				await this.currentUser.init();
