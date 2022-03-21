@@ -543,27 +543,6 @@
             }
         }
 
-        &__summary {
-            margin-top: 20px;
-
-            @include respond-to($mobile) {
-                margin-top: 32px;
-            }
-
-            .totalRow {
-                display: flex;
-                justify-content: space-between;
-                font-weight: 500;
-                font-size: 20px;
-                line-height: 22px;
-                color: #fff;
-
-                @include respond-to($mobile) {
-                    margin-top: 16px;
-                }
-            }
-        }
-
         .leftBlock,
         .rightBlock {
             height: 117px;
@@ -687,42 +666,6 @@
                     }
                 }
             }
-        }
-
-        .novatarsLeft {
-            color: white !important;
-            font-size: 18px;
-            line-height: 30px;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            text-align: left;
-            margin-left: 9px;
-            @include respond-to($mobile) {
-                font-style: normal;
-                font-weight: normal;
-                font-size: 17px;
-                line-height: 30px;
-                letter-spacing: 0.02em;
-                margin: 0;
-                margin-top: 23px;
-                margin-bottom: 23px;
-            }
-            @include respond-to($watch) {
-                font-size: 36px;
-                line-height: 38px;
-                margin-bottom: 10px;
-            }
-        }
-
-        .availabilityTip {
-            font-size: 12px;
-            line-height: 18px;
-            text-align: center;
-            // color: rgba(255, 255, 255, 0.6);
-
-            padding: 16px;
-            opacity: 0;
         }
     }
 
@@ -979,6 +922,7 @@
             font-weight: 400;
             font-size: 18px;
             line-height: 28px;
+            text-align: center;
         }
 
         .title {
@@ -1182,6 +1126,10 @@
 
             .reserveButton {
                 margin-top: 33px;
+            }
+
+            .novatarsLeft {
+                padding: 0 5px;
             }
 
             .youGot {
