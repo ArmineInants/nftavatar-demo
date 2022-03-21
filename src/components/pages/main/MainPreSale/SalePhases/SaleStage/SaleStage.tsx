@@ -33,7 +33,11 @@ export const SaleStage: React.FC<ISaleStage> = ({
 					{state === ESaleStageState.Pending && isActive ? <div className={style.soon}>{title || 'Soon'}</div> : <div className={style.liveTitle}><div className={style.round} />live</div>}
 				</div>
 				<div>
-					<div className={style.amount}>{numberWithSpaces(quantity)}</div>
+					<div className={style.amount} data-number={numberWithSpaces(quantity)}>
+						<div className={style.amountWrapper}>
+							{numberWithSpaces(quantity)}
+						</div>
+					</div>
 					<div className={style.novatars}>Novatars</div>
 				</div>
 				<div className={style.price}>{price} <span className={style.priceText}>Price</span></div>
@@ -52,7 +56,11 @@ export const SaleStage: React.FC<ISaleStage> = ({
 				<div className={style.soon}>Soon...</div>
 			}
 			<div>
-				<div className={style.amount}>{numberWithSpaces(quantity)}</div>
+				<div className={style.amount} data-number={numberWithSpaces(quantity)}>
+					<div className={style.amountWrapper}>
+						{numberWithSpaces(quantity)}
+					</div>
+				</div>
 				<div className={style.novatars}>Novatars</div>
 			</div>
 			<div className={style.price}>{price} <span className={style.priceText}>Price</span></div>
