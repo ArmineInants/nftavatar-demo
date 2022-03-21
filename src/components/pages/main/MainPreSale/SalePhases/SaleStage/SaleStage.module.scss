@@ -94,11 +94,23 @@
         line-height: 83%;
         text-align: center;
         letter-spacing: -0.04em;
-        background: linear-gradient(92.09deg, #FFFFFF 10.84%, #E1BED5 92.87%);
-        text-fill-color: transparent;
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+
+        .amountWrapper {
+            background: linear-gradient(92.09deg, #FFFFFF 10.84%, #E1BED5 92.87%);
+            text-fill-color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        &:after {
+            text-shadow: 0.5px 0.5px 0px #615a62;
+            color: transparent;
+            content: attr(data-number);
+        }
     }
     .novatars {
         font-size: 14px;
