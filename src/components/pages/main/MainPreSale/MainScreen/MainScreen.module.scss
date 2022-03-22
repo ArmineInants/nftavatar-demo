@@ -609,6 +609,11 @@
 			z-index: 10;
 		}
 	}
+	@include respond-to($mobile) {
+		width: calc(100% + 20px);
+		margin-left: -10px;
+		margin-right: -10px;
+	}
 }
 
 @keyframes move-right-down {
