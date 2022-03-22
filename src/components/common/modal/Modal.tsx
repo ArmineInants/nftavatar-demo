@@ -65,7 +65,10 @@ export const Modal: React.FC<IModalProps> = ({
 	contentClassNames = [],
 	isTransparentHeader = false,
 }) => {
-	const { addOnCancelMethod, removeOnCancelMethod } = controller.modal;
+	const {
+		addOnCancelMethod,
+		removeOnCancelMethod,
+	} = controller.modal;
 	const modalWrapperRef = useRef(null);
 	const modalContentRef = createRef<HTMLDivElement>();
 

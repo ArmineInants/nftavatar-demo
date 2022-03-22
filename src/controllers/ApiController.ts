@@ -66,7 +66,7 @@ class ApiController {
 					id: '1',
 				},
 				maintenance: {
-					enabled: true
+					enabled: false
 				}
 			};
 		}

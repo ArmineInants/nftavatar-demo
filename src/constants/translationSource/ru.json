@@ -337,6 +337,10 @@
     "layout": {
         "startAction": "Connect"
     },
+    "maintenance": {
+        "description": "The magical hands of the Novatar team are working to ensure the website will be glossier than ever. We’ll be back on March 23.",
+        "title": "DOWN FOR MAINTENANCE"
+    },
     "marketplace": {
         "attributes": {
             "gen": "Genes",

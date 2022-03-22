@@ -1,0 +1,52 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.infoCard {
+    display: flex;
+    height: 63px;
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: #FFC404;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin-left: 16px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #fff;
+        font-size: 16px;
+        line-height: 30px;
+        white-space: nowrap;
+
+        &__firstLabel {
+            font-weight: 700;
+            font-size: 24px;
+            color: #FFC404;
+        }
+    }
+
+    @include respond-to($mobile) {
+        height: 51px;
+
+        &__icon {
+            width: 32px;
+            height: 32px;
+            margin-top: 2px;
+        }
+
+        &__content {
+            margin-left: 12px;
+            min-width: 108px;
+        }
+    }
+}
