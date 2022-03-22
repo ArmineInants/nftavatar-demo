@@ -16,7 +16,7 @@ import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
 
 import style from './MainScreen.module.scss';
-import novatarMini from './components/novatar-mini.png';
+import novatarMini from './components/novatar-mini.svg';
 import InfoCard from './InfoCard';
 import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 
