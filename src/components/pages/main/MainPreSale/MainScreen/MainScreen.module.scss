@@ -472,14 +472,18 @@
 						&::after {
 							position: absolute;
 							margin: 0;
+							width: 10px;
+							min-width: 10px;
+							height: 10px;
+							min-height: 10px;
 						}
 
 						&::before {
-							left: -32px;
+							left: -15px;
 						}
 
 						&::after {
-							right: -32px;
+							right: -15px;
 						}
 					}
 				}
