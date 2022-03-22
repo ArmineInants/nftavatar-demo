@@ -16,7 +16,7 @@ import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
 
 import style from './MainScreen.module.scss';
-import novatarMini from './components/novatar-mini.svg';
+import novatarMini from './components/novatar-mini.png';
 import InfoCard from './InfoCard';
 import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 
@@ -115,11 +115,11 @@ export const MainScreen: React.FC = observer(() => {
 								width={264}
 								height={80}
 								animated
-								batterySize={status === ESaleStageState.Live ? 'big' : 'small'}
+								batterySize={status === ESaleStageState.Live && !isSoon ? 'big' : 'small'}
 								classNames={[style.center__info__button]}
 							>
 								<span className={style.center__info__button__label}>
-									{ status === ESaleStageState.Live ? 'buy now' : 'Get a Novatar'}
+									{ status === ESaleStageState.Live && !isSoon ? 'buy now' : 'Get a Novatar'}
 								</span>
 								<ArrowIcon className={style.center__info__button__icon} />
 							</Button>
