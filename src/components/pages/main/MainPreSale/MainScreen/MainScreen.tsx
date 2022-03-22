@@ -111,14 +111,12 @@ export const MainScreen: React.FC = observer(() => {
 								width={264}
 								height={80}
 								animated
-								batterySize="big"
+								batterySize={status === ESaleStageState.Live ? 'big' : 'small'}
 								classNames={[style.center__info__button]}
 							>
-								{
-									status === ESaleStageState.Live
-										? 'buy now '
-										: 'Get a Novatar '
-								}
+								<span className={style.center__info__button__label}>
+									{ status === ESaleStageState.Live ? 'buy now' : 'Get a Novatar'}
+								</span>
 								<ArrowIcon className={style.center__info__button__icon} />
 							</Button>
 							{
