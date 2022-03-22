@@ -25,16 +25,44 @@
     width: auto;
     position: relative;
     height: 145px;
+
     .fakeItem {
         height: 1px;
         width: 14px;
+
+        @include respond-to($tablet) {
+            width: 0;
+        }
+
+        &.right {
+            @include respond-to($tablet) {
+                margin-left: -1px;
+                width: 1px;
+            }
+            @include respond-to($mobile) {
+                margin-left: -11px;
+            }
+        }
     }
+
     .stageBox {
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
         position: relative;
+
+        @include respond-to($tablet) {
+            &.first {
+                margin-left: -2px;
+            }
+        }
+
+        @include respond-to($mobile) {
+            &.first {
+                margin-left: -12px;
+            }
+        }
     }
 
     .ethStepContainer {
