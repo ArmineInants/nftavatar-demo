@@ -575,14 +575,9 @@
 	}
 }
 
-.stagesBox {
-	height: 250px;
-}
-
 .stagesWrap {
+	height: 250px;
 	margin-top: 24px;
-	width: 100%;
-	overflow: hidden;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -591,36 +586,50 @@
 		max-width: 970px;
 		justify-content: center;
 	}
-	@include respond-to($tablet) {
-		&::before {
-			content: '';
-			position: absolute;
-			width: 224px;
-			height: 70px;
-			left: -110px;
-			bottom: 50%;
 
-			background: linear-gradient(180deg, #120C40 61.46%, rgba(18, 12, 64, 0) 100%);
-			transform: rotate(-90deg);
-			z-index: 10;
+
+	& > div {
+		*[aria-id="fake-item-left"],
+		*[aria-id="fake-item-right"] {
+			width: 0;
 		}
+	}
+
+	@include respond-to($tablet) {
+		margin-right: calc((100vw - 688px) / 2);
+
+		& *[aria-id="fake-item-left"] {
+			padding-left: calc((100vw - 688px) / 2 - 11px);
+		}
+
 		&::after {
 			content: '';
 			position: absolute;
 			width: 224px;
 			height: 70px;
-			right: -110px;
+			right: -117px;
 			bottom: 50%;
-
 			background: linear-gradient(180deg, #120C40 61.46%, rgba(18, 12, 64, 0) 100%);
 			transform: rotate(90deg);
 			z-index: 10;
 		}
 	}
+
 	@include respond-to($mobile) {
-		width: calc(100% + 20px);
-		margin-left: -10px;
-		margin-right: -10px;
+		margin-right: 0;
+
+		& *[aria-id="fake-item-left"] {
+			padding-left: 0;
+		}
+
+		& > div *[aria-id="fake-item-right"] {
+			width: 14px;
+		}
+
+		&::after {
+			height: 42px;
+			right: -92px;
+		}
 	}
 }
 
