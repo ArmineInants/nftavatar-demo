@@ -102,7 +102,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	switch (status) {
 		case ESaleStageState.Live: {
 			props = {
-				title: `Phase ${activePhase} Sales is`,
+				title: `Phase ${activePhase} Sales are`,
 				status: 'live',
 				outline: outlineLiveIconDesk,
 				outlineTablet: outlineLiveIconTab,
@@ -402,14 +402,6 @@ export const AvatarReservation: React.FC = observer(() => {
 							<p className={classNames('body-font-20', style.description)}>
 								All the 1 500 Novatars available for the Wishlist phase have been SOLD OUT. <br className={'hidden-tablet'} />Join the further Sales phase to secure your spot for minting with the preferred gas fee. 
 							</p>
-							{/*
-						<div className={style.stageText}>
-							<div />
-							<span
-								className={cx(style.title__stage, style.lightblue, 'body-font-20')}
-							>
-								THE FINAL PHASE WILL BE A DUTCH AUCTION
-						*/}
 							<div className={style.furtherSales}>
 								<span>SALES </span>
 								WILL BE SOON...
