@@ -16,7 +16,7 @@ import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
 
 import style from './MainScreen.module.scss';
-import novatarMini from './components/novatar-mini.png';
+import novatarMini from './components/novatar-mini.svg';
 import InfoCard from './InfoCard';
 import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 
@@ -29,6 +29,7 @@ export const MainScreen: React.FC = observer(() => {
 	const { currentSale, activePhaseSteps, phase2steps, activePhase } = controller.home.reserveController;
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
+	const isSoon = currentSale.isSoon;
 	const date = format(fromUnixTime(presaleDate), 'd MMMM');
 	const time = format(fromUnixTime(presaleDate), 'h:mm');
 
@@ -94,10 +95,13 @@ export const MainScreen: React.FC = observer(() => {
 											<Square />
 										</div>
 										<div className={style.center__info__yourNovatar__secondRow}>
-											{`The Sales of ${currentSale.quantity} Novatars are`}
+											{
+												isSoon ? 'The sales will' : `The Sales of ${currentSale.quantity} Novatars are`
+											}
 											<div className={style.center__info__yourNovatar__secondRow__live}>
-												{' NOW LIVE!'}
+												{	isSoon ? ' start soon' : ' NOW LIVE!'}
 											</div>
+											{ isSoon &&  ', stay tuned!'}
 										</div>
 									</div>
 								)
@@ -111,14 +115,12 @@ export const MainScreen: React.FC = observer(() => {
 								width={264}
 								height={80}
 								animated
-								batterySize="big"
+								batterySize={status === ESaleStageState.Live ? 'big' : 'small'}
 								classNames={[style.center__info__button]}
 							>
-								{
-									status === ESaleStageState.Live
-										? 'buy now '
-										: 'Get a Novatar '
-								}
+								<span className={style.center__info__button__label}>
+									{ status === ESaleStageState.Live ? 'buy now' : 'Get a Novatar'}
+								</span>
 								<ArrowIcon className={style.center__info__button__icon} />
 							</Button>
 							{
