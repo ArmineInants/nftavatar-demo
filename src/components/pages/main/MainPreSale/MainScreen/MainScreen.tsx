@@ -172,12 +172,9 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 				</ConstrainedBox>
-				<ConstrainedBox boxClass={style.stagesBox}>
-					<div className={style.stagesWrap}>
-						<SaleStageLine stages={activePhase === '1' ? activePhaseSteps : phase2steps} id={'main'} />
-					</div>
-
-				</ConstrainedBox>
+				<div className={style.stagesWrap}>
+					<SaleStageLine stages={activePhase === '1' ? activePhaseSteps : phase2steps} id={'main'} />
+				</div>
 			</div>
 		</section>
 	);

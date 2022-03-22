@@ -95,7 +95,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				onScroll={onScroll}
 			>
 				<div className={style.wrapper} ref={sliderContentWrapper}>
-					<div className={style.fakeItem} />
+					<div className={style.fakeItem} aria-id="fake-item-left" />
 					{stages.map((stage, index) => (
 						<div className={style.stageBox}  id={stage.state === ESaleStageState.Live || stage.isActive ? `liveWrapper${id || ''}` : ''} ref={stage.isActive ? activeElement : passiveElement}>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
@@ -123,7 +123,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 							</div>
 						</div>
 					))}
-					<div className={style.fakeItem} />
+					<div className={style.fakeItem} aria-id="fake-item-right" />
 				</div>
 
 			</div>
