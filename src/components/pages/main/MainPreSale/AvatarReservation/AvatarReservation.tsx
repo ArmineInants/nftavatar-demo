@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
-import { fromUnixTime, format } from 'date-fns';
+import { format, fromUnixTime } from 'date-fns';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
 
