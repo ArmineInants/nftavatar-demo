@@ -21,6 +21,7 @@ import { customHistory } from 'utils/history';
 import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
+import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
 
 const App: React.FC = observer(() => {
 	const { currentPage } = controller.router;
@@ -38,6 +39,16 @@ const App: React.FC = observer(() => {
 			top: 0,
 		});
 	}, [currentPage]);
+
+	const maintenance = !!controller.appSettings?.maintenance?.enabled;
+
+	if (maintenance) {
+		return (
+			<Router history={customHistory}>
+				<MaintenanceBanner />
+			</Router>
+		);
+	}
 
 	const DefaultContainer = () => (
 		<>

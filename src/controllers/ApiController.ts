@@ -65,6 +65,9 @@ class ApiController {
 				network: {
 					id: '1',
 				},
+				maintenance: {
+					enabled: false
+				}
 			};
 		}
 		return response.data;

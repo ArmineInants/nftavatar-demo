@@ -160,11 +160,11 @@ export class RootController {
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
+		await this.fetchAppSettings();
 		await this.loadFonts();
 		this.reloadWindowIfNeeded();
 
 		try {
-			await this.fetchAppSettings();
 			web3Controller.init().then();
 			if (getAccessToken()) {
 				await this.currentUser.init();
