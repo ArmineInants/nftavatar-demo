@@ -38,8 +38,15 @@
     @include respond-to($mobile) {
         height: 51px;
 
+        &__icon {
+            width: 32px;
+            height: 32px;
+            margin-top: 2px;
+        }
+
         &__content {
             margin-left: 12px;
+            min-width: 108px;
         }
     }
 }
