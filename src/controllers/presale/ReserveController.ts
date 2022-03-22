@@ -208,7 +208,7 @@ export class ReservesController {
 			await this.getPresales();
 			this.refreshInterval = setInterval(async () => {
 				await this.getPresales();
-			}, 200000); //TODO: replace with 20000 when tests complete
+			}, 20000);
 		}
 
 		await this.refresh();
