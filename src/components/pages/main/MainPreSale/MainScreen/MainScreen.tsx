@@ -94,27 +94,15 @@ export const MainScreen: React.FC = observer(() => {
 											Get your Novatar
 											<Square />
 										</div>
-										{
-											isSoon && (
-												<div className={style.center__info__yourNovatar__secondRow}>
-													The sales will
-													<div className={style.center__info__yourNovatar__secondRow__live}>
-														&nbsp;start soon
-													</div>
-													, stay tuned!
-												</div>
-											)
-										}
-										{
-											!isSoon && (
-												<div className={style.center__info__yourNovatar__secondRow}>
-													{`The Sales of ${currentSale.quantity} Novatars are`}
-													<div className={style.center__info__yourNovatar__secondRow__live}>
-														{' NOW LIVE!'}
-													</div>
-												</div>
-											)
-										}
+										<div className={style.center__info__yourNovatar__secondRow}>
+											{
+												isSoon ? 'The sales will' : `The Sales of ${currentSale.quantity} Novatars are`
+											}
+											<div className={style.center__info__yourNovatar__secondRow__live}>
+												{	isSoon ? ' start soon' : ' NOW LIVE!'}
+											</div>
+											{ isSoon &&  ', stay tuned!'}
+										</div>
 									</div>
 								)
 							}
