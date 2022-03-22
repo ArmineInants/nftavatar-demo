@@ -29,6 +29,7 @@ export const MainScreen: React.FC = observer(() => {
 	const { currentSale, activePhaseSteps, phase2steps, activePhase } = controller.home.reserveController;
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
+	const isSoon = currentSale.isSoon;
 	const date = format(fromUnixTime(presaleDate), 'd MMMM');
 	const time = format(fromUnixTime(presaleDate), 'h:mm');
 
@@ -93,12 +94,27 @@ export const MainScreen: React.FC = observer(() => {
 											Get your Novatar
 											<Square />
 										</div>
-										<div className={style.center__info__yourNovatar__secondRow}>
-											{`The Sales of ${currentSale.quantity} Novatars are`}
-											<div className={style.center__info__yourNovatar__secondRow__live}>
-												{' NOW LIVE!'}
-											</div>
-										</div>
+										{
+											isSoon && (
+												<div className={style.center__info__yourNovatar__secondRow}>
+													The sales will
+													<div className={style.center__info__yourNovatar__secondRow__live}>
+														&nbsp;start soon
+													</div>
+													, stay tuned!
+												</div>
+											)
+										}
+										{
+											!isSoon && (
+												<div className={style.center__info__yourNovatar__secondRow}>
+													{`The Sales of ${currentSale.quantity} Novatars are`}
+													<div className={style.center__info__yourNovatar__secondRow__live}>
+														{' NOW LIVE!'}
+													</div>
+												</div>
+											)
+										}
 									</div>
 								)
 							}
