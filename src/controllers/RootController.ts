@@ -108,11 +108,14 @@ export class RootController {
 
 	protected _setPresaleTestActions() {
 		(window as any).testPtesale = {
-			setPtesaleTime: (minutes: number) =>
-				this.home.setPresaleDate(new Date().getTime() + minutes * 60000),
+			setPresaleTime: (minutes: number) =>
+				this.home.setPresaleDate(new Date().getTime() + (minutes || 0) * 60000),
 			setAmount: (left: number) => {
-				this.home.setPresaleDate(new Date().getTime());
 				this.home.reserveController.presale.left = left;
+				this.home.reserveController.setFinals();
+			},
+			setPrice: (price: number) => {
+				this.home.reserveController.presale.price = price;
 				this.home.reserveController.setFinals();
 			},
 		};
@@ -160,6 +163,7 @@ export class RootController {
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
+		await this.home.reserveController.getPresales();
 		await this.fetchAppSettings();
 		await this.loadFonts();
 		this.reloadWindowIfNeeded();

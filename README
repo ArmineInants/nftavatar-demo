@@ -1,0 +1,15 @@
+# The Novatar Project
+
+## Общие настройки
+
+### Установить техническу заглушку на сайт
+Требуется изменить параметр `maintenance.enabled = true` в setting service
+
+
+## Global Setting
+
+### Общее
+Глобальные настройки проект получает через статический setting JSON файл.
+Инициализация происходит в rootController - warmup - fetchAppSettings()
+
+
