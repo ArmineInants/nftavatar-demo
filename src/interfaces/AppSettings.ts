@@ -11,4 +11,7 @@ export interface IAppSettings {
 	network: {
 		id: string;
 	};
+	maintenance: {
+		enabled: boolean;
+	};
 }
