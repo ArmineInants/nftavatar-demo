@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import { observer } from 'mobx-react-lite';
-import { format, fromUnixTime } from 'date-fns';
+import { format } from 'date-fns';
 
 import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 import { viewportScrollTo } from 'utils/viewport';
@@ -30,8 +30,8 @@ export const MainScreen: React.FC = observer(() => {
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
-	const date = format(fromUnixTime(presaleDate), 'd MMMM');
-	const time = format(fromUnixTime(presaleDate), 'h:mm');
+	const date = format(presaleDate, 'd MMMM');
+	const time = '12';
 
 	const Square = () => <div className={style.square} />;
 
@@ -173,7 +173,11 @@ export const MainScreen: React.FC = observer(() => {
 					</div>
 				</ConstrainedBox>
 				<div className={style.stagesWrap}>
-					<SaleStageLine stages={activePhase === '1' ? activePhaseSteps : phase2steps} id={'main'} />
+					<SaleStageLine
+						stages={activePhase === '1' ? activePhaseSteps : phase2steps}
+						id={'main'}
+						forMainPage
+					/>
 				</div>
 			</div>
 		</section>

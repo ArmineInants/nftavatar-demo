@@ -1,4 +1,4 @@
-import { format, fromUnixTime } from 'date-fns';
+import { format } from 'date-fns';
 
 export const MESSAGE_TO_SIGN = 'Prove your Meta Identity and Sign Below!';
 
@@ -11,7 +11,7 @@ export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
-export const PRESALE_DATE = 1649062800; //real presale date, uncomment to turn on timer
+export const PRESALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
 // export const PRESALE_DATE = 164598840;
 
 enum ESaleStageState {
@@ -49,7 +49,7 @@ export const STEPS_CONFIG = {
 			price: 0.11,
 			quantity: 500,
 			isActive: true,
-			title: format(fromUnixTime(PRESALE_DATE), 'd MMMM'),
+			title: format(PRESALE_DATE, 'd MMMM'),
 		},
 		{
 			state: ESaleStageState.Pending,

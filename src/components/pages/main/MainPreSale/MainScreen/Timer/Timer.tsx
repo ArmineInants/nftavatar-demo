@@ -80,7 +80,7 @@ export const Timer: React.FC<ITimer> = observer(
 	}) => {
 		const { isInWishlist, isRegistered } = controller.currentUser;
 
-		const updatedDeadlineDate = deadlineDate * 1000;
+		const updatedDeadlineDate = deadlineDate;
 		let time = '2:00';
 		if (isInWishlist && isRegistered()) {
 			time = '1:45';
