@@ -11,7 +11,7 @@ export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
-export const PRESALE_DATE = 1649062800 * 1000; //real presale date, uncomment to turn on timer
+export const PRESALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
 // export const PRESALE_DATE = 164598840;
 
 enum ESaleStageState {
