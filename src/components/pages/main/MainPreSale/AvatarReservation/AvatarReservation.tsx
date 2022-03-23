@@ -58,7 +58,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	// 	time = '1:45';
 	// }
 	const stageLeft = numberWithSpaces(currentSale.quantity);
-	const date = format(presaleDate, 'd MMMM');
+	const date = format(presaleDate, 'MMMM d');
 	const time = '12';
 	const isSoon = currentSale.isSoon;
 

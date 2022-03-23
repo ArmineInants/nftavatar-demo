@@ -30,7 +30,7 @@ export const MainScreen: React.FC = observer(() => {
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
-	const date = format(presaleDate, 'd MMMM');
+	const date = format(presaleDate, 'MMMM d');
 	const time = '12';
 
 	const Square = () => <div className={style.square} />;

@@ -49,7 +49,7 @@ export const STEPS_CONFIG = {
 			price: 0.11,
 			quantity: 500,
 			isActive: true,
-			title: format(PRESALE_DATE, 'd MMMM'),
+			title: format(PRESALE_DATE, 'MMMM d'),
 		},
 		{
 			state: ESaleStageState.Pending,
