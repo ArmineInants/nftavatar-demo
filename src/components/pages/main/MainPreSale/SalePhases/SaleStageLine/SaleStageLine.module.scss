@@ -14,6 +14,38 @@
     &::-webkit-scrollbar {
         display: none;
     }
+
+    &.notFullScreen {
+        .fakeItem {
+            @include respond-to($tablet) {
+                width: 0;
+            }
+
+            &.right {
+                @include respond-to($tablet) {
+                    margin-left: -1px;
+                    width: 1px;
+                }
+                @include respond-to($mobile) {
+                    margin-left: -11px;
+                }
+            }
+        }
+
+        .stageBox {
+            @include respond-to($tablet) {
+                &.first {
+                    margin-left: -2px;
+                }
+            }
+
+            @include respond-to($mobile) {
+                &.first {
+                    margin-left: -12px;
+                }
+            }
+        }
+    }
 }
 
 .wrapper {
@@ -29,20 +61,6 @@
     .fakeItem {
         height: 1px;
         width: 14px;
-
-        @include respond-to($tablet) {
-            width: 0;
-        }
-
-        &.right {
-            @include respond-to($tablet) {
-                margin-left: -1px;
-                width: 1px;
-            }
-            @include respond-to($mobile) {
-                margin-left: -11px;
-            }
-        }
     }
 
     .stageBox {
@@ -51,18 +69,6 @@
         flex-direction: column;
         justify-content: center;
         position: relative;
-
-        @include respond-to($tablet) {
-            &.first {
-                margin-left: -2px;
-            }
-        }
-
-        @include respond-to($mobile) {
-            &.first {
-                margin-left: -12px;
-            }
-        }
     }
 
     .ethStepContainer {
