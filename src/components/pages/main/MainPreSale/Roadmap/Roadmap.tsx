@@ -66,7 +66,7 @@ const steps = {
 	},
 	4: {
 		description:
-			'Only 1 500 Novatars were available for the Wishlist Sales stage. Lucky owners got their Novatars and now they can use them as profile pic NFTs on Twitter and other social media platforms.',
+		  'Only 1 500 Novatars were available for the Wishlist Sales stage. Lucky owners got their Novatars and soon they will be able to use them as profile pic NFTs on Twitter and other social media platforms.',
 		title: 'Wishlist',
 		date: '',
 		increased: true,
