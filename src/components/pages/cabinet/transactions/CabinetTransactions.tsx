@@ -18,7 +18,7 @@ export const CabinetTransactions: React.FC = observer(() => {
 		<ConstrainedBox boxClass={styles.box}>
 			<ContentLayout
 				title={
-					getTransactions.length > 0 ? (
+					totalItems > 0 ? (
 						<span>
 							Transactions <span className={styles.count}>{totalItems}</span>
 						</span>
