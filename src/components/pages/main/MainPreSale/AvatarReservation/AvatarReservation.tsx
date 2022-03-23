@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
-import { format, fromUnixTime } from 'date-fns';
+import { format } from 'date-fns';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
 
@@ -58,8 +58,8 @@ export const AvatarReservation: React.FC = observer(() => {
 	// 	time = '1:45';
 	// }
 	const stageLeft = numberWithSpaces(currentSale.quantity);
-	const date = format(fromUnixTime(presaleDate), 'd MMMM');
-	const time = format(fromUnixTime(presaleDate), 'h:mm');
+	const date = format(presaleDate, 'd MMMM');
+	const time = format(presaleDate, 'h:mm');
 	const isSoon = currentSale.isSoon;
 
 	const maxCount = 5;
