@@ -59,7 +59,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	// }
 	const stageLeft = numberWithSpaces(currentSale.quantity);
 	const date = format(presaleDate, 'd MMMM');
-	const time = '12:00';
+	const time = '12';
 	const isSoon = currentSale.isSoon;
 
 	const maxCount = 5;
