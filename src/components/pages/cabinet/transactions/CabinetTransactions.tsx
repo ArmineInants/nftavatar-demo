@@ -11,13 +11,14 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Link } from 'react-router-dom';
 
 export const CabinetTransactions: React.FC = observer(() => {
-	const { getTransactions, totalItems } = controller.transactions;
+	const { getTransactions } = controller.transactions;
+	const totalItems = getTransactions.length;
 
 	return (
 		<ConstrainedBox boxClass={styles.box}>
 			<ContentLayout
 				title={
-					Number(totalItems) > 0 ? (
+					totalItems > 0 ? (
 						<span>
 							Transactions <span className={styles.count}>{totalItems}</span>
 						</span>
@@ -36,7 +37,7 @@ export const CabinetTransactions: React.FC = observer(() => {
 				]}
 				wrapperClass={styles['transactions']}
 			>
-				{Number(totalItems) > 0 ? (
+				{totalItems > 0 ? (
 					<>
 						<TransactionList transactions={getTransactions} />
 					</>
