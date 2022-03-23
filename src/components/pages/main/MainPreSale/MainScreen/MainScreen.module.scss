@@ -587,14 +587,6 @@
 		justify-content: center;
 	}
 
-
-	& > div {
-		*[aria-id="fake-item-left"],
-		*[aria-id="fake-item-right"] {
-			width: 0;
-		}
-	}
-
 	@include respond-to($tablet) {
 		margin-right: calc((100vw - 688px) / 2);
 
