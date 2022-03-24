@@ -38,7 +38,7 @@ export const SalePhases: React.FC = observer(() => {
 						</h1>
 
 						<p className={cx('body-font-20', style.description)}>
-							Get you Novatar through one of the Sales Phases! First 2 Phases (20k Novatars) will offer Novatars in batches of 1000, with the price increasing by 0.01 ETH for each consecutive batch. The last phase is a Dutch Auction. 
+							Get your Novatar through one of the Sales Phases! First 2 Phases (20k Novatars) will offer Novatars in batches of 1000, with the price increasing by 0.01 ETH for each consecutive batch. The last phase is a Dutch Auction.
 						</p>
 					</div>
 				</div>
