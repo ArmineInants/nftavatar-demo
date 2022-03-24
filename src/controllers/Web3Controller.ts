@@ -125,6 +125,10 @@ class Web3Controller {
 			this.web3 = await getWeb3('execute', provider);
 
 			if (this.web3) {
+				this.web3.currentProvider.on('accountsChanged', () => {
+					controller.currentUser.logout(true);
+				});
+
 				await this.initWeb3Instance();
 				this.isProviderSet = await this.getProviderState();
 			} else {
@@ -254,7 +258,6 @@ class Web3Controller {
 
 		this.accounts = accounts;
 		this.currentAccount = this.accounts && (this.accounts[0] || null);
-		console.info('this.currentAccount ', this.currentAccount);
 
 		this.web3InitInProgress = false;
 		this.web3Inited = true;
