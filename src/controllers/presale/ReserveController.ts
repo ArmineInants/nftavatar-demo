@@ -249,10 +249,11 @@ export class ReservesController {
 			await this.checkPending();
 			const event = {
 				transactionId: results.transactionHash,
-				transactionTotal: ethPrice * itemsAmount,
+				revenue: `${ethPrice * itemsAmount}`,
+				currency: 'USD',
 				transactionProducts: [
 					{
-						sku: results.transactionIndex,
+						id: results.transactionIndex,
 						name: results.type,
 						price: ethPrice,
 						quantity: itemsAmount,
