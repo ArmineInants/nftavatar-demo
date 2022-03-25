@@ -30,7 +30,7 @@ const calendarHref = 'https://www.google.com/calendar/render?action=TEMPLATE&tex
 export const MainScreen: React.FC = observer(() => {
 	const { currentSale, activePhaseSteps, phase2steps, activePhase } = controller.home.reserveController;
 	const { presaleDate } = controller.home;
-	const status: any = 1; //|| currentSale.state;
+	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
 	const date = format(presaleDate, 'MMMM d');
 	const time = '12';
@@ -126,14 +126,19 @@ export const MainScreen: React.FC = observer(() => {
 									</span>
 									<ArrowIcon className={style.center__info__button__icon} />
 								</Button>
-								<a
-									className={style.center__info__buttons__addToCalendar}
-									href={calendarHref}
-									target="_blank"
-								>
-									<CalendarIcon />
-									ADD TO CALENDAR
-								</a>
+								{
+									status === ESaleStageState.Pending && (
+										<a
+											rel="noreferrer"
+											className={style.center__info__buttons__addToCalendar}
+											href={calendarHref}
+											target="_blank"
+										>
+											<CalendarIcon />
+											ADD TO CALENDAR
+										</a>
+									)
+								}
 							</div>
 							{
 								status === ESaleStageState.Pending && (
