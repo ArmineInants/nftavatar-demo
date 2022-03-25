@@ -130,7 +130,7 @@ class Web3Controller {
 					/* A hook to prevent side effect on mobile browsers.
 					/* see the bug: https://jira.allmeinfra.xyz/browse/NOVATAR-766 */
 					if (isMobileOrTablet()) {
-						document.location.reload();
+						document.location.replace('/');
 					}
 				});
 
