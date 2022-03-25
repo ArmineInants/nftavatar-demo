@@ -125,15 +125,6 @@ class Web3Controller {
 			this.web3 = await getWeb3('execute', provider);
 
 			if (this.web3) {
-				this.web3.currentProvider.on('accountsChanged', () => {
-					controller.currentUser.logout(true);
-					/* A hook to prevent side effect on mobile browsers.
-					/* see the bug: https://jira.allmeinfra.xyz/browse/NOVATAR-766 */
-					if (isMobileOrTablet()) {
-						document.location.replace('/');
-					}
-				});
-
 				await this.initWeb3Instance();
 				this.isProviderSet = await this.getProviderState();
 			} else {
@@ -213,6 +204,17 @@ class Web3Controller {
 	getWeb3SelectedAddress = async (): Promise<string | null> => {
 		const accounts = await this.getAccounts();
 		const selectedAddress = accounts.length ? accounts[0] : null;
+
+		if (this.currentAccount && selectedAddress && this.currentAccount !== selectedAddress) {
+			await controller.currentUser.logout(true);
+
+			/* A hook to prevent side effect on mobile browsers.
+			/* see the bug: https://jira.allmeinfra.xyz/browse/NOVATAR-766 */
+			if (isMobileOrTablet()) {
+				document.location.replace('/');
+			}
+		}
+
 		this.currentAccount = selectedAddress;
 		controller.currentUser.walletId = this.currentAccount;
 		return this.currentAccount;
