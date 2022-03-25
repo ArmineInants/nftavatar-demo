@@ -127,6 +127,11 @@ class Web3Controller {
 			if (this.web3) {
 				this.web3.currentProvider.on('accountsChanged', () => {
 					controller.currentUser.logout(true);
+					/* A hook to prevent side effect on mobile browsers.
+					/* see the bug: https://jira.allmeinfra.xyz/browse/NOVATAR-766 */
+					if (isMobileOrTablet()) {
+						document.location.reload();
+					}
 				});
 
 				await this.initWeb3Instance();
