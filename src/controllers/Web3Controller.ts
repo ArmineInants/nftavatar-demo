@@ -127,6 +127,9 @@ class Web3Controller {
 			if (this.web3) {
 				this.web3.currentProvider.on('accountsChanged', () => {
 					controller.currentUser.logout(true);
+					if (isMobileOrTablet()) {
+						document.location.reload();
+					}
 				});
 
 				await this.initWeb3Instance();
