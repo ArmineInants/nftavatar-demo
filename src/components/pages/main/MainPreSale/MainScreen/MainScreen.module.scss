@@ -190,6 +190,7 @@
 							display: flex;
 							align-items: center;
 							justify-content: center;
+							align-self: center;
 							margin-top: 21px;
 							font-weight: 400;
 							font-size: 16px;
@@ -198,6 +199,7 @@
 							text-transform: uppercase;
 							color: #fff;
 							transition: color 0.22s ease;
+							width: 152px;
 
 							svg {
 								width: 16px;
