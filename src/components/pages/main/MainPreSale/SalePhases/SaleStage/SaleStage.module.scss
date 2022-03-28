@@ -82,15 +82,15 @@
 // rotate(0.1deg) - фикс для mozilla
 @keyframes resizeSaleStage {
     0% {
-        transform: scale(1);
+        transform: scale(1) rotate(0.1deg);
     }
 
     50% {
-        transform: scale(0.95);
+        transform: scale(0.95) rotate(0.1deg);
     }
 
     100% {
-        transform: scale(1);
+        transform: scale(1) rotate(0.1deg);
     }
 }
 
