@@ -216,6 +216,16 @@
 									fill: #ffc404;
 								}
 							}
+
+							@include respond-to($tablet) {
+								&:hover {
+									color: #fff;
+
+									svg {
+										fill: #fff;
+									}
+								}
+							}
 						}
 					}
 
