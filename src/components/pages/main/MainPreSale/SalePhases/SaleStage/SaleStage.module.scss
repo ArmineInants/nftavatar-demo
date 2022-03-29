@@ -79,6 +79,22 @@
     }
 }
 
+// rotate(0.1deg) - фикс для mozilla
+@keyframes resizeSaleStage {
+    0% {
+        transform: scale(1) rotate(0.1deg);
+    }
+
+    50% {
+        transform: scale(0.95) rotate(0.1deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0.1deg);
+    }
+}
+
+
 .liveWrapper {
     @include wrapperMixin();
     width: 110px;
@@ -86,6 +102,7 @@
     background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
     box-shadow: 0px 8px 36px rgba(234, 84, 0, 0.54), 0px 8px 36px #7240EC, inset -1px -1px 2px rgba(23, 3, 48, 0.3), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
     border-radius: 12px;
+    animation: resizeSaleStage 1.2s ease infinite;
 
     .amount {
         font-weight: 700;

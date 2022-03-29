@@ -249,10 +249,11 @@ export class ReservesController {
 			await this.checkPending();
 			const event = {
 				transactionId: results.transactionHash,
-				transactionTotal: ethPrice * itemsAmount,
+				revenue: `${ethPrice * itemsAmount}`,
+				currency: 'USD',
 				transactionProducts: [
 					{
-						sku: results.transactionIndex,
+						id: results.transactionIndex,
 						name: results.type,
 						price: ethPrice,
 						quantity: itemsAmount,
@@ -344,9 +345,26 @@ export class ReservesController {
 		const { walletId } = this.root.currentUser;
 		if (walletId) {
 			await this.getPresales();
+
+			if (this.currentSale.isSoon) {
+				this.root.toast.makeToast(
+					'There are no Novatars left in this sales round, stay tuned to get your Novatar in the next round coming soon! ',
+					'error'
+				);
+				return;
+			}
+
 			if (this.presale.left < 1) {
 				this.root.toast.makeToast(
-					'We are sorry, there are no Novatars left in this reservation round',
+					'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
+					'error'
+				);
+				return;
+			}
+
+			if (this.presale.left < itemsCount) {
+				this.root.toast.makeToast(
+					'We are sorry, there are not enough Novatars left, please try a lower quantity!',
 					'error'
 				);
 				return;
