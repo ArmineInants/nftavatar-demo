@@ -38,7 +38,7 @@ export const JoinUs: React.FC = () => {
 								src={block}
 								alt="join the Novatar community"
 								className={style.avatarImg}
-								loading={'lazy'}
+								loading="lazy"
 							/>
 						</picture>
 						<div className={style.blockRight}>

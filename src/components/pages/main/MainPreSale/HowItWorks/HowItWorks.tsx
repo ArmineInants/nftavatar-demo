@@ -66,7 +66,7 @@ export const HowItWorks: React.FC = () => {
 								src={block}
 								alt="woman Novatar"
 								className={style.avatar}
-								loading={'lazy'}
+								loading="lazy"
 							/>
 						</picture>
 					</div>

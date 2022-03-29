@@ -147,7 +147,7 @@ export const Roadmap: React.FC = () => {
 						</div>
 					</div>
 					<div className={cx(styles.image, 'hidden-tablet')}>
-						<img src={roadmapAvatarPng} alt="Avatar" loading={'lazy'} />
+						<img src={roadmapAvatarPng} alt="Avatar" loading="lazy" />
 						<div className={styles.light} />
 					</div>
 				</div>

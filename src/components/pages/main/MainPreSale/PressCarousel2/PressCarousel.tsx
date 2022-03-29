@@ -157,6 +157,7 @@ export const PressCarousel: React.FC = () => {
 									alt=""
 									src={link.icon}
 									style={link.style}
+									loading="lazy"
 								/>
 							</a>
 						</SwiperSlide>

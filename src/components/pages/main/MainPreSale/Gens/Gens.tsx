@@ -269,6 +269,7 @@ export const Gens: React.FC = () => {
 															className={style.miniImg}
 															src={gensInfo[genId].part}
 															alt={''}
+															loading="lazy"
 														/>
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
@@ -290,12 +291,13 @@ export const Gens: React.FC = () => {
 																: gensInfo[genId].line
 														}
 														alt={''}
+														loading="lazy"
 													/>
 												</div>
 											))}
 									</div>
 									<picture>
-										<img src={avatar} alt="gens" loading={'lazy'} />
+										<img src={avatar} alt="gens" loading="lazy" />
 									</picture>
 									<div className={style.genBlockRight} id={'gens-right'}>
 										{Object.keys(gensInfo)
@@ -319,6 +321,7 @@ export const Gens: React.FC = () => {
 																: gensInfo[genId].line
 														}
 														alt={''}
+														loading="lazy"
 													/>
 													<div
 														className={cx(
@@ -330,6 +333,7 @@ export const Gens: React.FC = () => {
 															className={style.miniImg}
 															src={gensInfo[genId].part}
 															alt={''}
+															loading="lazy"
 														/>
 														<div className={style.textBlock}>
 															<p className={style.boxTitle}>
@@ -365,6 +369,7 @@ export const Gens: React.FC = () => {
 														className={style.miniImg}
 														src={gensInfo[genId].part}
 														alt={''}
+														loading="lazy"
 													/>
 													<div className={style.textBlock}>
 														<p className={style.boxTitle}>
@@ -386,6 +391,7 @@ export const Gens: React.FC = () => {
 															: gensInfo[genId].line
 													}
 													alt={''}
+													loading="lazy"
 												/>
 											</div>
 										))}

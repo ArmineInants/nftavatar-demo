@@ -50,6 +50,7 @@ export const Advantages: React.FC = () => {
 											className={style.teamMember__photo}
 											src={member.image}
 											alt={member.name}
+											loading="lazy"
 										/>
 									</div>
 

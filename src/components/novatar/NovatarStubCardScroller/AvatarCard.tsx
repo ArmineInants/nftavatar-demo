@@ -141,6 +141,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
 				src={getSkinImage(skin, children)}
 				alt="novatar"
 				className={styles.avatarCard__image}
+				loading="lazy"
 			/>
 		</div>
 	);

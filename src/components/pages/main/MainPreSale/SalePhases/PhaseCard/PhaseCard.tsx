@@ -17,6 +17,7 @@ export const PhaseCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]; image: s
                         className={style.image}
                         src={image}
                         alt="illustration"
+                        loading="lazy"
                     />
                 </div>
                 {stages && <SaleStageLine stages={stages} />}

@@ -46,6 +46,7 @@ export const PressAboutUs: React.FC = () => {
 										alt=""
 										src={link.icon}
 										style={link.bigStyle}
+										loading="lazy"
 									/>
 								</div>
 								<div className={styles.swiperSlide__content}>

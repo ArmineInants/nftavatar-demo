@@ -154,7 +154,7 @@ export const AvatarReservation: React.FC = observer(() => {
 						<picture>
 							<source srcSet={SoldImageMob} media="(max-width: 767px)" />
 							<source srcSet={SoldImageTab} media="(max-width: 1279px)" />
-							<img src={SoldImage} alt="outline" loading={'lazy'} />
+							<img src={SoldImage} alt="outline" loading="lazy" />
 						</picture>
 						<div className={style.main_screen_yellow_line_dad}>
 							<span className={style.yellow_black_line_text}>
@@ -182,7 +182,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									src={props.outline}
 									alt="outline"
 									className={classNames(style.title__status__outline__icon)}
-									loading={'lazy'}
+									loading="lazy"
 								/>
 							</picture>
 						</div>
@@ -390,7 +390,7 @@ export const AvatarReservation: React.FC = observer(() => {
 											src={outlineFinishedIconDesk}
 											alt="outline"
 											className={style.outline__image}
-											loading={'lazy'}
+											loading="lazy"
 										/>
 									</picture>
 								</div>
@@ -415,7 +415,7 @@ export const AvatarReservation: React.FC = observer(() => {
 									src={block}
 									alt="man Novatar"
 									className={style.avatarBox}
-									loading={'lazy'}
+									loading="lazy"
 								/>
 							</picture>
 							<div className={style.rightBlock}>
@@ -429,20 +429,20 @@ export const AvatarReservation: React.FC = observer(() => {
 								</div>
 								<div className={classNames(style.avatars_container, 'hidden-mobile')}>
 									<div className={style.sold_avatar}>
-										<img src={leftSoldIcon} />
+										<img src={leftSoldIcon} loading="lazy" />
 										<div className={style.blue_blur} />
 									</div>
 									<div className={style.sold_avatar}>
-										<img src={centerSoldIcon} />
+										<img src={centerSoldIcon} loading="lazy" />
 										<div className={style.blue_blur} />
 									</div>
 									<div className={style.sold_avatar}>
-										<img src={rightSoldIcon} />
+										<img src={rightSoldIcon} loading="lazy" />
 										<div className={style.blue_blur} />
 									</div>
 								</div>
 								<div className={classNames(style.avatars_container, 'show-mobile')}>
-									<img src={avatarsSoldIcon} />
+									<img src={avatarsSoldIcon} loading="lazy" />
 								</div>
 								<div className={style.sold_count}>
 									<span>1 500</span>
