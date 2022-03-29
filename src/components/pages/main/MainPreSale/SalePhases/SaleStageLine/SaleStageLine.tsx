@@ -117,7 +117,9 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 									<div className={cx(style.ethStepBorder, style.ethActiveStepBorder)} />
 								</div>
 							}
-							<div>
+							<div className={cx(style.saleStageWrapper, {
+								[style.live]: stage.state === ESaleStageState.Live || stage.isActive,
+							})}>
 								<SaleStage
 									key={stage.price}
 									state={stage.state}

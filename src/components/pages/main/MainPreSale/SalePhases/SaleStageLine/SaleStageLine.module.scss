@@ -69,6 +69,12 @@
         flex-direction: column;
         justify-content: center;
         position: relative;
+
+        .saleStageWrapper {
+            &.live {
+                transform-style: preserve-3d;
+            }
+        }
     }
 
     .ethStepContainer {
