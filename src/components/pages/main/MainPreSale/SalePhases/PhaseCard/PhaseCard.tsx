@@ -3,21 +3,22 @@ import cx from 'classnames';
 
 import { ESaleStageState, IPhase, IPhaseStep } from 'controllers/presale/ReserveController';
 import { numberWithSpaces } from 'utils/numbers';
+import Image from 'components/common/Image';
 
 import { SaleStageLine } from '../SaleStageLine/SaleStageLine';
 import style from './PhaseCard.module.scss';
 
-export const PhaseCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]; image: string}> = ({phase, stages, image }) => (
+export const PhaseCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]; image: string; imageWebp: string}> = ({phase, stages, image, imageWebp }) => (
     <div className={cx(style.card, getStyleFromState(phase.state))}>
         <div className={style.border} />
         <div className={style.cardInner}>
             <div className={style.content}>
                 <div className={style.avatarWrap}>
-                    <img
+                    <Image
                         className={style.image}
-                        src={image}
                         alt="illustration"
-                        loading="lazy"
+                        desktop={image}
+                        desktopWebp={imageWebp}
                     />
                 </div>
                 {stages && <SaleStageLine stages={stages} />}
