@@ -1,24 +1,18 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
 import { format } from 'date-fns';
+import { observer } from 'mobx-react-lite';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
 
-import block from './components/reservation.png';
-// import threeAvatarsIcon from './components/three-avatars.png';
-import blockTablet from './components/reservation-tablet.png';
-import blockMob from './components/reservation-mob.png';
 import { ReactComponent as PlusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/plusIcon.svg';
 import { ReactComponent as MinusIcon } from 'components/pages/main/MainPreSale/AvatarReservation/components/minusIcon.svg';
-//import Outline from 'static/images/MainPage/Elements.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
-// import { langService } from 'services/LangService';
 import { Button } from 'components/common/buttons/Button/Button';
-import { ReactComponent as Box } from './components/mini-box.svg';
-import { observer } from 'mobx-react-lite';
+import Image from 'components/common/Image';
+import { numberWithSpaces } from 'utils/numbers';
 import { Timer } from '../MainScreen/Timer/Timer';
-// import { STAGING_CONFIG } from 'constants/constants';
 
 import outlineIconDesk from './components/outline-desktop.svg';
 import outlineLiveIconDesk from './components/outline-live-dektop.svg';
@@ -34,13 +28,26 @@ import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
 import avatarsSoldIcon from './components/sold-avatars-mob.png';
-import { numberWithSpaces } from 'utils/numbers';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
 import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
 import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
 import SoldImage from './components/sold-out.png';
 import SoldImageMob from './components/sold-out-mobile.png';
 import SoldImageTab from './components/sold-out-tablet.png';
+import { ReactComponent as Box } from './components/mini-box.svg';
+
+import reservationDesktop from './components/reservation_desktop.png';
+import reservationDesktop2x from './components/reservation_desktop@2x.png';
+import reservationDesktopWebp from './components/reservation_desktop.webp';
+import reservationDesktopWebp2x from './components/reservation_desktop@2x.webp';
+import reservationTablet from './components/reservation_tablet.png';
+import reservationTablet2x from './components/reservation_tablet@2x.png';
+import reservationTabletWebp from './components/reservation_tablet.webp';
+import reservationTabletWebp2x from './components/reservation_tablet@2x.webp';
+import reservationMobile from './components/reservation_mobile.png';
+import reservationMobile2x from './components/reservation_mobile@2x.png';
+import reservationMobileWebp from './components/reservation_mobile.webp';
+import reservationMobileWebp2x from './components/reservation_mobile@2x.webp';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
@@ -51,12 +58,7 @@ export const AvatarReservation: React.FC = observer(() => {
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
-	// const { isInWishlist } = controller.currentUser;
 	const isRegistered = controller.currentUser.isRegistered();
-	// let time = '2:00';
-	// if (isInWishlist && isRegistered) {
-	// 	time = '1:45';
-	// }
 	const stageLeft = numberWithSpaces(currentSale.quantity);
 	const date = format(presaleDate, 'MMMM d');
 	const time = '12';
@@ -71,13 +73,6 @@ export const AvatarReservation: React.FC = observer(() => {
 		}
 		if (isRegistered) {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
-
-			// if (reservedAvatarsCount === 4) {
-			// 	controller.toast.makeToast(
-			// 		`You cannot have more than ${5} avatars per wallet`,
-			// 		'error'
-			// 	);
-			// }
 		} else {
 			reservedAvatarsCount < 5 && setReservedAvatarsCount(reservedAvatarsCount + 1);
 		}
@@ -274,16 +269,38 @@ export const AvatarReservation: React.FC = observer(() => {
 				</div>
 				<div className={style.block}>
 					<div className={style.block__illustration}>
-						<picture>
-							<source srcSet={blockMob} media="(max-width: 767px)" />
-							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img
-								src={block}
-								alt="man Novatar"
-								className={style.block__illustration__image}
-								loading="lazy"
-							/>
-						</picture>
+						{/*<Image*/}
+						{/*	mobile={cat}*/}
+						{/*	mobile2x={cat}*/}
+						{/*	tablet={cat}*/}
+						{/*	tablet2x={cat}*/}
+
+						{/*	desktop={cat}*/}
+						{/*	desktop2x={cat2x}*/}
+						{/*	desktopWebp={catWebp}*/}
+						{/*	desktopWebp2x={cat2xWebp}*/}
+						{/*	alt="man Novatar"*/}
+						{/*	className={style.block__illustration__image}*/}
+						{/*/>*/}
+						<Image
+							mobile={reservationMobile}
+							mobile2x={reservationMobile2x}
+							mobileWebp={reservationMobileWebp}
+							mobileWebp2x={reservationMobileWebp2x}
+
+							tablet={reservationTablet}
+							tablet2x={reservationTablet2x}
+							tabletWebp={reservationTabletWebp}
+							tabletWebp2x={reservationTabletWebp2x}
+
+							desktop={reservationDesktop}
+							desktop2x={reservationDesktop2x}
+							desktopWebp={reservationDesktopWebp}
+							desktopWebp2x={reservationDesktopWebp2x}
+
+							alt="man Novatar"
+							className={style.block__illustration__image}
+						/>
 					</div>
 					<div className={style.block__content}>
 						<div className={style.upperText}>
@@ -408,16 +425,16 @@ export const AvatarReservation: React.FC = observer(() => {
 							</div>
 						</div>
 						<div className={style.content}>
-							<picture>
-								<source srcSet={blockMob} media="(max-width: 767px)" />
-								<source srcSet={blockTablet} media="(max-width: 1279px)" />
-								<img
-									src={block}
-									alt="man Novatar"
-									className={style.avatarBox}
-									loading="lazy"
-								/>
-							</picture>
+							{/*<picture>*/}
+							{/*	<source srcSet={blockMob} media="(max-width: 767px)" />*/}
+							{/*	<source srcSet={blockTablet} media="(max-width: 1279px)" />*/}
+							{/*	<img*/}
+							{/*		src={block}*/}
+							{/*		alt="man Novatar"*/}
+							{/*		className={style.avatarBox}*/}
+							{/*		loading="lazy"*/}
+							{/*	/>*/}
+							{/*</picture>*/}
 							<div className={style.rightBlock}>
 								<div className={style.description}>
 									{`${currentSale.price} ETH`}
