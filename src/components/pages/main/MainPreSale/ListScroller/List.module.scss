@@ -152,6 +152,18 @@
 			}
 		}
 	}
+
+	.lazyLoadBlock {
+		height: 1116px;
+
+		@include respond-to($laptop) {
+			height: 1324px;
+		}
+
+		@include respond-to($mobile) {
+			height: 840px;
+		}
+	}
 }
 
 .sliderList {
