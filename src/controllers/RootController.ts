@@ -148,7 +148,7 @@ export class RootController {
 						// @ts-ignore
 						promoVideo.currentTime = 0;
 					}
-					// warmupScreen?.remove();
+					warmupScreen?.remove();
 					resolve(true);
 				};
 
