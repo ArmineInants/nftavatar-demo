@@ -3,8 +3,18 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 
-import avatar from './components/Avatar.png';
-import avatarMob from './components/Avatar-mob.png';
+import Image from 'components/common/Image';
+
+import womanDesktop from './components/woman_desktop.png';
+import womanDesktop2x from './components/woman_desktop@2x.png';
+import womanDesktopWebp from './components/woman_desktop.webp';
+import womanDesktopWebp2x from './components/woman_desktop@2x.webp';
+
+import womanMobile from './components/woman_mobile.png';
+import womanMobile2x from './components/woman_mobile@2x.png';
+import womanMobileWebp from './components/woman_mobile.webp';
+import womanMobileWebp2x from './components/woman_mobile@2x.webp';
+
 import line1 from './components/line-1.svg';
 import line2 from './components/line-2.svg';
 import line3 from './components/line-3.svg';
@@ -296,9 +306,13 @@ export const Gens: React.FC = () => {
 												</div>
 											))}
 									</div>
-									<picture>
-										<img src={avatar} alt="gens" loading="lazy" />
-									</picture>
+									<Image
+										alt="woman"
+										desktop={womanDesktop}
+										desktop2x={womanDesktop2x}
+										desktopWebp={womanDesktopWebp}
+										desktopWebp2x={womanDesktopWebp2x}
+									/>
 									<div className={style.genBlockRight} id={'gens-right'}>
 										{Object.keys(gensInfo)
 											.slice(0, 6)
@@ -408,10 +422,13 @@ export const Gens: React.FC = () => {
 								Large number of genes
 							</h1>
 							<div className={style.content}>
-								<picture>
-									<source srcSet={avatarMob} media="(max-width: 767px)" />
-									<img src={avatarMob} alt="gens" loading={'lazy'} />
-								</picture>
+								<Image
+									alt="woman"
+								  mobile={womanMobile}
+									mobile2x={womanMobile2x}
+									mobileWebp={womanMobileWebp}
+									mobileWebp2x={womanMobileWebp2x}
+								/>
 							</div>
 						</div>
 					</ConstrainedBox>

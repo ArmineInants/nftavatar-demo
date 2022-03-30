@@ -15,13 +15,13 @@ interface IImageProps {
 	tabletWebp?: string;
 	tabletWebp2x?: string;
 
-	desktop: string;
+	desktop?: string;
 	desktop2x?: string;
 	desktopWebp?: string,
 	desktopWebp2x?: string,
 }
 
-const getSrcSet = (image: string, image2x?: string) => `${image} 1x${image2x ? `, ${image2x} 2x` : ''}`;
+const getSrcSet = (image?: string, image2x?: string) => `${image} 1x${image2x ? `, ${image2x} 2x` : ''}`;
 
 const Image: React.FC<IImageProps> = ({
 	classNamePicture,

@@ -15,7 +15,11 @@ import { isMobileWidth } from 'utils/responsive';
 import { DISCORD_LINK, TWITTER_LINK } from 'constants/socials';
 
 
-import joinDesktop from './components/join.png';
+import manDesktop from './components/man_desktop.png';
+import manDesktop2x from './components/man_desktop@2x.png';
+import manDesktopWebp from './components/man_desktop.webp';
+import manDesktopWebp2x from './components/man_desktop@2x.webp';
+
 import joinTablet from './components/join-tablet.png';
 import joinTabletWebp from './components/join-tablet.webp';
 import joinMobile from './components/join-mobile.png';
@@ -46,8 +50,10 @@ export const JoinUs: React.FC = () => {
 							tablet={joinTablet}
 							tabletWebp={joinTabletWebp}
 
-							desktop={joinDesktop}
-							desktopWebp={joinDesktop}
+							desktop={manDesktop}
+							desktop2x={manDesktop2x}
+							desktopWebp={manDesktopWebp}
+							desktopWebp2x={manDesktopWebp2x}
 						/>
 						<div className={style.blockRight}>
 							<div>

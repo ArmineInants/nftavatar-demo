@@ -1,12 +1,12 @@
 import mainVideo from 'static/videos/NOVATARS_PROMO_004.mp4';
 import profileVideo from 'static/videos/morph_comp.mp4';
 import mainScreenVideo from 'static/videos/Novatar_MainPage_7.mp4';
-import mainScreenPoster from 'static/images/poster.png';
+import mainScreenPoster from 'static/images/poster.jpg';
 import profilePoster from 'static/images/profile_poster.jpeg';
 import { langService } from 'services/LangService';
 
 import timesScreenVideo from 'static/videos/Novatar_TimeSquare.mp4';
-import timesScreenPoster from 'static/images/timesPoster.png';
+import timesScreenPoster from 'static/images/timesPoster.jpg';
 import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
 export const avatarPaperPath = '/Novatar_Paper.pdf';

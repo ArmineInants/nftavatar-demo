@@ -1,4 +1,5 @@
 import React from 'react';
+import LazyLoad from 'react-lazyload';
 
 import { MainScreen } from 'components/pages/main/MainPreSale/MainScreen/MainScreen';
 import { Roadmap } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
@@ -24,12 +25,18 @@ export const MainPreSale: React.FC = () => {
 			<MainScreen />
 			<NovatarInBlue />
 			<PressCarousel />
-			<ChooseAge />
+			<LazyLoad offset={500} once>
+				<ChooseAge />
+			</LazyLoad>
 			<Advantages />
 			<HowItWorks />
-			<Gens />
+			<LazyLoad offset={500} once>
+				<Gens />
+			</LazyLoad>
 			<Gallery />
-			<SocialMedia />
+			<LazyLoad offset={500} once>
+				<SocialMedia />
+			</LazyLoad>
 			<SalePhases />
 			<AvatarReservation />
 			<VerifiedAddress />
