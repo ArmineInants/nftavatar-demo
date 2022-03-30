@@ -18,14 +18,23 @@ $moreThanTablet: '(min-width: 1280px)';
     }
 }
 
-@mixin setBackground($desktopBackgroundImg, $tabletBackgroundImg, $mobileBackgroundImg) {
-    background-image: url($desktopBackgroundImg);
+@mixin setBackground($desktopBackgroundImg, $tabletBackgroundImg, $mobileBackgroundImg, $desktopBackground2XImg: "", $tabletBackground2XImg: "", $mobileBackground2XImg: "") {
+    background-image: image-set(
+        url($desktopBackground2XImg) 2x,
+        url($desktopBackgroundImg) 1x
+    );
 
     @include respond-to($tablet) {
-        background-image: url($tabletBackgroundImg);
+        background-image: image-set(
+            url($tabletBackground2XImg) 2x,
+            url($tabletBackgroundImg) 1x
+        );
     }
 
     @include respond-to($mobile) {
-        background-image: url($mobileBackgroundImg);
+        background-image: image-set(
+            url($mobileBackground2XImg) 2x,
+            url($mobileBackgroundImg) 1x
+        );
     }
 }
