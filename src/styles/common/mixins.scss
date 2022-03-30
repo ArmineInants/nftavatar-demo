@@ -18,23 +18,30 @@ $moreThanTablet: '(min-width: 1280px)';
     }
 }
 
-@mixin setBackground($desktopBackgroundImg, $tabletBackgroundImg, $mobileBackgroundImg, $desktopBackground2XImg: "", $tabletBackground2XImg: "", $mobileBackground2XImg: "") {
-    background-image: image-set(
-        url($desktopBackground2XImg) 2x,
-        url($desktopBackgroundImg) 1x
-    );
+@mixin getBackgroundImage($image, $image2x) {
+    $backgroundImage: url($image) 1x;
+
+    @if $image2x != '' {
+        $backgroundImage: $backgroundImage + ', ' + url($image2x) 2x
+    }
+
+    background-image: image-set(#{$backgroundImage});
+}
+
+@mixin setBackground(
+    $desktopBackgroundImg,
+    $tabletBackgroundImg,
+    $mobileBackgroundImg,
+    $desktopBackground2XImg: "",
+    $tabletBackground2XImg: "",
+    $mobileBackground2XImg: "") {
+    @include getBackgroundImage($desktopBackgroundImg, $desktopBackground2XImg);
 
     @include respond-to($tablet) {
-        background-image: image-set(
-            url($tabletBackground2XImg) 2x,
-            url($tabletBackgroundImg) 1x
-        );
+        @include getBackgroundImage($tabletBackgroundImg, $tabletBackground2XImg);
     }
 
     @include respond-to($mobile) {
-        background-image: image-set(
-            url($mobileBackground2XImg) 2x,
-            url($mobileBackgroundImg) 1x
-        );
+        @include getBackgroundImage($mobileBackgroundImg, $mobileBackground2XImg);
     }
 }

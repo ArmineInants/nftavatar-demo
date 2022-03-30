@@ -4,6 +4,7 @@ interface IImageProps {
 	classNamePicture?: string;
 	className?: string;
 	alt: string;
+	style?: any;
 
 	mobile?: string;
 	mobile2x?: string;
@@ -26,6 +27,7 @@ const getSrcSet = (image?: string, image2x?: string) => `${image} 1x${image2x ? 
 const Image: React.FC<IImageProps> = ({
 	classNamePicture,
 	className,
+	style,
 	alt,
 
   mobile,
@@ -94,6 +96,7 @@ const Image: React.FC<IImageProps> = ({
 			alt={alt}
 			className={className}
 			loading="lazy"
+			style={style}
 		/>
 	</picture>
 );
