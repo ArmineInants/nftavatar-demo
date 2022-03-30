@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 
 import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
 import { viewportScrollTo } from 'utils/viewport';
+import { isMobileWidth } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 import SoldImage from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out.png';
@@ -171,19 +172,35 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 					<div className={style.avatarsContainer}>
-						<video
-							id="promoVideo"
-							autoPlay
-							muted={true}
-							loop
-							controls={false}
-							preload="metadata"
-							poster={assets.poster}
-							playsInline
-						>
-							<source src={videoMobile} type="video/mp4" media="(max-width: 767px)" />
-							<source src={assets.video} type="video/mp4" />
-						</video>
+						{
+							isMobileWidth() ? (
+								<video
+									id="promoVideo"
+									autoPlay
+									muted={true}
+									loop
+									controls={false}
+									preload="metadata"
+									poster={assets.poster}
+									playsInline
+								>
+									<source src={videoMobile} type="video/mp4" />
+								</video>
+							) : (
+								<video
+									id="promoVideo"
+									autoPlay
+									muted={true}
+									loop
+									controls={false}
+									preload="metadata"
+									poster={assets.poster}
+									playsInline
+								>
+									<source src={assets.video} type="video/mp4" />
+								</video>
+							)
+						}
 					</div>
 					<div className={style.salesPhases}>
 						<div className={style.salesPhases__title}>
