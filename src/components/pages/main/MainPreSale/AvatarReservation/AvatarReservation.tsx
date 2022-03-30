@@ -269,19 +269,6 @@ export const AvatarReservation: React.FC = observer(() => {
 				</div>
 				<div className={style.block}>
 					<div className={style.block__illustration}>
-						{/*<Image*/}
-						{/*	mobile={cat}*/}
-						{/*	mobile2x={cat}*/}
-						{/*	tablet={cat}*/}
-						{/*	tablet2x={cat}*/}
-
-						{/*	desktop={cat}*/}
-						{/*	desktop2x={cat2x}*/}
-						{/*	desktopWebp={catWebp}*/}
-						{/*	desktopWebp2x={cat2xWebp}*/}
-						{/*	alt="man Novatar"*/}
-						{/*	className={style.block__illustration__image}*/}
-						{/*/>*/}
 						<Image
 							mobile={reservationMobile}
 							mobile2x={reservationMobile2x}

@@ -3,10 +3,16 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.module.scss';
 
-import block from './components/doctor.png';
-import blockTab from './components/doctor-tablet.png';
-import blockMob from './components/doctor-mob.png';
+import Image from 'components/common/Image';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+
+import womanDesktop from './components/doctor.png';
+import womanTablet from './components/doctor-tablet.png';
+import womanMobile from './components/doctor-mob.png';
+import womanDesktopWebp from './components/doctor_desktop.webp';
+import womanTabletWebp from './components/doctor_tablet.webp';
+import womanMobileWebp from './components/doctor_mobile.webp';
+
 
 export const HowItWorks: React.FC = () => {
 	return (
@@ -59,16 +65,29 @@ export const HowItWorks: React.FC = () => {
 						</div>
 					</div>
 					<div className={style.rightBlock}>
-						<picture>
-							<source srcSet={blockMob} media="(max-width: 767px)" />
-							<source srcSet={blockTab} media="(max-width: 1279px)" />
-							<img
-								src={block}
-								alt="woman Novatar"
-								className={style.avatar}
-								loading="lazy"
-							/>
-						</picture>
+						<Image
+							alt="woman Novatar"
+							className={style.avatar}
+
+							mobile={womanMobile}
+							mobileWebp={womanMobileWebp}
+
+							tablet={womanTablet}
+							tabletWebp={womanTabletWebp}
+
+							desktop={womanDesktop}
+							desktopWebp={womanDesktopWebp}
+						/>
+						{/*<picture>*/}
+						{/*	<source srcSet={blockMob} media="(max-width: 767px)" />*/}
+						{/*	<source srcSet={blockTab} media="(max-width: 1279px)" />*/}
+						{/*	<img*/}
+						{/*		src={block}*/}
+						{/*		alt="woman Novatar"*/}
+						{/*		className={style.avatar}*/}
+						{/*		loading="lazy"*/}
+						{/*	/>*/}
+						{/*</picture>*/}
 					</div>
 				</div>
 			</ConstrainedBox>

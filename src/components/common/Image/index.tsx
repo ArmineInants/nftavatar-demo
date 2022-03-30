@@ -1,26 +1,33 @@
 import React from 'react';
 
 interface IImageProps {
-	mobile: string;
-	mobile2x: string;
-	mobileWebp: string;
-	mobileWebp2x: string;
-
-	tablet: string;
-	tablet2x: string;
-	tabletWebp: string;
-	tabletWebp2x: string;
-
-	desktop: string;
-	desktop2x: string;
-	desktopWebp: string,
-	desktopWebp2x: string,
-
+	classNamePicture?: string;
 	className?: string;
 	alt: string;
+
+	mobile?: string;
+	mobile2x?: string;
+	mobileWebp?: string;
+	mobileWebp2x?: string;
+
+	tablet?: string;
+	tablet2x?: string;
+	tabletWebp?: string;
+	tabletWebp2x?: string;
+
+	desktop: string;
+	desktop2x?: string;
+	desktopWebp?: string,
+	desktopWebp2x?: string,
 }
 
+const getSrcSet = (image: string, image2x?: string) => `${image} 1x${image2x ? `, ${image2x} 2x` : ''}`;
+
 const Image: React.FC<IImageProps> = ({
+	classNamePicture,
+	className,
+	alt,
+
   mobile,
 	mobile2x,
 	mobileWebp,
@@ -35,36 +42,55 @@ const Image: React.FC<IImageProps> = ({
 	desktop2x,
 	desktopWebp,
 	desktopWebp2x,
-  className,
-	alt,
 }) => (
-	<picture>
-		<source
-			type="image/webp"
-			srcSet={`${mobileWebp} 1x, ${mobileWebp2x} 2x`}
-			media="(max-width: 767px)"
-		/>
-		<source
-			srcSet={`${mobile} 1x, ${mobile2x} 2x`}
-			media="(max-width: 767px)"
-		/>
+	<picture className={classNamePicture}>
+		{
+			mobileWebp && (
+				<source
+					type="image/webp"
+					srcSet={getSrcSet(mobileWebp, mobileWebp2x)}
+					media="(max-width: 767px)"
+				/>
+			)
+		}
+		{
+			mobile && (
+				<source
+					srcSet={getSrcSet(mobile, mobile2x)}
+					media="(max-width: 767px)"
+				/>
+			)
+		}
 
-		<source
-			type="image/webp"
-			srcSet={`${tabletWebp} 1x, ${tabletWebp2x} 2x`}
-			media="(max-width: 1279px)"
-		/>
-		<source
-			srcSet={`${tablet} 1x, ${tablet2x} 2x`}
-			media="(max-width: 1279px)"
-		/>
+		{
+			tabletWebp && (
+				<source
+					type="image/webp"
+					srcSet={getSrcSet(tabletWebp, tabletWebp2x)}
+					media="(max-width: 1279px)"
+				/>
+			)
+		}
+		{
+			tablet && (
+				<source
+					srcSet={getSrcSet(tablet, tablet2x)}
+					media="(max-width: 1279px)"
+				/>
+			)
+		}
 
-		<source
-			type="image/webp"
-			srcSet={`${desktopWebp} 1x, ${desktopWebp2x} 2x`}
-		/>
+		{
+			desktopWebp && (
+				<source
+					type="image/webp"
+					srcSet={getSrcSet(desktopWebp, desktopWebp2x)}
+				/>
+			)
+		}
+
 		<img
-			srcSet={`${desktop} 1x, ${desktop2x} 2x`}
+			srcSet={getSrcSet(desktop, desktop2x)}
 			alt={alt}
 			className={className}
 			loading="lazy"

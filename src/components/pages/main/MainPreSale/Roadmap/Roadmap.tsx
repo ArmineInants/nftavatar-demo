@@ -4,9 +4,11 @@ import { map } from 'lodash';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapStage/RoadmapStage';
+import Image from 'components/common/Image';
 import styles from 'components/pages/main/MainPreSale/Roadmap/Roadmap.module.scss';
 
-import roadmapAvatarPng from 'static/images/MainPage/roadmap/roadmap-avatar.png';
+import roadmapAvatar from 'static/images/MainPage/roadmap/roadmap-avatar.png';
+import roadmapAvatarWebp from 'static/images/MainPage/roadmap/roadmap-avatar.webp';
 import { langService } from 'services/LangService';
 
 export enum TRoadMapType {
@@ -147,7 +149,11 @@ export const Roadmap: React.FC = () => {
 						</div>
 					</div>
 					<div className={cx(styles.image, 'hidden-tablet')}>
-						<img src={roadmapAvatarPng} alt="Avatar" loading="lazy" />
+						<Image
+							desktop={roadmapAvatar}
+							desktopWebp={roadmapAvatarWebp}
+							alt="Avatar"
+						/>
 						<div className={styles.light} />
 					</div>
 				</div>
