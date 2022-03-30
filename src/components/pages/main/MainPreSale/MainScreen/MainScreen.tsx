@@ -14,6 +14,7 @@ import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/co
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
+import videoMobile from 'static/videos/Novatar-MainPage_mobile.mp4';
 
 import style from './MainScreen.module.scss';
 import novatarMini from './components/novatar-mini.png';
@@ -21,6 +22,7 @@ import InfoCard from './InfoCard';
 import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 
 const assets = {
+	videoMobile: mainScreenVideoPath,
 	video: mainScreenVideoPath,
 	poster: mainScreenVideoPoster,
 };
@@ -179,6 +181,7 @@ export const MainScreen: React.FC = observer(() => {
 							poster={assets.poster}
 							playsInline
 						>
+							<source src={videoMobile} type="video/mp4" media="(max-width: 767px)" />
 							<source src={assets.video} type="video/mp4" />
 						</video>
 					</div>
