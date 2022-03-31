@@ -3,7 +3,7 @@ import cx from 'clsx';
 import { Link } from 'react-router-dom';
 
 import Novatar from 'static/icons/Header/Novatar.svg';
-import logo from 'static/icons/Header/logo.png';
+// import logo from 'static/icons/Header/logo.png';
 import logo2x from 'static/icons/Header/logo@2x.png';
 import logoWebp from 'static/icons/Header/logo.webp';
 import logoWebp2x from 'static/icons/Header/logo@2x.webp';
@@ -35,7 +35,7 @@ export const Logo: React.FC<ILogoProps> = ({
 		<Image
 			alt="Novatar logo"
 			className={style.logo}
-			desktop={logo}
+			// desktop={logo}
 			desktop2x={logo2x}
 			desktopWebp={logoWebp}
 			desktopWebp2x={logoWebp2x}
