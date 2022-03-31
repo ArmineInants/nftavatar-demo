@@ -6,12 +6,18 @@ import style from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.modul
 import Image from 'components/common/Image';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
-import womanDesktop from './components/doctor.png';
+import womanDesktop from './components/woman_desktop.png';
+import womanDesktop2x from './components/woman_desktop@2x.png';
+import womanDesktopWebp from './components/woman_desktop.webp';
+import womanDesktopWebp2x from './components/woman_desktop@2x.webp';
+
+import womanMobile from './components/woman_mobile.png';
+import womanMobile2x from './components/woman_mobile@2x.png';
+import womanMobileWebp from './components/woman_mobile.webp';
+import womanMobileWebp2x from './components/woman_mobile@2x.webp';
+
 import womanTablet from './components/doctor-tablet.png';
-import womanMobile from './components/doctor-mob.png';
-import womanDesktopWebp from './components/doctor_desktop.webp';
 import womanTabletWebp from './components/doctor_tablet.webp';
-import womanMobileWebp from './components/doctor_mobile.webp';
 
 
 export const HowItWorks: React.FC = () => {
@@ -70,24 +76,18 @@ export const HowItWorks: React.FC = () => {
 							className={style.avatar}
 
 							mobile={womanMobile}
+							mobile2x={womanMobile2x}
 							mobileWebp={womanMobileWebp}
+							mobileWebp2x={womanMobileWebp2x}
 
 							tablet={womanTablet}
 							tabletWebp={womanTabletWebp}
 
 							desktop={womanDesktop}
+							desktop2x={womanDesktop2x}
 							desktopWebp={womanDesktopWebp}
+							desktopWebp2x={womanDesktopWebp2x}
 						/>
-						{/*<picture>*/}
-						{/*	<source srcSet={blockMob} media="(max-width: 767px)" />*/}
-						{/*	<source srcSet={blockTab} media="(max-width: 1279px)" />*/}
-						{/*	<img*/}
-						{/*		src={block}*/}
-						{/*		alt="woman Novatar"*/}
-						{/*		className={style.avatar}*/}
-						{/*		loading="lazy"*/}
-						{/*	/>*/}
-						{/*</picture>*/}
 					</div>
 				</div>
 			</ConstrainedBox>

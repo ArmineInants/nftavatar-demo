@@ -13,14 +13,19 @@ import { ESaleStageState } from 'controllers/presale/ReserveController';
 import SoldImage from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out.png';
 import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-tablet.png';
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
+import Image from 'components/common/Image';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
 import videoMobile from 'static/videos/Novatar-MainPage_mobile.mp4';
 
-import style from './MainScreen.module.scss';
-import novatarMini from './components/novatar-mini.png';
-import InfoCard from './InfoCard';
+import baby from './components/baby_desktop.png';
+import baby2x from './components/baby_desktop@2x.png';
+import babyWebp from './components/baby_desktop.webp';
+import babyWebp2x from './components/baby_desktop@2x.webp';
+
 import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
+import InfoCard from './InfoCard';
+import style from './MainScreen.module.scss';
 
 const assets = {
 	videoMobile: mainScreenVideoPath,
@@ -156,10 +161,13 @@ export const MainScreen: React.FC = observer(() => {
 										<div className={style.center__info__priceBlock}>
 											<InfoCard
 												icon={(
-													<img
+													<Image
 														alt="novatar mini"
-														src={novatarMini}
 														className={style.center__info__novatarMini}
+														desktop={baby}
+														desktop2x={baby2x}
+														desktopWebp={babyWebp}
+														desktopWebp2x={babyWebp2x}
 													/>
 												)}
 												firstLabel={`${currentSale.price} ETH`}
