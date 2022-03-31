@@ -549,14 +549,8 @@
                 overflow: hidden;
 
                 @include setBackground(
-                    '~./components/three-avatars_desktop_1x.png',
-                    '~./components/three-avatars_desktop_1x.png',
-                    '~./components/three-avatars_mobile_1x.png',
-                    '~./components/three-avatars_desktop_2x.png',
-                    '~./components/three-avatars_desktop_2x.png',
-                    '~./components/three-avatars_mobile_2x.png',
+                    '~./components/three-avatars_desktop.png' true
                 );
-
 
                 &__content {
                     display: flex;

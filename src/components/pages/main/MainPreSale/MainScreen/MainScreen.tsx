@@ -5,7 +5,11 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { observer } from 'mobx-react-lite';
 import { format } from 'date-fns';
 
-import { mainScreenVideoPath, mainScreenVideoPoster } from 'constants/static';
+import {
+	mainScreenVideoPath,
+	mainScreenMobileVideoPath,
+	mainScreenVideoPoster
+} from 'constants/static';
 import { viewportScrollTo } from 'utils/viewport';
 import { isMobileWidth } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
@@ -16,7 +20,6 @@ import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/co
 import Image from 'components/common/Image';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
-import videoMobile from 'static/videos/Novatar-MainPage_mobile.mp4';
 
 import baby from './components/baby_desktop.png';
 import baby2x from './components/baby_desktop@2x.png';
@@ -26,12 +29,6 @@ import babyWebp2x from './components/baby_desktop@2x.webp';
 import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 import InfoCard from './InfoCard';
 import style from './MainScreen.module.scss';
-
-const assets = {
-	videoMobile: mainScreenVideoPath,
-	video: mainScreenVideoPath,
-	poster: mainScreenVideoPoster,
-};
 
 const calendarHref = 'https://www.google.com/calendar/render?action=TEMPLATE&text=Novatar+Sales+Start&details=Novatar+is+tech+advanced+NFT-collection+of+babies+that+can+grow+up+into+adults.+We+genuinely+are+endeavoring+to+revolutionize+the+experience+users+have+with+NFTs+while+celebrating+inclusivity%2C+diversity+and+self-expression.+During+the+first+Wishlist+Sales+Round+we+have+successfully+sold+1%2C500+Novatars+for+0.1+ETH+each.+%0A%0AOn+April+4+we+will+start+the+first+Sales+Phase+of+Novatar%2C+during+which+500+Novatars+will+be+offered+with+a+price+of+0.11+ETH.+The+next+Round+will+contain+1%2C000+Novatars+and+will+be+offered+for+0.12+ETH+for+each+NFT.%0A%0AGet+your+Novatar+through+one+of+the+Sales+Phases%21+First+2+Phases+%2820k+Novatars%29+will+offer+Novatars+in+batches+of+1%2C000%2C+with+the+price+increasing+by+0.01+ETH+for+each+consecutive+batch.+The+last+phase+is+a+Dutch+Auction.%0A%0AWebsite%3A+thenovatar.com&dates=20220404T160000Z%2F20220404T161000Z';
 
@@ -189,10 +186,10 @@ export const MainScreen: React.FC = observer(() => {
 									loop
 									controls={false}
 									preload="metadata"
-									poster={assets.poster}
+									poster={mainScreenVideoPoster}
 									playsInline
 								>
-									<source src={videoMobile} type="video/mp4" />
+									<source src={mainScreenMobileVideoPath} type="video/mp4" />
 								</video>
 							) : (
 								<video
@@ -202,10 +199,10 @@ export const MainScreen: React.FC = observer(() => {
 									loop
 									controls={false}
 									preload="metadata"
-									poster={assets.poster}
+									poster={mainScreenVideoPoster}
 									playsInline
 								>
-									<source src={assets.video} type="video/mp4" />
+									<source src={mainScreenVideoPath} type="video/mp4" />
 								</video>
 							)
 						}

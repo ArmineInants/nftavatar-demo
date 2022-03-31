@@ -1,6 +1,5 @@
 import mainVideo from 'static/videos/NOVATARS_PROMO_004.mp4';
 import profileVideo from 'static/videos/morph_comp.mp4';
-import mainScreenVideo from 'static/videos/Novatar_MainPage_7.mp4';
 import mainScreenPoster from 'static/images/poster.jpg';
 import profilePoster from 'static/images/profile_poster.jpeg';
 import { langService } from 'services/LangService';
@@ -16,7 +15,8 @@ export const smartContractsPath = langService.getTranslationByPath(
 );
 export const legendPath = langService.getTranslationByPath('variable', 'legendPath');
 export const mainVideoPath = mainVideo;
-export const mainScreenVideoPath = mainScreenVideo;
+export const mainScreenVideoPath = '/Novatar_MainPage.mp4';
+export const mainScreenMobileVideoPath = '/Novatar-MainPage_mobile.mp4';
 export const mainScreenVideoPoster = mainScreenPoster;
 
 export const timesVideoPath = timesScreenVideo;
