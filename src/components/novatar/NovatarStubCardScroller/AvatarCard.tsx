@@ -138,7 +138,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
 			className={cx(styles.avatarCard, className)}
 			onClick={() => onClickImage(children, id)}
 		>
-			<LazyLoad once offset={700}>
+			<LazyLoad once offset={1000}>
 				<img
 					src={getSkinImage(skin, children)}
 					alt="novatar"
