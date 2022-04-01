@@ -8,6 +8,8 @@ import timesScreenVideo from 'static/videos/Novatar_TimeSquare.mp4';
 import timesScreenPoster from 'static/images/timesPoster.jpg';
 import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
+const staticHost = 'https://media.thenovatar.com/novatar';
+
 export const avatarPaperPath = '/Novatar_Paper.pdf';
 export const smartContractsPath = langService.getTranslationByPath(
 	'variable',
@@ -15,8 +17,8 @@ export const smartContractsPath = langService.getTranslationByPath(
 );
 export const legendPath = langService.getTranslationByPath('variable', 'legendPath');
 export const mainVideoPath = mainVideo;
-export const mainScreenVideoPath = '/Novatar_MainPage.mp4';
-export const mainScreenMobileVideoPath = '/Novatar-MainPage_mobile.mp4';
+export const mainScreenVideoPath = `${staticHost}/MainPage.mp4`;
+export const mainScreenMobileVideoPath = `${staticHost}/MainPage_mobile.mp4`;
 export const mainScreenVideoPoster = mainScreenPoster;
 
 export const timesVideoPath = timesScreenVideo;
