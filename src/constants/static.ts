@@ -10,7 +10,7 @@ import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
 const staticHost = 'https://media.thenovatar.com/novatar';
 
-export const avatarPaperPath = '/Novatar_Paper.pdf';
+export const avatarPaperPath = '/Novatar_Paper_v2.pdf';
 export const smartContractsPath = langService.getTranslationByPath(
 	'variable',
 	'smartContractsPath'
