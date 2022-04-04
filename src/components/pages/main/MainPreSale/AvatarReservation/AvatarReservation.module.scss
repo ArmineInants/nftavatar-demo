@@ -867,6 +867,10 @@
             border-bottom-left-radius: 20px;
             min-width: 200px;
             max-width: 648px;
+            width: 57%;
+            @include respond-to($laptop) {
+                width: 62%;
+            }
 
             &__image {
                 margin: -2px;
@@ -1061,6 +1065,7 @@
                 border-top-right-radius: 20px;
                 border-bottom-left-radius: 0;
                 max-width: unset;
+                width: unset;
 
                 &__image {
                     margin: -2px -2px 0 -2px;
