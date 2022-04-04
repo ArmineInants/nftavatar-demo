@@ -305,8 +305,11 @@
                     }
                 }
             }
-    
 
+            & > img {
+                height: 24px;
+                width: 218px;
+            }
         }
         .buttonWrapper {
             margin-top: 20px;
