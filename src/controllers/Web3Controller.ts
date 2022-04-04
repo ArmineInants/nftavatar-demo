@@ -125,18 +125,20 @@ class Web3Controller {
 			this.web3 = await getWeb3('execute', provider);
 
 			if (this.web3) {
-				this.web3.currentProvider.on('accountsChanged', (accounts: string[]) => {
-					if (!isMobileOrTablet()) {
-						controller.currentUser.logout(true);
-					}
-
-					/* A hook to prevent side effect on mobile browsers.
-					/* see the bug: https://jira.allmeinfra.xyz/browse/NOVATAR-766 */
-					if (isMobileOrTablet() && accounts[0] !== this.currentAccount) {
-						controller.currentUser.logout(true);
-						document.location.replace('/');
-					}
-				});
+				if (this.web3.currentProvider._events) {
+					this.web3.currentProvider.on('accountsChanged', (accounts: string[]) => {
+						if (!isMobileOrTablet()) {
+							controller.currentUser.logout(true);
+						}
+	
+						/* A hook to prevent side effect on mobile browsers.
+						/* see the bug: https://jira.allmeinfra.xyz/browse/NOVATAR-766 */
+						if (isMobileOrTablet() && accounts[0] !== this.currentAccount) {
+							controller.currentUser.logout(true);
+							document.location.replace('/');
+						}
+					});
+				}
 
 				await this.initWeb3Instance();
 				this.isProviderSet = await this.getProviderState();
