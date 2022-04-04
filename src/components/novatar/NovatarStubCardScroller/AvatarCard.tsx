@@ -1,5 +1,6 @@
 import React from 'react';
 import cx from 'classnames';
+import LazyLoad from 'react-lazyload';
 
 import styles from 'components/novatar/NovatarStubCardScroller/AvatarCard.module.scss';
 
@@ -137,11 +138,14 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
 			className={cx(styles.avatarCard, className)}
 			onClick={() => onClickImage(children, id)}
 		>
-			<img
-				src={getSkinImage(skin, children)}
-				alt="novatar"
-				className={styles.avatarCard__image}
-			/>
+			<LazyLoad once offset={1000}>
+				<img
+					src={getSkinImage(skin, children)}
+					alt="novatar"
+					className={styles.avatarCard__image}
+					loading="lazy"
+				/>
+			</LazyLoad>
 		</div>
 	);
 };

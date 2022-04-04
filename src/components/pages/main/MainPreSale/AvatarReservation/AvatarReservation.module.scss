@@ -542,17 +542,15 @@
 
             .leftBlock {
                 position: relative;
-
-                background-image: url('./components/three-avatars.png');
                 background-size: cover;
+                background-position: center;
                 border-radius: 20px;
                 margin-right: 12px;
                 overflow: hidden;
 
-                &__background {
-                    width: 100%;
-                    height: 100%;
-                }
+                @include setBackground(
+                    '~./components/three-avatars_desktop.png' true
+                );
 
                 &__content {
                     display: flex;
@@ -1065,7 +1063,7 @@
                 max-width: unset;
 
                 &__image {
-                    margin: 0 -2px;
+                    margin: -2px -2px 0 -2px;
                     width: calc(100% + 4px);
                     max-width: calc(100% + 4px);
                     height: unset;

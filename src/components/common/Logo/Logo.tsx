@@ -3,7 +3,11 @@ import cx from 'clsx';
 import { Link } from 'react-router-dom';
 
 import Novatar from 'static/icons/Header/Novatar.svg';
-import LogoIcon from 'static/icons/Header/Logo.png';
+import logo from 'static/icons/Header/logo.png';
+import logo2x from 'static/icons/Header/logo@2x.png';
+import logoWebp from 'static/icons/Header/logo.webp';
+import logoWebp2x from 'static/icons/Header/logo@2x.webp';
+import Image from 'components/common/Image';
 import style from 'components/common/Logo/Logo.module.scss';
 
 import { ERoute } from 'enum/route';
@@ -28,7 +32,14 @@ export const Logo: React.FC<ILogoProps> = ({
 			[style['logoContainer--hiddenOnMobile']]: hiddenOnMobile,
 		})}
 	>
-		<img className={style.logo} src={LogoIcon} alt="Novatar logo" />
+		<Image
+			alt="Novatar logo"
+			className={style.logo}
+			desktop={logo}
+			desktop2x={logo2x}
+			desktopWebp={logoWebp}
+			desktopWebp2x={logoWebp2x}
+		/>
 		{withWishlistText ? (
 			<div className={style.rightBlock}>
 				<img className={style.logoText} src={Novatar} alt="Novatar logo" />

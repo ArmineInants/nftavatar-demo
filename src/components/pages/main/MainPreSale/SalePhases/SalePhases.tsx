@@ -7,7 +7,9 @@ import {isMobileWidth } from 'utils/responsive';
 import { PhaseCard } from './PhaseCard/PhaseCard';
 import DutchAuctionCard from './DutchAuctionCard';
 import phaseFirstIllustration from './components/phase-1.png';
+import phaseFirstIllustrationWebp from './components/phase-1.webp';
 import phaseSecondIllustration from './components/phase-2.png';
+import phaseSecondIllustrationWebp from './components/phase-2.webp';
 import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 
@@ -53,6 +55,7 @@ export const SalePhases: React.FC = observer(() => {
 										phase={phases[1]}
 										stages={activePhaseSteps}
 										image={phaseFirstIllustration}
+										imageWebp={phaseFirstIllustrationWebp}
 									/>
 								</div>
 								<div ref={activePhase === '2' ? activePhaseWrapper : passivePhaseWrapper}>
@@ -60,6 +63,7 @@ export const SalePhases: React.FC = observer(() => {
 										phase={phases[2]}
 										stages={phase2steps}
 										image={phaseSecondIllustration}
+										imageWebp={phaseSecondIllustrationWebp}
 									/>
 								</div>
 								<DutchAuctionCard
