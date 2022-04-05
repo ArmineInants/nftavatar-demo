@@ -9,8 +9,6 @@ import entrepreneurWebp from 'static/images/MainPage/pre-sale-press/entrepreneur
 import theBlock from 'static/images/MainPage/pre-sale-press/theblock.png';
 import theBlockWebp from 'static/images/MainPage/pre-sale-press/theblock.webp';
 import coinTelegraphSvg from 'static/images/MainPage/pre-sale-press/logo_cointelegraph.svg';
-import logoCoinmarketcap from 'static/images/MainPage/pre-sale-press/сoinMarketCap.png';
-import logoCoinmarketcapWebp from 'static/images/MainPage/pre-sale-press/сoinMarketCap.webp';
 import investingSvg from 'static/images/MainPage/pre-sale-press/logo_investing.svg';
 import marketsSvg from 'static/images/MainPage/pre-sale-press/logo_markets.svg';
 import bitcoinSvg from 'static/images/MainPage/pre-sale-press/bitcoin.png';
@@ -358,18 +356,6 @@ export const PRESS = [
 		href: 'https://www.newsbtc.com/news/company/the-novatar-provides-distinct-and-rare-virtual-and-meta-identity/',
 		text: 'The Metaverse is a virtual world where people may share their experiences and communicate in real-time in simulated environments. It can potentially change the way people work, shop, communicate, and consume information. As a result, firms are eager to stake up early positions in the sector, and NFTs are a unique and efficient means to do so.  Among Adidas’ recent ventures include joint projects with NFT creators Bored Ape Yacht Club and Pixel Vaults Punks Comic – an agreement with cryptocurrency investor Gmoney and the acquisition of digital land in the Sandbox, a blockchain-based virtual environment.',
 		...newsbtcProps,
-	},
-	{
-		href: 'https://coinmarketcap.com/headlines/news/the-novatar-is-ready-to-revolutionize-the-way-we-think-about-digital-identities/',
-		icon: logoCoinmarketcap,
-		iconWebp: logoCoinmarketcapWebp,
-		text: 'A new NFT project has been launched to boost the virtual and digital revolution inextricably. The Novatar is ready to change the way users think about digital identities. From babies to adulthood: now one pic from a limited collection of 25K',
-		style: {
-			maxHeight: '32%',
-		},
-		bigStyle: {
-			maxHeight: '29%',
-		},
 	},
 	{
 		href: 'https://www.techtimes.com/articles/272669/20220307/beyond-static-nft-images-the-significant-role-of-nfts-in-metaverses.htm',
