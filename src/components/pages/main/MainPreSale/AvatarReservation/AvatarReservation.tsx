@@ -269,7 +269,7 @@ export const AvatarReservation: React.FC = observer(() => {
 				</div>
 			</ConstrainedBox>
 		</section>
-		<section id={'avatar-reservation'}>
+		<section id={'avatar-reservation'} className={style.reserveSection}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.block}>
 					<div className={style.block__illustration}>
