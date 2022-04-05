@@ -120,11 +120,11 @@ export const AvatarReservation: React.FC = observer(() => {
 	}
 
 	return (
+		<>
 		<section
 			className={classNames(style.section, {
 				[style.finished]: status === ESaleStageState.SoldOut,
 			})}
-			id={'avatar-reservation'}
 		>
 			{status === ESaleStageState.SoldOut && (
 				<>
@@ -267,6 +267,10 @@ export const AvatarReservation: React.FC = observer(() => {
 						</div>
 					</div>
 				</div>
+			</ConstrainedBox>
+		</section>
+		<section id={'avatar-reservation'}>
+			<ConstrainedBox boxClass={style.box}>
 				<div className={style.block}>
 					<div className={style.block__illustration}>
 						<Image
@@ -458,5 +462,6 @@ export const AvatarReservation: React.FC = observer(() => {
 				)}
 			</ConstrainedBox>
 		</section>
+		</>
 	);
 });

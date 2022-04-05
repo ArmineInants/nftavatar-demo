@@ -23,6 +23,6 @@ export const viewportScrollTo = (elementId: string) => {
 		const el = document.getElementById(elementId);
 		if (!el) return;
 	
-		window.scrollTo(0, el.offsetTop - 100);
+		window.scrollTo(0, el.offsetTop - 80);
 	}, 0);
 };
