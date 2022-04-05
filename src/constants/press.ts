@@ -41,8 +41,6 @@ import cryptopotato from 'static/images/MainPage/pre-sale-press/cryptoPotato.png
 import cryptopotatoWebp from 'static/images/MainPage/pre-sale-press/cryptoPotato.webp';
 import micky from 'static/images/MainPage/pre-sale-press/micky.png';
 import mickyWebp from 'static/images/MainPage/pre-sale-press/micky.webp';
-import realdigitalmarket from 'static/images/MainPage/pre-sale-press/realDigitalMarket.png';
-import realdigitalmarketWebp from 'static/images/MainPage/pre-sale-press/realDigitalMarket.webp';
 import zycrypto from 'static/images/MainPage/pre-sale-press/zyCrypto.png';
 import zycryptoWebp from 'static/images/MainPage/pre-sale-press/zyCrypto.webp';
 import cryptonews from 'static/images/MainPage/pre-sale-press/cryptonews.png';
@@ -640,18 +638,6 @@ export const PRESS = [
 		href: 'https://thenewscrypto.com/the-novatar-a-unique-collection-of-nft-avatars/',
 		text: 'The Novatar is one of the latest NFT projects with a fixed supply of 25,000 avatars with multiple use cases: specifically providing owners with a virtual identity and giving them admission into virtual reality.  The 25,000 Novatars are infants, each standing out for their uniqueness as they have varying races, colors, and facial features, and expressions. The Novatar has pioneering working mechanics on the blockchain, whereby newborn baby avatars can age once they are minted. In this regard, the owner reserves the right to choose when to age their baby Novatar and have them transform into adulthood.',
 		...theNewsCryptoProps,
-	},
-	{
-		href: 'https://realdigitalmarket.com/the-novatar-an-nft-as-a-new-identity-and-virtual-life-gateway/',
-		icon: realdigitalmarket,
-		iconWebp: realdigitalmarketWebp,
-		text: 'Novatar, a newly began NFT undertaking, will get a brand new identification and experiences the journey of digital life. The 25,000 Novatars are all newborns; every has distinctive and totally different facial expressions and options, and the Novatars are additionally of various pores and skin colours and races.  As a part of The Novatar’s working mechanism on the blockchain, any new child child avatar can develop from the second it’s imprinted, and the time it’s imprinted is left within the fingers of the proprietor. The Novatar Owners determine when to begin getting old their child novatars into grownup novatars.',
-		style: {
-			maxHeight: '40%',
-		},
-		bigStyle: {
-			maxHeight: '41%',
-		},
 	},
 	{
 		href: 'https://bitcoinist.com/novatar-offers-limited-25k-unique-nfts-representing-virtual-and-meta-identity/',
