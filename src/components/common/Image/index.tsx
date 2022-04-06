@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import cx from 'classnames';
 
 import shimmer from 'static/images/shimmer.svg';
@@ -52,8 +52,6 @@ const Image: React.FC<IImageProps> = ({
 	desktopWebp,
 	desktopWebp2x,
 }) => {
-	const shimmerRef = useRef<HTMLPictureElement>(null);
-	const pictureRef = useRef<HTMLPictureElement>(null);
 	const [isLoadedImage, setIsLoadedImage] = useState(false);
 
 	const handleLoadImage = () => {
@@ -68,7 +66,7 @@ const Image: React.FC<IImageProps> = ({
 		<>
 			{
 				withPlaceholder && !isLoadedImage && (
-					<picture className={classNamePicture} ref={shimmerRef}>
+					<picture className={classNamePicture}>
 						<img
 							alt={alt}
 							src={shimmer}
@@ -80,7 +78,7 @@ const Image: React.FC<IImageProps> = ({
 			}
 			<picture className={cx(classNamePicture, {
 				[styles.image]: withPlaceholder && !isLoadedImage,
-			})} onLoad={handleLoadImage} ref={pictureRef}>
+			})} onLoad={handleLoadImage}>
 				{
 					mobileWebp && (
 						<source
