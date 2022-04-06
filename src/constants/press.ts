@@ -93,14 +93,14 @@ import siliconvanity from 'static/images/MainPage/pre-sale-press/SiliconVanity.p
 import siliconvanityWebp from 'static/images/MainPage/pre-sale-press/SiliconVanity.webp';
 import freebitcoin from 'static/images/MainPage/pre-sale-press/FreeBitcoin.png';
 import freebitcoinWebp from 'static/images/MainPage/pre-sale-press/FreeBitcoin.webp';
-import nftstales from 'static/images/MainPage/pre-sale-press/nftstales.png';
-import nftstalesWebp from 'static/images/MainPage/pre-sale-press/nftstales.webp';
+// import nftstales from 'static/images/MainPage/pre-sale-press/nftstales.png';
+// import nftstalesWebp from 'static/images/MainPage/pre-sale-press/nftstales.webp';
 import venturenews from 'static/images/MainPage/pre-sale-press/venturenews.png';
 import venturenewsWebp from 'static/images/MainPage/pre-sale-press/venturenews.webp';
 import smartWealthInvestment from 'static/images/MainPage/pre-sale-press/SmartWealthInvestment.png';
 import smartWealthInvestmentWebp from 'static/images/MainPage/pre-sale-press/SmartWealthInvestment.webp';
-import theCoinWeekly from 'static/images/MainPage/pre-sale-press/TheCoinWeekly.png';
-import theCoinWeeklyWebp from 'static/images/MainPage/pre-sale-press/TheCoinWeekly.webp';
+// import theCoinWeekly from 'static/images/MainPage/pre-sale-press/TheCoinWeekly.png';
+// import theCoinWeeklyWebp from 'static/images/MainPage/pre-sale-press/TheCoinWeekly.webp';
 import highlySuggested from 'static/images/MainPage/pre-sale-press/HighlySuggested.png';
 import highlySuggestedWebp from 'static/images/MainPage/pre-sale-press/HighlySuggested.webp';
 import falseHistory from 'static/images/MainPage/pre-sale-press/False-history.png';
@@ -912,18 +912,18 @@ export const PRESS = [
 			maxHeight: '13%',
 		},
 	},
-	{
-		href: 'https://nftstales.com/2021/12/28/the-novatar-the-nft-project-that-will-define-your-virtual-identity/',
-		icon: nftstales,
-		iconWebp: nftstalesWebp,
-		text: 'This is the first time an aging notion is being used in a nonfungible token (NFT) project. Only 25,000 avatars will be available and there will be no more in the future. This unique concept is being used by a newly launched NFT project, The Novatar. The Novatar is a 25,000 limited set of aging NFT avatars, each with distinct features. From the very beginning, Novatars will be in the form of babies with one-of-a-kind characteristics, such as race, skin color.',
-		style: {
-			maxHeight: '49%',
-		},
-		bigStyle: {
-			maxHeight: '40%',
-		},
-	},
+	// {
+	// 	href: 'https://nftstales.com/2021/12/28/the-novatar-the-nft-project-that-will-define-your-virtual-identity/',
+	// 	icon: nftstales,
+	// 	iconWebp: nftstalesWebp,
+	// 	text: 'This is the first time an aging notion is being used in a nonfungible token (NFT) project. Only 25,000 avatars will be available and there will be no more in the future. This unique concept is being used by a newly launched NFT project, The Novatar. The Novatar is a 25,000 limited set of aging NFT avatars, each with distinct features. From the very beginning, Novatars will be in the form of babies with one-of-a-kind characteristics, such as race, skin color.',
+	// 	style: {
+	// 		maxHeight: '49%',
+	// 	},
+	// 	bigStyle: {
+	// 		maxHeight: '40%',
+	// 	},
+	// },
 	{
 		href: 'https://venturenews24.com/the-novatar-an-nft-as-a-new-identity-and-virtual-life-gateway-cryptonewsz/',
 		icon: venturenews,
@@ -953,18 +953,18 @@ export const PRESS = [
 			maxHeight: '15%',
 		},
 	},
-	{
-		href: 'https://thecoinweekly.com/first-ever-aging-nft-project-the-novatar-offers-limited-25k-avatars/',
-		icon: theCoinWeekly,
-		iconWebp: theCoinWeeklyWebp,
-		text: 'The demand for NFT avatars is skyrocketing. NFTs from the CryptoPunks collection have sold for millions of dollars. NFT and crypto enthusiasts have been abuzz with this development, and many have begun their private collections.',
-		style: {
-			maxHeight: '49%',
-		},
-		bigStyle: {
-			maxHeight: '15%',
-		},
-	},
+	// {
+	// 	href: 'https://thecoinweekly.com/first-ever-aging-nft-project-the-novatar-offers-limited-25k-avatars/',
+	// 	icon: theCoinWeekly,
+	// 	iconWebp: theCoinWeeklyWebp,
+	// 	text: 'The demand for NFT avatars is skyrocketing. NFTs from the CryptoPunks collection have sold for millions of dollars. NFT and crypto enthusiasts have been abuzz with this development, and many have begun their private collections.',
+	// 	style: {
+	// 		maxHeight: '49%',
+	// 	},
+	// 	bigStyle: {
+	// 		maxHeight: '15%',
+	// 	},
+	// },
 	{
 		href: 'https://highlysuggested.com/first-ever-aging-nft-project-the-novatar-offers-limited-25k-avatars/',
 		icon: highlySuggested,
