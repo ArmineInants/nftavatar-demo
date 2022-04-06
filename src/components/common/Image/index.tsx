@@ -1,5 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import cx from 'classnames';
+
 import shimmer from 'static/images/shimmer.svg';
+
+import styles from './Image.module.scss';
 
 interface IImageProps {
 	classNamePicture?: string;
@@ -24,8 +28,6 @@ interface IImageProps {
 	desktopWebp2x?: string,
 }
 
-type TImages = Omit<IImageProps, 'classNamePicture' | 'className' | 'alt' | 'style' | 'withPlaceholder'>
-
 const getSrcSet = (image?: string, image2x?: string) => `${image} 1x${image2x ? `, ${image2x} 2x` : ''}`;
 
 const Image: React.FC<IImageProps> = ({
@@ -34,83 +36,105 @@ const Image: React.FC<IImageProps> = ({
 	style,
 	alt,
 	withPlaceholder,
-	...originalImages
+
+	mobile,
+	mobile2x,
+	mobileWebp,
+	mobileWebp2x,
+
+	tablet,
+	tablet2x,
+	tabletWebp,
+	tabletWebp2x,
+
+	desktop,
+	desktop2x,
+	desktopWebp,
+	desktopWebp2x,
 }) => {
-	const [images, setImages] = useState<TImages>(() => {
-		const initialImages: TImages = { ...originalImages };
-
-		if (withPlaceholder) {
-			Object.keys(initialImages).forEach((key) => {
-				initialImages[key as keyof TImages] = shimmer;
-			});
-		}
-
-		return initialImages;
-	});
+	const shimmerRef = useRef<HTMLPictureElement>(null);
+	const pictureRef = useRef<HTMLPictureElement>(null);
+	const [isLoadedImage, setIsLoadedImage] = useState(false);
 
 	const handleLoadImage = () => {
 		if (!withPlaceholder) {
 			return;
 		}
 
-		setImages({ ...originalImages });
+		setIsLoadedImage(true);
 	};
 
 	return (
-		<picture className={classNamePicture} onLoad={handleLoadImage}>
+		<>
 			{
-				originalImages.mobileWebp && (
-					<source
-						type="image/webp"
-						srcSet={getSrcSet(images.mobileWebp, images.mobileWebp2x)}
-						media="(max-width: 767px)"
-					/>
+				withPlaceholder && !isLoadedImage && (
+					<picture className={classNamePicture} ref={shimmerRef}>
+						<img
+							alt={alt}
+							src={shimmer}
+							className={className}
+							style={style}
+						/>
+					</picture>
 				)
 			}
-			{
-				originalImages.mobile && (
-					<source
-						srcSet={getSrcSet(images.mobile, images.mobile2x)}
-						media="(max-width: 767px)"
-					/>
-				)
-			}
+			<picture className={cx(classNamePicture, {
+				[styles.image]: withPlaceholder && !isLoadedImage,
+			})} onLoad={handleLoadImage} ref={pictureRef}>
+				{
+					mobileWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(mobileWebp, mobileWebp2x)}
+							media="(max-width: 767px)"
+						/>
+					)
+				}
+				{
+					mobile && (
+						<source
+							srcSet={getSrcSet(mobile, mobile2x)}
+							media="(max-width: 767px)"
+						/>
+					)
+				}
 
-			{
-				originalImages.tabletWebp && (
-					<source
-						type="image/webp"
-						srcSet={getSrcSet(images.tabletWebp, images.tabletWebp2x)}
-						media="(max-width: 1279px)"
-					/>
-				)
-			}
-			{
-				originalImages.tablet && (
-					<source
-						srcSet={getSrcSet(images.tablet, images.tablet2x)}
-						media="(max-width: 1279px)"
-					/>
-				)
-			}
+				{
+					tabletWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(tabletWebp, tabletWebp2x)}
+							media="(max-width: 1279px)"
+						/>
+					)
+				}
+				{
+					tablet && (
+						<source
+							srcSet={getSrcSet(tablet, tablet2x)}
+							media="(max-width: 1279px)"
+						/>
+					)
+				}
 
-			{
-				originalImages.desktopWebp && (
-					<source
-						type="image/webp"
-						srcSet={getSrcSet(images.desktopWebp, images.desktopWebp2x)}
-					/>
-				)
-			}
+				{
+					desktopWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(desktopWebp, desktopWebp2x)}
+						/>
+					)
+				}
 
-			<img
-				srcSet={getSrcSet(images.desktop, images.desktop2x)}
-				alt={alt}
-				className={className}
-				loading="lazy"
-				style={style}
-			/>
-		</picture>
+				<img
+					srcSet={getSrcSet(desktop, desktop2x)}
+					alt={alt}
+					className={className}
+					loading="lazy"
+					style={style}
+				/>
+			</picture>
+		</>
 	);
 }
 
