@@ -36,11 +36,9 @@
             position: relative;
             height: 512px;
             padding: 0 10px;
-            // width: calc(100% + 40px);
             &>div:first-child {
                 padding: 20px 20px 56px;
                 align-items: center;
-                overflow: visible;
             }
 
             &__controlsBoxClass {
@@ -56,10 +54,6 @@
             width: 264px;
             height: 456px;
             cursor: pointer;
-            transition: 0.2s;
-            &:hover {
-                transform: scale(1.05);
-            }
 
             &__header {
                 display: flex;
