@@ -7,6 +7,7 @@ import 'swiper/modules/grid/grid.min.css';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
+import Image from 'components/common/Image';
 import { isMobileWidth, isMobileOrTabletWidth } from 'utils/responsive';
 import { PRESS } from 'constants/press';
 import { Controls } from './Controls/Controls';
@@ -41,11 +42,12 @@ export const PressAboutUs: React.FC = () => {
 						{PRESS.map((link, index) => (
 							<SwiperSlide key={link.href} className={`${styles.swiperSlide} ${isMobileOrTabletWidth() && index === 0 ? styles.first : '' }`}>
 								<div className={styles.swiperSlide__header}>
-									<img
-										className={styles.swiperSlide__header__icon}
+									<Image
 										alt=""
-										src={link.icon}
+										className={styles.swiperSlide__header__icon}
 										style={link.bigStyle}
+										desktop={link.icon}
+										desktopWebp={link.iconWebp}
 									/>
 								</div>
 								<div className={styles.swiperSlide__content}>

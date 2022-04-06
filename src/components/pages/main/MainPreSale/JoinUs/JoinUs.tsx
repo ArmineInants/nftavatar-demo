@@ -3,9 +3,6 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/JoinUs/JoinUs.module.scss';
 
-import block from './components/join.png';
-import blockTablet from './components/join-tablet.png';
-import blockMob from './components/join-mobile.png';
 import border from './components/Box.svg';
 import borderTablet from './components/Box-tablet.svg';
 import borderMob from './components/Box-mob.svg';
@@ -13,8 +10,19 @@ import { ReactComponent as Discord } from 'static/icons/Socials/white/discord.sv
 import { ReactComponent as Twitter } from 'static/icons/Socials/white/twitter-white.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
+import Image from 'components/common/Image';
 import { isMobileWidth } from 'utils/responsive';
 import { DISCORD_LINK, TWITTER_LINK } from 'constants/socials';
+
+
+import manDesktop from './components/man_desktop.png';
+import manDesktop2x from './components/man_desktop@2x.png';
+import manDesktopWebp from './components/man_desktop.webp';
+import manDesktopWebp2x from './components/man_desktop@2x.webp';
+
+import joinTablet from './components/join-tablet.png';
+import joinTabletWebp from './components/join-tablet.webp';
+import joinMobile from './components/join-mobile.png';
 
 export const JoinUs: React.FC = () => {
 	return (
@@ -31,16 +39,22 @@ export const JoinUs: React.FC = () => {
 								className={style.avatarBox}
 							/>
 						</picture>
-						<picture className={style.imgPicture}>
-							<source srcSet={blockMob} media="(max-width: 767px)" />
-							<source srcSet={blockTablet} media="(max-width: 1279px)" />
-							<img
-								src={block}
-								alt="join the Novatar community"
-								className={style.avatarImg}
-								loading={'lazy'}
-							/>
-						</picture>
+						<Image
+							alt="join the Novatar community"
+							className={style.avatarImg}
+							classNamePicture={style.imgPicture}
+
+							mobile={joinMobile}
+							mobileWebp={joinMobile}
+
+							tablet={joinTablet}
+							tabletWebp={joinTabletWebp}
+
+							desktop={manDesktop}
+							desktop2x={manDesktop2x}
+							desktopWebp={manDesktopWebp}
+							desktopWebp2x={manDesktopWebp2x}
+						/>
 						<div className={style.blockRight}>
 							<div>
 								<p className={'body-font-18'}>JOIN THE COMMUNITY</p>

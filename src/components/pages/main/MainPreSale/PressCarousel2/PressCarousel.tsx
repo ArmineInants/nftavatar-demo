@@ -8,6 +8,7 @@ import 'swiper/modules/navigation/navigation.min.css';
 
 import { isMobileWidth, isMobileOrTablet } from 'utils/responsive';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import Image from 'components/common/Image';
 import { PRESS } from 'constants/press';
 
 import style from './PressCarousel.module.scss';
@@ -152,11 +153,12 @@ export const PressCarousel: React.FC = () => {
 								target={'_blank'}
 								rel="noreferrer"
 							>
-								<img
-									className={style.swiperSlide__content__icon}
+								<Image
 									alt=""
-									src={link.icon}
+									className={style.swiperSlide__content__icon}
 									style={link.style}
+									desktop={link.icon}
+									desktopWebp={link.iconWebp}
 								/>
 							</a>
 						</SwiperSlide>
@@ -186,11 +188,12 @@ export const PressCarousel: React.FC = () => {
 								target={'_blank'}
 								rel="noreferrer"
 							>
-								<img
-									className={style.swiperSlide__content__icon}
+								<Image
 									alt=""
-									src={link.icon}
+									className={style.swiperSlide__content__icon}
 									style={link.style}
+									desktop={link.icon}
+									desktopWebp={link.iconWebp}
 								/>
 							</a>
 						</div>

@@ -1,3 +1,5 @@
+import { isMobileWidth } from "./responsive";
+
 export const elementInViewport = (el: any) => {
 	let top = el.offsetTop;
 	let left = el.offsetLeft;
@@ -22,7 +24,8 @@ export const viewportScrollTo = (elementId: string) => {
 	setTimeout(() => {
 		const el = document.getElementById(elementId);
 		if (!el) return;
+		const padding = isMobileWidth() ? 80 : 95;
 	
-		window.scrollTo(0, el.offsetTop - 100);
+		window.scrollTo(0, el.offsetTop - padding);
 	}, 0);
 };

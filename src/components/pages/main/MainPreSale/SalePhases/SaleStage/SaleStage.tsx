@@ -7,6 +7,7 @@ import soldout from './assets/soldOut-badge.png';
 import cx from 'classnames';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
 import { numberWithSpaces } from 'utils/numbers';
+import { viewportScrollTo } from 'utils/viewport';
 
 interface ISaleStage {
 	state: ESaleStageState;
@@ -28,12 +29,16 @@ export const SaleStage: React.FC<ISaleStage> = ({
 		return (
 			<div
 				className={cx(style.wrapper, style.liveWrapper)}
+				onClick={() => viewportScrollTo('avatar-reservation')}
 			>
 				<div className={style.title}>
 					{state === ESaleStageState.Pending && isActive ? <div className={style.soon}>{title || 'Soon'}</div> : <div className={style.liveTitle}><div className={style.round} />live</div>}
 				</div>
 				<div>
-					<div className={style.amount} data-number={numberWithSpaces(quantity)}>
+					<div className={style.amount}>
+						<div className={style.amountShadow}>
+							{numberWithSpaces(quantity)}
+						</div>
 						<div className={style.amountWrapper}>
 							{numberWithSpaces(quantity)}
 						</div>

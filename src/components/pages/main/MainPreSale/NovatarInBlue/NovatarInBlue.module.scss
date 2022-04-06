@@ -304,14 +304,12 @@
                         margin-bottom: 16px;
                     }
                 }
-                &:last-child {
-                    width: 219px;
-                    height: auto;
-                }
-
             }
-    
 
+            & > img {
+                height: 24px;
+                width: 218px;
+            }
         }
         .buttonWrapper {
             margin-top: 20px;
