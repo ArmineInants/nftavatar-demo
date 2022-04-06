@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
+import shimmer from 'static/images/shimmer.svg';
 
 interface IImageProps {
 	classNamePicture?: string;
@@ -41,7 +41,7 @@ const Image: React.FC<IImageProps> = ({
 
 		if (withPlaceholder) {
 			Object.keys(initialImages).forEach((key) => {
-				initialImages[key as keyof TImages] = blockedUserAvatar;
+				initialImages[key as keyof TImages] = shimmer;
 			});
 		}
 

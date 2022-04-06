@@ -1,0 +1,21 @@
+import { RefObject, useEffect, useRef } from 'react';
+
+const useImage = <T extends HTMLElement>(src: string): RefObject<T> => {
+	const backgroundImage = useRef<T>(null);
+
+	useEffect(() => {
+		const bgImg = new Image();
+
+		bgImg.onload = () => {
+			if (backgroundImage.current) {
+				backgroundImage.current.style.backgroundImage = 'url(' + bgImg.src + ')';
+			}
+		};
+
+		bgImg.src = src;
+	}, []);
+
+	return backgroundImage;
+};
+
+export default useImage;

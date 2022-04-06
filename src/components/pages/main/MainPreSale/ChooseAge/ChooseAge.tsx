@@ -3,8 +3,11 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainPreSale/ChooseAge/ChooseAge.module.scss';
 import iconArrowLeft from './components/icon-left.svg';
+import adult from './components/adult.png';
+import child from './components/child.png';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
 import { ReactComponent as CommentLineRightMob } from './components/commentLine-right-mob.svg';
+import useImage from 'hooks/useImage';
 // import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
 // import { ReactComponent as Comment } from './components/Comment.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
@@ -16,12 +19,15 @@ import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
 	const [isClicked, setIsClicked] = useState(false);
+	const sliderImageFirst = useImage<HTMLDivElement>(child);
+	const sliderImageSecond = useImage<HTMLDivElement>(adult);
 	const sliderBox = document.getElementById('slider-box');
 	const contentRef = createRef<HTMLDivElement>();
 	let rect: any = {};
 	if (sliderBox) {
 		rect = sliderBox.getBoundingClientRect();
 	}
+
 	const onSlideStart = () => {
 		setIsClicked(true);
 		if (isMobileOrTablet()) {
@@ -74,6 +80,7 @@ export const ChooseAge: React.FC = () => {
 							<div
 								className={cx(style.sliderImg1, 'img-comp-img')}
 								style={{ width: `calc(${leftWidth}%)` }}
+								ref={sliderImageFirst}
 							></div>
 							<div className={style.slideLineWrap}>
 								<div
@@ -132,6 +139,7 @@ export const ChooseAge: React.FC = () => {
 							<div
 								className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}
 								style={{ width: `calc(100% - ${leftWidth}% - 0.5px)` }}
+								ref={sliderImageSecond}
 							></div>
 						</div>
 					</div>
