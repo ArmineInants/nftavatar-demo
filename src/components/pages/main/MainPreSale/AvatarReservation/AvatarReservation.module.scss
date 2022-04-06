@@ -542,17 +542,15 @@
 
             .leftBlock {
                 position: relative;
-
-                background-image: url('./components/three-avatars.png');
                 background-size: cover;
+                background-position: center;
                 border-radius: 20px;
                 margin-right: 12px;
                 overflow: hidden;
 
-                &__background {
-                    width: 100%;
-                    height: 100%;
-                }
+                @include setBackground(
+                    '~./components/three-avatars_desktop.png' true
+                );
 
                 &__content {
                     display: flex;
@@ -857,7 +855,6 @@
         border: 4px solid #FFC404;
         box-shadow: 0 0 14px rgba(255, 196, 4, 0.5), 0 0 30px #FFC404;
         border-radius: 20px;
-        margin-top: 64px;
         position: relative;
 
         &__illustration {
@@ -869,6 +866,10 @@
             border-bottom-left-radius: 20px;
             min-width: 200px;
             max-width: 648px;
+            width: 57%;
+            @include respond-to($laptop) {
+                width: 62%;
+            }
 
             &__image {
                 margin: -2px;
@@ -1063,9 +1064,10 @@
                 border-top-right-radius: 20px;
                 border-bottom-left-radius: 0;
                 max-width: unset;
+                width: unset;
 
                 &__image {
-                    margin: 0 -2px;
+                    margin: -2px -2px 0 -2px;
                     width: calc(100% + 4px);
                     max-width: calc(100% + 4px);
                     height: unset;
@@ -1092,7 +1094,6 @@
         }
 
         @include respond-to($mobile) {
-            margin-top: 50px;
 
             &__content {
                 padding-top: 20px;
@@ -1128,5 +1129,11 @@
                 }
             }
         }
+    }
+}
+.reserveSection {
+    margin-top: 64px;
+    @include respond-to($mobile) {
+        margin-top: 50px;
     }
 }

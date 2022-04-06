@@ -18,14 +18,85 @@ $moreThanTablet: '(min-width: 1280px)';
     }
 }
 
-@mixin setBackground($desktopBackgroundImg, $tabletBackgroundImg, $mobileBackgroundImg) {
-    background-image: url($desktopBackgroundImg);
+// Resolutions must be defined as SASS list of device-pixel-density coefficient, like: [1, 2] (see mixin call below)
+// Related files should be named by template: {fileName}-(pixel density value, corrssponding to the image), e.g. "image@2x.jpg"
 
-    @include respond-to($tablet) {
-        background-image: url($tabletBackgroundImg);
+// HELPER FUNCTIONS
+// Replace some content in the string with another content
+@function str-replace($string, $search, $replace: "") {
+    $index: str-index($string, $search);
+
+    @if $index {
+        @return str-slice($string, 1, $index - 1) + $replace + str-replace(str-slice($string, $index + str-length($search)), $search, $replace);
     }
 
-    @include respond-to($mobile) {
-        background-image: url($mobileBackgroundImg);
+    @return $string;
+}
+
+//Get the index of the last occurence of substring in string
+@function str-last-index($string, $substr) {
+    $index: null;
+    $length: str-length($string);
+
+    @for $n from $length through 1 {
+        $index: str-index(str-slice($string, $n, $length), $substr);
+
+        @if $index {
+            @return $index + $n - 1;
+        }
+    }
+
+    @return $index;
+}
+
+// MIXIN DEFINITION
+@mixin imageSet($props) {
+    $url: nth($props, 1);
+    $isX2: nth($props, 2);
+    //$isWebp: nth($props, 3);
+
+    $fileExt: str-slice($url, str-last-index($url, "."));
+    $filePath: str-slice($url, 0, str-last-index($url, ".") - 1);
+    $imageSetList: ();
+
+    $imageSetList: append($imageSetList, url("#{$filePath}#{$fileExt}") 1x, comma);
+
+    @if $isX2 {
+        $imageSetList: append($imageSetList, url("#{$filePath}@2x#{$fileExt}") 2x, comma);
+    }
+
+    //@if $isWebp {
+    //    @debug url("#{$filePath}@2x.webp") + " type('image/webp') 2x";
+    //    $imageSetList: append($imageSetList, url("#{$filePath}.webp") + " type('image/webp') 1x", comma);
+    //
+    //    @if $isX2 {
+    //        $imageSetList: append($imageSetList, url("#{$filePath}@2x.webp") + " type('image/webp') 2x", comma);
+    //    }
+    //
+    //    @debug $imageSetList
+    //}
+
+    background-image: image-set($imageSetList);
+}
+
+@mixin setBackground(
+    $desktopParams: "",
+    $tabletParams: "",
+    $mobileParams: "",
+) {
+    @if $desktopParams != "" {
+        @include imageSet($desktopParams);
+    }
+
+    @if $tabletParams != "" {
+        @include respond-to($tablet) {
+            @include imageSet($tabletParams);
+        }
+    }
+
+    @if $mobileParams != "" {
+        @include respond-to($mobile) {
+            @include imageSet($mobileParams);
+        }
     }
 }

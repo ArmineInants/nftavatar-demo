@@ -35,6 +35,11 @@
             justify-content: center;
             position: relative;
             height: 512px;
+            padding: 0 10px;
+            &>div:first-child {
+                padding: 20px 20px 56px;
+                align-items: center;
+            }
 
             &__controlsBoxClass {
                 display: flex;
@@ -61,12 +66,17 @@
                 box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
                 backdrop-filter: blur(8px);
 
+                picture {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    height: 100%;
+                }
+
                 &__icon {
-                    //min-height: 45px;
-                    //max-height: 93px;
-                    //min-width: 220px;
-                    //max-width: 232px;
                     object-fit: contain;
+                    width: 100%;
                 }
             }
 
