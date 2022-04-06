@@ -8,6 +8,7 @@
     height: 456px;
     position: relative;
     text-align: center;
+    border: 3px solid #251f97;
     //mix-blend-mode: overlay;
     //border-top: 1px solid #FFFFFF;
     //background: #C4C4C4;
@@ -29,15 +30,14 @@
         z-index: 2;
         bottom: 0;
         position: absolute;
-        border: 3px solid #251f97;
         //width: calc(100% - 34px);
         //left: 16px;
         //right: 16px;
 
         width: 100%;
         object-fit: cover;
-        left: 10px;
-        right: 10px;
+        left: 0px;
+        right: 0px;
         // --notchSize: 20px;
         // @include respond-to($tablet) {
         //     --notchSize: 25px;
