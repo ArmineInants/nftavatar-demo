@@ -312,7 +312,6 @@ export const Gens: React.FC = () => {
 										desktop2x={womanDesktop2x}
 										desktopWebp={womanDesktopWebp}
 										desktopWebp2x={womanDesktopWebp2x}
-										withPlaceholder
 									/>
 									<div className={style.genBlockRight} id={'gens-right'}>
 										{Object.keys(gensInfo)
@@ -429,7 +428,6 @@ export const Gens: React.FC = () => {
 									mobile2x={womanMobile2x}
 									mobileWebp={womanMobileWebp}
 									mobileWebp2x={womanMobileWebp2x}
-									withPlaceholder
 								/>
 							</div>
 						</div>
