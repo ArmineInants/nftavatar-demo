@@ -1,0 +1,7 @@
+@import 'src/styles/common/mixins';
+@import 'src/styles/common/variables';
+
+.image {
+    position: absolute !important;
+    visibility: hidden;
+}

@@ -1,10 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
+import cx from 'classnames';
+
+import shimmer from 'static/images/shimmer.svg';
+
+import styles from './Image.module.scss';
 
 interface IImageProps {
 	classNamePicture?: string;
 	className?: string;
 	alt: string;
 	style?: any;
+	withPlaceholder?: boolean;
 
 	mobile?: string;
 	mobile2x?: string;
@@ -29,76 +35,105 @@ const Image: React.FC<IImageProps> = ({
 	className,
 	style,
 	alt,
+	withPlaceholder,
 
-  mobile,
+	mobile,
 	mobile2x,
 	mobileWebp,
 	mobileWebp2x,
 
-  tablet,
+	tablet,
 	tablet2x,
 	tabletWebp,
 	tabletWebp2x,
 
-  desktop,
+	desktop,
 	desktop2x,
 	desktopWebp,
 	desktopWebp2x,
-}) => (
-	<picture className={classNamePicture}>
-		{
-			mobileWebp && (
-				<source
-					type="image/webp"
-					srcSet={getSrcSet(mobileWebp, mobileWebp2x)}
-					media="(max-width: 767px)"
-				/>
-			)
-		}
-		{
-			mobile && (
-				<source
-					srcSet={getSrcSet(mobile, mobile2x)}
-					media="(max-width: 767px)"
-				/>
-			)
+}) => {
+	const [isLoadedImage, setIsLoadedImage] = useState(false);
+
+	const handleLoadImage = () => {
+		if (!withPlaceholder) {
+			return;
 		}
 
-		{
-			tabletWebp && (
-				<source
-					type="image/webp"
-					srcSet={getSrcSet(tabletWebp, tabletWebp2x)}
-					media="(max-width: 1279px)"
-				/>
-			)
-		}
-		{
-			tablet && (
-				<source
-					srcSet={getSrcSet(tablet, tablet2x)}
-					media="(max-width: 1279px)"
-				/>
-			)
-		}
+		setIsLoadedImage(true);
+	};
 
-		{
-			desktopWebp && (
-				<source
-					type="image/webp"
-					srcSet={getSrcSet(desktopWebp, desktopWebp2x)}
-				/>
-			)
-		}
+	return (
+		<>
+			{
+				withPlaceholder && !isLoadedImage && (
+					<picture className={classNamePicture}>
+						<img
+							alt={alt}
+							src={shimmer}
+							className={className}
+							style={style}
+						/>
+					</picture>
+				)
+			}
+			<picture className={cx(classNamePicture, {
+				[styles.image]: withPlaceholder && !isLoadedImage,
+			})} onLoad={handleLoadImage}>
+				{
+					mobileWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(mobileWebp, mobileWebp2x)}
+							media="(max-width: 767px)"
+						/>
+					)
+				}
+				{
+					mobile && (
+						<source
+							srcSet={getSrcSet(mobile, mobile2x)}
+							media="(max-width: 767px)"
+						/>
+					)
+				}
 
-		<img
-			srcSet={getSrcSet(desktop, desktop2x)}
-			alt={alt}
-			className={className}
-			loading="lazy"
-			style={style}
-		/>
-	</picture>
-);
+				{
+					tabletWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(tabletWebp, tabletWebp2x)}
+							media="(max-width: 1279px)"
+						/>
+					)
+				}
+				{
+					tablet && (
+						<source
+							srcSet={getSrcSet(tablet, tablet2x)}
+							media="(max-width: 1279px)"
+						/>
+					)
+				}
+
+				{
+					desktopWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(desktopWebp, desktopWebp2x)}
+						/>
+					)
+				}
+
+				<img
+					srcSet={getSrcSet(desktop, desktop2x)}
+					alt={alt}
+					className={className}
+					loading="lazy"
+					style={style}
+				/>
+			</picture>
+		</>
+	);
+}
 
 export default Image;

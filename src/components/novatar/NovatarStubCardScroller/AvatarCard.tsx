@@ -4,6 +4,7 @@ import LazyLoad from 'react-lazyload';
 
 import styles from 'components/novatar/NovatarStubCardScroller/AvatarCard.module.scss';
 
+import Image from 'components/common/Image';
 import Child1 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child1.png';
 import Child2 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child2.png';
 import Child3 from 'components/novatar/NovatarStubCardScroller/novatarsImages/child3.png';
@@ -139,11 +140,11 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
 			onClick={() => onClickImage(children, id)}
 		>
 			<LazyLoad once offset={1000}>
-				<img
-					src={getSkinImage(skin, children)}
+				<Image
 					alt="novatar"
 					className={styles.avatarCard__image}
-					loading="lazy"
+					desktop={getSkinImage(skin, children)}
+					withPlaceholder
 				/>
 			</LazyLoad>
 		</div>
