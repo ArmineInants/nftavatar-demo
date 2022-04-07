@@ -80,8 +80,11 @@ export const ChooseAge: React.FC = () => {
 								// id={'slider-box'}
 							/>
 							<div
-								className={cx(style.sliderImg1, { visible: isLoaded, hidden: !isLoaded })}
-								style={{ width: `calc(${leftWidth}%)` }}
+								className={style.sliderImg1}
+								style={{
+									width: `calc(${leftWidth}%)`,
+									visibility: isLoaded ? 'visible' : 'hidden',
+								}}
 							/>
 							<div className={style.slideLineWrap}>
 								<div
@@ -138,8 +141,11 @@ export const ChooseAge: React.FC = () => {
 								</div>
 							</div>
 							<div
-								className={cx(style.sliderImg2, { visible: isLoaded, hidden: !isLoaded })}
-								style={{ width: `calc(100% - ${leftWidth}% - 0.5px)` }}
+								className={style.sliderImg2}
+								style={{
+									width: `calc(100% - ${leftWidth}% - 0.5px)`,
+									visibility: isLoaded ? 'visible' : 'hidden',
+								}}
 							/>
 						</div>
 					</div>
