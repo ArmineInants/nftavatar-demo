@@ -6,7 +6,6 @@
 	padding-top: $headerHeight;
 	overflow: visible;
 	position: relative;
-	margin-bottom: 53px;
 
 	.sold_top_image {
 		display: none;
@@ -640,14 +639,14 @@
 }
 
 .stagesWrap {
-	height: 250px;
+	height: 273px;
 	margin-top: 24px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	position: relative;
 	& > div {
-		max-width: 970px;
+		max-width: 998px;
 		justify-content: center;
 	}
 
