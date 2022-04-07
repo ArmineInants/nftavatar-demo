@@ -97,6 +97,7 @@
 
 .liveWrapper {
     @include wrapperMixin();
+    overflow: visible;
     width: 110px;
     height: 145px;
     background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
@@ -153,6 +154,8 @@
         line-height: 35px;
         background: rgba(255, 255, 255, 0.1);
         box-shadow: inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+        border-bottom-left-radius: inherit;
+        border-bottom-right-radius: inherit;
         .priceText {
             font-size: 18px;
         }
@@ -186,5 +189,15 @@
             margin-right: 4px;
             border-radius: 50%;
         }
+    }
+}
+
+.fullScreenLive {
+    height: 182px;
+    width: 189px;
+    .avatarWrap {
+        position: relative;
+        height: 40px;
+        top: -34px;
     }
 }
