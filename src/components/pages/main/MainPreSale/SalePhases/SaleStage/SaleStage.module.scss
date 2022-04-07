@@ -199,5 +199,10 @@
         position: relative;
         height: 40px;
         top: -34px;
+        width: 100%;
+        picture, img {
+            width: 100%;
+            height: auto;
+        }
     }
 }
