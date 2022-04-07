@@ -223,6 +223,7 @@
         background-size: auto 100%;
         background-position-x: left;
         background-position-y: 0px;
+        background-image: url('./components/child.png');
         z-index: 2;
     }
     .sliderImg2 {
@@ -231,6 +232,7 @@
         background-size: auto 100%;
         background-position-x: right;
         background-position-y: 0px;
+        background-image: url('./components/adult.png');
         z-index: 2;
     }
     .slideLineWrap {
