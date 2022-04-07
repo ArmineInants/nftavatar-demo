@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import cx from 'classnames';
-
-import shimmer from 'static/images/shimmer.svg';
+import classNames from 'classnames';
 
 import styles from './Image.module.scss';
 
@@ -10,7 +8,7 @@ interface IImageProps {
 	className?: string;
 	alt: string;
 	style?: any;
-	withPlaceholder?: boolean;
+	withShimmer?: boolean;
 
 	mobile?: string;
 	mobile2x?: string;
@@ -35,7 +33,7 @@ const Image: React.FC<IImageProps> = ({
 	className,
 	style,
 	alt,
-	withPlaceholder,
+	withShimmer,
 
 	mobile,
 	mobile2x,
@@ -52,33 +50,38 @@ const Image: React.FC<IImageProps> = ({
 	desktopWebp,
 	desktopWebp2x,
 }) => {
-	const [isLoadedImage, setIsLoadedImage] = useState(false);
+	const [isImageLoaded, setIsImageLoaded] = useState(false);
 
 	const handleLoadImage = () => {
-		if (!withPlaceholder) {
+		if (!withShimmer) {
 			return;
 		}
 
-		setIsLoadedImage(true);
+		setIsImageLoaded(true);
 	};
 
 	return (
 		<>
 			{
-				withPlaceholder && !isLoadedImage && (
-					<picture className={classNamePicture}>
+				withShimmer && !isImageLoaded && (
+					<picture
+						className={classNamePicture}
+					>
 						<img
 							alt={alt}
-							src={shimmer}
-							className={className}
+							src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+							className={classNames(className, { shimmer: !isImageLoaded })}
 							style={style}
 						/>
 					</picture>
 				)
 			}
-			<picture className={cx(classNamePicture, {
-				[styles.image]: withPlaceholder && !isLoadedImage,
-			})} onLoad={handleLoadImage}>
+			<picture
+				className={classNames(classNamePicture, {
+					[styles.image]: withShimmer && !isImageLoaded,
+				})}
+				onLoad={handleLoadImage}
+			>
 				{
 					mobileWebp && (
 						<source

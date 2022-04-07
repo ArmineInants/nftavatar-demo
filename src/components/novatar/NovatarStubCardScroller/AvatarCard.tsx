@@ -144,6 +144,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
 					alt="novatar"
 					className={styles.avatarCard__image}
 					desktop={getSkinImage(skin, children)}
+					withShimmer
 				/>
 			</LazyLoad>
 		</div>

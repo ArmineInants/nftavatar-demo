@@ -291,6 +291,7 @@ export const AvatarReservation: React.FC = observer(() => {
 
 							alt="man Novatar"
 							className={style.block__illustration__image}
+							withShimmer
 						/>
 					</div>
 					<div className={style.block__content}>

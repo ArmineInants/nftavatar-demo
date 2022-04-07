@@ -7,7 +7,7 @@ import adult from './components/adult.png';
 import child from './components/child.png';
 import { ReactComponent as CommentLineRight } from './components/commentLine-right.svg';
 import { ReactComponent as CommentLineRightMob } from './components/commentLine-right-mob.svg';
-import useImage from 'hooks/useImage';
+import useImagesLoad from 'hooks/useImagesLoad';
 // import { ReactComponent as CommentLineAvatar } from './components/commentLine-avatar.svg';
 // import { ReactComponent as Comment } from './components/Comment.svg';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
@@ -19,8 +19,8 @@ import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 export const ChooseAge: React.FC = () => {
 	const [leftWidth, setLeftWidth] = useState(50);
 	const [isClicked, setIsClicked] = useState(false);
-	const sliderImageFirst = useImage<HTMLDivElement>(child);
-	const sliderImageSecond = useImage<HTMLDivElement>(adult);
+	const isLoaded = useImagesLoad([child, adult]);
+
 	const sliderBox = document.getElementById('slider-box');
 	const contentRef = createRef<HTMLDivElement>();
 	let rect: any = {};
@@ -65,7 +65,9 @@ export const ChooseAge: React.FC = () => {
 					<div className={style.blockBorders} />
 					<div className={style.blockLeft} ref={contentRef}>
 						<div
-							className={cx(style.sliderBox, 'img-comp-container')}
+							className={cx(style.sliderBox, 'img-comp-container', {
+								'shimmer': !isLoaded,
+							})}
 							id={'slider-box'}
 							// onMouseMove={slideOver}
 							// onTouchMove={slideOver}
@@ -78,10 +80,9 @@ export const ChooseAge: React.FC = () => {
 								// id={'slider-box'}
 							/>
 							<div
-								className={cx(style.sliderImg1, 'img-comp-img')}
+								className={cx(style.sliderImg1, { visible: isLoaded, hidden: !isLoaded })}
 								style={{ width: `calc(${leftWidth}%)` }}
-								ref={sliderImageFirst}
-							></div>
+							/>
 							<div className={style.slideLineWrap}>
 								<div
 									className={cx(
@@ -137,10 +138,9 @@ export const ChooseAge: React.FC = () => {
 								</div>
 							</div>
 							<div
-								className={cx(style.sliderImg2, 'img-comp-img', 'img-comp-overlay')}
+								className={cx(style.sliderImg2, { visible: isLoaded, hidden: !isLoaded })}
 								style={{ width: `calc(100% - ${leftWidth}% - 0.5px)` }}
-								ref={sliderImageSecond}
-							></div>
+							/>
 						</div>
 					</div>
 					<div className={style.blockRight}>

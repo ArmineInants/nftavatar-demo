@@ -93,3 +93,29 @@ ul {
     width: 100px;
     height: 100px;
 }
+
+@keyframes placeholderShimmer {
+    0% {
+        background-position: 120%;
+    }
+
+    100% {
+        background-position: -20%;
+    }
+}
+
+.shimmer {
+    background-color: #120C40 !important;
+    background-image: linear-gradient(to bottom right, #120C40 40%, #524999 50%, #120C40 60%) !important;
+    background-size: 400% 400% !important;
+    background-repeat: no-repeat !important;
+    animation: placeholderShimmer 2s infinite linear;
+}
+
+.hidden {
+    visibility: hidden !important;
+}
+
+.visible {
+    visibility: visible !important;
+}
