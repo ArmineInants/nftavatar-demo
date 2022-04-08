@@ -641,7 +641,7 @@
                         display: block;
                         font-weight: bold;
                         position: relative;
-                        animation: resizeAvatar 1.5s ease-in-out both infinite;
+                        animation: resizeAvatar 2s ease-in-out both infinite;
                         display: flex;
                         align-items: flex-end;
                         justify-content: center;
@@ -695,6 +695,7 @@
                             height: 117px;
                             width: 203px;
                             border-bottom-left-radius: 20px;
+                            transform: translateZ(0);
 
                             &__blur {
                                 width: 202px;
@@ -744,6 +745,7 @@
                                 align-items: center;
                                 font-weight: 700;
                                 color: #FFC404;
+                                animation: resizeAvatar 1.5s ease-in-out both infinite;
 
                                 &::before {
                                     content: "";

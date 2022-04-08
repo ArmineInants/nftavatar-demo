@@ -136,7 +136,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				</div>
 
 			</div>
-			{!isMobileOrTabletWidth() && !!showNavigation  && (
+			{!isMobileOrTabletWidth() && !forMainPage && !!showNavigation  && (
 				<ConstrainedBox wrapperClass={style.navigation}>
 					<div className={style.navigationWrapper}>
 						<div
