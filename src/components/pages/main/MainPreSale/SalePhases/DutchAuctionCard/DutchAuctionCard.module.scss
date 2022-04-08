@@ -58,6 +58,10 @@
                 background-size: cover;
                 background-position: center;
                 background-repeat: no-repeat;
+
+                @include respond-to($mobile) {
+                    background-image: url('../components/dutch-auction_mobile.png');
+                }
             }
         }
 

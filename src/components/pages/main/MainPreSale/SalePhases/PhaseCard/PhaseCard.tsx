@@ -8,7 +8,23 @@ import Image from 'components/common/Image';
 import { SaleStageLine } from '../SaleStageLine/SaleStageLine';
 import style from './PhaseCard.module.scss';
 
-export const PhaseCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]; image: string; imageWebp: string}> = ({phase, stages, image, imageWebp }) => (
+interface IPhaseCardProps {
+    phase: IPhase;
+    stages?: IPhaseStep[];
+    image: string;
+    imageWebp: string;
+    mobileImage: string;
+    mobileImageWebp: string;
+}
+
+export const PhaseCard: React.FC<IPhaseCardProps> = ({
+  phase,
+  stages,
+  image,
+  imageWebp,
+  mobileImage,
+  mobileImageWebp,
+}) => (
     <div className={cx(style.card, getStyleFromState(phase.state))}>
         <div className={style.border} />
         <div className={style.cardInner}>
@@ -19,6 +35,8 @@ export const PhaseCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]; image: s
                         alt="illustration"
                         desktop={image}
                         desktopWebp={imageWebp}
+                        mobile={mobileImage}
+                        mobileWebp={mobileImageWebp}
                     />
                 </div>
                 {stages && <SaleStageLine stages={stages} />}
