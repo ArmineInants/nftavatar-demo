@@ -74,7 +74,7 @@ const steps = {
 	},
 	5: {
 		description:
-			'After the Wishlist Sales of 1 500 Novatars, we will conduct the Sales phase (coming right before the Dutch Auction). Secure your spot during the Sales Phase with an affordable price to mint your Novatar later on with your preferred gas charge.',
+			'After the Wishlist Sales of 1 500 Novatars, we started our Sales phases with gradually increasing price per Novatar (the last phase is a Dutch Auction). Secure your spot today with an affordable price to mint your Novatar later on with your preferred gas charge. ',
 		title: 'Sales Phase',
 		date: '',
 		increased: true,
