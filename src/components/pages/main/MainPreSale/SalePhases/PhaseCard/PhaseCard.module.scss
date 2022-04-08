@@ -55,10 +55,11 @@
         padding-top: 216px;
     }
     .avatarWrap {
-        height: 226px;
-        min-height: 226px;
+        height: 215px;
+        min-height: 215px;
         width: 100%;
         background-image: url('../components/ellipse-white.png');
+        background-position: 1px;
         background-size: cover;
         position: absolute;
         top: 0;

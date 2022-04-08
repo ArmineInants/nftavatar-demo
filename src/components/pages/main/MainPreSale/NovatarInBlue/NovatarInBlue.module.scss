@@ -11,13 +11,14 @@
     // row-gap: 24px;
     padding-bottom: 32px;
     max-width: 1440px;
+    margin-top: 24px;
     @include respond-to($laptop) {
         max-width: 1280px;
     }
     @include respond-to($tablet) {
         margin: auto;
         padding-bottom: 28px;
-        margin-top: 56px;
+        margin-top: 24px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -27,7 +28,6 @@
     @include respond-to($mobile) {
         width: 100%;
         padding-bottom: 12px;
-        margin-top: 48px;
     }
 }
 
