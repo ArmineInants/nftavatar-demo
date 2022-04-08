@@ -17,7 +17,7 @@ export enum TRoadMapType {
 	SOON = 'SOON',
 	UPCOMING_DATE = 'UPCOMING DATE',
 	ALREADY_DONE = 'ALREADY DONE',
-	IN_PROGRESS = 'IN PROGRESS',
+	IN_PROGRESS = 'IN_PROGRESS',
 	LAST = 'LAST',
 }
 
@@ -41,7 +41,7 @@ const ROADMAP_STEPS_STATUSES = [
 	TRoadMapType.DONE,
 	TRoadMapType.DONE,
 	TRoadMapType.DONE,
-	TRoadMapType.SOON,
+	TRoadMapType.IN_PROGRESS,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
@@ -71,13 +71,13 @@ const steps = {
 		  'Only 1 500 Novatars were available for the Wishlist Sales stage. Lucky owners got their Novatars and soon they will be able to use them as profile pic NFTs on Twitter and other social media platforms.',
 		title: 'Wishlist',
 		date: '',
-		increased: true,
 	},
 	5: {
 		description:
 			'After the Wishlist Sales of 1 500 Novatars, we will conduct the Sales phase (coming right before the Dutch Auction). Secure your spot during the Sales Phase with an affordable price to mint your Novatar later on with your preferred gas charge.',
 		title: 'Sales Phase',
 		date: '',
+		increased: true,
 	},
 	6: {
 		description:
@@ -109,6 +109,10 @@ const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {
 		}
 		case TRoadMapType.UPCOMING_DATE: {
 			label = step.date;
+			break;
+		}
+		case TRoadMapType.IN_PROGRESS: {
+			label = 'in progress';
 			break;
 		}
 		case TRoadMapType.SOON: {
