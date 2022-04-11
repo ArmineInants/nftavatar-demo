@@ -34,7 +34,7 @@ const Image: React.FC<IImageProps> = ({
 	className,
 	style,
 	alt,
-	loading= 'lazy',
+	loading = 'lazy',
 	withShimmer,
 
 	mobile,
@@ -62,7 +62,6 @@ const Image: React.FC<IImageProps> = ({
 		setIsImageLoaded(true);
 	};
 
-	console.log('loading', loading);
 	return (
 		<>
 			{
