@@ -80,7 +80,10 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 		const scrollableWidth = (sliderContentWrapper.current?.scrollWidth || 0) / (pointsCount);
 
 		const percent = (scrollLeft / scrollableWidth) * 100;
-		const pointPercent = 100 / (pointsCount - 3);
+		let pointPercent = 100 / (pointsCount - 3);
+		if (!activeElement?.current) {
+			pointPercent = 100 / (pointsCount - 3) + 1;
+		}
 		const currentActivePoint = scrollLeft === 0 ? 0 : Math.floor(percent / pointPercent) + 1;
 		throttledSetCurrentActivePoint(clamp(currentActivePoint, 0, pointsCount), scrollLeft);
 	};
