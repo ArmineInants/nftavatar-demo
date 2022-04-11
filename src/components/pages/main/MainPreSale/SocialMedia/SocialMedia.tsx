@@ -32,11 +32,12 @@ export const SocialMedia: React.FC = () => {
 
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
 	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
-
+	
 	const slide = (side: 'left' | 'right') => {
 		if (!sliderElement?.current) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = isMobileWidth() ? 1032 / 3 : 1032 / 6;
+		const wrapperWidth = (sliderElement?.current?.scrollWidth || 1032);
+		const scrollWidth = isMobileWidth() ? 344 : wrapperWidth / 6;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -53,8 +54,9 @@ export const SocialMedia: React.FC = () => {
 
 	const onScroll = (e: any) => {
 		const scrollLeft = e.target?.scrollLeft;
+		const wrapperWidth = sliderElement?.current?.scrollWidth || 1032;
 
-		const scrollableWidth = isMobileWidth() ? 1032 / 3 : 1032 / 6;
+		const scrollableWidth = isMobileWidth() ? 344 : wrapperWidth / 6;
 		let activePoint = 0;
 		if (scrollLeft > 0 && scrollableWidth >= scrollLeft) {
 			activePoint = 1;
@@ -64,6 +66,12 @@ export const SocialMedia: React.FC = () => {
 		}
 		if (scrollLeft === 0) {
 			activePoint = 0;
+		}
+		if (scrollLeft > 700) {
+			e.target.scrollLeft = 700;
+			setCurrentActivePoint(activePoint);
+			setCurrentScrollLeft(700);
+			return;
 		}
 		throttledSetCurrentActivePoint(activePoint, scrollLeft);
 	};
@@ -238,7 +246,7 @@ export const SocialMedia: React.FC = () => {
 									style.navLeft,
 									currentScrollLeft > 0 && style.navActive
 								)}
-								onClick={() => slide('left')}
+								onClick={() => currentScrollLeft > 0 && slide('left')}
 							>
 								<ArrowIcon />
 							</div>
@@ -262,7 +270,7 @@ export const SocialMedia: React.FC = () => {
 									style.navRight,
 									currentActivePoint < pointsCount - 1 && style.navActive
 								)}
-								onClick={() => slide('right')}
+								onClick={() => currentActivePoint < pointsCount - 1 && slide('right')}
 							>
 								<ArrowIcon />
 							</div>
