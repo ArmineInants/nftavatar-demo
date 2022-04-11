@@ -128,6 +128,7 @@ const onClickImage = (isChildren: boolean, id: number) => {
 // 	return (backgrooundUrls as any)[skin] as string;
 // };
 
+// TODO: LazyLoad по горизонту не работает. Попробовать поиграться с пропом scrollContainer.
 export const AvatarCard: React.FC<AvatarCardProps> = ({
 	skin,
 	className,
@@ -139,11 +140,12 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
 			className={cx(styles.avatarCard, className)}
 			onClick={() => onClickImage(children, id)}
 		>
-			<LazyLoad once offset={1000}>
+			<LazyLoad once offset={500}>
 				<Image
 					alt="novatar"
 					className={styles.avatarCard__image}
 					desktop={getSkinImage(skin, children)}
+					loading="eager"
 					withShimmer
 				/>
 			</LazyLoad>

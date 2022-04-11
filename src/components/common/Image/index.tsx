@@ -7,6 +7,7 @@ interface IImageProps {
 	classNamePicture?: string;
 	className?: string;
 	alt: string;
+	loading?: "lazy" | "eager" | undefined;
 	style?: any;
 	withShimmer?: boolean;
 
@@ -33,6 +34,7 @@ const Image: React.FC<IImageProps> = ({
 	className,
 	style,
 	alt,
+	loading= 'lazy',
 	withShimmer,
 
 	mobile,
@@ -60,6 +62,7 @@ const Image: React.FC<IImageProps> = ({
 		setIsImageLoaded(true);
 	};
 
+	console.log('loading', loading);
 	return (
 		<>
 			{
@@ -131,7 +134,7 @@ const Image: React.FC<IImageProps> = ({
 					srcSet={getSrcSet(desktop, desktop2x)}
 					alt={alt}
 					className={className}
-					loading="lazy"
+					loading={loading}
 					style={style}
 				/>
 			</picture>
