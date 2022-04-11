@@ -551,6 +551,15 @@
 				}
 			}
 		}
+		@include respond-to($watch) {
+			.box {
+				.salesPhases {
+					&__title {
+						font-size: 25px;
+					}
+				}
+			}
+		}
 	}
 
 	&.soldOut {
@@ -601,6 +610,9 @@
 							font-size: 18px;
 							line-height: 28px;
 							margin-top: 8px;
+							@include respond-to($watch) {
+								font-size: 15px;
+							}
 
 							&__live {
 								font-weight: 700;
@@ -632,6 +644,15 @@
 							margin-left: auto;
 						}
 					}
+				}
+			}
+		}
+	}
+	@include respond-to($watch) {
+		.sectionInner {
+			.box {
+				& > div {
+					width: 288px;
 				}
 			}
 		}
