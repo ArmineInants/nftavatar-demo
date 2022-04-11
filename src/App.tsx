@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { Redirect, Route, Router, Switch } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import cx from 'classnames';
+import smoothscroll from 'smoothscroll-polyfill';
 
 import { Header } from 'components/layout/header/Header';
 import { Main } from 'components/pages/main/Main';
@@ -22,6 +23,8 @@ import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
+
+smoothscroll.polyfill();
 
 const App: React.FC = observer(() => {
 	const { currentPage } = controller.router;
