@@ -149,6 +149,7 @@ export class RootController {
 						promoVideo.currentTime = 0;
 					}
 					warmupScreen?.remove();
+					document.body.classList.remove('noscroll');
 					resolve(true);
 				};
 
