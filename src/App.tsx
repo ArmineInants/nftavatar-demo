@@ -3,7 +3,6 @@ import { observer } from 'mobx-react-lite';
 import { Redirect, Route, Router, Switch } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import cx from 'classnames';
-import shimmer from 'static/images/shimmer.svg';
 
 import { Header } from 'components/layout/header/Header';
 import { Main } from 'components/pages/main/Main';
@@ -35,12 +34,6 @@ const App: React.FC = observer(() => {
 	window.onload = () => removeItem('userLogout');
 
 	const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
-
-	useEffect(() => {
-		// прогружаем зарание шимер для изображений
-		const img = new Image();
-		img.src = shimmer;
-	}, []);
 
 	useEffect(() => {
 		closeAllModals();
