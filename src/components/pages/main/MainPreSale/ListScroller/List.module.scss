@@ -202,10 +202,6 @@
 				}
 			}
 
-			@include respond-to($mobile) {
-				padding: 0;
-			}
-
 			& > * {
 				display: inline-block;
 				margin-right: 24px;
@@ -236,6 +232,7 @@
 			}
 
 			@include respond-to($mobile) {
+				padding: 0;
 				width: 288px !important;
 				height: 288px !important;
 
@@ -247,6 +244,23 @@
 					svg {
 						height: 288px !important;
 						width: 52px;
+					}
+				}
+			}
+
+			:global {
+				.lazyload-wrapper {
+					width: 400px !important;
+					height: 400px !important;
+
+					@include respond-to($tablet) {
+						width: 504px !important;
+						height: 504px !important;
+					}
+
+					@include respond-to($mobile) {
+						width: 288px !important;
+						height: 288px !important;
 					}
 				}
 			}
