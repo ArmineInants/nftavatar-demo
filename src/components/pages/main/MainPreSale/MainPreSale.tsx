@@ -18,11 +18,13 @@ import { SocialMedia } from './SocialMedia/SocialMedia';
 import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
 import { VerifiedAddress } from './VerifiedAddress/VerifiedAddress';
 import { SalePhases } from './SalePhases/SalePhases';
+import SalePhasesMini from './SalePhasesMini';
 
 export const MainPreSale: React.FC = () => {
 	return (
 		<div className={styles.main}>
 			<MainScreen />
+			<SalePhasesMini />
 			<NovatarInBlue />
 			<PressCarousel />
 			<LazyLoad offset={500} once>

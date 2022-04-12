@@ -138,13 +138,13 @@
 		.box {
 			position: relative;
 			z-index: 2;
-			display: grid;
-			grid-template-columns: 1fr;
-			grid-template-areas:
-				"center avatarsContainer"
-				"salesPhases salesPhases";
+			display: flex;
 
-			.center {
+			@include respond-to($tablet) {
+				flex-direction: column-reverse;
+			}
+
+			.content {
 				grid-area: center;
 				display: flex;
 				flex-direction: column;
@@ -153,7 +153,6 @@
 				position: relative;
 
 				@include respond-to($tablet) {
-					// margin-top: 275px;
 					margin-top: 49px;
 					margin-right: 0;
 					align-items: center;
@@ -166,26 +165,121 @@
 					z-index: 4;
 				}
 
+				.title,
 				.description {
 					font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
 					font-style: normal;
+					color: white;
+
+					@include respond-to($tablet) {
+						text-align: center;
+					}
+				}
+
+				.title {
+					text-align: left;
+					letter-spacing: 0.02em;
+					text-transform: uppercase;
+					white-space: pre-wrap;
+					font-weight: 700;
+
+					.firstRow {
+						font-size: 95px;
+						line-height: 85px;
+
+						@include respond-to($laptop) {
+							font-size: 82px;
+						}
+						@include respond-to($tablet) {
+							font-size: 96px;
+						}
+						@include respond-to($mobile) {
+							display: flex;
+							font-size: 51px;
+							line-height: 85px;
+
+							span {
+								margin-right: 10px;
+							}
+						}
+						@include respond-to($watch) {
+							font-size: 42px;
+						}
+					}
+
+					.secondRow {
+						display: flex;
+						font-size: 82px;
+						line-height: 85px;
+
+						overflow-y: hidden;
+						height: 85px;
+
+						@include respond-to($laptop) {
+							font-size: 70px;
+						}
+						@include respond-to($tablet) {
+							margin-top: 16px;
+							font-size: 82px;
+						}
+						@include respond-to($mobile) {
+							font-size: 43px;
+							line-height: 85px;
+							margin-top: -21px;
+						}
+						@include respond-to($watch) {
+							font-size: 36px;
+						}
+					}
+
+					.accentText {
+						display: inline;
+						white-space: nowrap;
+						color: #56CCF2;
+					}
+
+					.appear {
+						animation: appearBottom 0.7s ease both 0.7s;
+					}
+				}
+
+				.description {
 					font-weight: 400;
 					font-size: 28px;
 					line-height: 34px;
-					color: white;
 					margin-top: 24px;
 					max-width: 456px;
+
+					@include respond-to($tablet) {
+						margin-top: 28px;
+					}
+
+					@include respond-to($mobile) {
+						font-size: 22px;
+						line-height: 30px;
+						margin-top: 4px;
+					}
 				}
 
-				&__info {
+				.info {
 					display: flex;
 					margin-top: 40px;
 
-					&__buttons {
+					@include respond-to($mobile) {
+						margin-top: 32px;
+						flex-direction: column;
+					}
+
+					.buttons {
 						display: flex;
 						flex-direction: column;
 
-						&__addToCalendar {
+						@include respond-to($mobile) {
+							margin-left: auto;
+							margin-right: auto;
+						}
+
+						.addToCalendar {
 							display: flex;
 							align-items: center;
 							justify-content: center;
@@ -226,210 +320,91 @@
 								}
 							}
 						}
-					}
 
-					&__button {
-						font-weight: 700 !important;
-						font-size: 22px;
-						text-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+						.button {
+							font-weight: 700 !important;
+							font-size: 22px;
+							text-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
 
-						&__label {
-							margin-left: 20px;
+							.label {
+								margin-left: 20px;
+							}
+
+							.icon {
+								width: 28px;
+								height: 28px;
+							}
 						}
-
-						&__icon {
-							width: 28px;
-							height: 28px;
-						}
 					}
 
-					&__novatarMini {
-						width: 100%;
-					}
-
-					&__dateBlock,
-					&__priceBlock {
+					.blocks {
 						display: flex;
-						align-items: center;
-						height: 80px;
-						margin-left: 31px;
-					}
+						justify-content: center;
 
-					&__priceBlock {
-						picture {
-							width: 100%;
-							height: 100%;
+						@include respond-to($mobile) {
+							margin-top: 32px;
+						}
+
+						.dateBlock,
+						.priceBlock {
+							display: flex;
+							align-items: center;
+							height: 80px;
+							margin-left: 31px;
+
+							@include respond-to($mobile) {
+								height: unset;
+								margin-left: 23px;
+							}
+						}
+
+						.priceBlock {
+							@include respond-to($mobile) {
+								margin-left: 23px;
+							}
+
+							picture {
+								width: 100%;
+								height: 100%;
+							}
+
+							.novatarMini {
+								width: 100%;
+							}
+						}
+
+						.dateBlock {
+							@include respond-to($mobile) {
+								margin-left: 0;
+							}
 						}
 					}
 				}
 			}
 
-			.avatarsContainer {
-				grid-area: avatarsContainer;
-				position: relative;
-				width: 462.61px;
-				height: 456px;
+			.videoContainer {
 				display: flex;
 				flex-direction: column;
 				justify-content: center;
+				grid-area: avatarsContainer;
+				width: 462.61px;
+				height: 456px;
 
 				video {
 					width: 100%;
 					height: 100%;
 				}
 
-				.avatarWrapper {
-					position: absolute;
-					width: 770px;
-					left: -22%;
-
-					@include respond-to($tablet) {
-						left: -17%;
-						width: 140%;
-					}
-
-					@include respond-to($mobile) {
-						width: 120%;
-						left: -7%;
-					}
-				}
-
 				@include respond-to($tablet) {
 					width: 503.7px;
 					height: 511px;
+					margin-left: auto;
+					margin-right: auto;
 				}
+
 				@include respond-to($mobile) {
 					width: 328.24px;
 					height: 333px;
-				}
-			}
-
-			.appear {
-				animation: appearBottom 0.7s ease both 0.7s;
-				margin-left: 14px;
-				white-space: nowrap;
-			}
-
-			.title {
-				position: relative;
-				font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
-				// font-family: 'Jost' !important;
-				font-style: normal;
-				font-weight: bold;
-				font-size: 95px;
-				line-height: 85px;
-				text-align: left;
-				margin-bottom: 24px;
-				letter-spacing: 0.02em;
-				text-transform: uppercase;
-				color: #FFFFFF;
-				@include respond-to($laptop) {
-					font-size: 82px;
-				}
-				@include respond-to($tablet) {
-					font-size: 96px;
-					text-align: center;
-					margin-bottom: 0;
-				}
-
-				@include respond-to($mobile) {
-					font-size: 51px;
-					line-height: 85px;
-					width: auto !important;
-					.inline {
-						display: flex;
-						span {
-							margin-right: 10px;
-						}
-					}
-				}
-				@include respond-to($watch) {
-					font-size: 42px;
-				}
-
-				.subtitle {
-					overflow-y: hidden;
-					font-family: Futura PT, 'system-ui', -apple-system, BlinkMacSystemFont;
-					font-weight: bold;
-					font-size: 82px;
-					line-height: 85px;
-					color: #FFFFFF;
-					text-align: left;
-					height: 85px;
-					display: flex;
-					@include respond-to($laptop) {
-						font-size: 70px;
-					}
-					@include respond-to($tablet) {
-						margin-top: 16px;
-						font-size: 82px;
-						text-align: center;
-					}
-					@include respond-to($mobile) {
-						width: auto !important;
-						font-size: 43px;
-						line-height: 85px;
-						//margin: -10px 0;
-						margin-top: -21px;
-					}
-					@include respond-to($watch) {
-						font-size: 36px;
-					}
-				}
-			}
-			.accentText {
-				display: inline;
-				white-space: nowrap;
-			}
-
-			.salesPhases {
-				grid-area: salesPhases;
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				white-space: pre-wrap;
-				margin-top: 72px;
-
-				&__title {
-					display: flex;
-					align-items: center;
-					align-self: center;
-					font-weight: 400;
-					font-size: 48px;
-					line-height: 50px;
-					text-align: center;
-					letter-spacing: 0.02em;
-					text-transform: uppercase;
-					color: #FFFFFF;
-
-					&::before,
-					&::after {
-						content: "";
-						display: flex;
-						width: 20px;
-						min-width: 20px;
-						height: 20px;
-						min-height: 20px;
-						background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
-						border-radius: 12px;
-						transform: rotate(-180deg);
-					}
-
-					&::before {
-						margin-right: 12px;
-					}
-
-					&::after {
-						margin-left: 12px;
-					}
-
-					&__phases {
-						background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
-						-webkit-background-clip: text;
-						-webkit-text-fill-color: transparent;
-						background-clip: text;
-						text-fill-color: transparent;
-					}
 				}
 			}
 		}
@@ -448,117 +423,6 @@
 
 		@include respond-to($tablet) {
 			padding: 31px 0 0 0;
-
-			.box {
-				grid-template-areas:
-					"avatarsContainer"
-					"center"
-					"salesPhases";
-
-				.center {
-					.description {
-						margin-top: 28px;
-						text-align: center;
-					}
-				}
-
-				.avatarsContainer {
-					margin-left: auto;
-					margin-right: auto;
-				}
-
-				.salesPhases {
-					margin-top: 64px;
-				}
-			}
-		}
-
-		@include respond-to($mobile) {
-			.box {
-				.center {
-					&__info {
-						margin-top: 32px;
-						display: grid;
-						grid-template-areas:
-						"button button"
-						"dateBlock priceBlock";
-						row-gap: 32px;
-
-
-						&__buttons {
-							grid-area: button;
-						}
-
-						&__button {
-							margin-left: auto;
-							margin-right: auto;
-						}
-
-						&__dateBlock {
-							grid-area: dateBlock;
-							margin-left: 0;
-						}
-
-						&__priceBlock {
-							margin-left: 23px;
-							grid-area: priceBlock;
-						}
-					}
-
-					.description {
-						font-size: 22px;
-						line-height: 30px;
-						margin-top: 4px;
-					}
-				}
-
-				.appear {
-					margin-left: 10px;
-				}
-
-				.salesPhases {
-					white-space: nowrap;
-					margin-top: 48px;
-
-					&__title {
-						justify-content: center;
-						position: relative;
-						font-size: 28px;
-						line-height: 36px;
-
-						&__phases {
-							white-space: pre;
-						}
-
-						&::before,
-						&::after {
-							position: absolute;
-							margin: 0;
-							width: 10px;
-							min-width: 10px;
-							height: 10px;
-							min-height: 10px;
-						}
-
-						&::before {
-							left: -15px;
-						}
-
-						&::after {
-							right: -15px;
-						}
-					}
-				}
-			}
-		}
-		@include respond-to($watch) {
-			.box {
-				.salesPhases {
-					&__title {
-						font-size: 25px;
-					}
-				}
-			}
 		}
 	}
 
@@ -578,11 +442,16 @@
 
 	&.started {
 		.box {
-			.center {
-				grid-area: center;
+			.content {
+				.info {
+					@include respond-to($mobile) {
+						margin-top: 32px;
+						display: flex;
+						flex-direction: column;
+						row-gap: unset;
+					}
 
-				&__info {
-					&__yourNovatar {
+					.yourNovatar {
 						display: flex;
 						flex-direction: column;
 						align-items: center;
@@ -592,7 +461,11 @@
 						white-space: nowrap;
 						margin-top: 10px;
 
-						&__firstRow {
+						@include respond-to($mobile) {
+							margin-top: 0;
+						}
+
+						.firstRow {
 							display: flex;
 							align-items: center;
 							font-weight: 700;
@@ -604,42 +477,28 @@
 							}
 						}
 
-						&__secondRow {
+						.secondRow {
 							display: flex;
 							font-weight: 400;
 							font-size: 18px;
 							line-height: 28px;
 							margin-top: 8px;
+
 							@include respond-to($watch) {
 								font-size: 15px;
 							}
 
-							&__live {
+							.live {
 								font-weight: 700;
 								white-space: pre;
 							}
 						}
 					}
 
-					&__button {
+					.button {
 						margin-left: 31px;
-					}
-				}
-			}
 
-			@include respond-to($mobile) {
-				.center {
-					&__info {
-						margin-top: 32px;
-						display: flex;
-						flex-direction: column;
-						row-gap: unset;
-
-						&__yourNovatar {
-							margin-top: 0;
-						}
-
-						&__button {
+						@include respond-to($mobile) {
 							margin-top: 24px;
 							margin-left: auto;
 						}
@@ -648,6 +507,7 @@
 			}
 		}
 	}
+
 	@include respond-to($watch) {
 		.sectionInner {
 			.box {
@@ -656,87 +516,6 @@
 				}
 			}
 		}
-	}
-}
-
-.stagesWrap {
-	height: 273px;
-	margin-top: 24px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	position: relative;
-	& > div {
-		max-width: 998px;
-		justify-content: center;
-	}
-
-	& > div {
-		*[aria-id="fake-item-left"],
-		*[aria-id="fake-item-right"] {
-			width: 0;
-		}
-	}
-
-	@include respond-to($tablet) {
-		margin-right: calc((100vw - 688px) / 2);
-
-		& *[aria-id="fake-item-left"] {
-			padding-left: calc((100vw - 688px) / 2 - 11px);
-		}
-
-		&::after {
-			content: '';
-			position: absolute;
-			width: 224px;
-			height: 70px;
-			right: -117px;
-			bottom: 50%;
-			background: linear-gradient(180deg, #120C40 61.46%, rgba(18, 12, 64, 0) 100%);
-			transform: rotate(90deg);
-			z-index: 10;
-		}
-	}
-
-	@include respond-to($mobile) {
-		margin-right: 0;
-
-		& *[aria-id="fake-item-left"] {
-			padding-left: 0;
-		}
-
-		& > div *[aria-id="fake-item-right"] {
-			width: 14px;
-		}
-
-		&::after {
-			height: 42px;
-			right: -92px;
-		}
-	}
-}
-
-@keyframes move-right-down {
-	0% {
-		transform: translate(0px, 0px);
-	}
-	50% {
-		transform: translate(8px, 8px);
-	}
-	100% {
-		transform: translate(0px, 0px);
-	}
-}
-
-@keyframes move-left-up {
-	0% {
-		transform: rotate(180deg) translate(0px, 0px);
-	}
-	50% {
-		transform: rotate(180deg) translate(8px, 8px);
-	}
-	100% {
-		transform: rotate(180deg) translate(0px, 0px);
 	}
 }
 
