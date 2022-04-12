@@ -1,0 +1,143 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+.box {
+    display: flex;
+    justify-content: center;
+    margin-top: 72px;
+
+    @include respond-to($tablet) {
+        margin-top: 64px;
+    }
+
+    @include respond-to($mobile) {
+        margin-top: 48px;
+    }
+
+    .title {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        font-size: 48px;
+        line-height: 50px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        white-space: pre-wrap;
+
+        &::before,
+        &::after {
+            content: "";
+            display: flex;
+            width: 20px;
+            min-width: 20px;
+            height: 20px;
+            min-height: 20px;
+            background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
+            border-radius: 12px;
+            transform: rotate(-180deg);
+        }
+
+        &::before {
+            margin-right: 12px;
+        }
+
+        &::after {
+            margin-left: 12px;
+        }
+
+        .phases {
+            background: linear-gradient(146.41deg, #FFC404 14.06%, #BD00FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        @include respond-to($mobile) {
+            position: relative;
+            font-size: 28px;
+            line-height: 36px;
+
+            &::before,
+            &::after {
+                position: absolute;
+                margin: 0;
+                width: 10px;
+                min-width: 10px;
+                height: 10px;
+                min-height: 10px;
+            }
+
+            &::before {
+                left: -15px;
+            }
+
+            &::after {
+                right: -15px;
+            }
+        }
+
+        @include respond-to($watch) {
+            font-size: 25px;
+        }
+    }
+}
+
+.stagesWrap {
+    height: 273px;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+
+    & > div {
+        max-width: 998px;
+        justify-content: center;
+
+        *[aria-id="fake-item-left"],
+        *[aria-id="fake-item-right"] {
+            width: 0;
+        }
+    }
+
+    @include respond-to($tablet) {
+        margin-right: calc((100vw - 688px) / 2);
+
+        & *[aria-id="fake-item-left"] {
+            padding-left: calc((100vw - 688px) / 2 - 11px);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 224px;
+            height: 70px;
+            right: -117px;
+            bottom: 50%;
+            background: linear-gradient(180deg, #120C40 61.46%, rgba(18, 12, 64, 0) 100%);
+            transform: rotate(90deg);
+            z-index: 10;
+        }
+    }
+
+    @include respond-to($mobile) {
+        margin-right: 0;
+
+        & *[aria-id="fake-item-left"] {
+            padding-left: 0;
+        }
+
+        & > div *[aria-id="fake-item-right"] {
+            width: 14px;
+        }
+
+        &::after {
+            height: 42px;
+            right: -92px;
+        }
+    }
+}
