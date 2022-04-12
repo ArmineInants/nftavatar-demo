@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import cx from 'classnames';
 import { useSwiper } from 'swiper/react/swiper-react';
 import { range } from 'lodash';
@@ -10,28 +10,17 @@ interface ControlsProps {
 	totalSlidesPerView: number;
 }
 
-const amountPoints = 4;
 export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerView }) => {
+	const scrollableBar = useRef<HTMLDivElement>(null);
 	const swiper = useSwiper();
 	const [activeIndex, setActiveIndex] = useState(0);
 	const totalSnapGrid = Math.ceil(totalSlides / totalSlidesPerView);
 	const isLastSlideIncomplete = !!(totalSlides % totalSlidesPerView);
-	const bar = document.getElementById('scrollable-bar-press');
-	if (activeIndex > 4 && bar) {
-		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-		if (!translate) {
-			if (activeIndex < totalSnapGrid) {
-				bar.style.transform = `translateX(${-32 * (activeIndex - 4)}px)`;
-			} else {
-				bar.style.transform = `translateX(${-32 * (activeIndex - 5)}px)`;
-			}
-		}
-	}
 
 	useEffect(() => {
 		swiper.on('snapIndexChange', (swiperEvent) => {
-			const bar = document.getElementById('scrollable-bar-press');
-			const currentIndex = swiperEvent.activeIndex / amountPoints;
+			const bar = scrollableBar?.current;
+			const currentIndex = swiperEvent.activeIndex / totalSlidesPerView;
 			if (isLastSlideIncomplete && swiperEvent.progress > 0.98) {
 				// @ts-ignore
 				setActiveIndex(swiper.snapIndex + 1);
@@ -78,7 +67,7 @@ export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerV
 				<div
 					className={style.controls__progressBar}
 					style={{ width: `${32 * totalSnapGrid}px` }}
-					id={'scrollable-bar-press'}
+					ref={scrollableBar}
 				>
 					{range(totalSnapGrid).map((item) => (
 						<div
