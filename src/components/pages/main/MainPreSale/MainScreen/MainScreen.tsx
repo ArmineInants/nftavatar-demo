@@ -26,14 +26,13 @@ import baby2x from './components/baby_desktop@2x.png';
 import babyWebp from './components/baby_desktop.webp';
 import babyWebp2x from './components/baby_desktop@2x.webp';
 
-import { SaleStageLine } from '../SalePhases/SaleStageLine/SaleStageLine';
 import InfoCard from './InfoCard';
 import style from './MainScreen.module.scss';
 
 const calendarHref = 'https://www.google.com/calendar/render?action=TEMPLATE&text=Novatar+Sales+Start&details=Novatar+is+tech+advanced+NFT-collection+of+babies+that+can+grow+up+into+adults.+We+genuinely+are+endeavoring+to+revolutionize+the+experience+users+have+with+NFTs+while+celebrating+inclusivity%2C+diversity+and+self-expression.+During+the+first+Wishlist+Sales+Round+we+have+successfully+sold+1%2C500+Novatars+for+0.1+ETH+each.+%0A%0AOn+April+4+we+will+start+the+first+Sales+Phase+of+Novatar%2C+during+which+500+Novatars+will+be+offered+with+a+price+of+0.11+ETH.+The+next+Round+will+contain+1%2C000+Novatars+and+will+be+offered+for+0.12+ETH+for+each+NFT.%0A%0AGet+your+Novatar+through+one+of+the+Sales+Phases%21+First+2+Phases+%2820k+Novatars%29+will+offer+Novatars+in+batches+of+1%2C000%2C+with+the+price+increasing+by+0.01+ETH+for+each+consecutive+batch.+The+last+phase+is+a+Dutch+Auction.%0A%0AWebsite%3A+thenovatar.com&dates=20220404T160000Z%2F20220404T161000Z';
 
 export const MainScreen: React.FC = observer(() => {
-	const { currentSale, activePhaseSteps, phase2steps, activePhase } = controller.home.reserveController;
+	const { currentSale } = controller.home.reserveController;
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
@@ -73,47 +72,46 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 				</div>
-				<ConstrainedBox boxClass={classNames(style.box)}>
-					<div className={style.center}>
-						<h1 className={classNames(style.title)}>
-							<span className={style.inline}>
-								<span className={classNames(style.accentText, 'blueText')}>NFT </span>
+				<ConstrainedBox boxClass={style.box}>
+					<div className={style.content}>
+						<h1 className={style.title}>
+							<span className={style.firstRow}>
+								<span className={style.accentText}>NFT </span>
 								avatars
 							</span>
-							<span className={classNames(style.subtitle)}>
+							<span className={style.secondRow}>
+								that
 								{' '}
-								that{' '}
-								<span className={classNames(style.accentText, 'blueText', style.appear)}>
+								<span className={classNames(style.accentText, style.appear)}>
 									grow up
 								</span>
 							</span>
 						</h1>
-
 						<div className={style.description}>
 							A limited collection of 25K NFT avatars that can age from a baby into an adult
 						</div>
-						<div className={style.center__info}>
+						<div className={style.info}>
 							{
 								status === ESaleStageState.Live && (
-									<div className={style.center__info__yourNovatar}>
-										<div className={style.center__info__yourNovatar__firstRow}>
+									<div className={style.yourNovatar}>
+										<div className={style.firstRow}>
 											<Square />
 											Get your Novatar
 											<Square />
 										</div>
-										<div className={style.center__info__yourNovatar__secondRow}>
+										<div className={style.secondRow}>
 											{
 												isSoon ? 'The sales will' : `The Sales of ${currentSale.quantity} Novatars are`
 											}
-											<div className={style.center__info__yourNovatar__secondRow__live}>
+											<span className={style.live}>
 												{	isSoon ? ' start soon' : ' NOW LIVE!'}
-											</div>
+											</span>
 											{ isSoon &&  ', stay tuned!'}
 										</div>
 									</div>
 								)
 							}
-							<div className={style.center__info__buttons}>
+							<div className={style.buttons}>
 								<Button
 									buttonType="battery"
 									size="small"
@@ -124,18 +122,18 @@ export const MainScreen: React.FC = observer(() => {
 									height={80}
 									animated
 									batterySize={status === ESaleStageState.Live && !isSoon ? 'big' : 'small'}
-									classNames={[style.center__info__button]}
+									classNames={[style.button]}
 								>
-									<span className={style.center__info__button__label}>
+									<span className={style.label}>
 										{ status === ESaleStageState.Live && !isSoon ? 'buy now' : 'Get a Novatar'}
 									</span>
-									<ArrowIcon className={style.center__info__button__icon} />
+									<ArrowIcon className={style.icon} />
 								</Button>
 								{
 									status === ESaleStageState.Pending && (
 										<a
 											rel="noreferrer"
-											className={style.center__info__buttons__addToCalendar}
+											className={style.addToCalendar}
 											href={calendarHref}
 											target="_blank"
 										>
@@ -147,20 +145,20 @@ export const MainScreen: React.FC = observer(() => {
 							</div>
 							{
 								status === ESaleStageState.Pending && (
-									<>
-										<div className={style.center__info__dateBlock}>
+									<div className={style.blocks}>
+										<div className={style.dateBlock}>
 											<InfoCard
 												icon={<CalendarIcon />}
 												firstLabel={date}
 												secondLabel={`${time} PM EST`}
 											/>
 										</div>
-										<div className={style.center__info__priceBlock}>
+										<div className={style.priceBlock}>
 											<InfoCard
 												icon={(
 													<Image
 														alt="novatar mini"
-														className={style.center__info__novatarMini}
+														className={style.novatarMini}
 														desktop={baby}
 														desktop2x={baby2x}
 														desktopWebp={babyWebp}
@@ -171,12 +169,12 @@ export const MainScreen: React.FC = observer(() => {
 												secondLabel="for a Novatar"
 											/>
 										</div>
-									</>
+									</div>
 								)
 							}
 						</div>
 					</div>
-					<div className={style.avatarsContainer}>
+					<div className={style.videoContainer}>
 						{
 							isMobileWidth() ? (
 								<video
@@ -207,22 +205,7 @@ export const MainScreen: React.FC = observer(() => {
 							)
 						}
 					</div>
-					<div className={style.salesPhases}>
-						<div className={style.salesPhases__title}>
-							Novatar Sales
-							<div className={style.salesPhases__title__phases}>
-								{' phases'}
-							</div>
-						</div>
-					</div>
 				</ConstrainedBox>
-				<div className={style.stagesWrap}>
-					<SaleStageLine
-						stages={activePhase === '1' ? activePhaseSteps : phase2steps}
-						id={'main'}
-						forMainPage
-					/>
-				</div>
 			</div>
 		</section>
 	);
