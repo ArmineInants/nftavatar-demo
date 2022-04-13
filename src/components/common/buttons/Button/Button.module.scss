@@ -270,9 +270,10 @@
 		}
 		&.disabled {
 			color: #221F5C;
+			opacity: unset !important;
+
 			&::before {
-				opacity: 0.3;
-				// background: rgba(173, 147, 198, 1) !important;
+				background-color: rgb(109,	112, 142);
 			}
 		}
 
