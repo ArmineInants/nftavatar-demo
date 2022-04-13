@@ -137,8 +137,7 @@ export const User: React.FC = observer(() => {
 								<div className={style.profile__content__avatars__buttonWrapper}>
 									<div className={style.border} />
 									<Button
-										buttonType="transparent"
-										accent
+										buttonType="gold"
 										to="/"
 										onClick={handleClickBuyAvatar}
 									>
@@ -161,7 +160,7 @@ export const User: React.FC = observer(() => {
 											<Button
 												accent
 												buttonType="default"
-												disabled={true}
+												disabled
 												size="small"
 											>
 												Mint is soon

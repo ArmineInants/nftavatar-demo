@@ -92,10 +92,26 @@
 	}
 }
 
+@mixin rectangleWithCutCorners() {
+	--notchSize: 10px;
+
+	clip-path:
+		polygon(
+			0% var(--notchSize),
+			var(--notchSize) 0%,
+			100% 0%,
+			100% 0%,
+			100% calc(100% - var(--notchSize)),
+			calc(100% - var(--notchSize)) 100%,
+			0% 100%,
+			0% 100%
+		);
+}
+
 .button {
 	position: relative;
 	display: flex;
-    align-items: center;
+	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
 	cursor: pointer;
@@ -152,10 +168,6 @@
 	}
 
 	&__background {
-		// path[id="button-background"],
-		// path[id="button-border"] {
-		// 	transition: 0.2s fill;
-		// }
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -169,24 +181,59 @@
 			width: calc(100% + 2px);
 			height: calc(100% + 2px);
 			background-color: #4863DB;
-			--notchSize: 10px;
 			z-index: -1;
-			clip-path: 
-				polygon(
-					0% var(--notchSize), 
-					var(--notchSize) 0%, 
-					100% 0%, 
-					100% 0%, 
-					100% calc(100% - var(--notchSize)), 
-					calc(100% - var(--notchSize)) 100%, 
-					0% 100%,
-					0% 100%
-			);
+
+			@include rectangleWithCutCorners();
 		}
 	}
 	.accent {
 		&::after {
 			background-color: #FFC404 !important;
+		}
+	}
+
+	&-gold {
+		color: white;
+		padding: 2px;
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			z-index: 1;
+
+			@include rectangleWithCutCorners();
+		}
+
+		&::after {
+			top: 2px;
+			right: 2px;
+			bottom: 2px;
+			left: 2px;
+			background-color: rgb(158, 126,	54);
+			box-shadow:
+				0 0 32px 0 rgb(255, 196, 4) inset,
+				0 0 12px 0 rgb(255, 196, 4) inset,
+				0 0 8px 0 rgb(255, 255, 255) inset;
+		}
+
+		&::before {
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			background-color: #ffeaa7;
+			box-shadow: 0 0 28px 0 rgba(255, 234, 167, 0.3);
+		}
+
+		.boxShadow {
+			position: absolute;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			border-radius: 25%;
+			box-shadow: 0 0 28px 0 rgba(255, 234, 167, 0.3);
 		}
 	}
 	&-bordered {
@@ -199,19 +246,9 @@
 			width: calc(100% + var(--borderSize));
 			height: calc(100% + var(--borderSize));
 			background-color: $accentWarning;
-			--notchSize: 10px;
 			z-index: -1;
-			clip-path: 
-				polygon(
-					0% var(--notchSize), 
-					var(--notchSize) 0%, 
-					100% 0%, 
-					100% 0%, 
-					100% calc(100% - var(--notchSize)), 
-					calc(100% - var(--notchSize)) 100%, 
-					0% 100%, 
-					0% 100%
-			);
+
+			@include rectangleWithCutCorners();
 		}
 	}
 	&-default {
@@ -223,19 +260,8 @@
 			width: 100%;
 			height: 100%;
 			background-color: white;
-			--notchSize: 10px;
-	
-			clip-path: 
-				polygon(
-				0% var(--notchSize), 
-				var(--notchSize) 0%, 
-				100% 0%, 
-				100% 0%, 
-				100% calc(100% - var(--notchSize)), 
-				calc(100% - var(--notchSize)) 100%, 
-				0% 100%, 
-				0% 100%
-			);
+
+			@include rectangleWithCutCorners();
 		}
 		&:hover {
 			&::before {
@@ -300,19 +326,8 @@
 			width: 100%;
 			height: 100%;
 			background-color: #56CCF2;
-			--notchSize: 10px;
-	
-			clip-path: 
-				polygon(
-				0% var(--notchSize), 
-				var(--notchSize) 0%, 
-				100% 0%, 
-				100% 0%, 
-				100% calc(100% - var(--notchSize)), 
-				calc(100% - var(--notchSize)) 100%, 
-				0% 100%, 
-				0% 100%
-			);
+
+			@include rectangleWithCutCorners();
 		}
 		&:hover {
 			color: #221F5C !important;
@@ -453,20 +468,9 @@
 			width: 100%;
 			height: 100%;
 			background-color: #23266f;
-			--notchSize: 10px;
 			z-index: 2;
-	
-			clip-path: 
-				polygon(
-				0% var(--notchSize), 
-				var(--notchSize) 0%, 
-				100% 0%, 
-				100% 0%, 
-				100% calc(100% - var(--notchSize)), 
-				calc(100% - var(--notchSize)) 100%, 
-				0% 100%, 
-				0% 100%
-			);
+
+			@include rectangleWithCutCorners();
 		}
 		&:hover {
 			&::before {
@@ -585,13 +589,6 @@
 
 	&-mars {
 		@include highlight(linear-gradient(98deg, rgba(245,54,54,1) 15%, rgba(255,142,60,1) 51%, rgba(245,54,54,1) 83%), $shadowAccentSecondary_2, $shadowAccentSecondary_3, $shadowAccentSecondary_4, $buttonContext);
-	}
-
-	&-sea {
-		@include highlight(linear-gradient(97.27deg, #5664FF 0%, #2B39E4 100%), $shadowAccentSecondary_2, $shadowAccentSecondary_5, $shadowAccentSecondary_4, $buttonContext);
-		&--large {
-			padding: 17px 37px 17px 44px;
-		}
 	}
 
 	&--full-width {
