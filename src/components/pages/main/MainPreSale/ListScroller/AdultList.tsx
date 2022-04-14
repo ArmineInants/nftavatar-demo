@@ -88,7 +88,7 @@ export const AdultList: React.FC = observer(() => {
 							style.navLeft,
 							currentScrollLeft > 0 && style.navActive
 						)}
-						onClick={() => slide('left')}
+						onClick={() => currentScrollLeft > 0 && slide('left')}
 					>
 						<ArrowIcon />
 					</div>
@@ -111,7 +111,7 @@ export const AdultList: React.FC = observer(() => {
 							style.navRight,
 							currentActivePoint < pointsCount - 1 && style.navActive
 						)}
-						onClick={() => slide('right')}
+						onClick={() => currentActivePoint < pointsCount - 1 && slide('right')}
 					>
 						<ArrowIcon />
 					</div>
