@@ -27,22 +27,17 @@ export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerV
 			} else {
 				// @ts-ignore
 				setActiveIndex(swiper.snapIndex);
-				if (swiper.activeIndex > swiper.previousIndex) {
-					if (bar && currentIndex > 2 && currentIndex < totalSnapGrid - 1) {
-						const translate: number =
-						Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-						if ((currentIndex * 32 + translate) / 32 > 2) {
-							bar.style.transform = `translateX(${-32 + translate}px)`;
-						}
+				if (swiper.activeIndex > swiper.previousIndex && bar && currentIndex > 2 && currentIndex < totalSnapGrid - 1) {
+					const translate: number =
+					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+					if ((currentIndex * 32 + translate) / 32 > 2) {
+						bar.style.transform = `translateX(${-32 + translate}px)`;
 					}
-
-				} else {
-					if (bar && currentIndex < totalSnapGrid - 3 && currentIndex > 0) {
-						const translate: number =
-							Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-						if ((currentIndex * 32 + translate) / 32 <= 0) {
-							bar.style.transform = `translateX(${32 + translate}px)`;
-						}
+				} else if (swiper.activeIndex < swiper.previousIndex && bar && currentIndex < totalSnapGrid - 3 && currentIndex > 0) {
+					const translate: number =
+						Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+					if ((currentIndex * 32 + translate) / 32 <= 0) {
+						bar.style.transform = `translateX(${32 + translate}px)`;
 					}
 				}
 			}
