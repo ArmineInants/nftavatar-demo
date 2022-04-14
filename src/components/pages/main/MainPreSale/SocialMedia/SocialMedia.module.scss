@@ -108,7 +108,7 @@ $cardPaddingTopMobile: 20px;
                     width: 1050px;
                 }
                 @include respond-to($mobile) {
-                    width: 1030px;
+                    width: 1220px;
                 }
             }
             &__wrapper {
@@ -696,6 +696,7 @@ $cardPaddingTopMobile: 20px;
 	-webkit-overflow-scrolling: touch;
 	-ms-overflow-style: none;
 	scrollbar-width: none;
+    transition: 0.2s;
 
 	&::-webkit-scrollbar {
 		display: none;

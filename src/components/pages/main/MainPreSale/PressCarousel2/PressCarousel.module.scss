@@ -4,6 +4,7 @@
 .pressCarousel {
     margin-top: 36px;
     position: relative;
+    user-select: none;
 
     &__swiper {
         margin-top: 36px;

@@ -37,7 +37,7 @@ export const PressAboutUs: React.FC = () => {
 						className={styles.pressCarousel__swiper}
 						spaceBetween={isMobileWidth() ? 12 : 24}
 						speed={1000}
-						cssMode
+						cssMode={!isMobileOrTabletWidth()}
 					>
 						{PRESS.map((link, index) => (
 							<SwiperSlide key={link.href} className={`${styles.swiperSlide} ${isMobileOrTabletWidth() && index === 0 ? styles.first : '' }`}>
