@@ -7,7 +7,9 @@
     position: relative;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+    box-shadow:
+        inset 4px 4px 220px rgba(101, 179, 247, 0.25),
+        inset 4px 4px 52px rgba(101, 179, 247, 0.25);
     backdrop-filter: blur(8px);
     height: 78px;
     width: 100%;
@@ -56,6 +58,13 @@
         color: #FFFFFF;
         text-align: left;
 
+        @include respond-to($mobile) {
+            position: relative;
+            right: unset;
+            padding: 20px 24px;
+            font-size: 14px;
+        }
+
         .secondRow {
             display: flex;
             align-items: center;
@@ -70,13 +79,6 @@
         .accent {
             font-weight: 700;
             color: #FFC404;
-        }
-
-        @include respond-to($mobile) {
-            position: relative;
-            right: unset;
-            padding: 20px 24px;
-            font-size: 14px;
         }
     }
 }
