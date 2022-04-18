@@ -17,6 +17,7 @@ import { ESaleStageState } from 'controllers/presale/ReserveController';
 import SoldImage from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out.png';
 import SoldImageTab from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-tablet.png';
 import SoldImageMob from 'components/pages/main/MainPreSale/AvatarReservation/components/sold-out-mobile.png';
+import WhyYourNovatar from './WhyYourNovatar';
 import Image from 'components/common/Image';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight2.svg';
 import { ReactComponent as CalendarIcon } from 'static/icons/Calendar.svg';
@@ -172,6 +173,11 @@ export const MainScreen: React.FC = observer(() => {
 									</div>
 								)
 							}
+						</div>
+						<div className={style.whyYourNovatar}>
+							<WhyYourNovatar
+								onClick={() => viewportScrollTo('')}
+							/>
 						</div>
 					</div>
 					<div className={style.videoContainer}>
