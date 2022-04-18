@@ -176,7 +176,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 						<div className={style.whyYourNovatar}>
 							<WhyYourNovatar
-								onClick={() => viewportScrollTo('')}
+								onClick={() => viewportScrollTo('specialness-section')}
 							/>
 						</div>
 					</div>
