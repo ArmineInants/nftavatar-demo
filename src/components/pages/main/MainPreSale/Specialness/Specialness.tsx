@@ -112,7 +112,7 @@ export const Specialness: React.FC = () => {
 							<p>Only <span className={'accentText'}>12%</span> of Novatars will get <br />gene "Profession"</p>
 							<div className={style.row1}>
 								{professions.slice(0, 3).map((profession: any) => (
-									<div className={style.professionItem}>
+									<div className={style.professionItem} key={profession.label}>
 										<div className={style.professionImg}>
 											<Image
 												alt=""
@@ -128,7 +128,7 @@ export const Specialness: React.FC = () => {
 							</div>
 							<div className={style.row2}>
 								{professions.slice(3, 5).map((profession: any) => (
-									<div className={style.professionItem}>
+									<div className={style.professionItem} key={profession.label}>
 										<div className={style.professionImg}>
 											<Image
 												alt=""
