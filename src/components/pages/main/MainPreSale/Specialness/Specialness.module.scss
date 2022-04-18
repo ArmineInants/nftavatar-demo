@@ -443,13 +443,13 @@ $gap: 24px;
                 background-repeat: no-repeat;
                 text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.7);
                 &:first-child {
-                    background-image: url('./components//flag1.png');
+                    background-image: url('./components/flag1.png');
                 }
                 &:nth-child(2) {
-                    background-image: url('./components//flag2.png');
+                    background-image: url('./components/flag2.png');
                 }
                 &:last-child {
-                    background-image: url('./components//flag3.png');
+                    background-image: url('./components/flag3.png');
                 }
                 @include respond-to($watch) {
                     font-size: 18px;
