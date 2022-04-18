@@ -2,9 +2,11 @@ import { makeAutoObservable } from 'mobx';
 import { elementInViewport } from 'utils/viewport';
 import styleHowItWorks from 'components/pages/main/MainPreSale/HowItWorks/HowItWorks.module.scss';
 import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
+import styleSpecialness from 'components/pages/main/MainPreSale/Specialness/Specialness.module.scss';
 
 export class HomeAppearController {
 	animationEnabled = true;
+	isFirstLoad = true;
 	constructor() {
 		makeAutoObservable(this);
 	}
@@ -25,10 +27,12 @@ export class HomeAppearController {
 			this.removeClass('gens-left', styleGens);
 			this.removeClass('gens-right', styleGens);
 			this.removeClass('gens-bottom', styleGens);
+			this.removeClass('specialness-section', styleHowItWorks);
 			return;
 		}
 		const sectionHowItWorks = document.getElementById('how-it-works-section');
 		const sectionGenes = document.getElementById('genes');
+		const specialness = document.getElementById('specialness-section');
 		if (sectionHowItWorks && elementInViewport(sectionHowItWorks)) {
 			this.setClass('how-it-works-section', styleHowItWorks);
 			this.setClass('how-it-works-1', styleHowItWorks);
@@ -48,6 +52,10 @@ export class HomeAppearController {
 			this.removeClass('gens-left', styleGens);
 			this.removeClass('gens-right', styleGens);
 			this.removeClass('gens-bottom', styleGens);
+		}
+		if (specialness && elementInViewport(specialness) && !!this.isFirstLoad) {
+			this.setClass('specialness-section', styleSpecialness);
+			this.isFirstLoad = false;
 		}
 	};
 
