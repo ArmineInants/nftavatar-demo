@@ -177,6 +177,7 @@ export const MainScreen: React.FC = observer(() => {
 						<div className={style.whyYourNovatar}>
 							<WhyYourNovatar
 								onClick={() => viewportScrollTo('specialness-section')}
+								big={status === ESaleStageState.Live}
 							/>
 						</div>
 					</div>

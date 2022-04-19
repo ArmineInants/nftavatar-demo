@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 
 import Image from 'components/common/Image';
 
@@ -14,9 +15,11 @@ import { ReactComponent as ChevronIcon } from '../components/chevron.svg';
 
 import style from './WhyYourNovatar.module.scss';
 
-const WhyYourNovatar: React.FC<{ onClick: () => void }> = ({ onClick }) => (
+const WhyYourNovatar: React.FC<{ onClick: () => void; big?: boolean }> = ({ onClick, big }) => (
 	<div
-		className={style.whyYourNovatar}
+		className={classNames(style.whyYourNovatar, {
+			[style.big]: big,
+		})}
 		onClick={onClick}
 	>
 		<Image
