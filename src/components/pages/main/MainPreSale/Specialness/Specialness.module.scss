@@ -159,15 +159,15 @@ $gap: 24px;
             }
         }
         .imageLeft {
-            animation: left-img-move 10s ease-in both infinite;
+            animation: left-img-move 10s ease-in-out both infinite;
             @include leftImage();
         }
         .imageRight {
-            animation: right-img-move 10s ease-in both infinite;
+            animation: right-img-move 10s ease-in-out both infinite;
             @include rightImage();
         }
         .imageCenter {
-            animation: center-img-move 10s ease-in both infinite;
+            animation: center-img-move 10s ease-in-out both infinite;
             @include centerImage();
         }
     }
@@ -420,6 +420,9 @@ $gap: 24px;
                 max-width: 99%;
                 text-align: center;
             }
+            @include respond-to($mobile) {
+                font-size: 19px;
+            }
             @include respond-to($watch) {
                 max-width: 100%;
                 font-size: 16px;
@@ -431,10 +434,10 @@ $gap: 24px;
             justify-content: space-between;
             margin: 12px 0;
             span {
-                padding: 8px 8px 10px;
+                padding: 8px 7px 10px;
                 border-radius: 12px;
                 font-weight: 700;
-                font-size: 20px;
+                font-size: 19px;
                 line-height: 30px;
                 background-position: center;
                 background-size: cover;
@@ -450,8 +453,8 @@ $gap: 24px;
                     background-image: url('./components/flag3.png');
                 }
                 @include respond-to($watch) {
-                    font-size: 16px;
-                    padding: 8px 4px 10px;
+                    font-size: 15px;
+                    padding: 8px 3px 10px;
                 }
             }
         }
