@@ -125,7 +125,7 @@ class Web3Controller {
 			this.web3 = await getWeb3('execute', provider);
 
 			if (this.web3) {
-				if (this.web3.currentProvider._events) {
+				if (this.web3.currentProvider._events && provider !== EProviders.Torus) {
 					this.web3.currentProvider.on('accountsChanged', (accounts: string[]) => {
 						if (!isMobileOrTablet()) {
 							controller.currentUser.logout(true);
