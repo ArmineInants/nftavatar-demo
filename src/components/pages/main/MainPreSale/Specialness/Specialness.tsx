@@ -144,14 +144,7 @@ export const Specialness: React.FC = () => {
 							</div>
 						</div>
 						<div className={style.block2}>
-							<div className={cx(style.rainbow, 'hidden-mobile')}>
-								<div />
-								<div />
-								<div />
-								<div />
-								<div />
-								<div />
-							</div>
+							<div className={cx(style.rainbow, 'hidden-mobile')} />
 							<div className={style.content}>
 								<div className={cx(style.number, 'show-mobile')}>2</div>
 								<h2>SEXUAL ORIENTATION</h2>
