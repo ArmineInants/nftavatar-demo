@@ -449,13 +449,13 @@ $gap: 24px;
                 background-repeat: no-repeat;
                 text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.7);
                 &:first-child {
-                    background-image: url('./components/flag1.png');
+                    background: linear-gradient(to bottom, #FF575B 0%, #FF575B 16.5%, #FF8353 16.5%, #FF8353 33%, #FABA2C 33%, #FABA2C 49.5%, #7AC74D 49.5%, #7AC74D 66%, #00B0FF 66%, #00B0FF 82.5%, #B99FE4 82.5%, #B99FE4 100%);
                 }
                 &:nth-child(2) {
-                    background-image: url('./components/flag2.png');
+                    background: linear-gradient(to bottom, #B00B60 0%, #B00B60 28%, #A55EA7 28%, #A55EA7 64.5%, #1D1CC9 64.5%, #1D1CC9 100%);
                 }
                 &:last-child {
-                    background-image: url('./components/flag3.png');
+                    background: linear-gradient(to bottom, #5BCEFA 0%, #5BCEFA 20%, #F5A9B8 20%, #F5A9B8 40%, #E3E3E3 40%, #E3E3E3 60%, #F5A9B8 60%, #F5A9B8 80%, #5BCEFA 80%, #5BCEFA 100%);
                 }
                 @include respond-to($watch) {
                     font-size: 15px;
@@ -472,31 +472,7 @@ $gap: 24px;
             opacity: 0.2;
             z-index: 0;
             border-radius: 12px;
-            overflow: hidden;
-            div {
-                width: 100%;
-                height: calc(100% / 6 + 3px);
-            }
-            div:nth-child(1) {
-                background: #FF575B;
-            }
-            div:nth-child(2) {
-                background: #FF8353;
-            }
-            div:nth-child(3) {
-                background: #FABA2C;
-            }
-            div:nth-child(4) {
-                background: #7AC74D;
-            }
-            div:nth-child(5) {
-                background: #00B0FF;
-            }
-            div:nth-child(6) {
-                background: #B99FE4;
-                height: calc(100% / 6 - 15px);
-            }
-
+            background: linear-gradient(to bottom, #FF575B 0%, #FF575B 17%, #FF8353 17%, #FF8353 34.5%, #FABA2C 34.5%, #FABA2C 52%, #7AC74D 52%, #7AC74D 69.5%, #00B0FF 69.5%, #00B0FF 87%, #B99FE4 87%, #B99FE4 100%);
         }
     }
 }
