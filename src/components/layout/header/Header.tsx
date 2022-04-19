@@ -26,7 +26,6 @@ export const Header: React.FC = observer(() => {
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
 	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.twitter] : undefined;
 
-	// @ts-ignore
 	return (
 		<>
 			<WindowHandler event={EWindowEvent.scroll} callback={changeStylesWhenIsOnTop} />
