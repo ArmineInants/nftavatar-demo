@@ -383,8 +383,11 @@
 
 				.whyYourNovatar {
 					margin-top: 30px;
-					max-width: 590px;
 					width: 100%;
+
+					@include respond-to($tablet) {
+						max-width: 590px;
+					}
 				}
 			}
 
@@ -508,6 +511,12 @@
 							margin-top: 24px;
 							margin-left: auto;
 						}
+					}
+				}
+
+				.whyYourNovatar {
+					@include respond-to($tablet) {
+						max-width: 604px;
 					}
 				}
 			}
