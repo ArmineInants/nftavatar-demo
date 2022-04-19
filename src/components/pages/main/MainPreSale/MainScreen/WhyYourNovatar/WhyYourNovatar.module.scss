@@ -49,7 +49,7 @@
         justify-content: center;
         position: absolute;
         top: 0;
-        right: 19px;
+        right: 17px;
         bottom: 0;
         font-weight: 400;
         font-size: 18px;
@@ -79,6 +79,20 @@
         .accent {
             font-weight: 700;
             color: #FFC404;
+        }
+    }
+
+    &.big {
+        .text {
+            right: 28px;
+
+            @include respond-to($tablet) {
+                right: 16px;
+            }
+
+            @include respond-to($mobile) {
+                right: unset;
+            }
         }
     }
 }
