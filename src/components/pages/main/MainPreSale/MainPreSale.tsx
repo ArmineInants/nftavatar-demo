@@ -19,6 +19,7 @@ import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
 import { VerifiedAddress } from './VerifiedAddress/VerifiedAddress';
 import { SalePhases } from './SalePhases/SalePhases';
 import SalePhasesMini from './SalePhasesMini';
+import { Specialness } from './Specialness/Specialness';
 
 export const MainPreSale: React.FC = () => {
 	return (
@@ -27,6 +28,7 @@ export const MainPreSale: React.FC = () => {
 			<SalePhasesMini />
 			<NovatarInBlue />
 			<PressCarousel />
+			<Specialness />
 			<LazyLoad offset={500} once>
 				<ChooseAge />
 			</LazyLoad>

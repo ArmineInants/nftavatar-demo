@@ -1,0 +1,587 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+$gap: 24px;
+
+@mixin leftImage() {
+    top: calc(50% - 85.215px);
+    left: 0;
+    width: 170.43px;
+    height: 170.43px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 0px solid transparent;
+    box-shadow: none;
+    z-index: 1;
+}
+
+@mixin rightImage() {
+    top: calc(50% - 85.215px);
+    left: calc(100% - 170.43px);
+    width: 170.43px;
+    height: 170.43px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 0px solid transparent;
+    box-shadow: none;
+    z-index: 1;
+}
+
+@mixin centerImage() {
+    top: 0;
+    left: calc(50% - 110px);
+    width: 220px;
+    height: 220px;
+    background-color: #FFA016;
+    border: 6px solid #FFC404;
+    box-shadow: 0px 0px 50px rgb(255 196 4 / 70%), inset 0px 0px 0px 6px rgb(225 225 225 / 25%);
+    z-index: 6;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 96px;
+    color: white;
+
+    @include respond-to($tablet) {
+        margin-top: 63px;
+    }
+    @include respond-to($mobile) {
+        margin-top: 55px;
+    }
+}
+
+.title {
+    @include respond-to($tablet) {
+        font-size: 55px;
+        line-height: 60px;
+    }
+
+    @include respond-to($mobile) {
+        font-size: 44px;
+        line-height: 48px;
+    }
+}
+.reallySpecial {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: #FFC404;
+    box-shadow: 0px 0px 50px rgba(255, 196, 4, 0.3), inset -2px -2px 2px rgba(0, 0, 0, 0.24), inset 2px 2px 2px rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 40px;
+    text-align: center;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #221F5C;
+    width: fit-content;
+    span {
+        margin: 0 16px;
+    }
+    @include respond-to($tablet) {
+        font-size: 40px;
+        line-height: 40px;
+    }
+    @include respond-to($mobile) {
+        font-size: 32px;
+    }
+    @include respond-to($watch) {
+        font-size: 28px;
+    }
+}
+.square {
+    display: block;
+    background: #221F5C;
+    transform: rotate(45deg);
+    height: 17px;
+    width: 17px;
+}
+.wrapper {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    @include respond-to($mobile) {
+        margin-top: 40px;
+    }
+}
+.upperBlock {
+    width: 100%;
+    padding: 51px 43px 51px 48px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @include respond-to($tablet) {
+        flex-direction: column-reverse;
+    }
+    & > div {
+        height: 100%;
+    }
+    .infoBlock {
+        width: 55%;
+        @include respond-to($laptop) {
+            width: 60%;
+        }
+        @include respond-to($tablet) {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 28px;
+        }
+    }
+    .imgBlock {
+        width: 43%;
+        height: 220px;
+        position: relative;
+        @include respond-to($laptop) {
+            width: 40%;
+        }
+        @include respond-to($tablet) {
+            width: 441px;
+        }
+        &>div {
+            position: absolute;
+            overflow: hidden;
+            border-radius: 50%;
+            transition: all 10s;
+            img {
+                height: 100%;
+            }
+        }
+        .imageLeft {
+            // animation: left-img-move 10s linear both infinite;
+            @include leftImage();
+        }
+        .imageRight {
+            // animation: right-img-move 10s linear both infinite;
+            @include rightImage();
+        }
+        .imageCenter {
+            // animation: center-img-move 10s linear both infinite;
+            @include centerImage();
+        }
+    }
+    h2 {
+        font-size: 48px;
+        line-height: 55px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        @include respond-to($tablet) {
+            font-size: 35px;
+            line-height: 45px;
+        }
+    }
+    p {
+        font-family: 'Inter';
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 30px;
+        margin-top: 20px;
+        @include respond-to($tablet) {
+            font-size: 18px;
+            line-height: 28px;
+            width: 97%;
+        }
+    }
+
+}
+.lowerBlock {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 617px;
+    @include respond-to($mobile) {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        height: unset;
+        margin-top: 0;
+    }
+    & > div {
+        height: 100%;
+        border-radius: 12px;
+    }
+    h2 {
+        font-weight: 700;
+        font-size: 50px;
+        line-height: 50px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        @include respond-to($mobile) {
+            font-size: 30px;
+            line-height: 36px;
+        }
+    }
+    p {
+        margin-top: 20px;
+        font-family: 'Inter';
+        font-size: 20px;
+        line-height: 30px;
+        @include respond-to($mobile) {
+            margin-top: 24px;
+        }
+    }
+    .number {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 1;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #221F5C;
+        width: 56px;
+        height: 56px;
+        background: #FFC404;
+        margin-bottom: 12px;
+        border-radius: 50%;
+        @include respond-to($mobile) {
+            display: flex !important; //important needed to override display: block in show-mobile class
+            justify-content: center;
+            align-items: center;
+        }
+    }
+    .block1 {
+        width: calc(41% - 6px);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+        padding: 48px;
+        @include respond-to($tablet) {
+            width: calc(50% - 12px);
+            padding: 48px 17px;
+        }
+        @include respond-to($mobile) {
+            width: 100%;
+            background: none;
+            box-shadow: none;
+            padding: 0 12px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        @include respond-to($watch) {
+            padding: 0 0px 24px;
+        }
+        p {
+            text-align: center;
+        }
+        .row1, .row2 {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-top: 32px;
+        }
+        .row1 {
+            justify-content: space-between;
+            @include respond-to($mobile) {
+                margin-top: 20px;
+            }
+            .professionItem:nth-child(1) {
+                .professionImg {
+                    background: #FFE27C;
+                }
+            }
+            .professionItem:nth-child(2) {
+                .professionImg {
+                    background: #56CCF2;
+                }
+            }
+            .professionItem:nth-child(3) {
+                .professionImg {
+                    background: #3D9B5F;
+                }
+            }
+        }
+        .row2 {
+            justify-content: space-evenly;
+            .professionItem:nth-child(1) {
+                .professionImg {
+                    background: #FFA016;
+                }
+            }
+            .professionItem:nth-child(2) {
+                .professionImg {
+                    background: #6146B4;
+                }
+            }
+        }
+        .professionItem {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .professionImg {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            overflow: hidden;
+            @include respond-to($mobile) {
+                width: 48px;
+                height: 48px;
+            }
+            img {
+                width: 100%;
+            }
+        }
+        .professionLabel {
+            margin-top: 12px;
+            font-weight: 400;
+            font-size: 24px;
+            line-height: 26px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            @include respond-to($tablet) {
+                font-size: 18px;
+                line-height: 28px;
+            }
+            @include respond-to($mobile) {
+                font-size: 16px;
+                line-height: 17px;
+            }
+        }
+        .percent {
+            margin-top: 8px;
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 50px;
+            text-align: center;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            @include respond-to($mobile) {
+                margin-top: 12px;
+                font-size: 33px;
+                line-height: 24px;
+            }
+        }
+    }
+    .block2 {
+        width: calc(59% - 18px);
+        position: relative;
+        background: radial-gradient(at 93% 72%, #FFC422 11%, transparent 64%, transparent 100%);
+        border-radius: 12px;
+        @include respond-to($tablet) {
+            width: calc(50% - 12px);
+            background: radial-gradient(circle at 75% 96%, #FFC44B 30%, transparent 60%, transparent 100%)
+        }
+        @include respond-to($mobile) {
+            width: 100%;
+            background: none;
+        }
+        .content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+            padding: 48px;
+            border-radius: 12px;
+            @include setBackground(
+                    '~./components/orientation.png' false, '~./components/orientation_tablet.png' false
+                );
+            background-position: right bottom;
+            background-size: 80%;
+            background-repeat: no-repeat;
+            @include respond-to($tablet) {
+                background-size: 100%;
+                padding: 48px 17px;
+            }
+            @include respond-to($mobile) {
+                background: none;
+                box-shadow: none;
+                padding: 16px 0 24px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        h2 {
+            max-width: 406px;
+            text-align: left;
+            @include respond-to($tablet) {
+                max-width: 100%;
+                text-align: center;
+            }
+        }
+        p {
+            max-width: 288px;
+            @include respond-to($tablet) {
+                max-width: 99%;
+                text-align: center;
+            }
+            @include respond-to($mobile) {
+                font-size: 19px;
+            }
+            @include respond-to($watch) {
+                max-width: 100%;
+                font-size: 16px;
+            }
+        }
+        .orientation {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            margin: 12px 0;
+
+            @include respond-to($mobile) {
+                display: flex;
+            }
+
+            div {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 8px 7px 10px;
+                border-radius: 12px;
+                font-weight: 700;
+                font-size: 19px;
+                line-height: 30px;
+                text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.7);
+
+                &:not(:last-child) {
+                    margin-right: 12px;
+                }
+
+                &:first-child {
+                    width: 138px;
+                    background: linear-gradient(to bottom, #FF575B 0%, #FF575B 16.5%, #FF8353 16.5%, #FF8353 33%, #FABA2C 33%, #FABA2C 49.5%, #7AC74D 49.5%, #7AC74D 66%, #00B0FF 66%, #00B0FF 82.5%, #B99FE4 82.5%, #B99FE4 100%);
+                }
+                &:nth-child(2) {
+                    width: 93px;
+                    background: linear-gradient(to bottom, #B00B60 0%, #B00B60 28%, #A55EA7 28%, #A55EA7 64.5%, #1D1CC9 64.5%, #1D1CC9 100%);
+                }
+                &:last-child {
+                    width: 73px;
+                    background: linear-gradient(to bottom, #5BCEFA 0%, #5BCEFA 20%, #F5A9B8 20%, #F5A9B8 40%, #E3E3E3 40%, #E3E3E3 60%, #F5A9B8 60%, #F5A9B8 80%, #5BCEFA 80%, #5BCEFA 100%);
+                }
+                @include respond-to($watch) {
+                    font-size: 15px;
+                    padding: 8px 3px 10px;
+                }
+            }
+        }
+        .rainbow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+            z-index: 0;
+            border-radius: 12px;
+            background: linear-gradient(to bottom, #FF575B 0%, #FF575B 17%, #FF8353 17%, #FF8353 34.5%, #FABA2C 34.5%, #FABA2C 52%, #7AC74D 52%, #7AC74D 69.5%, #00B0FF 69.5%, #00B0FF 87%, #B99FE4 87%, #B99FE4 100%);
+        }
+    }
+}
+
+.specialness-section-appeared {
+    .block2 {
+        .content {
+            animation: appearBackground 1.5s ease-in-out both;
+            @include respond-to($mobile) {
+                animation: none;
+            }
+        }
+    }
+}
+
+@keyframes left-img-move {
+    0% {
+        @include leftImage();
+    }
+    13% {
+        @include rightImage();
+    }
+    33% {
+        @include rightImage();
+    }
+    46% {
+        @include centerImage();
+    }
+    66% {
+        @include centerImage();
+    }
+    79% {
+        @include leftImage();
+    }
+    100% {
+        @include leftImage();
+    }
+    
+}
+
+@keyframes right-img-move {
+    0% {
+        @include rightImage();
+    }
+    13% {
+        @include centerImage();
+    }
+    33% {
+        @include centerImage();
+    }
+    46% {
+        @include leftImage();
+    }
+    66% {
+        @include leftImage();
+    }
+    79% {
+        @include rightImage();
+    }
+    100% {
+        @include rightImage();
+    }
+    
+}
+
+@keyframes center-img-move {
+    0% {
+        @include centerImage();
+    }
+    13% {
+        @include leftImage();
+    }
+    33% {
+        @include leftImage();
+    }
+    46% {
+        @include rightImage();
+    }
+    66% {
+        @include rightImage();
+    }
+    79% {
+        @include centerImage();
+    }
+    100% {
+        @include centerImage();
+    }
+    
+}
+
+@keyframes appearBackground {
+    0% {
+        background-position-x: 400%;
+    }
+    100% {
+        background-position-x: right;
+    }
+}
