@@ -162,6 +162,7 @@
     }
     .title{
         margin-top: 12px;
+        height: 33px;
     }
     .soon {
         margin-top: 0;
@@ -180,11 +181,11 @@
         display: flex;
         align-items: center;
         font-weight: 700;
-        font-size: 18px;
-        line-height: 20px;
+        font-size: 36px;
+        line-height: 29px;
         .round {
-            width: 8px;
-            height: 8px;
+            width: 16px;
+            height: 16px;
             background: #FF0404;
             margin-right: 4px;
             border-radius: 50%;
