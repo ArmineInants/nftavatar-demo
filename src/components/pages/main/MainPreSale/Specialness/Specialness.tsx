@@ -148,7 +148,7 @@ export const Specialness: React.FC = () => {
 							<div className={style.content}>
 								<div className={cx(style.number, 'show-mobile')}>2</div>
 								<h2>SEXUAL ORIENTATION</h2>
-								<p>Novatars celebrate diversity: <br className={'show-mobile'} />some will be <span className={'hidden-mobile'}>Homosexual, Bisexual, or Trans! </span><span className={cx('show-mobile', style.orientation)}><span>Homosexual</span> <span>Bisexual</span> <span>Trans</span></span>So be aware that your baby will <br />be <span className={'accentText'}>super special!</span></p>
+								<p>Novatars celebrate diversity: <br className={'show-mobile'} />some will be <span className={'hidden-mobile'}>Homosexual, Bisexual, or Trans! </span><div className={style.orientation}><div>Homosexual</div><div>Bisexual</div><div>Trans</div></div>So be aware that your baby will <br />be <span className={'accentText'}>super special!</span></p>
 							</div>
 						</div>
 
