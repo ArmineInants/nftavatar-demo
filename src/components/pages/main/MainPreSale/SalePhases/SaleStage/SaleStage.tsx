@@ -37,7 +37,7 @@ export const SaleStage: React.FC<ISaleStage> = ({
 				className={cx(style.wrapper, style.liveWrapper, !!forMainPage && style.fullScreenLive )}
 				onClick={() => viewportScrollTo('avatar-reservation')}
 			>
-				{!!forMainPage ? (
+				{!!forMainPage &&
 					<div className={style.avatarWrap}>
 						<Image
 							className={style.image}
@@ -48,11 +48,26 @@ export const SaleStage: React.FC<ISaleStage> = ({
 							desktopWebp2x={imageWebp2x}
 						/>
 					</div>
-				) : <div />
+				}
+				{!forMainPage && state === ESaleStageState.Live &&
+					<div />
 				}
 				<div className={style.title}>
 					{state === ESaleStageState.Pending && isActive ? <div className={style.soon}>{title || 'Soon'}</div> : <div className={style.liveTitle}><div className={style.round} />live</div>}
 				</div>
+				{state !== ESaleStageState.Live &&
+					<div>
+						<div className={style.amount}>
+							<div className={style.amountShadow}>
+								{numberWithSpaces(quantity)}
+							</div>
+							<div className={style.amountWrapper}>
+								{numberWithSpaces(quantity)}
+							</div>
+						</div>
+						<div className={style.novatars}>Novatars</div>
+					</div>
+				}
 				<div className={style.price}>{price} <span className={style.priceText}>Price</span></div>
 			</div>
 		);
