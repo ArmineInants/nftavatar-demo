@@ -422,7 +422,7 @@ $gap: 24px;
             }
             @include respond-to($watch) {
                 max-width: 100%;
-                font-size: 18px;
+                font-size: 17px;
             }
         }
         .orientation {
@@ -450,7 +450,8 @@ $gap: 24px;
                     background-image: url('./components/flag3.png');
                 }
                 @include respond-to($watch) {
-                    font-size: 18px;
+                    font-size: 17px;
+                    padding: 8px 5px 10px;
                 }
             }
         }
