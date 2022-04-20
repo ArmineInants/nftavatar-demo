@@ -119,9 +119,6 @@ $gap: 24px;
     }
     .infoBlock {
         width: 55%;
-        @include respond-to($laptop) {
-            width: 60%;
-        }
         @include respond-to($tablet) {
             width: 100%;
             display: flex;
@@ -150,6 +147,9 @@ $gap: 24px;
             height: 170.43px;
             top: 0;
             left: calc(50% - 110px);
+            @include respond-to($tablet) {
+                left: calc(50% - 85px);
+            }
             img {
                 height: 100%;
             }
@@ -173,6 +173,9 @@ $gap: 24px;
         font-weight: 400;
         letter-spacing: 0.02em;
         text-transform: uppercase;
+        @include respond-to($laptop) {
+            font-size: 45px;
+        }
         @include respond-to($tablet) {
             font-size: 35px;
             line-height: 45px;
@@ -184,6 +187,9 @@ $gap: 24px;
         font-size: 20px;
         line-height: 30px;
         margin-top: 20px;
+        @include respond-to($laptop) {
+            font-size: 18px;
+        }
         @include respond-to($tablet) {
             font-size: 18px;
             line-height: 28px;
