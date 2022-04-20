@@ -10,6 +10,8 @@ interface IMetamaskConnection {
 
 const getWalletConnectionLabel = (status: EWalletStatus) => {
 	switch (status) {
+		case EWalletStatus.CONNECTING:
+			return 'Wallet Connecting';
 		case EWalletStatus.CONNECTED:
 			return langService.getTranslationByPath('common', 'walletConnected');
 		case EWalletStatus.NO_WALLET:
@@ -24,7 +26,7 @@ export const MetamaskConnection: React.FC<IMetamaskConnection> = ({ walletStatus
 		<div
 			className={cx(
 				style.metamaskConnectionWrapper,
-				walletStatus === EWalletStatus.CONNECTED
+				walletStatus === EWalletStatus.CONNECTED || walletStatus === EWalletStatus.CONNECTING
 					? style.metamaskConnectionWrapper__success
 					: style.metamaskConnectionWrapper__error,
 				'body-micro-font'

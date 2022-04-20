@@ -14,6 +14,7 @@ import { getAvatarIconImageUrl } from 'utils/url';
 import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
+import { EWalletStatus } from 'enum/web3';
 
 export const UserState: React.FC = observer(() => {
 	const [isOpenedMenu, setIsOpenedMenu] = useState<boolean>(false);
@@ -66,7 +67,7 @@ export const UserState: React.FC = observer(() => {
 										'sky-font-color'
 									)}
 								>
-									{nickname}
+									{walletStatus === EWalletStatus.CONNECTING ? 'In progress...' : nickname}
 								</span>
 								<img
 									className={cx(isOpenedMenu && style.rotatedAngleIcon)}

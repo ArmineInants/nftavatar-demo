@@ -1,6 +1,7 @@
 export enum EWalletStatus {
 	NO_WALLET = 'NO_WALLET',
 	CONNECTED = 'CONNECTED',
+	CONNECTING = 'CONNECTING',
 	LOCKED = 'LOCKED',
 }
 

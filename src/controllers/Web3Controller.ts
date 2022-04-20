@@ -254,6 +254,7 @@ class Web3Controller {
 	}
 
 	async init() {
+		this.walletStatus = EWalletStatus.CONNECTING;
 		this.startCheckInterval();
 
 		await this.initProvider();
