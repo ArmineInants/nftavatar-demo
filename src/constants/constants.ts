@@ -96,12 +96,12 @@ export const STEPS_CONFIG = {
 		{
 			state: ESaleStageState.Pending,
 			price: 0.2,
-			quantity: 1500,
+			quantity: 1000,
 		},
 		{
 			state: ESaleStageState.Pending,
 			price: 0.21,
-			quantity: 500,
+			quantity: 1000,
 		},
 		{
 			state: ESaleStageState.Pending,

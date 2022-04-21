@@ -4,32 +4,23 @@
 $gap: 24px;
 
 @mixin leftImage() {
-    top: calc(50% - 85.215px);
-    left: 0;
-    width: 170.43px;
-    height: 170.43px;
+    transform: scale(1) translateX(-128px);
     background-color: rgba(255, 255, 255, 0.2);
-    border: 0px solid transparent;
+    border: 6px solid transparent;
     box-shadow: none;
     z-index: 1;
 }
 
 @mixin rightImage() {
-    top: calc(50% - 85.215px);
-    left: calc(100% - 170.43px);
-    width: 170.43px;
-    height: 170.43px;
+    transform: scale(1) translateX(128px);
     background-color: rgba(255, 255, 255, 0.2);
-    border: 0px solid transparent;
+    border: 6px solid transparent;
     box-shadow: none;
     z-index: 1;
 }
 
 @mixin centerImage() {
-    top: 0;
-    left: calc(50% - 110px);
-    width: 220px;
-    height: 220px;
+    transform: scale(1.29) translateX(0);
     background-color: #FFA016;
     border: 6px solid #FFC404;
     box-shadow: 0px 0px 50px rgb(255 196 4 / 70%), inset 0px 0px 0px 6px rgb(225 225 225 / 25%);
@@ -128,9 +119,6 @@ $gap: 24px;
     }
     .infoBlock {
         width: 55%;
-        @include respond-to($laptop) {
-            width: 60%;
-        }
         @include respond-to($tablet) {
             width: 100%;
             display: flex;
@@ -155,20 +143,27 @@ $gap: 24px;
             overflow: hidden;
             border-radius: 50%;
             transition: all 10s;
+            width: 170.43px;
+            height: 170.43px;
+            top: 0;
+            left: calc(50% - 110px);
+            @include respond-to($tablet) {
+                left: calc(50% - 85px);
+            }
             img {
                 height: 100%;
             }
         }
         .imageLeft {
-            // animation: left-img-move 10s linear both infinite;
+            animation: left-img-move 10s ease-in-out infinite;
             @include leftImage();
         }
         .imageRight {
-            // animation: right-img-move 10s linear both infinite;
+            animation: right-img-move 10s ease-in-out infinite;
             @include rightImage();
         }
         .imageCenter {
-            // animation: center-img-move 10s linear both infinite;
+            animation: center-img-move 10s ease-in-out infinite;
             @include centerImage();
         }
     }
@@ -178,6 +173,9 @@ $gap: 24px;
         font-weight: 400;
         letter-spacing: 0.02em;
         text-transform: uppercase;
+        @include respond-to($laptop) {
+            font-size: 45px;
+        }
         @include respond-to($tablet) {
             font-size: 35px;
             line-height: 45px;
@@ -189,6 +187,9 @@ $gap: 24px;
         font-size: 20px;
         line-height: 30px;
         margin-top: 20px;
+        @include respond-to($laptop) {
+            font-size: 18px;
+        }
         @include respond-to($tablet) {
             font-size: 18px;
             line-height: 28px;

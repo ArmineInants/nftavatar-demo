@@ -14,6 +14,7 @@ import { getAvatarIconImageUrl } from 'utils/url';
 import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
+import { EWalletStatus } from 'enum/web3';
 
 export const UserState: React.FC = observer(() => {
 	const [isOpenedMenu, setIsOpenedMenu] = useState<boolean>(false);
@@ -31,16 +32,16 @@ export const UserState: React.FC = observer(() => {
 		)
 			setIsOpenedMenu(false);
 	};
-
-	const nickname = walletId
-		? `${walletId.substring(0, 4)}...${walletId.substring(
-				walletId.length - 4,
-				walletId.length
-		  )}`
-		: langService.getTranslationByPath('common', 'anonymous');
-	const { avatarId } = controller.currentUser;
-
 	const { walletStatus, getCurrentWalletId } = web3Controller;
+	const currentWalletId = walletId || getCurrentWalletId();
+	
+	const nickname = currentWalletId
+	? `${currentWalletId.substring(0, 4)}...${currentWalletId.substring(
+		currentWalletId.length - 4,
+		currentWalletId.length
+		)}`
+		: langService.getTranslationByPath('common', 'anonymous');
+		const { avatarId } = controller.currentUser;
 
 	if (getCurrentWalletId()) {
 		return (
@@ -66,7 +67,7 @@ export const UserState: React.FC = observer(() => {
 										'sky-font-color'
 									)}
 								>
-									{nickname}
+									{walletStatus === EWalletStatus.CONNECTING ? 'In progress...' : nickname}
 								</span>
 								<img
 									className={cx(isOpenedMenu && style.rotatedAngleIcon)}
