@@ -32,16 +32,16 @@ export const UserState: React.FC = observer(() => {
 		)
 			setIsOpenedMenu(false);
 	};
-
-	const nickname = walletId
-		? `${walletId.substring(0, 4)}...${walletId.substring(
-				walletId.length - 4,
-				walletId.length
-		  )}`
-		: langService.getTranslationByPath('common', 'anonymous');
-	const { avatarId } = controller.currentUser;
-
 	const { walletStatus, getCurrentWalletId } = web3Controller;
+	const currentWalletId = walletId || getCurrentWalletId();
+	
+	const nickname = currentWalletId
+	? `${currentWalletId.substring(0, 4)}...${currentWalletId.substring(
+		currentWalletId.length - 4,
+		currentWalletId.length
+		)}`
+		: langService.getTranslationByPath('common', 'anonymous');
+		const { avatarId } = controller.currentUser;
 
 	if (getCurrentWalletId()) {
 		return (
