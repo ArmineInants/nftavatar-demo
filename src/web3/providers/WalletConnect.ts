@@ -21,7 +21,7 @@ export const connectToWalletConnect = (): Promise<Web3> => {
 		pollingInterval: 9999999,
 		bridge: 'https://bridge.walletconnect.org',
 		qrcodeModalOptions: {
-			mobileLinks: ['metamask', 'ledger', 'trust', 'rainbow', 'argent', 'imtoken', 'pillar'],
+			mobileLinks: ['metamask', 'ledger', 'trust', 'rainbow', 'imtoken', 'pillar'],
 			desktopLinks: [],
 		},
 	});
