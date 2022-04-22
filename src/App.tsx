@@ -40,9 +40,11 @@ const App: React.FC = observer(() => {
 
 	useEffect(() => {
 		closeAllModals();
-		window.scrollTo({
-			top: 0,
-		});
+		if (!document.location.hash) {
+			window.scrollTo({
+				top: 0,
+			});
+		}
 	}, [currentPage]);
 
 	const maintenance = !!controller.appSettings?.maintenance?.enabled;

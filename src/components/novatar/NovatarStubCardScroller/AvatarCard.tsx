@@ -40,6 +40,32 @@ import Adult14 from 'components/novatar/NovatarStubCardScroller/novatarsImages/a
 import Adult15 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult15.png';
 import Adult16 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult16.png';
 import Adult17 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult17.png';
+import Adult18 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult18.png';
+import Adult19 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult19.png';
+import Adult20 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult20.png';
+import Adult21 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult21.png';
+import Adult22 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult22.png';
+import Adult23 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult23.png';
+import Adult24 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult24.png';
+import Adult25 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult25.png';
+import Adult26 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult26.png';
+import Adult27 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult27.png';
+import Adult28 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult28.png';
+import Adult29 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult29.png';
+import Adult30 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult30.png';
+import Adult31 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult31.png';
+import Adult32 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult32.png';
+import Adult33 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult33.png';
+import Adult34 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult34.png';
+import Adult35 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult35.png';
+import Adult36 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult36.png';
+import Adult37 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult37.png';
+import Adult38 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult38.png';
+import Adult39 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult39.png';
+import Adult40 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult40.png';
+import Adult41 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult41.png';
+import Adult42 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult42.png';
+import Adult43 from 'components/novatar/NovatarStubCardScroller/novatarsImages/adult43.png';
 import { controller } from 'controllers/RootController';
 
 const childrenUrls = {
@@ -80,6 +106,32 @@ const imageUrls = {
 	14: Adult15,
 	15: Adult16,
 	16: Adult17,
+	17: Adult18,
+	18: Adult19,
+	19: Adult20,
+	20: Adult21,
+	21: Adult22,
+	22: Adult23,
+	23: Adult24,
+	24: Adult25,
+	25: Adult26,
+	26: Adult27,
+	27: Adult28,
+	28: Adult29,
+	29: Adult30,
+	30: Adult31,
+	31: Adult32,
+	32: Adult33,
+	33: Adult34,
+	34: Adult35,
+	35: Adult36,
+	36: Adult37,
+	37: Adult38,
+	38: Adult39,
+	39: Adult40,
+	40: Adult41,
+	41: Adult42,
+	42: Adult43,
 };
 
 // const backgrooundUrls = {
