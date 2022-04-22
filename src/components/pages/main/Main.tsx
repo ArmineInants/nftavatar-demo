@@ -1,15 +1,20 @@
 import React, { useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 import { MainPreSale } from 'components/pages/main/MainPreSale/MainPreSale';
-import { viewportScrollTo } from 'utils/viewport';
+import {isMobileWidth} from "../../../utils/responsive";
 
 export const Main: React.FC = observer(() => {
 	useEffect(() => {
+		const ms = isMobileWidth() ? 2000 : 1000;
 		if (document.location.hash) {
 			console.log(document.location.hash.substring(1))
 			setTimeout(() => {
-				viewportScrollTo(document.location.hash.substring(1));
-			}, 1000)
+				const el = document.getElementById(document.location.hash.substring(1));
+				if (!el) return;
+				const padding = isMobileWidth() ? 0 : 95;
+
+				window.scrollTo({top: el.getBoundingClientRect().y - padding});
+			}, ms)
 		}
 	}, []);
 
