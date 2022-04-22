@@ -40,9 +40,11 @@ const App: React.FC = observer(() => {
 
 	useEffect(() => {
 		closeAllModals();
-		window.scrollTo({
-			top: 0,
-		});
+		if (!document.location.hash) {
+			window.scrollTo({
+				top: 0,
+			});
+		}
 	}, [currentPage]);
 
 	const maintenance = !!controller.appSettings?.maintenance?.enabled;
@@ -55,46 +57,38 @@ const App: React.FC = observer(() => {
 		);
 	}
 
-	const DefaultContainer = () => (
-		<>
-			<Header />
-			<main
-				className={cx(
-					'contentWrapper',
-					currentPage === ERoute.Main &&
-						!shouldShowWrongNetworkBanner &&
-						'removeTopPadding'
-				)}
-			>
-				{shouldShowWrongNetworkBanner ? (
-					<WrongNetworkBanner />
-				) : (
-					<Switch>
-						<Route path={ERoute.User} component={User} exact strict />
-						<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
-
-						<Route exact path={ERoute.Main} component={Main} />
-
-						<Route path={ERoute.TermsOfUse} component={Document} />
-						<Route path={ERoute.PrivacyPolicy} component={Document} />
-						<Route path={ERoute.NotFound} component={NotFound} />
-
-						<Route render={() => <Redirect to={ERoute.NotFound} />} />
-					</Switch>
-				)}
-			</main>
-			<Footer />
-		</>
-	);
-
 	return (
 		<Router history={customHistory}>
 			<HelmetProvider>
-				<Switch>
-					<Route component={DefaultContainer} />
-				</Switch>
-				<ModalNest />
-				<WindowHead />
+				<Header />
+				<main
+					className={cx(
+						'contentWrapper',
+						currentPage === ERoute.Main &&
+						!shouldShowWrongNetworkBanner &&
+						'removeTopPadding'
+					)}
+				>
+					{shouldShowWrongNetworkBanner ? (
+						<WrongNetworkBanner />
+					) : (
+						<Switch>
+							<Route path={ERoute.User} component={User} exact strict />
+							<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
+
+							<Route exact path={ERoute.Main} component={Main} />
+
+							<Route path={ERoute.TermsOfUse} component={Document} />
+							<Route path={ERoute.PrivacyPolicy} component={Document} />
+							<Route path={ERoute.NotFound} component={NotFound} />
+
+							<Route render={() => <Redirect to={ERoute.NotFound} />} />
+						</Switch>
+					)}
+					<ModalNest />
+					<WindowHead />
+				</main>
+				<Footer />
 			</HelmetProvider>
 		</Router>
 	);

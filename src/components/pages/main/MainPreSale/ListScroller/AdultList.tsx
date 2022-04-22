@@ -7,22 +7,26 @@ import style from 'components/pages/main/MainPreSale/ListScroller/List.module.sc
 import { clamp, map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
+import { isMobileWidth } from 'utils/responsive';
 
-const cardCount = 16;
+const cardCount = 42;
 const pointsCount = 5;
 const cardPercentWidth = 1;
+const itemsToScroll = isMobileWidth() ? 1 : 2;
 
 export const AdultList: React.FC = observer(() => {
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const slideContentWidth = useRef(0);
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
+	const [currentPoint, setCurrentPoint] = useState(0);
 	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 
 	const slide = (side: 'left' | 'right') => {
-		if (!(sliderElement?.current && slideContentWidth?.current)) return;
+		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
-		const scrollWidth = slideContentWidth?.current * (100 / 5 / 100) - 24;
+		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
+		const scrollWidth = (wrapperWidth + 24) * itemsToScroll;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -46,13 +50,10 @@ export const AdultList: React.FC = observer(() => {
 
 		sliderElement?.current.addEventListener('scroll', (e: any) => {
 			const scrollLeft = e.target?.scrollLeft;
-			const scrollableWidth =
-				cardContentWidth -
-				(sliderElement as any)?.current.getBoundingClientRect().width +
-				24 * cardCount;
-			const percent = (scrollLeft / scrollableWidth) * 100;
-			const pointPercent = 100 / pointsCount;
-			const currentActivePoint = Math.floor(percent / pointPercent);
+			const scrollableWidth = (wrapperWidth + 24) * itemsToScroll;
+			const percent = (scrollLeft / scrollableWidth);
+			const currentActivePoint = Math.ceil(percent);
+			setCurrentPoint(currentActivePoint);
 			throttledSetCurrentActivePoint(
 				clamp(currentActivePoint, 0, pointsCount - 1),
 				scrollLeft
@@ -109,7 +110,7 @@ export const AdultList: React.FC = observer(() => {
 						className={cx(
 							style.navigationButton,
 							style.navRight,
-							currentActivePoint < pointsCount - 1 && style.navActive
+							currentPoint < cardCount/itemsToScroll - 1 && style.navActive
 						)}
 						onClick={() => slide('right')}
 					>

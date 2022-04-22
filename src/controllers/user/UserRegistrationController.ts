@@ -19,6 +19,7 @@ export class UserRegistrationController {
 
 	isMetamaskInstructionsOpened = false;
 	isOpenedMetamaskLockedModal = false;
+	isOpenedDownloadMathWalletModal = false;
 	isBrowserNotSupportedOpened = false;
 	registrationState: EAsyncState = EAsyncState.IDLE;
 
@@ -87,6 +88,14 @@ export class UserRegistrationController {
 
 	closeMetamaskLockedModal = (): void => {
 		this.isOpenedMetamaskLockedModal = false;
+	};
+
+	openDownloadMathWalletModal = (): void => {
+		this.isOpenedDownloadMathWalletModal = true;
+	};
+
+	closeDownloadMathWalletModal = (): void => {
+		this.isOpenedDownloadMathWalletModal = false;
 	};
 
 	openBrowserNotSupported = (): void => {
