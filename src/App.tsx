@@ -23,6 +23,7 @@ import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
+import { viewportScrollTo } from 'utils/viewport';
 
 smoothscroll.polyfill();
 
@@ -37,6 +38,13 @@ const App: React.FC = observer(() => {
 	window.onload = () => removeItem('userLogout');
 
 	const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
+
+	useEffect(() => {
+		if (document.location.hash) {
+			console.log(document.location.hash.substring(1))
+			viewportScrollTo(document.location.hash.substring(1));
+		}
+	}, []);
 
 	useEffect(() => {
 		closeAllModals();
