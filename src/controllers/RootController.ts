@@ -35,7 +35,7 @@ import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
-import { isMobileOrTablet } from 'utils/responsive';
+import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
 import { UserSubscriptionController } from 'controllers/user/UserSubscriptionController';
 
 configure({
@@ -141,6 +141,7 @@ export class RootController {
 	loadFonts = () =>
 		new Promise(function (resolve, reject) {
 			try {
+				let isScroll = false;
 				const hideWarmupAndPlayVideo = () => {
 					const warmupScreen = document.getElementById('warmupScreen');
 					const promoVideo = document.getElementById('promoVideo');
@@ -150,6 +151,18 @@ export class RootController {
 					}
 					warmupScreen?.remove();
 					document.body.classList.remove('noscroll');
+
+					if (document.location.hash) {
+						if (!isScroll) {
+							const el = document.getElementById(document.location.hash.substring(1));
+							if (!el) return;
+							const padding = isMobileWidth() ? 0 : 95;
+
+							window.scrollTo({top: el.getBoundingClientRect().y - padding});
+						}
+						isScroll = true;
+					}
+
 					resolve(true);
 				};
 
