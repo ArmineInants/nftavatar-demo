@@ -229,43 +229,25 @@ class Web3Controller {
 			this.walletLockStatus = EWalletLockStatus.UNOKNOWN;
 			return;
 		}
+		const locked = await this.isMetaMaskLocked();
+		const selectedAddress = await this.getWeb3SelectedAddress();
 
-		const isMathWallet = window?.ethereum?.isMathWallet ?? false;
-
-		if (this.selectedWalletName === EWalletName.Metamask
-				|| (this.selectedWalletName === EWalletName.MathWallet && !isMathWallet)
-		) {
-			const locked = await this.isMetaMaskLocked();
-			const selectedAddress = await this.getWeb3SelectedAddress();
-
-			if (locked && !selectedAddress) {
-				this.walletLockStatus = EWalletLockStatus.LOCKED;
-				return;
-			}
+		if (!locked || !!selectedAddress) {
+			this.walletLockStatus = EWalletLockStatus.UNLOCKED;
+		} else {
+			this.walletLockStatus = EWalletLockStatus.LOCKED;
 		}
-
-		this.walletLockStatus = EWalletLockStatus.UNLOCKED;
 	};
 
 	async enableProvider() {
 		const locked = await this.isMetaMaskLocked();
-		const isMathWallet = window?.ethereum?.isMathWallet ?? false;
-
-		if (locked && this.selectedWalletName === EWalletName.Metamask) {
+		if (locked) {
 			this.web3InitInProgress = false;
 			controller.registration.openMetamaskLockedModal();
 			return;
+		} else {
+			controller.registration.closeMetamaskLockedModal();
 		}
-
-		if (locked && this.selectedWalletName === EWalletName.MathWallet && !isMathWallet) {
-			this.web3InitInProgress = false;
-			controller.registration.openDownloadMathWalletModal();
-			return;
-		}
-
-		controller.registration.closeMetamaskLockedModal();
-		controller.registration.closeDownloadMathWalletModal();
-
 		await this.web3.currentProvider.enable();
 
 		await sleep(300); // needs to show sign pop up without minimizing
@@ -338,6 +320,7 @@ class Web3Controller {
 
 	isMetaMaskLocked = async () => {
 		if (
+			this.selectedWalletName === EWalletName.Metamask &&
 			!!window['ethereum'] &&
 			window['ethereum']['isMetaMask'] &&
 			window['ethereum']['_metamask'] &&
