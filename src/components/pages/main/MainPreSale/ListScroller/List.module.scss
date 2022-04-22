@@ -277,3 +277,13 @@
 		margin-top: 50px;
 	}
 }
+.adultBlock {
+	padding-top: 96px;
+	@include respond-to($tablet) {
+		padding-top: 66px;
+	}
+
+	@include respond-to($mobile) {
+		padding-top: 60px;
+	}
+}

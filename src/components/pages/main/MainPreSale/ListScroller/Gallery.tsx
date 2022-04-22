@@ -14,7 +14,10 @@ export const Gallery: React.FC = observer(() => {
 				<h1 className={cx(style.title, 'headline-semi-large-font')}>Gallery</h1>
 			</ConstrainedBox>
 			<ChildrenList />
-			<AdultList />
+			<div className={style.adultBlock} id={'web3'}>
+				<h1 className={cx(style.adultTitle, 'headline-semi-large-font')}>Choose Your <br className={'show-tablet'} />Web3 identity</h1>
+				<AdultList />
+			</div>
 		</section>
 	);
 });
