@@ -21,6 +21,7 @@ import { ModalCongratsWishlist } from 'components/modals/congratsWishlist/ModalC
 import { ModalMetamaskLocked } from 'components/modals/metamaskLocked/ModalMetamaskLocked';
 import { ModalAndroidWalletAppWarning } from 'components/modals/androidWalletAppWarning/ModalAndroidWalletAppWarning';
 import { ModalSubscriptionSuccessful } from 'components/modals/subscriptionSuccessful/ModalSubscriptionSuccessful';
+import DownloadMathWallet from 'components/modals/DownloadMathWallet';
 
 export const ModalNest: React.FC = () => {
 	return (
@@ -42,6 +43,7 @@ export const ModalNest: React.FC = () => {
 			<ModalTwitter />
 			<ModalCongratsWishlist />
 			<ModalMetamaskLocked />
+			<DownloadMathWallet />
 			<ModalAndroidWalletAppWarning />
 			<ModalSubscriptionSuccessful />
 			<Toast />
