@@ -23,7 +23,6 @@ import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
-import { viewportScrollTo } from 'utils/viewport';
 
 smoothscroll.polyfill();
 
@@ -38,13 +37,6 @@ const App: React.FC = observer(() => {
 	window.onload = () => removeItem('userLogout');
 
 	const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
-
-	useEffect(() => {
-		if (document.location.hash) {
-			console.log(document.location.hash.substring(1))
-			viewportScrollTo(document.location.hash.substring(1));
-		}
-	}, []);
 
 	useEffect(() => {
 		closeAllModals();
@@ -65,46 +57,38 @@ const App: React.FC = observer(() => {
 		);
 	}
 
-	const DefaultContainer = () => (
-		<>
-			<Header />
-			<main
-				className={cx(
-					'contentWrapper',
-					currentPage === ERoute.Main &&
-						!shouldShowWrongNetworkBanner &&
-						'removeTopPadding'
-				)}
-			>
-				{shouldShowWrongNetworkBanner ? (
-					<WrongNetworkBanner />
-				) : (
-					<Switch>
-						<Route path={ERoute.User} component={User} exact strict />
-						<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
-
-						<Route exact path={ERoute.Main} component={Main} />
-
-						<Route path={ERoute.TermsOfUse} component={Document} />
-						<Route path={ERoute.PrivacyPolicy} component={Document} />
-						<Route path={ERoute.NotFound} component={NotFound} />
-
-						<Route render={() => <Redirect to={ERoute.NotFound} />} />
-					</Switch>
-				)}
-			</main>
-			<Footer />
-		</>
-	);
-
 	return (
 		<Router history={customHistory}>
 			<HelmetProvider>
-				<Switch>
-					<Route component={DefaultContainer} />
-				</Switch>
-				<ModalNest />
-				<WindowHead />
+				<Header />
+				<main
+					className={cx(
+						'contentWrapper',
+						currentPage === ERoute.Main &&
+						!shouldShowWrongNetworkBanner &&
+						'removeTopPadding'
+					)}
+				>
+					{shouldShowWrongNetworkBanner ? (
+						<WrongNetworkBanner />
+					) : (
+						<Switch>
+							<Route path={ERoute.User} component={User} exact strict />
+							<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
+
+							<Route exact path={ERoute.Main} component={Main} />
+
+							<Route path={ERoute.TermsOfUse} component={Document} />
+							<Route path={ERoute.PrivacyPolicy} component={Document} />
+							<Route path={ERoute.NotFound} component={NotFound} />
+
+							<Route render={() => <Redirect to={ERoute.NotFound} />} />
+						</Switch>
+					)}
+					<ModalNest />
+					<WindowHead />
+				</main>
+				<Footer />
 			</HelmetProvider>
 		</Router>
 	);
