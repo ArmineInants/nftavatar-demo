@@ -71,7 +71,7 @@
 	
 			&:hover {
 				svg {
-					fill: #56CCF2 !important;
+					fill: #56CCF2;
 				}
 			}
 	
@@ -126,7 +126,7 @@
 
 	overflow: visible;
 
-	display: block !important;
+	display: block;
 	padding: 20px 16px;
 	overflow-x: scroll;
 	overflow-y: hidden;
@@ -140,7 +140,7 @@
 	}
 
 	@include respond-to($mobile) {
-		overflow-x: auto !important;
+		overflow-x: auto;
 	}
 
 
@@ -151,12 +151,15 @@
 
 		.sliderConstraintInner {
 			display: block;
-			width: 400px !important;
-			height: 400px !important;
+			width: 400px;
+			height: 400px;
 
 			.sliderItem {
 				transition: transform 0.2s ease-in;
 				cursor: pointer;
+				&:last-child {
+					margin-right: 60px;
+				}
 
 				&:hover {
 					transform: scale(1.05);
@@ -174,26 +177,26 @@
 				display: inline-block;
 				margin-right: 24px;
 
-				width: 400px !important;
-				height: 400px !important;
+				width: 400px;
+				height: 400px;
 
 				svg {
-					height: 400px !important;
+					height: 400px;
 					width: 71px;
 				}
 			}
 
 			@include respond-to($tablet) {
-				width: 504px !important;
-				height: 504px !important;
+				width: 504px;
+				height: 504px;
 
 				& > * {
-					width: 504px !important;
-					height: 504px !important;
+					width: 504px;
+					height: 504px;
 					margin: 0 6px;
 
 					svg {
-						height: 504px !important;
+						height: 504px;
 						width: 91px;
 					}
 				}
@@ -201,16 +204,16 @@
 
 			@include respond-to($mobile) {
 				padding: 0;
-				width: 288px !important;
-				height: 288px !important;
+				width: 288px;
+				height: 288px;
 
 				& > * {
-					width: 288px !important;
-					height: 288px !important;
+					width: 288px;
+					height: 288px;
 					margin: 0 6px;
 
 					svg {
-						height: 288px !important;
+						height: 288px;
 						width: 52px;
 					}
 				}
@@ -218,17 +221,17 @@
 
 			:global {
 				.lazyload-wrapper {
-					width: 400px !important;
-					height: 400px !important;
+					width: 400px;
+					height: 400px;
 
 					@include respond-to($tablet) {
-						width: 504px !important;
-						height: 504px !important;
+						width: 504px;
+						height: 504px;
 					}
 
 					@include respond-to($mobile) {
-						width: 288px !important;
-						height: 288px !important;
+						width: 288px;
+						height: 288px;
 					}
 				}
 			}
