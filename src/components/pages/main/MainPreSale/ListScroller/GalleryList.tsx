@@ -79,7 +79,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			const percent = (scrollLeft / scrollableWidth);
 			const delta = isMobileWidth() ? 0 : 1
 			const activePoint = (Math.ceil(percent) + delta ) || 1;
-			console.log(activePoint, scrollLeft/(totalSlides), scrollLeft)
 			throttledSetCurrentActivePoint(
 				activePoint,
 				scrollLeft,
