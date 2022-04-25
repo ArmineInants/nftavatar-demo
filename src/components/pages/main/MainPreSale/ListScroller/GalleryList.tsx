@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite';
 
 import { AvatarCard } from 'components/novatar/NovatarStubCardScroller/AvatarCard';
 import style from 'components/pages/main/MainPreSale/ListScroller/List.module.scss';
-import { map, range, throttle } from 'lodash';
+import { map, range } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
@@ -35,7 +35,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	const sliderNavElement = useRef<HTMLDivElement>(null);
 	const slideContentWidth = useRef(0);
 	const [currentActivePoint, setCurrentActivePoint] = useState(1);
-	// const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
@@ -51,10 +50,9 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		});
 	};
 
-	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
+	const throttledSetCurrentActivePoint = (activePoint: number) => {
 		setCurrentActivePoint(activePoint);
-		// setCurrentScrollLeft(scrollLeft);
-	}, 50);
+	};
 
 	const usePreviousValue = (value: any) => {
 		const ref = useRef(1);
@@ -66,6 +64,17 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 
 	const previousValue = usePreviousValue(currentActivePoint);
 
+	const bar = sliderNavElement.current;
+	if (currentActivePoint > 4 && bar) {
+		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+		if (!translate) {
+			if (currentActivePoint < totalSlides) {
+				bar.style.transform = `translateX(${-32 * (currentActivePoint - 4)}px)`;
+			} else {
+				bar.style.transform = `translateX(${-32 * (currentActivePoint - 5)}px)`;
+			}
+		}
+	}
 	useEffect(() => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
@@ -73,15 +82,16 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		const cardContentWidth = cardWidth * cardCount;
 		slideContentWidth.current = cardContentWidth;
 
+
 		sliderElement?.current.addEventListener('scroll', (e: any) => {
 			const scrollLeft = e.target?.scrollLeft;
 			const scrollableWidth = (wrapperWidth + gap) * itemsToScroll;
 			const percent = (scrollLeft / scrollableWidth);
 			const delta = isMobileWidth() ? 0 : 1
 			const activePoint = (Math.ceil(percent) + delta ) || 1;
+			if (activePoint > totalSlides || activePoint < 1) {return;}
 			throttledSetCurrentActivePoint(
 				activePoint,
-				scrollLeft,
 			);
 		});
 	}, []);
