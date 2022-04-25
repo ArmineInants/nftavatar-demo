@@ -7,7 +7,7 @@ import style from 'components/pages/main/MainPreSale/ListScroller/List.module.sc
 import { map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
-import { isMobileWidth } from 'utils/responsive';
+import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 
 export enum EGalleryType {
 	children = 'children',
@@ -24,8 +24,8 @@ const cardsCount = {
 };
 const pointsCount = 5;
 const cardPercentWidth = 1;
-const itemsToScroll = isMobileWidth() ? 1 : 3;
-const gap = isMobileWidth() ? 12 : 24;
+const itemsToScroll = isMobileOrTabletWidth() ? 1 : 2;
+const gap = isMobileOrTabletWidth() ? 12 : 24;
 
 export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	const cardCount = cardsCount[type];
@@ -35,6 +35,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	const sliderNavElement = useRef<HTMLDivElement>(null);
 	const slideContentWidth = useRef(0);
 	const [currentActivePoint, setCurrentActivePoint] = useState(1);
+	// const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
@@ -52,6 +53,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 
 	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
 		setCurrentActivePoint(activePoint);
+		// setCurrentScrollLeft(scrollLeft);
 	}, 50);
 
 	const usePreviousValue = (value: any) => {
@@ -75,10 +77,12 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			const scrollLeft = e.target?.scrollLeft;
 			const scrollableWidth = (wrapperWidth + gap) * itemsToScroll;
 			const percent = (scrollLeft / scrollableWidth);
-			const activePoint = Math.ceil(percent) + 1;
+			const delta = isMobileWidth() ? 0 : 1
+			const activePoint = (Math.ceil(percent) + delta ) || 1;
+			console.log(activePoint, scrollLeft/(totalSlides), scrollLeft)
 			throttledSetCurrentActivePoint(
 				activePoint,
-				scrollLeft
+				scrollLeft,
 			);
 		});
 	}, []);
@@ -93,7 +97,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 				}
 			}
 		} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides) {
-			if (bar && currentActivePoint > 3) {
+			if (bar && currentActivePoint > pointsCount - 2) {
 				const translate: number =
 					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
 				if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
@@ -139,7 +143,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 					<div className={style.progressBarVisible}>
 						<div
 							className={style.progressBar}
-							style={{ width: `${32 * totalSlides + 120 / totalSlides}px` }}
+							style={{ width: `${32 * totalSlides + 110 / totalSlides}px` }}
 							ref={sliderNavElement}
 						>
 							{map(range(1, totalSlides + 1), (i) => {
