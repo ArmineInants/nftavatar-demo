@@ -37,10 +37,6 @@ export const PressCarousel: React.FC = () => {
 		const handleScroll = throttle(() => {
 			if (customScroller.current) {
 				const { scrollLeft, scrollWidth, clientWidth } = customScroller.current;
-				// console.log('customScroller.current', customScroller);
-				// console.log('scrollLeft = ', scrollLeft);
-				// console.log('scrollLeft + clientWidth = ', scrollLeft + clientWidth);
-				// console.log('scrollWidth = ', customScroller.current.scrollWidth);
 
 				if (scrollLeft + clientWidth >= scrollWidth) {
 					customScroller.current.scrollTo(fakeSlideWidth, 0);
