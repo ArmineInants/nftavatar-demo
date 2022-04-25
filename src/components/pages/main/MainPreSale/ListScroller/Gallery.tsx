@@ -4,8 +4,7 @@ import { observer } from 'mobx-react-lite';
 import style from 'components/pages/main/MainPreSale/ListScroller/List.module.scss';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
-import { AdultList } from './AdultList';
-import { ChildrenList } from './ChildrenList';
+import { GalleryList, EGalleryType } from './GalleryList';
 
 export const Gallery: React.FC = observer(() => {
 	return (
@@ -13,10 +12,10 @@ export const Gallery: React.FC = observer(() => {
 			<ConstrainedBox>
 				<h1 className={cx(style.title, 'headline-semi-large-font')}>Gallery</h1>
 			</ConstrainedBox>
-			<ChildrenList />
+			<GalleryList type={EGalleryType.children} />
 			<div className={style.adultBlock} id={'web3'}>
 				<h1 className={cx(style.adultTitle, 'headline-semi-large-font')}>Choose Your <br className={'show-tablet'} />Web3 identity</h1>
-				<AdultList />
+				<GalleryList type={EGalleryType.adult} />
 			</div>
 		</section>
 	);
