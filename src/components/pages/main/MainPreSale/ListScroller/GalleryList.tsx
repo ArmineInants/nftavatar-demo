@@ -4,29 +4,43 @@ import { observer } from 'mobx-react-lite';
 
 import { AvatarCard } from 'components/novatar/NovatarStubCardScroller/AvatarCard';
 import style from 'components/pages/main/MainPreSale/ListScroller/List.module.scss';
-import { clamp, map, range, throttle } from 'lodash';
+import { map, range, throttle } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { isMobileWidth } from 'utils/responsive';
 
-const cardCount = 42;
+export enum EGalleryType {
+	children = 'children',
+	adult = 'adult',
+}
+
+interface IGalleryList {
+	type: EGalleryType;
+}
+
+const cardsCount = {
+	adult: 42,
+	children: 16,
+};
 const pointsCount = 5;
 const cardPercentWidth = 1;
-const itemsToScroll = isMobileWidth() ? 1 : 2;
+const itemsToScroll = isMobileWidth() ? 1 : 3;
+const gap = isMobileWidth() ? 12 : 24;
 
-export const AdultList: React.FC = observer(() => {
+export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
+	const cardCount = cardsCount[type];
+	const totalSlides = cardCount / itemsToScroll;
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
+	const sliderNavElement = useRef<HTMLDivElement>(null);
 	const slideContentWidth = useRef(0);
-	const [currentActivePoint, setCurrentActivePoint] = useState(0);
-	const [currentPoint, setCurrentPoint] = useState(0);
-	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
+	const [currentActivePoint, setCurrentActivePoint] = useState(1);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const currentScroll = sliderElement.current.scrollLeft;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
-		const scrollWidth = (wrapperWidth + 24) * itemsToScroll;
+		const scrollWidth = (wrapperWidth + gap) * itemsToScroll;
 		const newScroll =
 			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
 		sliderElement.current.scrollTo({
@@ -38,8 +52,17 @@ export const AdultList: React.FC = observer(() => {
 
 	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
 		setCurrentActivePoint(activePoint);
-		setCurrentScrollLeft(scrollLeft);
 	}, 50);
+
+	const usePreviousValue = (value: any) => {
+		const ref = useRef(1);
+		useEffect(() => {
+		  ref.current = value;
+		});
+		return ref.current;
+	}
+
+	const previousValue = usePreviousValue(currentActivePoint);
 
 	useEffect(() => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
@@ -50,16 +73,35 @@ export const AdultList: React.FC = observer(() => {
 
 		sliderElement?.current.addEventListener('scroll', (e: any) => {
 			const scrollLeft = e.target?.scrollLeft;
-			const scrollableWidth = (wrapperWidth + 24) * itemsToScroll;
+			const scrollableWidth = (wrapperWidth + gap) * itemsToScroll;
 			const percent = (scrollLeft / scrollableWidth);
-			const currentActivePoint = Math.ceil(percent);
-			setCurrentPoint(currentActivePoint);
+			const activePoint = Math.ceil(percent) + 1;
 			throttledSetCurrentActivePoint(
-				clamp(currentActivePoint, 0, pointsCount - 1),
+				activePoint,
 				scrollLeft
 			);
 		});
 	}, []);
+
+	useEffect(() => {
+		const bar = sliderNavElement.current;
+		if (previousValue > currentActivePoint && currentActivePoint !== 1) {
+			if (bar && currentActivePoint < totalSlides - 1 && currentActivePoint > 1) {
+				const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+				if ((currentActivePoint * 32 + translate) / 32 <= 1) {
+					bar.style.transform = `translateX(${32 + translate}px)`;
+				}
+			}
+		} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides) {
+			if (bar && currentActivePoint > 3) {
+				const translate: number =
+					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+				if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
+					bar.style.transform = `translateX(${-32 + translate}px)`;
+				}
+			}
+		}
+	}, [currentActivePoint]);
 
 	return (
 		<section className={style.section}>
@@ -74,6 +116,7 @@ export const AdultList: React.FC = observer(() => {
 										key={i}
 										id={i}
 										className={style.sliderItem}
+										children={type === EGalleryType.children}
 									/>
 								);
 							})}
@@ -87,30 +130,36 @@ export const AdultList: React.FC = observer(() => {
 						className={cx(
 							style.navigationButton,
 							style.navLeft,
-							currentScrollLeft > 0 && style.navActive
+							currentActivePoint > 1 && style.navActive
 						)}
 						onClick={() => slide('left')}
 					>
 						<ArrowIcon />
 					</div>
-					<div className={style.progressBar}>
-						{map(range(pointsCount), (i) => {
-							return (
-								<div
-									key={i}
-									className={cx(
-										style.progressPoint,
-										currentActivePoint === i && style.activeProgressPoint
-									)}
-								/>
-							);
-						})}
+					<div className={style.progressBarVisible}>
+						<div
+							className={style.progressBar}
+							style={{ width: `${32 * totalSlides + 120 / totalSlides}px` }}
+							ref={sliderNavElement}
+						>
+							{map(range(1, totalSlides + 1), (i) => {
+								return (
+									<div
+										key={i}
+										className={cx(
+											style.progressPoint,
+											currentActivePoint === i && style.activeProgressPoint
+										)}
+									/>
+								);
+							})}
+						</div>
 					</div>
 					<div
 						className={cx(
 							style.navigationButton,
 							style.navRight,
-							currentPoint < cardCount/itemsToScroll - 1 && style.navActive
+							currentActivePoint < totalSlides && style.navActive
 						)}
 						onClick={() => slide('right')}
 					>
