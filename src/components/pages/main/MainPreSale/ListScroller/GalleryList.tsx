@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
@@ -51,16 +51,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		setCurrentActivePoint(activePoint);
 	};
 
-	const usePreviousValue = (value: any) => {
-		const ref = useRef(1);
-		useEffect(() => {
-		  ref.current = value;
-		});
-		return ref.current;
-	}
-
-	const previousValue = usePreviousValue(currentActivePoint);
-
 	const bar = sliderNavElement.current;
 	if (currentActivePoint > 4 && bar) {
 		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
@@ -73,18 +63,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		}
 	}
 
-	if (previousValue > currentActivePoint && currentActivePoint > 1 && bar && currentActivePoint < totalSlides - 1) {
-		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-		if ((currentActivePoint * 32 + translate) / 32 <= 1) {
-			bar.style.transform = `translateX(${32 + translate}px)`;
-		}
-	} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides && bar && currentActivePoint > pointsCount - 2) {
-		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-		if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
-			bar.style.transform = `translateX(${-32 + translate}px)`;
-		}
-	}
-
 	const onScroll = () => {
 		if (!sliderElement?.current || !sliderContentWrapper.current) return;
 			const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
@@ -93,6 +71,24 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			const percent = (scrollLeft / scrollableWidth) / 100;
 			const pointPercent = 100 * percent;
 			const activePoint = (Math.round(pointPercent) + 1) || 1;
+
+			if (currentActivePoint > activePoint && activePoint > 1 && bar && activePoint < totalSlides - 1) {
+				const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+				if ((activePoint * 32 + translate) / 32 <= 1) {
+					bar.style.transform = `translateX(${32 + translate}px)`;
+				}
+			} else if (currentActivePoint < activePoint && activePoint < totalSlides && bar && activePoint > pointsCount - 2) {
+				const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+				if ((activePoint * 32 + translate) / 32 > pointsCount - 1) {
+					bar.style.transform = `translateX(${-32 + translate}px)`;
+				}
+			}
+
+			if (scrollLeft > (totalSlides - 1) * scrollableWidth) {
+				throttledSetCurrentActivePoint(totalSlides);
+				sliderElement.current.scrollLeft = (totalSlides - 1) * scrollableWidth;
+				return;
+			}
 			if (activePoint > totalSlides) {
 				throttledSetCurrentActivePoint(totalSlides);
 				return;
