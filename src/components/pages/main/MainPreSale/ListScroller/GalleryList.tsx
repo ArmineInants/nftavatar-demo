@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, {useRef, useState } from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
@@ -23,7 +23,7 @@ const cardsCount = {
 	children: 16,
 };
 const pointsCount = 5;
-const itemsToScroll = isMobileOrTabletWidth() ? 1 : 2;
+const itemsToScroll = isMobileOrTabletWidth() ? 1 : 2
 const gap = isMobileOrTabletWidth() ? 12 : 24;
 
 export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
@@ -33,13 +33,14 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const sliderNavElement = useRef<HTMLDivElement>(null);
 	const [currentActivePoint, setCurrentActivePoint] = useState(1);
+	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
 		const scrollWidth = (wrapperWidth + gap) * itemsToScroll;
-		const newScroll =
-			side === 'right' ? (currentActivePoint - 1) * scrollWidth + scrollWidth : (currentActivePoint - 1) * scrollWidth - scrollWidth;
+		const newScroll = side === 'right' ? (currentActivePoint - 1) * scrollWidth + scrollWidth : (currentActivePoint - 1) * scrollWidth - scrollWidth;
+
 		sliderElement.current.scrollTo({
 			top: 0,
 			left: newScroll,
@@ -47,8 +48,9 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		});
 	};
 
-	const throttledSetCurrentActivePoint = (activePoint: number) => {
+	const throttledSetCurrentActivePoint = (activePoint: number, scrollLeft: number) => {
 		setCurrentActivePoint(activePoint);
+		setCurrentScrollLeft(scrollLeft);
 	};
 
 	const bar = sliderNavElement.current;
@@ -63,7 +65,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		}
 	}
 
-	const onScroll = () => {
+	const onScroll = (e: any) => {
 		if (!sliderElement?.current || !sliderContentWrapper.current) return;
 			const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
 			const scrollLeft = sliderElement.current.scrollLeft;
@@ -101,15 +103,22 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			}
 
 			if (scrollLeft > (totalSlides - 1) * scrollableWidth) {
-				throttledSetCurrentActivePoint(totalSlides);
-				sliderElement.current.scrollLeft = (totalSlides - 1) * scrollableWidth;
-				return;
+				e.preventDefault();
+				setTimeout(() => scrollToEnd((totalSlides - 1) * scrollableWidth, scrollableWidth), 400);
 			}
 	
 			throttledSetCurrentActivePoint(
 				activePoint,
+				scrollLeft,
 			);
 	}
+
+	const scrollToEnd = (scrollLeft: number, scrollableWidth: number) => {
+		if (!sliderElement?.current) return;
+		if (currentScrollLeft > (totalSlides - 1) * scrollableWidth) {
+			sliderElement.current.scrollLeft = scrollLeft;
+		}
+	};
 
 	return (
 		<section className={style.section}>

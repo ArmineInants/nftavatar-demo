@@ -159,6 +159,9 @@
 				cursor: pointer;
 				&:last-child {
 					margin-right: 1960px;
+					@include respond-to($mobile) {
+						margin-right: 460px;
+					}
 				}
 
 				&:hover {
