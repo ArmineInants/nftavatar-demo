@@ -141,6 +141,7 @@ export class RootController {
 	loadFonts = () =>
 		new Promise(function (resolve, reject) {
 			try {
+				let isScroll = false;
 				const hideWarmupAndPlayVideo = () => {
 					const warmupScreen = document.getElementById('warmupScreen');
 					const promoVideo = document.getElementById('promoVideo');
@@ -150,6 +151,23 @@ export class RootController {
 					}
 					warmupScreen?.remove();
 					document.body.classList.remove('noscroll');
+
+					if (document.location.hash) {
+						if (!isScroll) {
+							const el = document.getElementById(document.location.hash.substring(1));
+							if (!el) return;
+							// NOTE: это должно быть перед следующим условием. Сафари(режим инкогнито)
+							// после вызова этой функции скролит до блока
+							const offsetY = el.getBoundingClientRect().y;
+
+							// NOTE: это нужно, чтобы не скролить, когда браузер уже сам проскролил до якоря
+							if (offsetY !== 0) {
+								window.scrollTo({ top: offsetY });
+							}
+						}
+						isScroll = true;
+					}
+
 					resolve(true);
 				};
 
