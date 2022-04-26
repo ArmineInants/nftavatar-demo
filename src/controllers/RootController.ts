@@ -161,7 +161,7 @@ export class RootController {
 							const offsetY = el.getBoundingClientRect().y;
 
 							// NOTE: это нужно, чтобы не скролить, когда браузер уже сам проскролил до якоря
-							if (window.scrollY < 1000) {
+							if (offsetY !== 0) {
 								window.scrollTo({ top: offsetY });
 							}
 						}
