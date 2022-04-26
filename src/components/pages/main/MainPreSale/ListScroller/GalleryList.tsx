@@ -36,11 +36,10 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
-		const currentScroll = sliderElement.current.scrollLeft;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
 		const scrollWidth = (wrapperWidth + gap) * itemsToScroll;
 		const newScroll =
-			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
+			side === 'right' ? (currentActivePoint - 1) * scrollWidth + scrollWidth : (currentActivePoint - 1) * scrollWidth - scrollWidth;
 		sliderElement.current.scrollTo({
 			top: 0,
 			left: newScroll,
@@ -74,19 +73,15 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		}
 	}
 
-	if (previousValue > currentActivePoint && currentActivePoint !== 1) {
-		if (bar && currentActivePoint < totalSlides - 1 && currentActivePoint > 1) {
-			const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-			if ((currentActivePoint * 32 + translate) / 32 <= 1) {
-				bar.style.transform = `translateX(${32 + translate}px)`;
-			}
+	if (previousValue > currentActivePoint && currentActivePoint > 1 && bar && currentActivePoint < totalSlides - 1) {
+		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+		if ((currentActivePoint * 32 + translate) / 32 <= 1) {
+			bar.style.transform = `translateX(${32 + translate}px)`;
 		}
-	} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides) {
-		if (bar && currentActivePoint > pointsCount - 2) {
-			const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-			if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
-				bar.style.transform = `translateX(${-32 + translate}px)`;
-			}
+	} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides && bar && currentActivePoint > pointsCount - 2) {
+		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+		if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
+			bar.style.transform = `translateX(${-32 + translate}px)`;
 		}
 	}
 
