@@ -13,7 +13,8 @@ export const Gallery: React.FC = observer(() => {
 				<h1 className={cx(style.title, 'headline-semi-large-font')}>Gallery</h1>
 			</ConstrainedBox>
 			<GalleryList type={EGalleryType.children} />
-			<div className={style.adultBlock} id={'web3'}>
+			<div id="web3" />
+			<div className={style.adultBlock}>
 				<h1 className={cx(style.adultTitle, 'headline-semi-large-font')}>Choose Your <br className={'show-tablet'} />Web3 identity</h1>
 				<GalleryList type={EGalleryType.adult} />
 			</div>

@@ -249,12 +249,13 @@
 	}
 }
 .adultBlock {
-	padding-top: 96px;
+	margin-top: 96px;
+
 	@include respond-to($tablet) {
-		padding-top: 66px;
+		margin-top: 66px;
 	}
 
 	@include respond-to($mobile) {
-		padding-top: 60px;
+		margin-top: 60px;
 	}
 }

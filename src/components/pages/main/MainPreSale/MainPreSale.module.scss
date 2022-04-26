@@ -1,14 +1,38 @@
 @import "src/styles/common/variables";
+@import 'src/styles/common/mixins';
 
 .main {
-    // background-color: $cosmos_2;
     overflow: hidden;
-    // background-image: url('../../../../static/backgrounds/BG-main.svg');
     background-size: 100%;
-    .eclipse {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
+
+    .chooseAge {
+        // NOTE: don't touch, фикс height нужен для LazyLoad компонента
+        height: 806px;
+
+        @include respond-to($tablet) {
+            height: 1337px;
+        }
+
+        @include respond-to($mobile) {
+            height: 1009px;
+        }
+    }
+
+    .gens {
+        // NOTE: don't touch, фикс height нужен для LazyLoad компонента
+        height: 809px;
+        margin-top: 64px;
+        margin-bottom: 131px;
+
+        @include respond-to($tablet) {
+            height: 817px;
+            margin-bottom: 48px;
+            margin-top: 40px;
+        }
+
+        @include respond-to($mobile) {
+            height: 686px;
+            margin-top: 32px;
+        }
     }
 }
