@@ -35,7 +35,7 @@ import { ERoute } from 'enum/route';
 import { AnalyticsController } from 'controllers/AnalyticsController';
 import { DocumentsController } from 'controllers/documents/DocumentsController';
 import { StorageController } from 'controllers/StorageController';
-import { isMobileOrTablet, isMobileWidth } from 'utils/responsive';
+import { isMobileOrTablet } from 'utils/responsive';
 import { UserSubscriptionController } from 'controllers/user/UserSubscriptionController';
 
 configure({
@@ -156,9 +156,14 @@ export class RootController {
 						if (!isScroll) {
 							const el = document.getElementById(document.location.hash.substring(1));
 							if (!el) return;
-							const padding = isMobileWidth() ? 0 : 95;
+							// NOTE: это должно быть перед следующим условием. Сафари(режим инкогнито)
+							// после вызова этой функции скролит до блока
+							const offsetY = el.getBoundingClientRect().y;
 
-							window.scrollTo({top: el.getBoundingClientRect().y - padding});
+							// NOTE: это нужно, чтобы не скролить, когда браузер уже сам проскролил до якоря
+							if (window.scrollY < 1000) {
+								window.scrollTo({ top: offsetY });
+							}
 						}
 						isScroll = true;
 					}
