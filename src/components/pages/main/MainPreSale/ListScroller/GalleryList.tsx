@@ -70,31 +70,39 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			const scrollableWidth = (wrapperWidth + gap) * itemsToScroll;
 			const percent = (scrollLeft / scrollableWidth) / 100;
 			const pointPercent = 100 * percent;
-			const activePoint = (Math.round(pointPercent) + 1) || 1;
+			let activePoint = (Math.round(pointPercent) + 1) || 1;
+
+			if (activePoint > totalSlides) {
+				activePoint = totalSlides
+			}
+			if (activePoint < 1) {
+				activePoint = 1
+			}
 
 			if (currentActivePoint > activePoint && activePoint > 1 && bar && activePoint < totalSlides - 1) {
 				const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+				const delta = currentActivePoint - activePoint;
 				if ((activePoint * 32 + translate) / 32 <= 1) {
-					bar.style.transform = `translateX(${32 + translate}px)`;
+					bar.style.transform = `translateX(${32 * (delta) + translate}px)`;
 				}
-			} else if (currentActivePoint < activePoint && activePoint < totalSlides && bar && activePoint > pointsCount - 2) {
+			}
+			if (currentActivePoint <= activePoint && activePoint < totalSlides && bar && activePoint > pointsCount - 2) {
 				const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+				const delta = activePoint - currentActivePoint;
 				if ((activePoint * 32 + translate) / 32 > pointsCount - 1) {
-					bar.style.transform = `translateX(${-32 + translate}px)`;
+					bar.style.transform = `translateX(${-32 * (delta) + translate}px)`;
 				}
+			}
+			if (bar && activePoint === totalSlides) {
+				bar.style.transform = `translateX(${-32 * (totalSlides - pointsCount)}px)`;
+			}
+			if (bar && activePoint === 1) {
+				bar.style.transform = `translateX(${0}px)`;
 			}
 
 			if (scrollLeft > (totalSlides - 1) * scrollableWidth) {
 				throttledSetCurrentActivePoint(totalSlides);
 				sliderElement.current.scrollLeft = (totalSlides - 1) * scrollableWidth;
-				return;
-			}
-			if (activePoint > totalSlides) {
-				throttledSetCurrentActivePoint(totalSlides);
-				return;
-			}
-			if (activePoint < 1) {
-				throttledSetCurrentActivePoint(1);
 				return;
 			}
 	
