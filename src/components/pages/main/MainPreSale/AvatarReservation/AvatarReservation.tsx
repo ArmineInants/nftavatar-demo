@@ -64,10 +64,8 @@ export const AvatarReservation: React.FC = observer(() => {
 	const time = '12';
 	const isSoon = currentSale.isSoon;
 
-	let avatarsLeft = 5;
-	if (isRegistered) {
-		avatarsLeft = avatarsLeft - Number(userState.reserved);
-	}
+	const maxCount = 5;
+	const avatarsLeft = maxCount - Number(userState.reserved);
 
 	const increaseAmount = () => {
 		if (avatarsLeft && reservedAvatarsCount + 1 > avatarsLeft) {

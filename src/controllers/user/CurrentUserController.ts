@@ -92,6 +92,12 @@ export class CurrentUserController {
 		this.isRegistrationComplete = false;
 		this.nickname = null;
 		this.walletId = null;
+		this.userState = {
+			bought: 0,
+			claimed: 0,
+			reserved: 0,
+			tokens: [],
+		};
 	};
 
 	logout = async (goToMain = true): Promise<void> => {
