@@ -158,12 +158,18 @@
 				transition: transform 0.2s ease-in;
 				cursor: pointer;
 				&:last-child {
-					margin-right: 1960px;
+					margin-right: calc((100vw - 1128px) / 2);
 					@include respond-to($laptop) {
-						margin-right: 560px;
+						margin-right: calc((100vw - 1040px) / 2);
+					}
+					@include respond-to($tablet) {
+						margin-right: calc((100vw - 688px) / 2);
 					}
 					@include respond-to($mobile) {
-						margin-right: 460px;
+						margin-right: calc((100vw - 328px) / 2);
+					}
+					@include respond-to($watch) {
+						margin-right: calc((100vw - 288px) / 2);
 					}
 				}
 

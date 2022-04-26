@@ -33,7 +33,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const sliderNavElement = useRef<HTMLDivElement>(null);
 	const [currentActivePoint, setCurrentActivePoint] = useState(1);
-	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 
 	const slide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
@@ -46,11 +45,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			left: newScroll,
 			behavior: 'smooth',
 		});
-	};
-
-	const throttledSetCurrentActivePoint = (activePoint: number, scrollLeft: number) => {
-		setCurrentActivePoint(activePoint);
-		setCurrentScrollLeft(scrollLeft);
 	};
 
 	const bar = sliderNavElement.current;
@@ -102,23 +96,8 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 				bar.style.transform = `translateX(${0}px)`;
 			}
 
-			if (scrollLeft > (totalSlides - 1) * scrollableWidth) {
-				e.preventDefault();
-				setTimeout(() => scrollToEnd((totalSlides - 1) * scrollableWidth, scrollableWidth), 400);
-			}
-	
-			throttledSetCurrentActivePoint(
-				activePoint,
-				scrollLeft,
-			);
+			setCurrentActivePoint(activePoint);
 	}
-
-	const scrollToEnd = (scrollLeft: number, scrollableWidth: number) => {
-		if (!sliderElement?.current) return;
-		if (currentScrollLeft > (totalSlides - 1) * scrollableWidth) {
-			sliderElement.current.scrollLeft = scrollLeft;
-		}
-	};
 
 	return (
 		<section className={style.section}>
