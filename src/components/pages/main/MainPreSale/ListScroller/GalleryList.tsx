@@ -7,7 +7,7 @@ import style from 'components/pages/main/MainPreSale/ListScroller/List.module.sc
 import { map, range } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
-import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
+import { isMobileOrTabletWidth } from 'utils/responsive';
 
 export enum EGalleryType {
 	children = 'children',
@@ -23,7 +23,6 @@ const cardsCount = {
 	children: 16,
 };
 const pointsCount = 5;
-const cardPercentWidth = 1;
 const itemsToScroll = isMobileOrTabletWidth() ? 1 : 2;
 const gap = isMobileOrTabletWidth() ? 12 : 24;
 
@@ -33,7 +32,6 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const sliderNavElement = useRef<HTMLDivElement>(null);
-	const slideContentWidth = useRef(0);
 	const [currentActivePoint, setCurrentActivePoint] = useState(1);
 
 	const slide = (side: 'left' | 'right') => {
@@ -75,51 +73,49 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 			}
 		}
 	}
-	useEffect(() => {
-		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
-		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
-		const cardWidth = wrapperWidth * cardPercentWidth;
-		const cardContentWidth = cardWidth * cardCount;
-		slideContentWidth.current = cardContentWidth;
 
+	if (previousValue > currentActivePoint && currentActivePoint !== 1) {
+		if (bar && currentActivePoint < totalSlides - 1 && currentActivePoint > 1) {
+			const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+			if ((currentActivePoint * 32 + translate) / 32 <= 1) {
+				bar.style.transform = `translateX(${32 + translate}px)`;
+			}
+		}
+	} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides) {
+		if (bar && currentActivePoint > pointsCount - 2) {
+			const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+			if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
+				bar.style.transform = `translateX(${-32 + translate}px)`;
+			}
+		}
+	}
 
-		sliderElement?.current.addEventListener('scroll', (e: any) => {
-			const scrollLeft = e.target?.scrollLeft;
+	const onScroll = () => {
+		if (!sliderElement?.current || !sliderContentWrapper.current) return;
+			const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
+			const scrollLeft = sliderElement.current.scrollLeft;
 			const scrollableWidth = (wrapperWidth + gap) * itemsToScroll;
-			const percent = (scrollLeft / scrollableWidth);
-			const delta = isMobileWidth() ? 0 : 1
-			const activePoint = (Math.ceil(percent) + delta ) || 1;
-			if (activePoint > totalSlides || activePoint < 1) {return;}
+			const percent = (scrollLeft / scrollableWidth) / 100;
+			const pointPercent = 100 * percent;
+			const activePoint = (Math.round(pointPercent) + 1) || 1;
+			if (activePoint > totalSlides) {
+				throttledSetCurrentActivePoint(totalSlides);
+				return;
+			}
+			if (activePoint < 1) {
+				throttledSetCurrentActivePoint(1);
+				return;
+			}
+	
 			throttledSetCurrentActivePoint(
 				activePoint,
 			);
-		});
-	}, []);
-
-	useEffect(() => {
-		const bar = sliderNavElement.current;
-		if (previousValue > currentActivePoint && currentActivePoint !== 1) {
-			if (bar && currentActivePoint < totalSlides - 1 && currentActivePoint > 1) {
-				const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-				if ((currentActivePoint * 32 + translate) / 32 <= 1) {
-					bar.style.transform = `translateX(${32 + translate}px)`;
-				}
-			}
-		} else if (previousValue < currentActivePoint && currentActivePoint < totalSlides) {
-			if (bar && currentActivePoint > pointsCount - 2) {
-				const translate: number =
-					Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
-				if ((currentActivePoint * 32 + translate) / 32 > pointsCount - 1) {
-					bar.style.transform = `translateX(${-32 + translate}px)`;
-				}
-			}
-		}
-	}, [currentActivePoint]);
+	}
 
 	return (
 		<section className={style.section}>
 			<div className={style.novatarList}>
-				<div className={style.sliderList} ref={sliderElement}>
+				<div className={style.sliderList} ref={sliderElement} onScroll={onScroll}>
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
 							{range(1, cardCount + 1).map((i) => {
