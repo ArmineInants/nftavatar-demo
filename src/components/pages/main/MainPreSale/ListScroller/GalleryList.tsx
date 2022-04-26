@@ -140,7 +140,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 							style.navLeft,
 							currentActivePoint > 1 && style.navActive
 						)}
-						onClick={() => slide('left')}
+						onClick={() => currentActivePoint > 1 && slide('left')}
 					>
 						<ArrowIcon />
 					</div>
@@ -169,7 +169,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 							style.navRight,
 							currentActivePoint < totalSlides && style.navActive
 						)}
-						onClick={() => slide('right')}
+						onClick={() => currentActivePoint < totalSlides && slide('right')}
 					>
 						<ArrowIcon />
 					</div>
