@@ -69,15 +69,15 @@
 				transition: fill 0.2s ease-in;
 			}
 	
-			&:hover {
-				svg {
-					fill: #56CCF2;
-				}
-			}
-	
+			
 			&.navActive {
 				opacity: 1;
 				cursor: pointer;
+				&:hover {
+					svg {
+						fill: #56CCF2;
+					}
+				}
 			}
 	
 	
