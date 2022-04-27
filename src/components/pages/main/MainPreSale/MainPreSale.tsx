@@ -29,12 +29,12 @@ export const MainPreSale: React.FC = () => {
 			<NovatarInBlue />
 			<PressCarousel />
 			<Specialness />
-			<LazyLoad offset={500} once>
+			<LazyLoad offset={500} once className={styles.chooseAge}>
 				<ChooseAge />
 			</LazyLoad>
 			<Advantages />
 			<HowItWorks />
-			<LazyLoad offset={500} once>
+			<LazyLoad offset={500} once className={styles.gens}>
 				<Gens />
 			</LazyLoad>
 			<Gallery />

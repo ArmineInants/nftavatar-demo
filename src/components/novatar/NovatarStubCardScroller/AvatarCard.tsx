@@ -134,21 +134,6 @@ const imageUrls = {
 	42: Adult23,
 };
 
-// const backgrooundUrls = {
-// 	1: Background11,
-// 	2: Background2,
-// 	3: Background5,
-// 	4: Background4,
-// 	5: Background3,
-// 	6: Background6,
-// 	7: Background7,
-// 	8: Background8,
-// 	9: Background9,
-// 	10: Background10,
-// 	11: Background1,
-// 	12: Background12,
-// };
-
 interface AvatarCardProps {
 	skin: number;
 	className?: string;
@@ -174,11 +159,6 @@ const onClickImage = (isChildren: boolean, id: number) => {
 	setCurrentImage(id);
 	openGalleryModal();
 };
-
-// const getSkinBackground = (skin: number): string => {
-// 	// TODO: Разобраться с типизацией
-// 	return (backgrooundUrls as any)[skin] as string;
-// };
 
 // TODO: LazyLoad по горизонту не работает. Попробовать поиграться с пропом scrollContainer.
 export const AvatarCard: React.FC<AvatarCardProps> = ({
