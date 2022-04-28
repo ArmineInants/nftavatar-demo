@@ -1213,6 +1213,12 @@
             }
         }
     }
+    &:hover {
+        .infoTultip {
+            display: block;
+            transition: 0.2s;
+        }
+    }
     .visible {
         display: block;
     }

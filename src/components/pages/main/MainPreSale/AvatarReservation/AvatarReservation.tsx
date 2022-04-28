@@ -51,7 +51,6 @@ import reservationMobileWebp2x from './components/reservation_mobile@2x.webp';
 
 export const AvatarReservation: React.FC = observer(() => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const [tultipVisible, toggleTultip] = useState(false);
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
 	const { reserve, currentSale, reservationPending, activePhase } =
@@ -298,8 +297,8 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.upperText}>
 							Get your novatar
 							<div className={style.infoBtn}>
-								<span onClick={() => toggleTultip(!tultipVisible)}>?</span>
-								<div className={classNames(style.infoTultip, !!tultipVisible && style.visible)}>
+								<span>?</span>
+								<div className={classNames(style.infoTultip)}>
 									Your baby-NFT will appear on your Wallet only after Minting (free for you, only gas will be required). This is a standard approach for sales in the NFT sphere and we guarantee that you will receive your Novatar after you mint it later on.
 								</div>
 							</div>
