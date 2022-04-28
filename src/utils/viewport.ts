@@ -27,7 +27,7 @@ export const viewportScrollTo = (elementId: string) => {
 		const padding = isMobileWidth() ? 80 : 95;
 
 		window.scrollTo({
-			top: el.offsetTop - padding,
+			top: window.scrollY + el.getBoundingClientRect().y - padding,
 		});
 	}, 0);
 };
