@@ -887,6 +887,13 @@
             flex: 1;
             color: #fff;
             z-index: 2;
+            padding-right: 65px;
+            @include respond-to($laptop) {
+                padding-right: 19px;
+            }
+            @include respond-to($tablet) {
+                padding-right: 0;
+            }
 
             .upperText {
                 font-style: normal;
@@ -895,6 +902,7 @@
                 line-height: 26px;
                 letter-spacing: 0.02em;
                 text-transform: uppercase;
+                display: flex;
             }
 
             .price {
@@ -1138,5 +1146,74 @@
     }
     @include respond-to($mobile) {
         margin-top: 34px;
+    }
+}
+
+.infoBtn {
+    margin-left: 16px;
+    cursor: pointer;
+    position: relative;
+    span {
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        border: 2px solid #FFC404;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #FFC404;
+        padding-left: 0.5px;
+        &:hover {
+            opacity: 0.8;
+            @include respond-to($tablet) {
+                opacity: 1;
+            }
+        }
+    }
+    .infoTultip {
+        display: none;
+        position: absolute;
+        bottom: 39px;
+        right: calc(-305px / 2 + 12px);
+        width: 305px;
+        background: #463B9A;
+        border-radius: 6px;
+        padding: 12px 12px 13px 12px;
+        font-family: 'Inter';
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        color: #FFFFFF;
+        text-transform: none;
+        letter-spacing: 0;
+        &:after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: calc(305px / 2 - 5px);
+            background: #463B9A;
+            transform: rotate(45deg);
+            width: 10px;
+            height: 10px;
+        }
+        @include respond-to($mobile) {
+            right: -24px;
+            width: 228px;
+            padding: 12px 14.5px 13px 14.5px;
+            &:after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: unset;
+                right: 30px;
+            }
+        }
+    }
+    .visible {
+        display: block;
     }
 }
