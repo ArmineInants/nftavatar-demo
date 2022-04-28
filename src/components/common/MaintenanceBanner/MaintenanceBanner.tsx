@@ -18,7 +18,7 @@ export const MaintenanceBanner = () => {
             { langService.getTranslationByPath('maintenance', 'title') }
           </div>
           <div className={styles.description}>
-            The magical hands of the Novatar team are working to ensure the website will be glossier than ever. We’ll be back soon.
+            { langService.getTranslationByPath('maintenance', 'description') }
           </div>
         </div>
       </div>
