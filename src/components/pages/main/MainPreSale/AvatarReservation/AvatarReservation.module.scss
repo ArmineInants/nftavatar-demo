@@ -681,6 +681,7 @@
                             bottom: 0;
                             width: 168px;
                             height: 168px;
+                            z-index: 1;
                             background-position: right bottom;
                             background-size: contain;
                             background-repeat: no-repeat;
@@ -694,6 +695,7 @@
                             width: 203px;
                             border-bottom-left-radius: 20px;
                             transform: translateZ(0);
+                            z-index: 1;
 
                             &__blur {
                                 width: 202px;
@@ -705,6 +707,7 @@
                                 border-radius: 50%;
                                 left: -39px;
                                 top: 84px;
+                                z-index: 1;
                             }
                         }
                     }
