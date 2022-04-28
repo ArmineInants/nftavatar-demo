@@ -1,0 +1,214 @@
+@import 'src/styles/common/mixins';
+
+.section {
+	position: relative;
+    user-select: none;
+    & * {
+        user-select: none;
+    }
+
+	.novatarList {
+		margin: 60px 0 40px;
+
+		@include respond-to($mobile) {
+			margin: 12px 0 22px 0;
+		}
+	}
+
+	.navigationWrapper {
+		display: flex;
+		justify-content: center;
+		height: 50px;
+	
+		.navigationButton {
+			display: flex;
+			position: relative;
+			width: 48px;
+			height: 48px;
+			align-items: center;
+			justify-content: center;
+			opacity: 0.3;
+			cursor: not-allowed;
+	
+			svg {
+				transition: fill 0.2s ease-in;
+			}
+	
+			
+			&.navActive {
+				opacity: 1;
+				cursor: pointer;
+				&:hover {
+					svg {
+						fill: #56CCF2;
+					}
+				}
+			}
+	
+	
+			&.navLeft {
+				transform: rotate(180deg);
+			}
+	
+		}
+	
+		.progressBarVisible {
+			width: 164px;
+			height: 100%;
+			overflow: hidden;
+			transition: all 0.5s;
+		}
+	
+		.progressBar {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: auto;
+			height: 100%;
+			transition: transform 0.5s;
+	
+			.progressPoint {
+				width: 12px;
+				height: 12px;
+				transform: rotate(45deg);
+				background-color: rgba(69, 142, 201, 0.5);
+				margin: 0 10px;
+				transition: background-color 0.2s ease-in;
+				&.activeProgressPoint {
+					width: 18px;
+					height: 18px;
+					max-width: 18px;
+					max-height: 18px;
+					background-color: #56CCF2;
+				}
+			}
+		}
+	}
+}
+
+.sliderList {
+	overflow: visible;
+	display: block;
+	padding: 20px 16px;
+	overflow-x: scroll;
+	overflow-y: hidden;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	@include respond-to($mobile) {
+		overflow-x: auto;
+	}
+
+
+	.sliderConstraintWrapper {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+
+		.sliderConstraintInner {
+			display: block;
+			width: 400px;
+			height: 400px;
+
+			& > div {
+				transition: transform 0.2s ease-in;
+				cursor: pointer;
+				&:last-child {
+					margin-right: calc((100vw - 1128px) / 2);
+					@include respond-to($laptop) {
+						margin-right: calc((100vw - 1040px) / 2);
+					}
+					@include respond-to($tablet) {
+						margin-right: calc((100vw - 688px) / 2);
+					}
+					@include respond-to($mobile) {
+						margin-right: calc((100vw - 328px) / 2);
+					}
+					@include respond-to($watch) {
+						margin-right: calc((100vw - 288px) / 2);
+					}
+				}
+
+				&:hover {
+					transform: scale(1.05);
+					@include respond-to($tablet) {
+						transform: scale(1.02);
+					}
+
+					@include respond-to($mobile) {
+						transform: none;
+					}
+				}
+			}
+
+			& > * {
+				display: inline-block;
+				margin-right: 24px;
+
+				width: 400px;
+				height: 400px;
+
+				svg {
+					height: 400px;
+					width: 71px;
+				}
+			}
+
+			@include respond-to($tablet) {
+				width: 504px;
+				height: 504px;
+
+				& > * {
+					width: 504px;
+					height: 504px;
+					margin-right: 12px;
+
+					svg {
+						height: 504px;
+						width: 91px;
+					}
+				}
+			}
+
+			@include respond-to($mobile) {
+				padding: 0;
+				width: 288px;
+				height: 288px;
+
+				& > * {
+					width: 288px;
+					height: 288px;
+					margin: 0 6px;
+
+					svg {
+						height: 288px;
+						width: 52px;
+					}
+				}
+			}
+
+			:global {
+				.lazyload-wrapper {
+					width: 400px;
+					height: 400px;
+
+					@include respond-to($tablet) {
+						width: 504px;
+						height: 504px;
+					}
+
+					@include respond-to($mobile) {
+						width: 288px;
+						height: 288px;
+					}
+				}
+			}
+		}
+	}
+}
