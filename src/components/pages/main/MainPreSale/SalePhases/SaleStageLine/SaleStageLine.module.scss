@@ -46,6 +46,17 @@
             }
         }
     }
+    &.noScroll {
+        overflow: visible;
+        width: 258px;
+        padding: 61px 0px 20px;
+        @include respond-to($tablet) {
+            width: 228px;
+        }
+        @include respond-to($mobile) {
+            width: 208px;
+        }
+    }
 }
 
 .wrapper {

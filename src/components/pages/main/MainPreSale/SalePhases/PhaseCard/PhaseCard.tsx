@@ -45,6 +45,7 @@ export const PhaseCard: React.FC<IPhaseCardProps> = ({
                 {state === ESaleStageState.Live && stages && (
                   <SaleStageLine
                     stages={stages}
+                    hidden
                   />
                 )}
                 <div className={style.bottomBlock}>
