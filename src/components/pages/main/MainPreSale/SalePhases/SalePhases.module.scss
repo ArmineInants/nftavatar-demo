@@ -161,6 +161,7 @@ $cardPaddingTopMobile: 20px;
     & > div {
         width: 360px;
         min-width: 360px;
+        height: 541px;
         margin-right: 24px;
     }
 
@@ -182,6 +183,8 @@ $cardPaddingTopMobile: 20px;
 
     @include respond-to($mobile) {
         & > div {
+            width: 303px;
+            min-width: 303px;
             margin-right: 16px;
         }
     }
