@@ -62,22 +62,8 @@
         }
 
         @include respond-to($mobile) {
-            //height: 150px;
-            //
-            //&__controlsBoxClass {
-            //    justify-content: center;
-            //}
-
             &__controls {
                 display: none;
-                //bottom: 0;
-
-                //&__buttonPrev,
-                //&__buttonNext {
-                //    position: relative;
-                //
-                //    margin: 0 12px;
-                //}
             }
         }
     }
@@ -154,7 +140,6 @@
         align-items: center;
         width: 100%;
         overflow-x: scroll;
-        //scroll-snap-type: x mandatory;
         height: 106px;
         -webkit-overflow-scrolling: touch;
         -ms-overflow-style: none;

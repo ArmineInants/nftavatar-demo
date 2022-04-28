@@ -1,17 +1,16 @@
 import React from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
 import 'swiper/swiper-bundle.min.css';
 import 'swiper/swiper.min.css';
 import 'swiper/modules/navigation/navigation.min.css';
 import 'swiper/modules/grid/grid.min.css';
 
-import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+// import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import Image from 'components/common/Image';
 import { isMobileWidth, isMobileOrTabletWidth } from 'utils/responsive';
 import { PRESS } from 'constants/press';
-import { Controls } from './Controls/Controls';
 import styles from './PressAboutUs.module.scss';
+import { SwiperComponent } from 'components/common/Swiper/SwiperComponent';
 
 export const PressAboutUs: React.FC = () => {
 	const slidesPerView = isMobileOrTabletWidth() ? 2 : 4;
@@ -21,57 +20,51 @@ export const PressAboutUs: React.FC = () => {
 	};
 
 	// @ts-ignore
-	const Wrapper = ({ children }) =>
-		isMobileOrTabletWidth() ? children : <ConstrainedBox>{children}</ConstrainedBox>;
+	// const Wrapper = ({ children }) =>
+	// 	isMobileOrTabletWidth() ? children : <ConstrainedBox>{children}</ConstrainedBox>;
 
 	return (
 		<section className={styles.section}>
-			<Wrapper>
+			{/* <Wrapper> */}
 				<div className={styles.section__header} id={'pressAboutUs'}>
 					<h1 className="headline-semi-large-font">Press about us</h1>
 				</div>
-				<div className={styles.pressCarousel}>
-					<Swiper
-						slidesPerView={isMobileOrTabletWidth() ? 'auto' : slidesPerView}
-						slidesPerGroup={slidesPerView}
-						className={styles.pressCarousel__swiper}
-						spaceBetween={isMobileWidth() ? 12 : 24}
-						speed={1000}
-						cssMode={!isMobileOrTabletWidth()}
-					>
-						{PRESS.map((link, index) => (
-							<SwiperSlide key={link.href} className={`${styles.swiperSlide} ${isMobileOrTabletWidth() && index === 0 ? styles.first : '' }`}>
-								<div className={styles.swiperSlide__header}>
-									<Image
-										alt=""
-										className={styles.swiperSlide__header__icon}
-										style={link.bigStyle}
-										desktop={link.icon}
-										desktopWebp={link.iconWebp}
-									/>
+				<SwiperComponent
+					slide={(i) => (
+						<>
+							<div className={styles.swiperSlide__header}>
+								<Image
+									alt=""
+									className={styles.swiperSlide__header__icon}
+									style={PRESS[i - 1].bigStyle}
+									desktop={PRESS[i - 1].icon}
+									desktopWebp={PRESS[i - 1].iconWebp}
+								/>
+							</div>
+							<div className={styles.swiperSlide__content}>
+								<div className={styles.swiperSlide__content__text}>
+									{PRESS[i - 1].text}
 								</div>
-								<div className={styles.swiperSlide__content}>
-									<div className={styles.swiperSlide__content__text}>
-										{link.text}
-									</div>
-									<Button
-										onClick={goToSite(link.href)}
-										classNames={[styles.swiperSlide__content__button]}
-										buttonType="transparent"
-										size="small"
-										heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
-										width={isMobileWidth() ? 114 : 183}
-									>
-										see more
-									</Button>
-								</div>
-							</SwiperSlide>
-						))}
-						<span slot="wrapper-end" className={styles.swiperEnd} />
-						<Controls totalSlides={PRESS.length} totalSlidesPerView={slidesPerView} />
-					</Swiper>
-				</div>
-			</Wrapper>
+								<Button
+									onClick={goToSite(PRESS[i - 1].href)}
+									classNames={[styles.swiperSlide__content__button]}
+									buttonType="transparent"
+									size="small"
+									heightToWidth={isMobileWidth() ? 'xhigh' : 'default'}
+									width={isMobileWidth() ? 114 : 183}
+								>
+									see more
+								</Button>
+							</div>
+						</>
+					)}
+					slideClass={styles.swiperSlide}
+					swiperClass={styles.swiper}
+					slidesPerView={slidesPerView}
+					totalSlides={PRESS.length}
+					spaceBetween={isMobileWidth() ? 12 : 24}
+				/>
+			{/* </Wrapper> */}
 		</section>
 	);
 };
