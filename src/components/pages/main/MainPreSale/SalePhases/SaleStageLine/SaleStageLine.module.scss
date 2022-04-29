@@ -6,7 +6,7 @@
     overflow-x: scroll;
     overflow-y: hidden;
     white-space: nowrap;
-    padding: 42px 0px 100px;
+    padding: 55px 0px 100px;
     -webkit-overflow-scrolling: touch;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -22,39 +22,29 @@
             }
 
             &.right {
+                width: 14px;
                 @include respond-to($tablet) {
-                    margin-left: -1px;
                     width: 1px;
-                }
-                @include respond-to($mobile) {
-                    margin-left: -11px;
-                }
-            }
-        }
-
-        .stageBox {
-            @include respond-to($tablet) {
-                &.first {
-                    margin-left: -2px;
-                }
-            }
-
-            @include respond-to($mobile) {
-                &.first {
-                    margin-left: -12px;
                 }
             }
         }
     }
     &.noScroll {
         overflow: visible;
-        width: 258px;
         padding: 61px 0px 20px;
-        @include respond-to($tablet) {
-            width: 228px;
-        }
-        @include respond-to($mobile) {
-            width: 208px;
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            grid-gap: unset;
+            .stageBox {
+                margin-right: 16px;
+                &:last-child {
+                    margin-right: 0;
+                }
+            }
+            .activeBox {
+                margin-right: 0;
+            }
         }
     }
 }
@@ -199,7 +189,7 @@
         display: flex;
         position: relative;
         width: 48px;
-        height: 48px;
+        height: 38px;
         align-items: center;
         justify-content: center;
         opacity: 0.5;
@@ -207,6 +197,7 @@
 
         svg {
             transition: fill 0.2s ease-in;
+            height: 13px;
         }
 
         &:hover {
@@ -233,18 +224,21 @@
         align-items: center;
 
         .progressPoint {
-            width: 10px;
-            height: 10px;
+            width: 8.5px;
+            height: 8.5px;
             transform: rotate(45deg);
             background-color: rgba(255, 196, 4, 0.5);;
-            margin: 0 10px;
+            margin-right: 12px;
             transition: background-color 0.2s ease-in;
+            &:last-child {
+                margin-right: 0;
+            }
 
             &.activeProgressPoint {
-                width: 16px;
-                height: 16px;
-                max-width: 16px;
-                max-height: 16px;
+                width: 13px;
+                height: 13px;
+                max-width: 13px;
+                max-height: 13px;
                 background: #FFC404;
             }
         }

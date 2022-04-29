@@ -103,7 +103,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 					<div className={style.fakeItem} aria-id="fake-item-left" />
 					{stages.map((stage, index) => (
 						<div
-							className={cx(style.stageBox, !index ? style.first : '')}
+							className={cx(style.stageBox, !index && style.first, !!stage.isActive && style.activeBox)}
 							id={stage.state === ESaleStageState.Live || stage.isActive ? `liveWrapper${id || ''}` : ''}
 							ref={stage.isActive ? activeElement : passiveElement}
 							style={{
