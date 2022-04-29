@@ -38,9 +38,6 @@
             grid-gap: unset;
             .stageBox {
                 margin-right: 16px;
-                &:last-child {
-                    margin-right: 0;
-                }
             }
             .activeBox {
                 margin-right: 0;
