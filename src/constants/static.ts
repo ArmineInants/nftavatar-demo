@@ -5,6 +5,7 @@ import profilePoster from 'static/images/profile_poster.jpeg';
 import { langService } from 'services/LangService';
 
 import timesScreenVideo from 'static/videos/Novatar_TimeSquare.mp4';
+import timesScreenMobileVideo from 'static/videos/Novatar_TimeSquare_mobile.mp4';
 import timesScreenPoster from 'static/images/timesPoster.jpg';
 import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
@@ -22,6 +23,7 @@ export const mainScreenMobileVideoPath = `${staticHost}/MainPage_mobile.mp4`;
 export const mainScreenVideoPoster = mainScreenPoster;
 
 export const timesVideoPath = timesScreenVideo;
+export const timesMobileVideoPath = timesScreenMobileVideo;
 export const timesVideoPoster = timesScreenPoster;
 export const timesVideoPosterModal = timesScreenPosterModal;
 export const profileVideoPath = profileVideo;
