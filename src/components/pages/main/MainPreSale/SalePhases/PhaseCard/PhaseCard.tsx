@@ -42,10 +42,10 @@ export const PhaseCard: React.FC<IPhaseCardProps> = ({
                         mobileWebp={mobileImageWebp}
                     />
                 </div>
-                {state === ESaleStageState.Live && stages && (
+                {state !== ESaleStageState.Pending && stages && (
                   <SaleStageLine
                     stages={stages}
-                    hidden
+                    hidden={state === ESaleStageState.Live}
                   />
                 )}
                 <div className={style.bottomBlock}>
