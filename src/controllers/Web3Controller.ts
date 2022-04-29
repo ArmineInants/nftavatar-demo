@@ -158,7 +158,8 @@ class Web3Controller {
 		this.selectedWalletName = walletName;
 
 		if ((provider === EProviders.Common && !window['ethereum'] && !isMobileOrTablet())
-		|| (walletName === EWalletName.Metamask && window?.ethereum?.isMetaMask)) {
+		// || (walletName === EWalletName.Metamask && !window?.ethereum?.isMetaMask)
+		) {
 			controller.registration.openMetaMaskInstructions();
 			controller.isGlobalLoading = false;
 			return;
