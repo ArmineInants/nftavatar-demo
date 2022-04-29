@@ -13,19 +13,17 @@ import { AvatarReservation } from './AvatarReservation/AvatarReservation';
 import { JoinUs } from './JoinUs/JoinUs';
 import { Gens } from './Gens/Gens';
 import { ChooseAge } from './ChooseAge/ChooseAge';
-import { Gallery } from './ListScroller/Gallery';
+import { Gallery } from './Gallery/Gallery';
 import { SocialMedia } from './SocialMedia/SocialMedia';
 import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
 import { VerifiedAddress } from './VerifiedAddress/VerifiedAddress';
 import { SalePhases } from './SalePhases/SalePhases';
-import SalePhasesMini from './SalePhasesMini';
 import { Specialness } from './Specialness/Specialness';
 
 export const MainPreSale: React.FC = () => {
 	return (
 		<div className={styles.main}>
 			<MainScreen />
-			<SalePhasesMini />
 			<NovatarInBlue />
 			<PressCarousel />
 			<Specialness />

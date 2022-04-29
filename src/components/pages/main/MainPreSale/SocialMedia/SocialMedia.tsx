@@ -31,7 +31,6 @@ export const SocialMedia: React.FC = () => {
 	// const slideContentWidth = 1032;
 
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
-	const [currentScrollLeft, setCurrentScrollLeft] = useState(0);
 	
 	const slide = (side: 'left' | 'right') => {
 		if (!sliderElement?.current) return;
@@ -47,9 +46,8 @@ export const SocialMedia: React.FC = () => {
 		});
 	};
 
-	const throttledSetCurrentActivePoint = throttle((activePoint: number, scrollLeft) => {
+	const throttledSetCurrentActivePoint = throttle((activePoint: number) => {
 		setCurrentActivePoint(activePoint);
-		setCurrentScrollLeft(scrollLeft);
 	}, 50);
 
 	const onScroll = (e: any) => {
@@ -58,7 +56,7 @@ export const SocialMedia: React.FC = () => {
 
 		const scrollableWidth = isMobileWidth() ? 344 : wrapperWidth / 6;
 		let activePoint = 0;
-		if (scrollLeft > 0 && scrollableWidth >= scrollLeft) {
+		if (scrollLeft > scrollableWidth/3 && scrollableWidth >= scrollLeft) {
 			activePoint = 1;
 		}
 		if (scrollableWidth < scrollLeft) {
@@ -70,10 +68,9 @@ export const SocialMedia: React.FC = () => {
 		if (scrollLeft > 700) {
 			e.target.scrollLeft = 700;
 			setCurrentActivePoint(activePoint);
-			setCurrentScrollLeft(700);
 			return;
 		}
-		throttledSetCurrentActivePoint(activePoint, scrollLeft);
+		throttledSetCurrentActivePoint(activePoint);
 	};
 
 	useEffect(() => {
@@ -244,9 +241,9 @@ export const SocialMedia: React.FC = () => {
 								className={cx(
 									style.navigationButton,
 									style.navLeft,
-									currentScrollLeft > 0 && style.navActive
+									currentActivePoint > 0 && style.navActive
 								)}
-								onClick={() => currentScrollLeft > 0 && slide('left')}
+								onClick={() => currentActivePoint > 0 && slide('left')}
 							>
 								<ArrowIcon />
 							</div>

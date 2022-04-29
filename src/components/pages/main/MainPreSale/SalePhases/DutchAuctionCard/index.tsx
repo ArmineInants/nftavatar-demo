@@ -2,7 +2,6 @@ import React from 'react';
 import cx from 'classnames';
 
 import { ESaleStageState, IPhase, IPhaseStep } from 'controllers/presale/ReserveController';
-import { numberWithSpaces } from 'utils/numbers';
 
 import { SaleStageLine } from '../SaleStageLine/SaleStageLine';
 import style from './DutchAuctionCard.module.scss';
@@ -26,21 +25,11 @@ const DutchAuctionCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]}> = ({
       <div className={style.dutchAuctionCard__cardInner__avatarWrap} />
       {stages && <SaleStageLine stages={stages} />}
       <div className={style.dutchAuctionCard__cardInner__bottomBlock}>
-        <div className={style.dutchAuctionCard__cardInner__bottomBlock__status}>
-          {
-            state === ESaleStageState.Pending
-              ? 'soon...'
-              : 'live'
-          }
-        </div>
         <div className={style.dutchAuctionCard__cardInner__bottomBlock__phaseTitle}>
           Dutch Auction
         </div>
-        <div className={style.dutchAuctionCard__cardInner__bottomBlock__number}>
-          {numberWithSpaces(quantity)}
-        </div>
-        <div className={style.dutchAuctionCard__cardInner__bottomBlock__text}>
-          Novatars
+        <div className={style.dutchAuctionCard__cardInner__bottomBlock__status}>
+          soon...
         </div>
         <div className={style.dutchAuctionCard__cardInner__bottomBlock__price}>
           {`${startPrice} eth`}

@@ -2,8 +2,7 @@ import React, {useRef, useState } from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
-import { AvatarCard } from 'components/novatar/NovatarStubCardScroller/AvatarCard';
-import style from 'components/pages/main/MainPreSale/ListScroller/List.module.scss';
+import style from './SwiperSemiConstrained.module.scss';
 import { map, range } from 'lodash';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
@@ -14,30 +13,34 @@ export enum EGalleryType {
 	adult = 'adult',
 }
 
-interface IGalleryList {
-	type: EGalleryType;
+interface ISwiperSemiConstrained {
+	slide: (i: number) => React.ReactNode;
+	slidesPerView?: number;
+	cardCount: number;
+	spaceBetween?: number;
+	pointsCount?: number;
+	swiperClass?: string;
+	className?: string;
 }
 
-const cardsCount = {
-	adult: 42,
-	children: 16,
-};
-const pointsCount = 5;
-const itemsToScroll = isMobileOrTabletWidth() ? 1 : 2
-const gap = isMobileOrTabletWidth() ? 12 : 24;
-
-export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
-	const cardCount = cardsCount[type];
-	const totalSlides = cardCount / itemsToScroll;
+export const SwiperSemiConstrained: React.FC<ISwiperSemiConstrained> = observer(({
+	slide,
+	slidesPerView = isMobileOrTabletWidth() ? 1 : 2,
+	spaceBetween = isMobileOrTabletWidth() ? 12 : 24,
+	cardCount,
+	pointsCount = 5,
+	className,
+}) => {
+	const totalSlides = cardCount / slidesPerView;
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const sliderNavElement = useRef<HTMLDivElement>(null);
 	const [currentActivePoint, setCurrentActivePoint] = useState(1);
 
-	const slide = (side: 'left' | 'right') => {
+	const onSlide = (side: 'left' | 'right') => {
 		if (!(sliderElement?.current && sliderContentWrapper?.current)) return;
 		const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
-		const scrollWidth = (wrapperWidth + gap) * itemsToScroll;
+		const scrollWidth = (wrapperWidth + spaceBetween) * slidesPerView;
 		const newScroll = side === 'right' ? (currentActivePoint - 1) * scrollWidth + scrollWidth : (currentActivePoint - 1) * scrollWidth - scrollWidth;
 
 		sliderElement.current.scrollTo({
@@ -63,7 +66,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 		if (!sliderElement?.current || !sliderContentWrapper.current) return;
 			const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
 			const scrollLeft = sliderElement.current.scrollLeft;
-			const scrollableWidth = (wrapperWidth + gap) * itemsToScroll;
+			const scrollableWidth = (wrapperWidth + spaceBetween) * slidesPerView;
 			const percent = (scrollLeft / scrollableWidth) / 100;
 			const pointPercent = 100 * percent;
 			let activePoint = (Math.round(pointPercent) + 1) || 1;
@@ -100,22 +103,12 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 	}
 
 	return (
-		<section className={style.section}>
+		<section className={cx(style.section, className)}>
 			<div className={style.novatarList}>
 				<div className={style.sliderList} ref={sliderElement} onScroll={onScroll}>
 					<ConstrainedBox wrapperClass={style.sliderConstraintWrapper}>
 						<div className={style.sliderConstraintInner} ref={sliderContentWrapper}>
-							{range(1, cardCount + 1).map((i) => {
-								return (
-									<AvatarCard
-										skin={i}
-										key={i}
-										id={i}
-										className={style.sliderItem}
-										children={type === EGalleryType.children}
-									/>
-								);
-							})}
+							{range(1, cardCount + 1).map((i) => slide(i))}
 						</div>
 					</ConstrainedBox>
 				</div>
@@ -128,7 +121,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 							style.navLeft,
 							currentActivePoint > 1 && style.navActive
 						)}
-						onClick={() => currentActivePoint > 1 && slide('left')}
+						onClick={() => currentActivePoint > 1 && onSlide('left')}
 					>
 						<ArrowIcon />
 					</div>
@@ -157,7 +150,7 @@ export const GalleryList: React.FC<IGalleryList> = observer(({type}) => {
 							style.navRight,
 							currentActivePoint < totalSlides && style.navActive
 						)}
-						onClick={() => currentActivePoint < totalSlides && slide('right')}
+						onClick={() => currentActivePoint < totalSlides && onSlide('right')}
 					>
 						<ArrowIcon />
 					</div>

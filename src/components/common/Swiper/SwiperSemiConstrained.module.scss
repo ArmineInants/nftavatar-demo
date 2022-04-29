@@ -6,47 +6,12 @@
     & * {
         user-select: none;
     }
-	@include respond-to($mobile) {
-		padding-top: 10px;
-		padding-bottom: 0;
-	}
-
-	.sectionHeader {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-
-		.title {
-			position: relative;
-			z-index: 1;
-			text-align: left;
-			font-size: 64px;
-			line-height: 70px;
-			font-weight: 500;
-			@include respond-to($mobile) {
-				font-size: 34px;
-				line-height: 38px;
-			}
-		}
-	}
 
 	.novatarList {
 		margin: 60px 0 40px;
-		// position: relative;
 
 		@include respond-to($mobile) {
 			margin: 12px 0 22px 0;
-		}
-	}
-	
-
-	.buttonWrapper {
-		width: 270px;
-		margin: auto;
-		z-index: 99;
-
-		@include respond-to($mobile) {
-			width: 100%;
 		}
 	}
 
@@ -95,7 +60,6 @@
 		}
 	
 		.progressBar {
-			// padding: 0px 24px;
 			display: flex;
 			justify-content: center;
 			align-items: center;
@@ -123,9 +87,7 @@
 }
 
 .sliderList {
-
 	overflow: visible;
-
 	display: block;
 	padding: 20px 16px;
 	overflow-x: scroll;
@@ -154,7 +116,7 @@
 			width: 400px;
 			height: 400px;
 
-			.sliderItem {
+			& > div {
 				transition: transform 0.2s ease-in;
 				cursor: pointer;
 				&:last-child {
@@ -248,26 +210,5 @@
 				}
 			}
 		}
-	}
-}
-
-.mainSection {
-	@include respond-to($tablet) {
-		margin-top: 100px;
-	}
-
-	@include respond-to($mobile) {
-		margin-top: 50px;
-	}
-}
-.adultBlock {
-	margin-top: 96px;
-
-	@include respond-to($tablet) {
-		margin-top: 66px;
-	}
-
-	@include respond-to($mobile) {
-		margin-top: 60px;
 	}
 }
