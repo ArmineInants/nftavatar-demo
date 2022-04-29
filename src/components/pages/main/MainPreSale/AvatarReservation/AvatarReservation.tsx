@@ -23,7 +23,7 @@ import outlineFinishedIconTab from './components/outline-finished-tablet.svg';
 import outlineFinishedIconMob from './components/outline-finished-mobile.svg';
 import outlineIconTab from './components/outline-tablet.svg';
 import outlineIconMob from './components/outline-mobile.svg';
-// import presaleAvatar from './components/presale-avatar.png';
+import presaleAvatar from './components/presale-avatar.png';
 import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
@@ -195,79 +195,77 @@ export const AvatarReservation: React.FC = observer(() => {
 						<div className={style.furtherSales__square} />
 					</div>
 
-					{status !== ESaleStageState.Live &&
-						<div className={style.center}>
-							<div className={style.leftBlock}>
-								<div className={style.leftBlock__content}>
-									<div className={style.leftBlock__content__value}>
-										{stageLeft}
-									</div>
-									<div className={style.leftBlock__content__label}>
-										{isSoon ? (
-											<>
-												Novatars will be
-												<br />
-												available soon...
-											</>
-										) : (
-											<>
-												Novatars
-												<br />
-												are available
-											</>
-										)}
-									</div>
+					<div className={style.center}>
+						<div className={style.leftBlock}>
+							<div className={style.leftBlock__content}>
+								<div className={style.leftBlock__content__value}>
+									{stageLeft}
+								</div>
+								<div className={style.leftBlock__content__label}>
+									{isSoon ? (
+										<>
+											Novatars will be
+											<br />
+											available soon...
+										</>
+									) : (
+										<>
+											Novatars
+											<br />
+											are available
+										</>
+									)}
 								</div>
 							</div>
-
-							<div className={style.rightBlock}>
-								{
-									status === ESaleStageState.Pending && (
-										<>
-											<div className={style.rightBlock__header}>
-												<span className={'accentText'}>
-													{date}
-												</span>
-												{` ${time} PM EST`}
-											</div>
-											<Timer
-												title={''}
-												deadlineDate={presaleDate}
-												theme="default"
-												isReminderVisible={false}
-												showStage={false}
-												noBackground
-												compact
-											/>
-										</>
-									)
-								}
-								{/* {
-									status === ESaleStageState.Live && (
-										<>
-											<div className={style.rightBlock__liveIllustration}>
-												<div
-													className={style.rightBlock__liveIllustration__image}
-													style={{ backgroundImage: `url(${presaleAvatar})` }}
-												/>
-												<div className={style.rightBlock__liveIllustration__blockBlur}>
-													<div className={style.rightBlock__liveIllustration__blockBlur__blur} />
-												</div>
-											</div>
-											<div className={style.rightBlock__liveContent}>
-												<div className={style.rightBlock__liveContent__text}>
-													Phase {activePhase} is
-													<div className={style.rightBlock__liveContent__text__live}>
-														live
-													</div>
-												</div>
-											</div>
-										</>
-									)
-								} */}
-							</div>
 						</div>
-					}
+
+						<div className={style.rightBlock}>
+							{
+								status === ESaleStageState.Pending && (
+									<>
+										<div className={style.rightBlock__header}>
+											<span className={'accentText'}>
+												{date}
+											</span>
+											{` ${time} PM EST`}
+										</div>
+										<Timer
+											title={''}
+											deadlineDate={presaleDate}
+											theme="default"
+											isReminderVisible={false}
+											showStage={false}
+											noBackground
+											compact
+										/>
+									</>
+								)
+							}
+							{
+								status === ESaleStageState.Live && (
+									<>
+										<div className={style.rightBlock__liveIllustration}>
+											<div
+												className={style.rightBlock__liveIllustration__image}
+												style={{ backgroundImage: `url(${presaleAvatar})` }}
+											/>
+											<div className={style.rightBlock__liveIllustration__blockBlur}>
+												<div className={style.rightBlock__liveIllustration__blockBlur__blur} />
+											</div>
+										</div>
+										<div className={style.rightBlock__liveContent}>
+											<div className={style.rightBlock__liveContent__text}>
+												Phase {activePhase} is
+												<div className={style.rightBlock__liveContent__text__live}>
+													live
+												</div>
+											</div>
+										</div>
+									</>
+								)
+							}
+						</div>
+					</div>
 				</div>
 			</ConstrainedBox>
 		</section>
@@ -298,6 +296,12 @@ export const AvatarReservation: React.FC = observer(() => {
 					<div className={style.block__content}>
 						<div className={style.upperText}>
 							Get your novatar
+							<div className={style.infoBtn}>
+								<span>?</span>
+								<div className={classNames(style.infoTultip)}>
+									Your baby-NFT will appear on your Wallet only after Minting (free for you, only gas will be required). This is a standard approach for sales in the NFT sphere and we guarantee that you will receive your Novatar after you mint it later on.
+								</div>
+							</div>
 						</div>
 						<div className={style.price}>
 							{`${currentSale.price} ETH`}
@@ -350,15 +354,13 @@ export const AvatarReservation: React.FC = observer(() => {
 									>
 										Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH
 									</Button>
-									{status !== ESaleStageState.Live &&
-										<p className={style.novatarsLeft}>
-											<span className={'accentText'}>{stageLeft} </span>
-											{isSoon
-												? 'Novatars will be available soon...'
-												: 'Novatars are available'
-											}
-										</p>
-									}
+									<p className={style.novatarsLeft}>
+										<span className={'accentText'}>{stageLeft} </span>
+										{isSoon
+											? 'Novatars will be available soon...'
+											: 'Novatars are available'
+										}
+									</p>
 								</>
 							) : (
 								<>

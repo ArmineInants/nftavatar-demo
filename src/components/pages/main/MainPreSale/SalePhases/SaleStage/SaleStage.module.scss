@@ -179,13 +179,12 @@
     }
     .liveTitle {
         display: flex;
-        align-items: center;
         font-weight: 700;
-        font-size: 36px;
-        line-height: 29px;
+        font-size: 18px;
+        line-height: 11px;
         .round {
-            width: 16px;
-            height: 16px;
+            width: 8px;
+            height: 8px;
             background: #FF0404;
             margin-right: 4px;
             border-radius: 50%;

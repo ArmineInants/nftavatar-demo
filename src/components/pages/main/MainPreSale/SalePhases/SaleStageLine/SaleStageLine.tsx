@@ -16,6 +16,7 @@ interface ISaleStageLine {
 	stages: IPhaseStep[];
 	id?: string;
 	forMainPage?: boolean;
+	hidden?: boolean;
 }
 const centalizeSalesCards = (id?: string) => {
 	const stagesWrapper = document.getElementById(`stages-wrapper${id || ''}`);
@@ -34,7 +35,7 @@ const centalizeSalesCards = (id?: string) => {
 
 const pointsCount = 4;
 
-export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMainPage, id }) => {
+export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMainPage, id, hidden = false }) => {
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
 	const activeElement = useRef<HTMLDivElement>(null);
@@ -92,6 +93,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				className={cx(style.scrollWrapper, {
 					[style.notFullScreen]: !forMainPage,
 					[style.fullScreen]: forMainPage,
+					[style.noScroll]: hidden,
 				})}
 				id={`stages-wrapper${id || ''}`}
 				ref={sliderElement}
@@ -104,6 +106,9 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 							className={cx(style.stageBox, !index ? style.first : '')}
 							id={stage.state === ESaleStageState.Live || stage.isActive ? `liveWrapper${id || ''}` : ''}
 							ref={stage.isActive ? activeElement : passiveElement}
+							style={{
+								display: !hidden || stage.isActive || (stages[index + 1] && stages[index + 1].isActive) ? 'flex' : 'none',
+							}}
 						>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
 								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last, (stages[index + 1].state === ESaleStageState.SoldOut) && index === stages.length - 2 && style.lastSold)}>
@@ -136,7 +141,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				</div>
 
 			</div>
-			{!isMobileOrTabletWidth() && !forMainPage && !!showNavigation  && (
+			{!isMobileOrTabletWidth() && !forMainPage && !!showNavigation  && !hidden && (
 				<ConstrainedBox wrapperClass={style.navigation}>
 					<div className={style.navigationWrapper}>
 						<div

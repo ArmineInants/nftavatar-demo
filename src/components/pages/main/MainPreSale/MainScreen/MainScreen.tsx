@@ -102,7 +102,7 @@ export const MainScreen: React.FC = observer(() => {
 										</div>
 										<div className={style.secondRow}>
 											{
-												isSoon ? 'The sales will' : `The Sales of Novatars are`
+												isSoon ? 'The sales will' : `The Sales of ${currentSale.quantity} Novatars are`
 											}
 											<span className={style.live}>
 												{	isSoon ? ' start soon' : ' NOW LIVE!'}
