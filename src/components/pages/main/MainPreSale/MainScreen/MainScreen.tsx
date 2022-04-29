@@ -182,7 +182,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 					<div className={style.videoContainer}>
-						NOVATAR-445						<video
+						<video
 							id="promoVideo"
 							autoPlay
 							muted={true}
