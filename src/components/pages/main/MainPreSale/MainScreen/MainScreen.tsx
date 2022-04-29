@@ -182,35 +182,18 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 					</div>
 					<div className={style.videoContainer}>
-						{
-							isMobileWidth() ? (
-								<video
-									id="promoVideo"
-									autoPlay
-									muted={true}
-									loop
-									controls={false}
-									preload="metadata"
-									poster={mainScreenVideoPoster}
-									playsInline
-								>
-									<source src={mainScreenMobileVideoPath} type="video/mp4" />
-								</video>
-							) : (
-								<video
-									id="promoVideo"
-									autoPlay
-									muted={true}
-									loop
-									controls={false}
-									preload="metadata"
-									poster={mainScreenVideoPoster}
-									playsInline
-								>
-									<source src={mainScreenVideoPath} type="video/mp4" />
-								</video>
-							)
-						}
+						NOVATAR-445						<video
+							id="promoVideo"
+							autoPlay
+							muted={true}
+							loop
+							controls={false}
+							preload="metadata"
+							poster={mainScreenVideoPoster}
+							playsInline
+						>
+							<source src={isMobileWidth() ? mainScreenMobileVideoPath : mainScreenVideoPath} type="video/mp4" />
+						</video>
 					</div>
 				</ConstrainedBox>
 			</div>
