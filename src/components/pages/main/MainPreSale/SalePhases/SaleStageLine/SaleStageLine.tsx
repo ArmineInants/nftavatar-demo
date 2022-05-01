@@ -49,7 +49,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 		if (sliderContentWrapper.current && sliderElement.current && sliderContentWrapper.current.scrollWidth > sliderElement.current.offsetWidth) {
 			setShowNavigation(true);
 		}
-	}, [sliderContentWrapper.current, sliderElement.current]);
+	}, [currentSale.price]);
 
 	useEffect(() => {
 		if (sliderElement.current && activeElement.current) {
@@ -85,7 +85,6 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 		const currentActivePoint = scrollLeft === 0 ? 0 : Math.floor(percent / pointPercent) + 1;
 		throttledSetCurrentActivePoint(clamp(currentActivePoint, 0, pointsCount), scrollLeft);
 	};
-
 
 	return (
 		<>
