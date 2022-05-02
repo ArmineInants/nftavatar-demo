@@ -25,8 +25,8 @@ const centalizeSalesCards = (id?: string) => {
 		stagesWrapper.scrollLeft = 0;
 		stagesWrapper.scrollTo({
 			left:
-				liveWrapper.offsetLeft +
-				stagesWrapper.offsetLeft +
+				liveWrapper.offsetLeft + 
+				stagesWrapper.offsetLeft -
 				liveWrapper.offsetWidth / 2 -
 				stagesWrapper.offsetWidth / 2,
 		});
@@ -92,7 +92,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				className={cx(style.scrollWrapper, {
 					[style.notFullScreen]: !forMainPage,
 					[style.fullScreen]: forMainPage,
-					[style.noScroll]: hidden,
+					[style.noScroll]: hidden ,
 				})}
 				id={`stages-wrapper${id || ''}`}
 				ref={sliderElement}
@@ -106,7 +106,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 							id={stage.state === ESaleStageState.Live || stage.isActive ? `liveWrapper${id || ''}` : ''}
 							ref={stage.isActive ? activeElement : passiveElement}
 							style={{
-								display: !hidden || stage.isActive || (stages[index + 1] && stages[index + 1].isActive) ? 'flex' : 'none',
+								display: !hidden || stage.isActive || stage.state === ESaleStageState.SoldOut ? 'flex' : 'none',
 							}}
 						>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
@@ -140,7 +140,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				</div>
 
 			</div>
-			{!isMobileOrTabletWidth() && !forMainPage && !!showNavigation  && !hidden && (
+			{!isMobileOrTabletWidth() && !forMainPage && !!showNavigation && (
 				<ConstrainedBox wrapperClass={style.navigation}>
 					<div className={style.navigationWrapper}>
 						<div
