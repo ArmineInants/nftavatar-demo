@@ -62,7 +62,7 @@ export const SwiperSemiConstrained: React.FC<ISwiperSemiConstrained> = observer(
 		}
 	}
 
-	const onScroll = (e: any) => {
+	const onScroll = () => {
 		if (!sliderElement?.current || !sliderContentWrapper.current) return;
 			const wrapperWidth = sliderContentWrapper.current.getBoundingClientRect().width;
 			const scrollLeft = sliderElement.current.scrollLeft;
