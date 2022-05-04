@@ -100,6 +100,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				className={cx(style.scrollWrapper, {
 					[style.notFullScreen]: !forMainPage,
 					[style.fullScreen]: forMainPage,
+					[style.noScroll]: hidden,
 				})}
 				ref={sliderElement}
 				onScroll={onScroll}
