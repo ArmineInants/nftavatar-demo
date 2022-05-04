@@ -388,6 +388,7 @@
             text-transform: uppercase;
             color: #fff;
             white-space: nowrap;
+            align-items: center;
 
             &__status {
                 display: flex;
@@ -397,10 +398,13 @@
                 position: relative;
                 color: #FFC404;
                 font-weight: 700;
+                position: relative;
 
                 &__outline {
                     position: absolute;
                     z-index: 1;
+                    top: -16px;
+                    left: -16px;
 
                     &__icon {
                         max-width: 315px;
@@ -771,6 +775,11 @@
                 &__status {
                     margin-left: 14px;
 
+                    &__outline {
+                        top: -8px;
+                        left: -13px;
+                    }
+
                     &__outline__icon {
                         max-width: 211px;
                     }
@@ -794,7 +803,8 @@
                     flex-direction: column;
 
                     &__status__outline__icon {
-                        max-width: 115px;
+                        max-width: 131px;
+                        width: 131px;
                     }
                 }
             }
@@ -806,6 +816,10 @@
                 line-height: 48px;
 
                 &__status {
+                    &__outline {
+                        top: -5px;
+                        left: -13px;
+                    }
                     &__outline__icon {
                         max-width: 141px;
                     }
