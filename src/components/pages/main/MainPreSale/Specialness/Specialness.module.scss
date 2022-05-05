@@ -181,7 +181,7 @@ $gap: 24px;
             line-height: 45px;
         }
     }
-    p {
+    .description {
         font-family: 'Inter';
         font-weight: 400;
         font-size: 20px;
@@ -227,7 +227,7 @@ $gap: 24px;
             line-height: 36px;
         }
     }
-    p {
+    .description {
         margin-top: 20px;
         font-family: 'Inter';
         font-size: 20px;
@@ -276,7 +276,7 @@ $gap: 24px;
         @include respond-to($watch) {
             padding: 0 0px 24px;
         }
-        p {
+        .description {
             text-align: center;
         }
         .row1, .row2 {
@@ -421,7 +421,7 @@ $gap: 24px;
                 text-align: center;
             }
         }
-        p {
+        .description {
             max-width: 288px;
             @include respond-to($tablet) {
                 max-width: 99%;

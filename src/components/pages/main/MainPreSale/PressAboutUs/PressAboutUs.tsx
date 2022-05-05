@@ -4,7 +4,7 @@ import 'swiper/swiper.min.css';
 import 'swiper/modules/navigation/navigation.min.css';
 import 'swiper/modules/grid/grid.min.css';
 
-// import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import Image from 'components/common/Image';
 import { isMobileWidth, isMobileOrTabletWidth } from 'utils/responsive';
@@ -20,12 +20,12 @@ export const PressAboutUs: React.FC = () => {
 	};
 
 	// @ts-ignore
-	// const Wrapper = ({ children }) =>
-	// 	isMobileOrTabletWidth() ? children : <ConstrainedBox>{children}</ConstrainedBox>;
+	const Wrapper = ({ children }) =>
+		isMobileOrTabletWidth() ? children : <ConstrainedBox>{children}</ConstrainedBox>;
 
 	return (
 		<section className={styles.section}>
-			{/* <Wrapper> */}
+			<Wrapper>
 				<div className={styles.section__header} id={'pressAboutUs'}>
 					<h1 className="headline-semi-large-font">Press about us</h1>
 				</div>
@@ -64,7 +64,7 @@ export const PressAboutUs: React.FC = () => {
 					totalSlides={PRESS.length}
 					spaceBetween={isMobileWidth() ? 12 : 24}
 				/>
-			{/* </Wrapper> */}
+			</Wrapper>
 		</section>
 	);
 };
