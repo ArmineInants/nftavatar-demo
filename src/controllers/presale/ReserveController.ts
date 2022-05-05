@@ -345,10 +345,10 @@ export class ReservesController {
 		const { walletId } = this.root.currentUser;
 		if (walletId) {
 			await this.getPresales();
-
+			
 			if (this.currentSale.isSoon) {
 				this.root.toast.makeToast(
-					'There are no Novatars left in this sales phase, stay turned to get your Novatar in the next round!',
+					this.presale.price === 0.19 ? 'There are no Novatars left in this sales round, stay tuned to get your Novatar in the next round coming soon!' : 'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
 					'warning'
 				);
 				return;
@@ -356,7 +356,7 @@ export class ReservesController {
 
 			if (this.presale.left < 1) {
 				this.root.toast.makeToast(
-					'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
+					this.presale.price === 0.19 ? 'There are no Novatars left in this sales round, stay tuned to get your Novatar in the next round coming soon!' : 'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
 					'warning'
 				);
 				return;
