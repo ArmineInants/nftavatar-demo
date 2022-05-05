@@ -70,7 +70,7 @@ export const Specialness: React.FC = () => {
 					<div className={cx(style.upperBlock, 'hidden-mobile')}>
 						<div className={style.infoBlock}>
 							<h2>Some Novatars will develop <br className={'show-tablet'} /><span className={'accentText'}>super rare</span> genes after the Reveal</h2>
-							<p>All Novatars are different - they vary in many ways, just like real people. But some Novatars will become more valuable and rare after the Reveal, due to their hidden genes!</p>
+							<div className={style.description}>All Novatars are different - they vary in many ways, just like real people. But some Novatars will become more valuable and rare after the Reveal, due to their hidden genes!</div>
 						</div>
 						<div className={style.imgBlock}>
 							<div className={style.imageLeft}>
@@ -109,7 +109,7 @@ export const Specialness: React.FC = () => {
 						<div className={style.block1}>
 							<div className={cx(style.number, 'show-mobile')}>1</div>
 							<h2>PROFESSION</h2>
-							<p>Only <span className={'accentText'}>12%</span> of Novatars will get <br />gene "Profession"</p>
+							<div className={style.description}>Only <span className={'accentText'}>12%</span> of Novatars will get <br />gene "Profession"</div>
 							<div className={style.row1}>
 								{professions.slice(0, 3).map((profession: any) => (
 									<div className={style.professionItem} key={profession.label}>
@@ -148,7 +148,7 @@ export const Specialness: React.FC = () => {
 							<div className={style.content}>
 								<div className={cx(style.number, 'show-mobile')}>2</div>
 								<h2>SEXUAL ORIENTATION</h2>
-								<p>Novatars celebrate diversity: <br className={'show-mobile'} />some will be <span className={'hidden-mobile'}>Homosexual, Bisexual, or Trans! </span><div className={style.orientation}><div>Homosexual</div><div>Bisexual</div><div>Trans</div></div>So be aware that your baby will <br />be <span className={'accentText'}>super special!</span></p>
+								<div className={style.description}>Novatars celebrate diversity: <br className={'show-mobile'} />some will be <span className={'hidden-mobile'}>Homosexual, Bisexual, or Trans! </span><div className={style.orientation}><div>Homosexual</div><div>Bisexual</div><div>Trans</div></div>So be aware that your baby will <br />be <span className={'accentText'}>super special!</span></div>
 							</div>
 						</div>
 

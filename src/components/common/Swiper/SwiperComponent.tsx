@@ -10,7 +10,6 @@ import { Controls } from './Controls/Controls';
 import styles from './SwiperComponent.module.scss';
 import cx from 'classnames';
 import { range } from 'lodash';
-import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 interface ISwiperProps {
 	slide: (i: number) => React.ReactNode;
@@ -30,30 +29,24 @@ export const SwiperComponent: React.FC<ISwiperProps> = ({
 	swiperClass,
 }) => {
 
-	// @ts-ignore
-	const Wrapper = ({ children }) =>
-		isMobileOrTabletWidth() ? children : <ConstrainedBox>{children}</ConstrainedBox>;
-
 	return (
 		<div className={styles.swiperWrapper}>
-			<Wrapper>
-				<Swiper
-					slidesPerView={isMobileOrTabletWidth() ? 'auto' : slidesPerView}
-					slidesPerGroup={slidesPerView}
-					className={cx(styles.swiper, swiperClass)}
-					spaceBetween={spaceBetween}
-					speed={1000}
-					cssMode={!isMobileOrTabletWidth()}
-				>
-					{range(1, totalSlides + 1).map((item) => (
-						<SwiperSlide key={item} className={cx(styles.swiperSlide, !!isMobileOrTabletWidth() && item === 1 && styles.first, slideClass)}>
-							{slide(item)}
-						</SwiperSlide>
-					))}
-					<span slot="wrapper-end" className={styles.swiperEnd} />
-					<Controls totalSlides={totalSlides} totalSlidesPerView={slidesPerView} />
-				</Swiper>
-			</Wrapper>
+			<Swiper
+				slidesPerView={isMobileOrTabletWidth() ? 'auto' : slidesPerView}
+				slidesPerGroup={slidesPerView}
+				className={cx(styles.swiper, swiperClass)}
+				spaceBetween={spaceBetween}
+				speed={1000}
+				cssMode={!isMobileOrTabletWidth()}
+			>
+				{range(1, totalSlides + 1).map((item) => (
+					<SwiperSlide key={item} className={cx(styles.swiperSlide, !!isMobileOrTabletWidth() && item === 1 && styles.first, slideClass)}>
+						{slide(item)}
+					</SwiperSlide>
+				))}
+				<span slot="wrapper-end" className={styles.swiperEnd} />
+				<Controls totalSlides={totalSlides} totalSlidesPerView={slidesPerView} />
+			</Swiper>
 		</div>
 	);
 };

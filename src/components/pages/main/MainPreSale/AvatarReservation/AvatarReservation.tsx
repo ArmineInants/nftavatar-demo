@@ -373,9 +373,9 @@ export const AvatarReservation: React.FC = observer(() => {
 									</div>
 									<p className={style.warning}>Maximum 5 Novatars</p>
 									<p className={style.youGot}>
-										<span className={'accentText'}>you got </span>
+										you got
 										<br />
-										5 Novatars
+									  <span className={'accentText'}>5 Novatars</span>
 									</p>
 									<p className={style.bottomText}>
 										You have reached the max limit of Novatars per wallet
