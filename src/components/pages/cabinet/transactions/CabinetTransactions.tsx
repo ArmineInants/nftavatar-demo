@@ -1,18 +1,30 @@
 import React from 'react';
 import { observer } from 'mobx-react-lite';
+import { Link } from 'react-router-dom';
 
 import { ContentLayout } from 'components/layout/contentLayout/ContentLayout';
 import { ERoute } from 'enum/route';
-import styles from 'components/pages/cabinet/transactions/CabinetTransactions.module.scss';
-import { TransactionList } from 'components/pages/cabinet/transactions/transactionList/TransactionList';
+import { EAsyncState } from 'enum/async';
 import { Button } from 'components/common/buttons/Button/Button';
-import { controller } from 'controllers/RootController';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { Link } from 'react-router-dom';
+import { controller } from 'controllers/RootController';
+
+import { TransactionList } from './transactionList/TransactionList';
+import styles from './CabinetTransactions.module.scss';
 
 export const CabinetTransactions: React.FC = observer(() => {
-	const { getTransactions } = controller.transactions;
-	const totalItems = getTransactions.length;
+	const {
+		getTransactions,
+		totalItems,
+		totalPages,
+		page,
+		transactionsState,
+		getTransactionsByPaginate,
+	} = controller.transactions;
+
+	const handlePageChange = (pageNumber: number) => {
+		getTransactionsByPaginate(pageNumber);
+	};
 
 	return (
 		<ConstrainedBox boxClass={styles.box}>
@@ -38,9 +50,13 @@ export const CabinetTransactions: React.FC = observer(() => {
 				wrapperClass={styles['transactions']}
 			>
 				{totalItems > 0 ? (
-					<>
-						<TransactionList transactions={getTransactions} />
-					</>
+					<TransactionList
+						transactions={getTransactions}
+						pageCount={totalPages}
+						currentPage={page}
+						onPageChange={handlePageChange}
+						isLoading={transactionsState === EAsyncState.PENDING}
+					/>
 				) : (
 					<div className={styles.noContentWrapper}>
 						<h1>Transactions</h1>
