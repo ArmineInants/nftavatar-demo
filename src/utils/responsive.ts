@@ -1,6 +1,14 @@
 import { mobile, tablet } from 'constants/CSS';
 import { isCoinbaseBrowser } from 'utils/browser';
 
+export const isWindowsOS = (): boolean => {
+	return /Win/i.test(navigator.appVersion);
+};
+
+export const isChrome = (): boolean => {
+	return /Chrome/i.test(navigator.userAgent);
+};
+
 export const isMobileOrTablet = (): boolean => {
 	return (
 		/(android|iphone|ipad|mobile)/i.test(navigator.userAgent) ||
