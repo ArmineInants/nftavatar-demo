@@ -27,7 +27,7 @@ export const handleWeb3Error = (e: { code: number; message: string } | any) => {
 
 	if (e.message.search('total allowed presale exceeded') !== -1) {
 		controller.toast.makeToast(
-			'There are no Novatars left in this sales phase, stay turned to get your Novatar in the next round!',
+			String(controller.home.reserveController.presale.price).substring(3) === '9' ? 'There are no Novatars left in this sales round, stay tuned to get your Novatar in the next round coming soon!' : 'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
 			'warning'
 		);
 		return;
@@ -35,7 +35,7 @@ export const handleWeb3Error = (e: { code: number; message: string } | any) => {
 
 	if (e.message.search('exceed total allowed presale count') !== -1) {
 		controller.toast.makeToast(
-			'We are sorry, there are no Novatars left in this reservation round',
+			'We are sorry, there are not enough Novatars left, please try a lower quantity!',
 			'error'
 		);
 		return;
