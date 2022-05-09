@@ -5,7 +5,7 @@ import { EAsyncState } from 'enum/async';
 import { ITransaction } from 'interfaces/Transaction';
 import { action, makeObservable, observable, toJS } from 'mobx';
 
-const TRANSACTIONS_LIMIT = 100;
+const TRANSACTIONS_LIMIT = 10;
 const SORT_BY = 'date';
 const SORT_DIRECTION = 'DESC';
 
@@ -13,7 +13,7 @@ export class UserTransactionsController extends PaginateController {
 	root: RootController;
 
 	transactions: ITransaction[] = [];
-	getTransactionsState: EAsyncState = EAsyncState.IDLE;
+	transactionsState: EAsyncState = EAsyncState.IDLE;
 
 	constructor(root: RootController) {
 		super();
@@ -23,25 +23,21 @@ export class UserTransactionsController extends PaginateController {
 
 		makeObservable(this, {
 			transactions: observable,
-			getTransactionsState: observable,
+			transactionsState: observable,
 			getTransactionsByPaginate: action,
 			totalItems: observable,
+			totalPages: observable,
 		});
 	}
 
 	getTransactionsByPaginate = async (page: number): Promise<void> => {
 		this.page = page;
-		await this.load(false);
+		await this.load();
 	};
 
 	get getTransactions() {
 		return toJS(this.transactions);
 	}
-
-	loadMore = async (): Promise<void> => {
-		this.page = (this.page || 1) + 1;
-		await this.load(true);
-	};
 
 	setTotalPages = (totalItems: number): void => {
 		this.totalPages = Math.ceil(totalItems / TRANSACTIONS_LIMIT);
@@ -56,8 +52,8 @@ export class UserTransactionsController extends PaginateController {
 		}
 	};
 
-	load = async (append: boolean): Promise<void> => {
-		this.getTransactionsState = EAsyncState.PENDING;
+	load = async (): Promise<void> => {
+		this.transactionsState = EAsyncState.PENDING;
 
 		try {
 			const from = TRANSACTIONS_LIMIT * ((this.page || 1) - 1);
@@ -68,7 +64,7 @@ export class UserTransactionsController extends PaginateController {
 				SORT_DIRECTION
 			);
 
-			const transactionsResponse = result.data.result?.data
+			this.transactions = result.data.result?.data
 				.filter((item: ITransaction) => !!item.data)
 				.map((item: ITransaction) => {
 					const itemData = JSON.parse(item.data);
@@ -84,19 +80,18 @@ export class UserTransactionsController extends PaginateController {
 					return item;
 				});
 
-			if (append) {
-				this.transactions = this.transactions.concat(transactionsResponse);
-			} else {
-				this.transactions = transactionsResponse;
+			if (!from) {
+				if (result.data.next) {
+					this.totalItems = result.data.next.total;
+					this.setTotalPages(result.data.next.total);
+				} else {
+					this.totalItems = this.transactions.length;
+				}
 			}
 
-			this.totalItems = result.data.next.total;
-
-			this.setTotalPages(result.data.next.total);
-
-			this.getTransactionsState = EAsyncState.IDLE;
+			this.transactionsState = EAsyncState.IDLE;
 		} catch (e) {
-			this.getTransactionsState = EAsyncState.ERROR;
+			this.transactionsState = EAsyncState.ERROR;
 		}
 	};
 }

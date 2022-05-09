@@ -111,6 +111,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 						<div
 							className={cx(style.stageBox, !index && style.first, !!stage.isActive && style.activeBox)}
 							ref={stage.isActive ? activeElement : undefined}
+							key={`${index}-${stage.price}`}
 						>
 							{stage.state === ESaleStageState.SoldOut && index < stages.length - 1 &&
 								<div className={cx(style.ethStepContainer, index === 0 && style.first, (stages[index + 1].state !== ESaleStageState.SoldOut)  && style.last, (stages[index + 1].state === ESaleStageState.SoldOut) && index === stages.length - 2 && style.lastSold)}>
