@@ -75,40 +75,19 @@ $cardPaddingTopMobile: 20px;
                 display: flex;
                 flex-direction: row;
                 padding-top: 60px;
-
-                // gap: 24px;
+                width: fit-content;
                 @include respond-to($tablet) {
-                    width: 1290px;
+                    padding-right: calc((100vw - 688px) / 2);
                 }
-                @include respond-to('(max-width: 1179px)') {
-                    width: 1220px;
+                @include respond-to($mobile) {
+                    padding-right: calc((100vw - 328px) / 2);
                 }
-                @include respond-to('(max-width: 1030px)') {
-                    width: 1150px;
+                @include respond-to($watch) {
+                    padding-right: calc((100vw - 288px) / 2);
                 }
-                @include respond-to('(max-width: 880px)') {
-                    width: 1090px;
-                }
-                @include respond-to('(max-width: 800px)') {
-                    width: 1060px;
-                }
-
 
                 @include respond-to($mobile) {
-                    width: 1220px;
                     padding-top: $cardPaddingTopMobile;
-                }
-                @include respond-to('(max-width: 700px)') {
-                    width: 1150px;
-                }
-                @include respond-to('(max-width: 600px)') {
-                    width: 1100px;
-                }
-                @include respond-to('(max-width: 500px)') {
-                    width: 1050px;
-                }
-                @include respond-to($mobile) {
-                    width: 1220px;
                 }
             }
             &__wrapper {
@@ -116,7 +95,6 @@ $cardPaddingTopMobile: 20px;
                 flex-direction: column;
                 width: 360px;
                 text-align: left;
-                // justify-content: center;
                 @include respond-to($laptop) {
                     width: 330px;
                 }
@@ -714,73 +692,6 @@ $cardPaddingTopMobile: 20px;
 
 		.sliderConstraintInner {
 			display: block;
-			// width: 400px !important;
-			// height: 400px !important;
-
-			// .sliderItem {
-			// 	transition: transform 0.2s ease-in;
-			// 	cursor: pointer;
-
-			// 	&:hover {
-			// 		transform: scale(1.05);
-			// 		@include respond-to($tablet) {
-			// 			transform: scale(1.02);
-			// 		}
-
-			// 		@include respond-to($mobile) {
-			// 			transform: none;
-			// 		}
-			// 	}
-			// }
-
-			// @include respond-to($mobile) {
-			// 	padding: 0;
-			// }
-
-			// & > * {
-			// 	display: inline-block;
-			// 	margin-right: 24px;
-
-			// 	width: 400px !important;
-			// 	height: 400px !important;
-
-			// 	svg {
-			// 		height: 400px !important;
-			// 		width: 71px;
-			// 	}
-			// }
-
-			// @include respond-to($tablet) {
-			// 	width: 504px !important;
-			// 	height: 504px !important;
-
-			// 	& > * {
-			// 		width: 504px !important;
-			// 		height: 504px !important;
-			// 		margin: 0 6px;
-
-			// 		svg {
-			// 			height: 504px !important;
-			// 			width: 91px;
-			// 		}
-			// 	}
-			// }
-
-			// @include respond-to($mobile) {
-			// 	width: 288px !important;
-			// 	height: 288px !important;
-
-			// 	& > * {
-			// 		width: 288px !important;
-			// 		height: 288px !important;
-			// 		margin: 0 6px;
-
-			// 		svg {
-			// 			height: 288px !important;
-			// 			width: 52px;
-			// 		}
-			// 	}
-			// }
 		}
 	}
 }
