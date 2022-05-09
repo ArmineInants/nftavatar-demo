@@ -28,17 +28,16 @@ export const SocialMedia: React.FC = () => {
 	const [onMobile, setOnMobile] = useState(isMobileWidth());
 	const sliderElement = useRef<HTMLDivElement>(null);
 	const sliderContentWrapper = useRef<HTMLDivElement>(null);
-	// const slideContentWidth = 1032;
 
 	const [currentActivePoint, setCurrentActivePoint] = useState(0);
 	
 	const slide = (side: 'left' | 'right') => {
 		if (!sliderElement?.current) return;
-		const currentScroll = sliderElement.current.scrollLeft;
-		const wrapperWidth = (sliderElement?.current?.scrollWidth || 1032);
+		const wrapperWidth = sliderElement?.current?.scrollWidth || 1032;
+
 		const scrollWidth = isMobileWidth() ? 344 : wrapperWidth / 6;
-		const newScroll =
-			side === 'right' ? currentScroll + scrollWidth : currentScroll - scrollWidth;
+		const newScroll = side === 'right' ? (currentActivePoint) * scrollWidth + scrollWidth : (currentActivePoint) * scrollWidth - scrollWidth;
+
 		sliderElement.current.scrollTo({
 			top: 0,
 			left: newScroll,

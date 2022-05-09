@@ -106,7 +106,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 				onScroll={onScroll}
 			>
 				<div className={style.wrapper} ref={sliderContentWrapper} style={{gridTemplateColumns: `repeat(${stagesToShow.length + 2}, max-content)`}}>
-					<div className={style.fakeItem} aria-id="fake-item-left" />
+					<div className={style.fakeItem} />
 					{stagesToShow.map((stage, index) => (
 						<div
 							className={cx(style.stageBox, !index && style.first, !!stage.isActive && style.activeBox)}
@@ -139,7 +139,7 @@ export const SaleStageLine: React.FC<ISaleStageLine> = observer(({ stages, forMa
 							</div>
 						</div>
 					))}
-					<div className={cx(style.fakeItem, style.right)} aria-id="fake-item-right" />
+					<div className={cx(style.fakeItem, style.right)} />
 				</div>
 
 			</div>
