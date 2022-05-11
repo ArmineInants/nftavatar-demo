@@ -23,6 +23,7 @@ export const CabinetTransactions: React.FC = observer(() => {
 	} = controller.transactions;
 
 	const handlePageChange = (pageNumber: number) => {
+		window.scrollTo({ top: 0 });
 		getTransactionsByPaginate(pageNumber);
 	};
 
