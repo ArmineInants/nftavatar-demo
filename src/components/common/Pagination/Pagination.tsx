@@ -1,11 +1,12 @@
 import React from 'react';
 import cx from 'classnames';
-import 'components/common/Pagination/Pagination.scss';
 import { range } from 'lodash';
+
 import { Button } from 'components/common/buttons/Button/Button';
-import { RightArrowIcon } from 'components/common/icons/RightArrowIcon';
-import ThreeDotsIcon from 'static/icons/Pagination/ThreeDotsIcon.svg';
-import { langService } from 'services/LangService';
+import { ReactComponent as ChevronIcon } from 'static/icons/Chevron_24.svg';
+import { ReactComponent as ThreeDotsIcon } from 'static/icons/Pagination/ThreeDotsIcon.svg';
+
+import './Pagination.scss';
 
 interface PaginationProps {
 	pageCount: number;
@@ -76,34 +77,29 @@ export const Pagination: React.FC<PaginationProps> = ({
 			{pageCount > 1 && (
 				<div className={cx('pagination-wrapper', className)}>
 					<ul className="pagination">
-						{currentPage !== firstPageNumber && (
-							<Button
-								onClick={() => onPageChange(currentPage - 1)}
-								classNames={['pagination__back-button']}
-								elevation={false}
-								buttonType="dark"
-								icon={{
-									component: (
-										<RightArrowIcon className="pagination__back-button__icon" />
-									),
-									side: 'left',
-									gap: 6,
-								}}
-							>
-								{langService.getTranslationByPath('common', 'prev')}
-							</Button>
-						)}
+						<Button
+							onClick={() => onPageChange(currentPage - 1)}
+							classNames={['pagination__back-button']}
+							elevation={false}
+							buttonType="dark"
+							icon={{
+								component: (
+									<ChevronIcon className="pagination__back-button__icon" />
+								),
+								side: 'left',
+								gap: 6,
+							}}
+							disabled={currentPage === firstPageNumber}
+						/>
 						<PaginationItem
 							pageNumber={firstPageNumber}
 							currentPage={currentPage}
 							onPageChange={onPageChange}
 						/>
 						{isShowDots('left') && (
-							<img
-								className="pagination__dots"
-								src={ThreeDotsIcon}
-								alt="three-dots"
-							/>
+							<div className="pagination__dots">
+								<ThreeDotsIcon />
+							</div>
 						)}
 						{array.map(
 							(pageNumber: number) =>
@@ -117,27 +113,29 @@ export const Pagination: React.FC<PaginationProps> = ({
 								)
 						)}
 						{isShowDots('right') && (
-							<img
-								className="pagination__dots"
-								src={ThreeDotsIcon}
-								alt="three-dots"
-							/>
+							<div className="pagination__dots">
+								<ThreeDotsIcon />
+							</div>
 						)}
 						<PaginationItem
 							pageNumber={pageCount}
 							currentPage={currentPage}
 							onPageChange={onPageChange}
 						/>
-						{currentPage !== pageCount && (
-							<Button
-								onClick={() => onPageChange(currentPage + firstPageNumber)}
-								classNames={['pagination__next-button']}
-								elevation={false}
-								buttonType="dark"
-							>
-								{langService.getTranslationByPath('common', 'next')}
-							</Button>
-						)}
+						<Button
+							onClick={() => onPageChange(currentPage + firstPageNumber)}
+							classNames={['pagination__next-button']}
+							elevation={false}
+							buttonType="dark"
+							icon={{
+								component: (
+									<ChevronIcon className="pagination__next-button__icon" />
+								),
+								side: 'left',
+								gap: 6,
+							}}
+							disabled={currentPage === pageCount}
+						/>
 					</ul>
 				</div>
 			)}

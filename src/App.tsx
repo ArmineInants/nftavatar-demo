@@ -19,11 +19,18 @@ import { web3Controller } from 'controllers/Web3Controller';
 import { ERoute } from 'enum/route';
 
 import { customHistory } from 'utils/history';
+// import { isChrome, isWindowsOS } from 'utils/responsive';
 import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
 
+// для chrome под ОС window, принудительно включить полиффил плавного скролла
+// причина: на chrome под управлением ОС window, не работает стандартный behavior: smooth
+// if (isWindowsOS() && isChrome()) {
+//   // @ts-ignore
+// 	window.__forceSmoothScrollPolyfill__ = true;
+// }
 smoothscroll.polyfill();
 
 const App: React.FC = observer(() => {

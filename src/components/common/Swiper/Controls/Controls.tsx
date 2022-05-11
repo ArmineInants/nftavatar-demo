@@ -22,7 +22,7 @@ export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerV
 			const bar = scrollableBar?.current;
 			// @ts-ignore
 			const currentIndex = swiper.snapIndex;
-			if (isLastSlideIncomplete && swiperEvent.progress > 0.98) {
+			if (isLastSlideIncomplete && swiperEvent.progress > 0.98 && swiper.activeIndex / totalSlidesPerView > currentIndex) {
 				// @ts-ignore
 				setActiveIndex(swiper.snapIndex + 1);
 			} else {

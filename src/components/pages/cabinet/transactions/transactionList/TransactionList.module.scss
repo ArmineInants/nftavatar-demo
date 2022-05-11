@@ -1,3 +1,28 @@
+@import 'src/styles/common/variables';
+
 .transaction-list {
+    position: relative;
     margin-bottom: 24px;
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 49px;
+    }
+
+    .loaderWrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 81px;
+        left: 0;
+
+        .loader {
+            position: static;
+            transform: unset;
+        }
+    }
 }

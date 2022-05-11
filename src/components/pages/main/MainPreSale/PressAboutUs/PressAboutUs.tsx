@@ -31,7 +31,7 @@ export const PressAboutUs: React.FC = () => {
 				</div>
 				<SwiperComponent
 					slide={(i) => (
-						<>
+						<div>
 							<div className={styles.swiperSlide__header}>
 								<Image
 									alt=""
@@ -56,13 +56,13 @@ export const PressAboutUs: React.FC = () => {
 									see more
 								</Button>
 							</div>
-						</>
+						</div>
 					)}
 					slideClass={styles.swiperSlide}
 					swiperClass={styles.swiper}
 					slidesPerView={slidesPerView}
 					totalSlides={PRESS.length}
-					spaceBetween={isMobileWidth() ? 12 : 24}
+					spaceBetween={isMobileWidth() ? 2 : 14}
 				/>
 			</Wrapper>
 		</section>
