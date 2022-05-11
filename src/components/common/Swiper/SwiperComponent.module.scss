@@ -8,9 +8,8 @@
         align-items: center;
         justify-content: center;
         position: relative;
-        padding: 0 10px;
         &>div:first-child {
-            padding: 20px 20px 56px;
+            padding: 20px 0px 56px;
             display: flex;
             align-items: center;
         }
@@ -21,36 +20,4 @@
         flex-direction: column;
     }
 
-    @include respond-to($tablet) {
-
-        .swiperSlide {
-            width: 328px;
-            height: 388px;
-
-            &.first {
-                width: 372px;
-                padding-left: 44px;
-            }
-        }
-
-        .swiperEnd {
-            min-width: 44px;
-        }
-    }
-
-    @include respond-to($mobile) {
-        .swiperSlide {
-            width: 156px;
-            height: 283px;
-
-            &.first {
-                width: 172px;
-                padding-left: 16px;
-            }
-        }
-
-        .swiperEnd {
-            min-width: 16px;
-        }
-    }
 }

@@ -89,6 +89,10 @@
 
             &:hover {
                 transform: scale(1.2);
+
+                @include respond-to($mobile) {
+                    transform: none;
+                }
             }
 
             picture {
