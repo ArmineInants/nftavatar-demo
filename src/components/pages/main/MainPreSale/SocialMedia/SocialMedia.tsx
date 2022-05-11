@@ -64,11 +64,6 @@ export const SocialMedia: React.FC = () => {
 		if (scrollLeft === 0) {
 			activePoint = 0;
 		}
-		if (scrollLeft > 700) {
-			e.target.scrollLeft = 700;
-			setCurrentActivePoint(activePoint);
-			return;
-		}
 		throttledSetCurrentActivePoint(activePoint);
 	};
 
