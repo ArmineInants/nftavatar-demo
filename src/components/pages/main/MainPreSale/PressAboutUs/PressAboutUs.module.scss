@@ -77,6 +77,10 @@
             &__icon {
                 object-fit: contain;
                 width: 100%;
+                -webkit-backface-visibility: hidden; 
+                -ms-transform: translateZ(0); /* IE 9 */
+                -webkit-transform: translateZ(0); /* Chrome, Safari, Opera */
+                transform: translateZ(0);
             }
         }
 
