@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import cx from 'classnames';
 import { useSwiper } from 'swiper/react/swiper-react';
-import { range } from 'lodash';
+import { range} from 'lodash';
 
 import style from './Controls.module.scss';
 
@@ -17,12 +17,23 @@ export const Controls: React.FC<ControlsProps> = ({ totalSlides, totalSlidesPerV
 	const totalSnapGrid = Math.ceil(totalSlides / totalSlidesPerView);
 	const isLastSlideIncomplete = !!(totalSlides % totalSlidesPerView);
 
+	const bar = scrollableBar.current;
+	if (activeIndex > 3 && bar) {
+		const translate: number = Number(bar.style.transform.substring(11).slice(0, -3)) || 0;
+		if (!translate) {
+			if (activeIndex < totalSlides) {
+				bar.style.transform = `translateX(${-32 * (activeIndex - 3)}px)`;
+			} else {
+				bar.style.transform = `translateX(${-32 * (activeIndex - 4)}px)`;
+			}
+		}
+	}
 	useEffect(() => {
 		swiper.on('snapIndexChange', (swiperEvent) => {
 			const bar = scrollableBar?.current;
 			// @ts-ignore
 			const currentIndex = swiper.snapIndex;
-			if (isLastSlideIncomplete && swiperEvent.progress > 0.98 && swiper.activeIndex / totalSlidesPerView > currentIndex) {
+			if (isLastSlideIncomplete && swiperEvent.progress > 0.97 && swiper.activeIndex / totalSlidesPerView > currentIndex) {
 				// @ts-ignore
 				setActiveIndex(swiper.snapIndex + 1);
 			} else {
