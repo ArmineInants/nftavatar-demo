@@ -1,7 +1,7 @@
 export class PaginateController {
-	page: number | null = null;
+	page = 0;
 	from: number | null = null;
 	limit: number | null = null;
-	totalItems: number | null = null;
-	totalPages: number | null = null;
+	totalItems = 0;
+	totalPages = 0;
 }
