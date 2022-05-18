@@ -1,0 +1,29 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    position: relative;
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        .title {
+            margin-bottom: 16px;
+        }
+
+        .textBlock {
+            margin-left: 24px;
+        }
+
+        p {
+            margin-top: 12px;
+            color: white;
+            @include respond-to($mobile) {
+                font-size: 16px;
+                line-height: 24px;
+            }
+        }
+    }
+}
