@@ -49,7 +49,7 @@ export const PageScroller: React.FC<PageScrollerProps> = ({className, scrollHeig
 	return (
 		<div className={cx(styles.main, className)}>
 			{children.map((child: any) => (
-				<div style={{height: `${scrollHeight}px`}}>{child}</div>
+				<div style={{minHeight: `${scrollHeight}px`}}>{child}</div>
 			))}
 		</div>
 	);

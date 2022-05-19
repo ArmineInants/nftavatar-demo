@@ -3,7 +3,7 @@ import React from 'react';
 // import { Roadmap } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
 
 import styles from 'components/pages/main/MainNovacity/MainNovacity.module.scss';
-// import { AvatarReservation } from '../MainPreSale/AvatarReservation/AvatarReservation';
+import { AvatarReservation } from '../MainPreSale/AvatarReservation/AvatarReservation';
 // import { Gens } from '../MainPreSale/Gens/Gens';
 import { NovacityMainBlock } from './NovacityMainBlock/NovacityMainBlock';
 import { NovacityAboutBlock } from './NovacityAboutBlock/NovacityAboutBlock';
@@ -20,7 +20,7 @@ export const MainNovacity: React.FC = () => {
 			{/* <LazyLoad offset={500} once className={styles.gens}>
 				<Gens />
 			</LazyLoad> */}
-			{/* <AvatarReservation /> */}
+			<AvatarReservation reserveBlockOnly forNovacity />
 			{/* <Roadmap /> */}
 		</PageScroller>
 	);
