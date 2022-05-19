@@ -1158,11 +1158,41 @@
 }
 .reserveSection {
     margin-top: 64px;
+    width: 100%;
     @include respond-to($tablet) {
         margin-top: 50px;
     }
     @include respond-to($mobile) {
         margin-top: 34px;
+    }
+}
+.reserveNovacitySection {
+    margin-top: 0px;
+    padding-bottom: 20px;
+    .block {
+        box-shadow: 0px 0px 30px #ffc404, inset 0px 0px 30px #ffc404;
+    }
+    @include respond-to($tablet) {
+        .block {
+            &__content {
+                padding-bottom: 48px;
+                margin-top: -49px;
+            }
+        }
+    }
+    @include respond-to($mobile) {
+        .block {
+            &__content {
+                padding-bottom: 20px;
+                margin-top: -44px;
+                .price {
+                    margin-top: 8px;
+                }
+                .novatarsLeft {
+                    margin-top: 14px;
+                }
+            }
+        }
     }
 }
 
