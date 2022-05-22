@@ -1,4 +1,5 @@
 import { isMobileWidth } from "./responsive";
+import { scrollTo } from "./scrollTo";
 
 export const elementInViewport = (el: any) => {
 	let top = el.offsetTop;
@@ -26,8 +27,7 @@ export const viewportScrollTo = (elementId: string) => {
 		if (!el) return;
 		const padding = isMobileWidth() ? 80 : 95;
 
-		window.scrollTo({
-			top: window.scrollY + el.getBoundingClientRect().y - padding,
-		});
+		scrollTo(window.scrollY + el.getBoundingClientRect().y - padding,
+		500);
 	}, 0);
 };
