@@ -21,7 +21,6 @@
 
     .scrollWrapper {
         @include respond-to($mobile) {
-            // overflow-x: scroll;
             display: block;
             overflow-y: hidden;
             white-space: nowrap;
@@ -40,28 +39,18 @@
             padding-top: 300px;
             top: -300px;
             cursor: all-scroll;
-            // display: flex;
-            // justify-content: center;
             &::-webkit-scrollbar {
                 display: none;
             }
-            // .wrapper {
-            //     width: calc(100% + 500px);
-            //     width: 1700px;
-            //     grid-template-columns: repeat(8, max-content);
-            // }
             .scrollContent {
                 height: 100%;
             }
             .genBlocks {
                 padding-top: 20px;
-                // flex-wrap: wrap;
-                // justify-content: space-between;
                 display: grid;
                 grid-gap: 24px;
                 width: auto;
                 width: 100%;
-                // width: 1700px;
                 grid-template-columns: repeat(14, max-content);
                 .genBlockOuter-mob {
                     position: relative;
@@ -80,49 +69,18 @@
         align-items: center;
         justify-content: center;
         padding-top: 10px;
-        // padding-bottom: 174px;
-        // @include respond-to($tablet) {
-        //     padding-top: 238px;
-        //     padding-bottom: 238px;
-        // }
         @include respond-to($mobile) {
             padding-bottom: 0;
             padding-top: 20px;
         }
     }
     picture {
-        // width: 49%;
         position: relative;
         img {
             border: 1.5px solid #251f97;
             width: 100%;
             background: rgba(255, 255, 255, 0.05);
-            // --notchSize: 30px;
-            // @include respond-to($tablet) {
-            //     --notchSize: 16px;
-            // }
-            // @include respond-to($mobile) {
-            //     --notchSize: 16px;
-            // }
-        
-            // clip-path: 
-            //     polygon(
-            //     0% var(--notchSize), 
-            //     var(--notchSize) 0%, 
-            //     calc(100% - var(--notchSize)) 0%, 
-            //     100% var(--notchSize), 
-            //     100% calc(100% - var(--notchSize)), 
-            //     calc(100% - var(--notchSize)) 100%, 
-            //     var(--notchSize) 100%, 
-            //     0% calc(100% - var(--notchSize))
-            // );
         }
-        // @include respond-to($laptop) {
-        //     width: 45%;
-        // }
-        // @include respond-to($tablet) {
-        //     width: 55%;
-        // }
         .border {
             position: absolute;
             top: -2px;
@@ -154,9 +112,6 @@
         margin: 0 7px;
     }
     .genBlock {
-        //position: absolute;
-        // top: 0;
-        // left: 50%;
         z-index: 2;
         width: 178px;
         height: 92px;
@@ -208,15 +163,11 @@
             display: flex;
             align-items: flex-start;
             justify-content: flex-start;
-            width: 256px !important;
+            width: 256px;
             height: 144px !important;
             padding: 8px;
             margin-bottom: 0;
             margin-top: 0;
-            // border: 1px solid #ACDBFD;
-            // box-sizing: border-box;
-            // filter: drop-shadow(0px 0px 4px #39C5FF);
-            // background-color: $cosmos_2;
             opacity: 0.6;
             .miniImg {
                 height: 74px;
@@ -253,16 +204,13 @@
     }
     .lineMob {
         position: absolute;
-        // bottom: calc(100% - 10px);
         bottom: 100%;
         left: calc(50% - 13px);
-        // visibility: hidden;
         opacity: 0;
     }
     .lineMob9, .lineMob10 {
         left: unset;
         right: calc(50% - 13px);
-        // transition: all ease-in 1s;
     }
     .lineMob14 {
         left: 114px;
@@ -272,7 +220,6 @@
             visibility: visible;
             transition: opacity ease-in 0.5s;
             opacity: 1;
-            // transition: all 0.5s;
         }
         .genBlock {
             opacity: 1;
@@ -468,3 +415,226 @@
     }
 }
 
+
+// Novacity
+
+.sectionForNovacity {
+    .genBlock {
+        background: none;
+        border-radius: 6px;
+        width: 168px;
+        height: max-content;
+        min-height: 90px;
+        padding: 16px 8px;
+        img {
+            border-radius: 6px;
+            margin: 0;
+        }
+        .textBlock {
+            margin: 0;
+            margin-left: 8px;
+            .boxDescription {
+                width: 96%;
+                line-height: 18px;
+                letter-spacing: 0.01em;
+
+            }
+        }
+        .miniImg {
+            margin: 0;
+        }
+    }
+    .genBlockTop {
+        align-items: flex-end;
+        picture {
+            margin: 0 -55px;
+            width: 712px;
+            img {
+                border: none;
+                background: none;
+            }
+        }
+    }
+    .genBlockBottom {
+        margin-top: 8px;
+    }
+    .genBlockLeft, .genBlockRight {
+        margin: 0;
+        margin-bottom: 38px;
+    }
+    .line {
+        top: 50%;
+    }
+    .line4, .line5, .line6, .line11 {
+        top: unset;
+        bottom: 50%;
+    }
+    .line7, .line8 {
+        right: unset;
+        left: 48%;
+        top: unset;
+        bottom: calc(100% + 7.5px);
+    }
+    .line7 {
+        right: 43%;
+        left: unset;
+        top: unset;
+    }
+    .line12 {
+        top: 58%;
+    }
+    .gens-left-appeared .line {
+        animation: none;
+    }
+    .gens-right-appeared .line {
+        animation: none;
+    }
+    .gens-bottom-appeared .line {
+        animation: none;
+    }
+    
+    @include respond-to($laptop) {
+        .genBlock {
+            padding: 14px 6px 14px 8px;
+        }
+        .block4 {
+            .textBlock {
+                .boxDescription {
+                    width: 100%;
+    
+                }
+            }
+        }
+        .block7, .block8 {
+            margin: 0 8px;
+        }
+        .genBlockTop {
+            picture {
+                margin: 0 18px;
+                width: 566px;
+            }
+        }
+        .genBlockLeft, .genBlockRight {
+            margin-bottom: -131px;
+        }
+        .line12, .line9, .line10, .line3 {
+            top: unset;
+            bottom: 50%;
+        }
+        .line8 {
+            left: 50%;
+        }
+        .line7 {
+            right: 50%;
+        }
+    }
+    @include respond-to($tablet) {
+        .genBlock {
+            padding: 15px 6px 15px 8px;
+            width: 161px;
+            .textBlock {
+                .boxDescription {
+                    width: 100%;
+    
+                }
+            }
+        }
+        .block7, .block8 {
+            width: 149px;
+            margin: 0 8px;
+        }
+        .block1, .block2, .block3, .block4, .block5 {
+            margin-bottom: 6px;
+        }
+        .genBlockTop {
+            picture {
+                margin: 0 -62px;
+                width: 490px;
+                position: relative;
+                left: 6px;
+                img {
+                    width: 100%;
+                }
+            }
+        }
+        .genBlockLeft, .genBlockRight {
+            margin-bottom: -22px;
+        }
+        .genBlockBottom {
+            margin-top: 4px;
+        }
+
+        .line12, .line4, .line10, .line3 {
+            bottom: unset;
+            top: 50%;
+        }
+        .line9 {
+            top: unset;
+            bottom: 25%;
+        }
+        .line6 {
+            bottom: 55%;
+        }
+        .line2 {
+            top: 45%;
+        }
+        .line3 {
+            top: 40%;
+        }
+        
+    }
+    @include respond-to($mobile) {
+        .genBlock {
+            width: 242px;
+            .textBlock {
+                margin: 0;
+                margin-left: 8px;
+            }
+            .miniImg {
+                margin-right: 10px;
+            }
+        }
+        .content {
+            picture {
+                width: 328px;
+                position: relative;
+                left: -7px;
+                img {
+                    border: none;
+                    background: none;
+                }
+            }
+
+        }
+        .box {
+            .genBlocks {
+                padding-top: 24px;
+            }
+        }
+    }
+    @include respond-to($watch) {
+        .genBlock {
+            width: 242px;
+            .textBlock {
+                margin: 0;
+                margin-left: 8px;
+            }
+            .miniImg {
+                margin-right: 10px;
+            }
+        }
+        .content {
+            picture {
+                width: 276px;
+                img {
+                    border: none;
+                    background: none;
+                }
+            }
+
+        }
+        .box {
+            margin-top: -18px;
+        }
+    }
+}

@@ -6,28 +6,33 @@
     background-size: 100%;
     // background-image: url('./images/novaBackground.jpg');
     color: white;
-    & > * {
-        padding-top: 90px;
-        @include respond-to($mobile) {
-            padding-top: 70px;
-        }
+
+    & > section {
+        display: flex;
+        flex-direction: column;
+        // justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: 100vh;
+        height: auto;
+        margin-top: 100px;
     }
 
     .gens {
         // NOTE: don't touch, фикс height нужен для LazyLoad компонента
         // height: 809px;
-        margin-top: 64px;
-        margin-bottom: 131px;
+        // margin-top: 64px;
+        // margin-bottom: 131px;
 
-        @include respond-to($tablet) {
-            // height: 817px;
-            margin-bottom: 48px;
-            margin-top: 40px;
-        }
+        // @include respond-to($tablet) {
+        //     // height: 817px;
+        //     margin-bottom: 48px;
+        //     margin-top: 40px;
+        // }
 
-        @include respond-to($mobile) {
-            // height: 686px;
-            margin-top: 32px;
-        }
+        // @include respond-to($mobile) {
+        //     // height: 686px;
+        //     margin-top: 32px;
+        // }
     }
 }
