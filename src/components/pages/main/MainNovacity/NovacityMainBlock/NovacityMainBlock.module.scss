@@ -24,7 +24,15 @@
             max-width: 302px;
         }
         @include respond-to($watch) {
-            max-width: 100%;
+            max-width: 296px;
+        }
+        .title {
+            letter-spacing: 0.1em;
+        }
+        p {
+            @include respond-to($watch) {
+                font-size: 15px;
+            }
         }
         button {
             margin: 20px auto;
