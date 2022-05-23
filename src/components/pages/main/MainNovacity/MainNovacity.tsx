@@ -1,12 +1,12 @@
 import React from 'react';
 import LazyLoad from 'react-lazyload';
-// import { Roadmap } from 'components/pages/main/MainPreSale/Roadmap/Roadmap';
 
 import styles from 'components/pages/main/MainNovacity/MainNovacity.module.scss';
 import { AvatarReservation } from '../MainPreSale/AvatarReservation/AvatarReservation';
 import { Gens } from '../MainPreSale/Gens/Gens';
 import { NovacityMainBlock } from './NovacityMainBlock/NovacityMainBlock';
 import { NovacityAboutBlock } from './NovacityAboutBlock/NovacityAboutBlock';
+import { RoadmapNovacity } from './RoadmapNovacity/RoadmapNovacity';
 
 export const MainNovacity: React.FC = () => {
 
@@ -20,7 +20,7 @@ export const MainNovacity: React.FC = () => {
 			</LazyLoad>
 			<AvatarReservation reserveBlockOnly forNovacity />
 			<NovacityAboutBlock />
-			{/* <Roadmap /> */}
+			<RoadmapNovacity />
 		</div>
 	);
 };
