@@ -1,0 +1,120 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    .wrapper {
+        position: relative;
+        .image {
+            position: absolute;
+            width: 247px;
+            top: -168px;
+            left: -11px;
+            z-index: 1;
+            @include respond-to($laptop) {
+                width: 171px;
+                top: -82px;
+                left: -6px;
+            }
+        }
+        @include respond-to($mobile) {
+            width: 100%;
+            display: block;
+            padding: 20px 16px;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    }
+
+    .content {
+        display: grid;
+        grid-template-columns: repeat(4, 264px);
+        grid-template-rows: auto;
+        column-gap: 24px;
+        row-gap: 24px;
+        @include respond-to($laptop) {
+            grid-template-columns: repeat(4, 236px);
+        }
+        @include respond-to($tablet) {
+            grid-template-columns: 1fr 1fr;
+        }
+        @include respond-to($mobile) {
+            grid-template-columns: repeat(9, 242px);
+            .fakeColumn {
+                width: 1px !important;
+            }
+        }
+    }
+
+    .header {
+        margin-bottom: 48px;
+        .icon {
+            position: absolute;
+            right: -56.5px;
+            top: -27px;
+            width: 47px;
+            @include respond-to($laptop) {
+                width: 27px;
+                right: -34px;
+                top: -14px;
+            }
+            @include respond-to($tablet) {
+                width: 32px;
+                right: -39.5px;
+                top: -18px;
+            }
+            @include respond-to($mobile) {
+                width: 27px;
+                right: -34px;
+                top: -14px;
+            }
+            @include respond-to($watch) {
+                top: -12px;
+            }
+        }
+        
+        @include respond-to($mobile) {
+            margin-bottom: 32px;
+        }
+        
+        .title {
+            position: relative;
+            font-weight: 700;
+            font-size: 96px;
+            line-height: 100px;
+            text-align: center;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+
+            @include respond-to($laptop) {
+                font-size: 48px;
+                line-height: 50px;
+                margin-bottom: 21px;
+            }
+
+            @include respond-to($tablet) {
+                font-size: 56px;
+                line-height: 60px;
+                margin-bottom: 40px;
+            }
+
+            @include respond-to($mobile) {
+                font-size: 44px;
+                line-height: 48px;
+                margin-bottom: 24px;
+            }
+            @include respond-to($watch) {
+                font-size: 34px;
+                line-height: 48px;
+                margin-bottom: 16px;
+            }
+        }
+    }
+}
