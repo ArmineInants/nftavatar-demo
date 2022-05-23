@@ -9,21 +9,30 @@
         justify-content: center;
         align-items: center;
         text-align: center;
-        .title {
-            margin-bottom: 16px;
+    }
+    .title {
+        @include respond-to($mobile) {
+            font-size: 44px;
+            line-height: 48px;
         }
-
-        .textBlock {
-            margin-left: 24px;
+        @include respond-to($watch) {
+            font-size: 34px;
+            line-height: 36px;
         }
-
-        p {
-            margin-top: 12px;
-            color: white;
-            @include respond-to($mobile) {
-                font-size: 16px;
-                line-height: 24px;
-            }
+    }
+    p {
+        max-width:  615px;
+        @include respond-to($laptop) {
+            max-width:  663px;
+        }
+        @include respond-to($tablet) {
+            max-width: 523px;
+        }
+        @include respond-to($mobile) {
+            max-width: 329px;
+        }
+        @include respond-to($watch) {
+            max-width: 296px;
         }
     }
 }

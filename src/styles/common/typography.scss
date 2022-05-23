@@ -299,7 +299,7 @@
 		line-height: 24px;
 	}
 	@include respond-to($watch) {
-		font-size: 15px;
+		font-size: 14px;
 		line-height: 24px;
 	}
 }
@@ -309,7 +309,7 @@
 	font-weight: 700;
 	font-size: 96px;
 	line-height: 70px;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.02em;
 	text-transform: uppercase;
 	color: #FFFFFF;
 
