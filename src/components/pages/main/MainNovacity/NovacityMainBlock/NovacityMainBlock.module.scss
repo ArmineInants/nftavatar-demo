@@ -9,20 +9,35 @@
         justify-content: center;
         align-items: center;
         text-align: center;
-        .title {
-            margin-bottom: 16px;
+        margin-left: 146px;
+        max-width: 465px;
+        @include respond-to($laptop) {
+            margin-left: 120px;
         }
-
-        .textBlock {
-            margin-left: 24px;
+        @include respond-to($tablet) {
+            margin-left: 64px;
+            max-width: 295px;
         }
-
-        p {
-            margin-top: 12px;
-            color: white;
-            @include respond-to($mobile) {
-                font-size: 16px;
-                line-height: 24px;
+        @include respond-to($mobile) {
+            margin-left: 0;
+            margin: 0 auto;
+            max-width: 302px;
+        }
+        @include respond-to($watch) {
+            max-width: 100%;
+        }
+        button {
+            margin: 20px auto;
+            @include respond-to($tablet) {
+                margin: 12px auto;
+            }
+            span {
+                font-weight: 700;
+                font-size: 20px;
+                line-height: 150%;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: #221F5C;
             }
         }
     }

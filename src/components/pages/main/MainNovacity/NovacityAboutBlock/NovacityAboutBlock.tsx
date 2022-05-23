@@ -7,7 +7,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 export const NovacityAboutBlock: React.FC = () => {
 	return (
-		<section className={style.section} id={'novacity-block1-section'}>
+		<section className={style.section} id={'novacity-block2-section'}>
 			<ConstrainedBox boxClass={style.box}>
 				<div className={style.wrapper} id={'novacity-block2'}>
 					<div className={style.leftBlock}>
