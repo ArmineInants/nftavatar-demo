@@ -3,7 +3,7 @@
 
 .section {
     position: relative;
-    height: 846px;
+    height: 864px;
     @include respond-to($laptop) {
         height: 712px;
     }

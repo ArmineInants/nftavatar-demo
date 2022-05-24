@@ -3,6 +3,19 @@
 
 .section {
     position: relative;
+    height: 1425px;
+    @include respond-to($laptop) {
+        height: 729px;
+    }
+    @include respond-to($tablet) {
+        height: 1664px;
+    }
+    @include respond-to($mobile) {
+        height: 940px;
+    }
+    @include respond-to($watch) {
+        height: 710px;
+    }
     .wrapper {
         display: flex;
         flex-direction: column;
