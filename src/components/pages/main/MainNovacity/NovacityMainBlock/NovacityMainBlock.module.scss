@@ -3,7 +3,7 @@
 
 .section {
     position: relative;
-    height: 846px;
+    height: 864px;
     @include respond-to($laptop) {
         height: 712px;
     }
@@ -41,6 +41,7 @@
         }
         .title {
             letter-spacing: 0.1em;
+            line-height: 70px;
         }
         p {
             @include respond-to($watch) {

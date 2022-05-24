@@ -1,0 +1,107 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    position: relative;
+    height: 328px;
+    @include respond-to($laptop) {
+        height: 231px;
+    }
+    @include respond-to($tablet) {
+        height: 369px;
+    }
+    @include respond-to($mobile) {
+        height: 209px;
+    }
+    @include respond-to($watch) {
+        height: 127px;
+    }
+    .box {
+        position: relative;
+        @include respond-to($mobile) {
+            padding: 0 12px;
+        }
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        z-index: 1;
+        position: relative;
+        @include respond-to($tablet) {
+            width: 45%;
+        }
+        @include respond-to($mobile) {
+            width: 329px;
+        }
+        @include respond-to($watch) {
+            width: 293px;
+        }
+    }
+    .title {
+        line-height: 80px;
+        position: relative;
+        @include respond-to($mobile) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+        @include respond-to($watch) {
+            font-size: 33px;
+            line-height: 28px;
+        }
+        img {
+            position: absolute;
+        }
+    }
+    .question1 {
+        width: 42px;
+        left: -50px;
+        top: -25px;
+        @include respond-to($tablet) {
+            width: 33px;
+            left: 0px;
+            top: -3px;
+        }
+    }
+    .question2 {
+        width: 32px;
+        right: -42px;
+        bottom: -12px;
+        @include respond-to($tablet) {
+            width: 22px;
+            right: -1px;
+            bottom: 12px;
+        }
+    }
+    p {
+        max-width:  615px;
+        @include respond-to($laptop) {
+            max-width:  663px;
+        }
+        @include respond-to($tablet) {
+            max-width: 523px;
+        }
+        @include respond-to($mobile) {
+            max-width: 329px;
+        }
+        @include respond-to($watch) {
+            max-width: 296px;
+            line-height: 22px;
+        }
+    }
+    .board {
+        position: absolute;
+        top: -122px;
+        left: 45.5px;
+        right: 45.5px;
+        width: calc(100% - 91px);
+        z-index: 0;
+        @include respond-to($laptop) {
+            left: 4px;
+            right: 4px;
+            width: calc(100% - 8px);
+        }
+    }
+}
