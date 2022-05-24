@@ -39,6 +39,7 @@
             height: 844px;
         }
         @include respond-to($mobile) {
+            margin-top: 0;
             height: 510px;
         }
         @include respond-to($watch) {

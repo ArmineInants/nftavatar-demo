@@ -11,7 +11,7 @@ export const NovacityMainBlock: React.FC = () => {
 	return (
 		<section className={style.section} id={'novacity-block1-section'}>
 			<ConstrainedBox boxClass={style.box}>
-			<div className={style.wrapper}>
+				<div className={style.wrapper}>
 					<h1 className={cx(style.title, 'h1-novacity')}>
 						Novacity
 					</h1>

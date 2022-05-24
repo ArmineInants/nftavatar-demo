@@ -7,6 +7,7 @@ import { Gens } from '../MainPreSale/Gens/Gens';
 import { NovacityMainBlock } from './NovacityMainBlock/NovacityMainBlock';
 import { NovacityAboutBlock } from './NovacityAboutBlock/NovacityAboutBlock';
 import { RoadmapNovacity } from './RoadmapNovacity/RoadmapNovacity';
+import { WhoAreNovatars } from './WhoAreNovatars/WhoAreNovatars';
 
 export const MainNovacity: React.FC = () => {
 
@@ -14,6 +15,7 @@ export const MainNovacity: React.FC = () => {
 		<div className={styles.main}>
 			<NovacityMainBlock />
 			<NovacityAboutBlock />
+			<WhoAreNovatars />
 			<LazyLoad offset={500} once className={styles.gens}>
 				<Gens forNovacity />
 			</LazyLoad>
