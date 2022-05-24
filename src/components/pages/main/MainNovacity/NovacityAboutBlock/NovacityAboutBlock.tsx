@@ -14,6 +14,14 @@ export const NovacityAboutBlock: React.FC = () => {
 					Novacity is the center of WebScapes and is seemingly infinite. It is the embodiment of freedom - the cyber utopia where each identity is free of prejudice and pressure.
 				</p>
 			</div>
+			<div className={cx(style.wrapper, style.row2)}>
+				<h2 className={cx(style.title2, 'h2-novacity')}>
+					EXPLORE THE CITY OF THE FUTURE
+				</h2>
+				<p className={'p-novacity'}>
+					Anyone who enters the Novacity as Novatar discovers an advanced world of neon lights and futuristic architecture filled with liberal and like-minded people
+				</p>
+			</div>
 		</section>
 	);
 };

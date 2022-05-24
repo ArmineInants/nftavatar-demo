@@ -323,3 +323,23 @@
 		line-height: 104%;
 	};
 }
+
+.h2-novacity {
+	font-style: normal;
+	font-weight: 700;
+	font-size: 48px;
+	line-height: 50px;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #FFFFFF;
+
+	@include respond-to($tablet){
+		font-size: 40px;
+		line-height: 42px;
+	}
+
+	@include respond-to($mobile){
+		font-size: 34px;
+		line-height: 36px;
+	};
+}

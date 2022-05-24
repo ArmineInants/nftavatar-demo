@@ -3,6 +3,19 @@
 
 .section {
     position: relative;
+    height: 846px;
+    @include respond-to($laptop) {
+        height: 712px;
+    }
+    @include respond-to($tablet) {
+        height: 659px;
+    }
+    @include respond-to($mobile) {
+        height: 360px;
+    }
+    @include respond-to($watch) {
+        height: 602px;
+    }
     .wrapper {
         display: flex;
         flex-direction: column;
@@ -35,9 +48,9 @@
             }
         }
         button {
-            margin: 20px auto;
+            margin: 20px auto 0;
             @include respond-to($tablet) {
-                margin: 12px auto;
+                margin: 12px auto 0;
             }
             span {
                 font-weight: 700;
