@@ -14,12 +14,10 @@ export const MainNovacity: React.FC = () => {
 		<div className={styles.main}>
 			<NovacityMainBlock />
 			<NovacityAboutBlock />
-			<NovacityMainBlock />
 			<LazyLoad offset={500} once className={styles.gens}>
 				<Gens forNovacity />
 			</LazyLoad>
 			<AvatarReservation reserveBlockOnly forNovacity />
-			<NovacityAboutBlock />
 			<RoadmapNovacity />
 		</div>
 	);

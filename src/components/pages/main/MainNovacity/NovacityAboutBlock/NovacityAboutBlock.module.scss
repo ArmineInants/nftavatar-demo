@@ -35,4 +35,25 @@
             max-width: 296px;
         }
     }
+    .row2 {
+        margin-top: 183px;
+        @include respond-to($laptop) {
+            margin-top: 164px;
+        }
+        @include respond-to($tablet) {
+            margin-top: 451px;
+        }
+        @include respond-to($mobile) {
+            margin-top: 366px;
+        }
+        @include respond-to($watch) {
+            margin-top: 109px;
+        }
+        p {
+            margin-top: 12px;
+            @include respond-to($mobile) {
+                margin-top: 8px;
+            }
+        }
+    }
 }
