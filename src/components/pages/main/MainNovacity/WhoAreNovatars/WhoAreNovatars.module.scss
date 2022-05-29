@@ -3,9 +3,10 @@
 
 .section {
     position: relative;
-    height: 328px;
+    height: 320px;
+    z-index: 2;
     @include respond-to($laptop) {
-        height: 231px;
+        height: 416px;
     }
     @include respond-to($tablet) {
         height: 369px;
@@ -43,6 +44,10 @@
     .title {
         line-height: 80px;
         position: relative;
+        @include respond-to($tablet) {
+            font-size: 56px;
+            line-height: 60px;
+        }
         @include respond-to($mobile) {
             font-size: 44px;
             line-height: 48px;
@@ -81,7 +86,7 @@
             max-width:  663px;
         }
         @include respond-to($tablet) {
-            max-width: 523px;
+            max-width: 288px;
         }
         @include respond-to($mobile) {
             max-width: 329px;
@@ -97,11 +102,11 @@
         left: 45.5px;
         right: 45.5px;
         width: calc(100% - 91px);
-        z-index: 0;
         @include respond-to($laptop) {
             left: 4px;
             right: 4px;
             width: calc(100% - 8px);
+            top: -124px;
         }
     }
 }

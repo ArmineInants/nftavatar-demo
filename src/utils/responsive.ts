@@ -48,6 +48,10 @@ export const isLaptopWidth = (): boolean => {
 	return window.innerWidth <= laptop && window.innerWidth > tablet;
 };
 
+export const isMoreThanLaptopWidth = (): boolean => {
+	return window.innerWidth > laptop;
+};
+
 export const isMoreThenMobileWidth = (): boolean => {
 	return window.innerWidth > mobile;
 };

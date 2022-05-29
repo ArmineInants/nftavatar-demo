@@ -1,0 +1,242 @@
+import React from 'react';
+
+import styles from 'components/pages/main/MainNovacity/layout/NovacityLayout.module.scss';
+
+import Image from 'components/common/Image';
+import block1LeftDesktop from './images/block-1-left-side_desktop.png';
+import block1LeftDesktopWebp from './images/block-1-left-side_desktop.webp';
+import block1LeftDesktop2x from './images/block-1-left-side_desktop@2x.png';
+import block1LeftDesktop2xWebp from './images/block-1-left-side_desktop@2x.webp';
+import block1LeftMobile from './images/block-1-left-side_mobile.png';
+import block1LeftMobileWebp from './images/block-1-left-side_mobile.webp';
+import block1LeftMobile2x from './images/block-1-left-side_mobile@2x.png';
+import block1LeftMobile2xWebp from './images/block-1-left-side_mobile@2x.webp';
+
+import block1RightDesktop from './images/block-1-rightt-side_desktop.png';
+import block1RightDesktopWebp from './images/block-1-rightt-side_desktop.webp';
+import block1RightDesktop2x from './images/block-1-rightt-side_desktop@2x.png';
+import block1RightDesktop2xWebp from './images/block-1-rightt-side_desktop@2x.webp';
+import block1RightMobile from './images/block-1-right-side_mobile.png';
+import block1RightMobileWebp from './images/block-1-right-side_mobile.webp';
+import block1RightMobile2x from './images/block-1-right-side_mobile@2x.png';
+import block1RightMobile2xWebp from './images/block-1-right-side_mobile@2x.webp';
+
+import block2LeftDesktop from './images/block-3-left-side_desktop.png';
+import block2LeftDesktopWebp from './images/block-3-left-side_desktop.webp';
+import block2LeftDesktop2x from './images/block-3-left-side_desktop@2x.png';
+import block2LeftDesktop2xWebp from './images/block-3-left-side_desktop@2x.webp';
+
+import block2RightDesktop from './images/block-3-right-side_desktop.png';
+import block2RightDesktopWebp from './images/block-3-right-side_desktop.webp';
+import block2RightDesktop2x from './images/block-3-right-side_desktop@2x.png';
+import block2RightDesktop2xWebp from './images/block-3-right-side_desktop@2x.webp';
+
+import block3Desktop from './images/block4-5_desktop.png';
+import block3DesktopWebp from './images/block4-5_desktop.webp';
+import block3Desktop2x from './images/block4-5_desktop@2x.png';
+import block3Desktop2xWebp from './images/block4-5_desktop@2x.webp';
+import block3Clear from './images/block4-5clear.png';
+import block3ClearWebp from './images/block4-5clear.webp';
+
+import catDesktop from './images/cat_desktop.png';
+import catDesktopWebp from './images/cat_desktop.webp';
+import catDesktop2x from './images/cat_desktop@2x.png';
+import catDesktop2xWebp from './images/cat_desktop@2x.webp';
+
+import block4Desktop from './images/block6_desktop.png';
+import block4DesktopWebp from './images/block6_desktop.webp';
+import block4Desktop2x from './images/block6_desktop@2x.png';
+import block4Desktop2xWebp from './images/block6_desktop@2x.webp';
+
+import airship from './images/airship.png';
+import airshipWebp from './images/airship.webp';
+import airship2x from './images/airship@2x.png';
+import airship2xWebp from './images/airship@2x.webp';
+
+import flyingHouse from './images/flying-house.png';
+import flyingHouseWebp from './images/flying-house.webp';
+import flyingHouse2x from './images/flying-house@2x.png';
+import flyingHouse2xWebp from './images/flying-house@2x.webp';
+
+import bridgeLarge from './images/bridge_large.png';
+import bridgeLargeWebp from './images/bridge_large.webp';
+import bridgeLarge2x from './images/bridge_large@2x.png';
+import bridgeLarge2xWebp from './images/bridge_large@2x.webp';
+import bridgeDesktop from './images/bridge_desktop.png';
+import bridgeDesktopWebp from './images/bridge_desktop.webp';
+import bridgeDesktop2x from './images/bridge_desktop@2x.png';
+import bridgeDesktop2xWebp from './images/bridge_desktop@2x.webp';
+import bridgeMobile from './images/bridge_mobile.png';
+import bridgeMobileWebp from './images/bridge_mobile.webp';
+import bridgeMobile2x from './images/bridge_mobile@2x.png';
+import bridgeMobile2xWebp from './images/bridge_mobile@2x.webp';
+
+import train from './images/train.png';
+import trainWebp from './images/train.webp';
+import train2x from './images/train@2x.png';
+import train2xWebp from './images/train@2x.webp';
+
+import car1 from './images/car1@2x.png';
+import car1Webp from './images/car1@2x.webp';
+import car1shadow from './images/car1shadow@2x.png';
+import car1shadowWebp from './images/car1shadow@2x.webp';
+import car2 from './images/car2@2x.png';
+import car2Webp from './images/car2@2x.webp';
+import car2shadow from './images/car2shadow@2x.png';
+import car2shadowWebp from './images/car2shadow@2x.webp';
+
+import { isMoreThanLaptopWidth, isWatchWidth } from 'utils/responsive';
+
+export const NovacityLayout: React.FC = () => {
+
+	return (
+		<div className={styles.layout}>
+			<Image
+				alt=""
+				className={styles.block1Left}
+				desktop={block1LeftDesktop}
+				desktop2x={block1LeftDesktop2x}
+				desktopWebp={block1LeftDesktopWebp}
+				desktopWebp2x={block1LeftDesktop2xWebp}
+				mobile={block1LeftMobile}
+				mobile2x={block1LeftMobile2x}
+				mobileWebp={block1LeftMobileWebp}
+				mobileWebp2x={block1LeftMobile2xWebp}
+			/>
+
+			<Image
+				alt=""
+				className={styles.block1Right}
+				desktop={block1RightDesktop}
+				desktop2x={block1RightDesktop2x}
+				desktopWebp={block1RightDesktopWebp}
+				desktopWebp2x={block1RightDesktop2xWebp}
+				mobile={block1RightMobile}
+				mobile2x={block1RightMobile2x}
+				mobileWebp={block1RightMobileWebp}
+				mobileWebp2x={block1RightMobile2xWebp}
+			/>
+
+			<Image
+				alt=""
+				className={styles.block2Left}
+				desktop={block2LeftDesktop}
+				desktop2x={block2LeftDesktop2x}
+				desktopWebp={block2LeftDesktopWebp}
+				desktopWebp2x={block2LeftDesktop2xWebp}
+			/>
+
+			<Image
+				alt=""
+				className={styles.block2Right}
+				desktop={block2RightDesktop}
+				desktop2x={block2RightDesktop2x}
+				desktopWebp={block2RightDesktopWebp}
+				desktopWebp2x={block2RightDesktop2xWebp}
+			/>
+
+			<Image
+				alt=""
+				className={styles.block3}
+				desktop={block3Desktop}
+				desktop2x={block3Desktop2x}
+				desktopWebp={block3DesktopWebp}
+				desktopWebp2x={block3Desktop2xWebp}
+				laptop={block3Clear}
+				laptopWebp={block3ClearWebp}
+			/>
+
+			{!isMoreThanLaptopWidth() && !isWatchWidth() &&
+				<Image
+					alt=""
+					className={(styles.cat)}
+					desktop={catDesktop}
+					desktop2x={catDesktop2x}
+					desktopWebp={catDesktopWebp}
+					desktopWebp2x={catDesktop2xWebp}
+				/>
+			}
+
+
+			<Image
+				alt=""
+				className={styles.block4}
+				desktop={block4Desktop}
+				desktop2x={block4Desktop2x}
+				desktopWebp={block4DesktopWebp}
+				desktopWebp2x={block4Desktop2xWebp}
+			/>
+
+			<Image
+				alt=""
+				className={styles.airship}
+				desktop={airship}
+				desktop2x={airship2x}
+				desktopWebp={airshipWebp}
+				desktopWebp2x={airship2xWebp}
+			/>
+			{!isWatchWidth() &&
+				<Image
+					alt=""
+					className={styles.flyingHouse}
+					desktop={flyingHouse}
+					desktop2x={flyingHouse2x}
+					desktopWebp={flyingHouseWebp}
+					desktopWebp2x={flyingHouse2xWebp}
+				/>
+			}
+			<Image
+				alt=""
+				className={styles.bridge}
+				desktop={bridgeDesktop}
+				desktop2x={bridgeDesktop2x}
+				desktopWebp={bridgeDesktopWebp}
+				desktopWebp2x={bridgeDesktop2xWebp}
+				large={bridgeLarge}
+				large2x={bridgeLarge2x}
+				largeWebp={bridgeLargeWebp}
+				largeWebp2x={bridgeLarge2xWebp}
+				mobile={bridgeMobile}
+				mobile2x={bridgeMobile2x}
+				mobileWebp={bridgeMobileWebp}
+				mobileWebp2x={bridgeMobile2xWebp}
+			/>
+			<Image
+				alt=""
+				className={styles.train}
+				desktop={train}
+				desktop2x={train2x}
+				desktopWebp={trainWebp}
+				desktopWebp2x={train2xWebp}
+			/>
+			{!isWatchWidth() &&
+				<>
+					<Image
+						alt=""
+						className={styles.car1}
+						desktop={car1}
+						desktopWebp={car1Webp}
+					/>
+					<Image
+						alt=""
+						className={styles.car1shadow}
+						desktop={car1shadow}
+						desktopWebp={car1shadowWebp}
+					/>
+					<Image
+						alt=""
+						className={styles.car2}
+						desktop={car2}
+						desktopWebp={car2Webp}
+					/>
+					<Image
+						alt=""
+						className={styles.car2shadow}
+						desktop={car2shadow}
+						desktopWebp={car2shadowWebp}
+					/>
+				</>
+			}
+		</div>
+	);
+};
