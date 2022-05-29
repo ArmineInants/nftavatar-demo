@@ -85,158 +85,171 @@ import car2Webp from './images/car2@2x.webp';
 import car2shadow from './images/car2shadow@2x.png';
 import car2shadowWebp from './images/car2shadow@2x.webp';
 
+import grafityBtn from './images/grafityBtn.svg';
+
 import { isMoreThanLaptopWidth, isWatchWidth } from 'utils/responsive';
+import { ExitIcon } from 'components/common/icons/ExitIcon';
 
 export const NovacityLayout: React.FC = () => {
 
 	return (
-		<div className={styles.layout}>
-			<Image
-				alt=""
-				className={styles.block1Left}
-				desktop={block1LeftDesktop}
-				desktop2x={block1LeftDesktop2x}
-				desktopWebp={block1LeftDesktopWebp}
-				desktopWebp2x={block1LeftDesktop2xWebp}
-				mobile={block1LeftMobile}
-				mobile2x={block1LeftMobile2x}
-				mobileWebp={block1LeftMobileWebp}
-				mobileWebp2x={block1LeftMobile2xWebp}
-			/>
-
-			<Image
-				alt=""
-				className={styles.block1Right}
-				desktop={block1RightDesktop}
-				desktop2x={block1RightDesktop2x}
-				desktopWebp={block1RightDesktopWebp}
-				desktopWebp2x={block1RightDesktop2xWebp}
-				mobile={block1RightMobile}
-				mobile2x={block1RightMobile2x}
-				mobileWebp={block1RightMobileWebp}
-				mobileWebp2x={block1RightMobile2xWebp}
-			/>
-
-			<Image
-				alt=""
-				className={styles.block2Left}
-				desktop={block2LeftDesktop}
-				desktop2x={block2LeftDesktop2x}
-				desktopWebp={block2LeftDesktopWebp}
-				desktopWebp2x={block2LeftDesktop2xWebp}
-			/>
-
-			<Image
-				alt=""
-				className={styles.block2Right}
-				desktop={block2RightDesktop}
-				desktop2x={block2RightDesktop2x}
-				desktopWebp={block2RightDesktopWebp}
-				desktopWebp2x={block2RightDesktop2xWebp}
-			/>
-
-			<Image
-				alt=""
-				className={styles.block3}
-				desktop={block3Desktop}
-				desktop2x={block3Desktop2x}
-				desktopWebp={block3DesktopWebp}
-				desktopWebp2x={block3Desktop2xWebp}
-				laptop={block3Clear}
-				laptopWebp={block3ClearWebp}
-			/>
-
-			{!isMoreThanLaptopWidth() && !isWatchWidth() &&
+		<>
+			<div className={styles.layout}>
 				<Image
 					alt=""
-					className={(styles.cat)}
-					desktop={catDesktop}
-					desktop2x={catDesktop2x}
-					desktopWebp={catDesktopWebp}
-					desktopWebp2x={catDesktop2xWebp}
+					className={styles.block1Left}
+					desktop={block1LeftDesktop}
+					desktop2x={block1LeftDesktop2x}
+					desktopWebp={block1LeftDesktopWebp}
+					desktopWebp2x={block1LeftDesktop2xWebp}
+					mobile={block1LeftMobile}
+					mobile2x={block1LeftMobile2x}
+					mobileWebp={block1LeftMobileWebp}
+					mobileWebp2x={block1LeftMobile2xWebp}
 				/>
-			}
 
-
-			<Image
-				alt=""
-				className={styles.block4}
-				desktop={block4Desktop}
-				desktop2x={block4Desktop2x}
-				desktopWebp={block4DesktopWebp}
-				desktopWebp2x={block4Desktop2xWebp}
-			/>
-
-			<Image
-				alt=""
-				className={styles.airship}
-				desktop={airship}
-				desktop2x={airship2x}
-				desktopWebp={airshipWebp}
-				desktopWebp2x={airship2xWebp}
-			/>
-			{!isWatchWidth() &&
 				<Image
 					alt=""
-					className={styles.flyingHouse}
-					desktop={flyingHouse}
-					desktop2x={flyingHouse2x}
-					desktopWebp={flyingHouseWebp}
-					desktopWebp2x={flyingHouse2xWebp}
+					className={styles.block1Right}
+					desktop={block1RightDesktop}
+					desktop2x={block1RightDesktop2x}
+					desktopWebp={block1RightDesktopWebp}
+					desktopWebp2x={block1RightDesktop2xWebp}
+					mobile={block1RightMobile}
+					mobile2x={block1RightMobile2x}
+					mobileWebp={block1RightMobileWebp}
+					mobileWebp2x={block1RightMobile2xWebp}
 				/>
-			}
-			<Image
-				alt=""
-				className={styles.bridge}
-				desktop={bridgeDesktop}
-				desktop2x={bridgeDesktop2x}
-				desktopWebp={bridgeDesktopWebp}
-				desktopWebp2x={bridgeDesktop2xWebp}
-				large={bridgeLarge}
-				large2x={bridgeLarge2x}
-				largeWebp={bridgeLargeWebp}
-				largeWebp2x={bridgeLarge2xWebp}
-				mobile={bridgeMobile}
-				mobile2x={bridgeMobile2x}
-				mobileWebp={bridgeMobileWebp}
-				mobileWebp2x={bridgeMobile2xWebp}
-			/>
-			<Image
-				alt=""
-				className={styles.train}
-				desktop={train}
-				desktop2x={train2x}
-				desktopWebp={trainWebp}
-				desktopWebp2x={train2xWebp}
-			/>
-			{!isWatchWidth() &&
-				<>
+
+				<Image
+					alt=""
+					className={styles.block2Left}
+					desktop={block2LeftDesktop}
+					desktop2x={block2LeftDesktop2x}
+					desktopWebp={block2LeftDesktopWebp}
+					desktopWebp2x={block2LeftDesktop2xWebp}
+				/>
+
+				<Image
+					alt=""
+					className={styles.block2Right}
+					desktop={block2RightDesktop}
+					desktop2x={block2RightDesktop2x}
+					desktopWebp={block2RightDesktopWebp}
+					desktopWebp2x={block2RightDesktop2xWebp}
+				/>
+
+				<Image
+					alt=""
+					className={styles.block3}
+					desktop={block3Desktop}
+					desktop2x={block3Desktop2x}
+					desktopWebp={block3DesktopWebp}
+					desktopWebp2x={block3Desktop2xWebp}
+					laptop={block3Clear}
+					laptopWebp={block3ClearWebp}
+				/>
+
+				{!isMoreThanLaptopWidth() && !isWatchWidth() &&
 					<Image
 						alt=""
-						className={styles.car1}
-						desktop={car1}
-						desktopWebp={car1Webp}
+						className={(styles.cat)}
+						desktop={catDesktop}
+						desktop2x={catDesktop2x}
+						desktopWebp={catDesktopWebp}
+						desktopWebp2x={catDesktop2xWebp}
 					/>
+				}
+
+
+				<Image
+					alt=""
+					className={styles.block4}
+					desktop={block4Desktop}
+					desktop2x={block4Desktop2x}
+					desktopWebp={block4DesktopWebp}
+					desktopWebp2x={block4Desktop2xWebp}
+				/>
+
+				<Image
+					alt=""
+					className={styles.airship}
+					desktop={airship}
+					desktop2x={airship2x}
+					desktopWebp={airshipWebp}
+					desktopWebp2x={airship2xWebp}
+				/>
+				{!isWatchWidth() &&
 					<Image
 						alt=""
-						className={styles.car1shadow}
-						desktop={car1shadow}
-						desktopWebp={car1shadowWebp}
+						className={styles.flyingHouse}
+						desktop={flyingHouse}
+						desktop2x={flyingHouse2x}
+						desktopWebp={flyingHouseWebp}
+						desktopWebp2x={flyingHouse2xWebp}
 					/>
-					<Image
-						alt=""
-						className={styles.car2}
-						desktop={car2}
-						desktopWebp={car2Webp}
-					/>
-					<Image
-						alt=""
-						className={styles.car2shadow}
-						desktop={car2shadow}
-						desktopWebp={car2shadowWebp}
-					/>
-				</>
-			}
-		</div>
+				}
+				<Image
+					alt=""
+					className={styles.bridge}
+					desktop={bridgeDesktop}
+					desktop2x={bridgeDesktop2x}
+					desktopWebp={bridgeDesktopWebp}
+					desktopWebp2x={bridgeDesktop2xWebp}
+					large={bridgeLarge}
+					large2x={bridgeLarge2x}
+					largeWebp={bridgeLargeWebp}
+					largeWebp2x={bridgeLarge2xWebp}
+					mobile={bridgeMobile}
+					mobile2x={bridgeMobile2x}
+					mobileWebp={bridgeMobileWebp}
+					mobileWebp2x={bridgeMobile2xWebp}
+				/>
+				<Image
+					alt=""
+					className={styles.train}
+					desktop={train}
+					desktop2x={train2x}
+					desktopWebp={trainWebp}
+					desktopWebp2x={train2xWebp}
+				/>
+				{!isWatchWidth() &&
+					<>
+						<Image
+							alt=""
+							className={styles.car1}
+							desktop={car1}
+							desktopWebp={car1Webp}
+						/>
+						<Image
+							alt=""
+							className={styles.car1shadow}
+							desktop={car1shadow}
+							desktopWebp={car1shadowWebp}
+						/>
+						<Image
+							alt=""
+							className={styles.car2}
+							desktop={car2}
+							desktopWebp={car2Webp}
+						/>
+						<Image
+							alt=""
+							className={styles.car2shadow}
+							desktop={car2shadow}
+							desktopWebp={car2shadowWebp}
+						/>
+					</>
+				}
+			</div>
+			<div className={styles.grafityBtn} onClick={() => ''}>
+				<img src={grafityBtn} alt={''} />
+				<div className={styles.tooltip}>
+					<p>GRAFFITY WALL</p>
+					<p>Try to add your nickname!</p>
+					<ExitIcon className={styles.exit} />
+				</div>
+			</div>
+		</>
 	);
 };
