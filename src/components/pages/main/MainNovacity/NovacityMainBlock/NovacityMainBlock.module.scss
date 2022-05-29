@@ -8,7 +8,7 @@
         height: 712px;
     }
     @include respond-to($tablet) {
-        height: 659px;
+        height: 668px;
     }
     @include respond-to($mobile) {
         height: 360px;
@@ -28,7 +28,7 @@
             margin-left: 120px;
         }
         @include respond-to($tablet) {
-            margin-left: 64px;
+            margin-left: 84px;
             max-width: 295px;
         }
         @include respond-to($mobile) {
