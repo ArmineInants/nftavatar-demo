@@ -52,5 +52,12 @@
         margin-right: 16px;
         background: rgba(72, 99, 219, 0.3);
         border: 1px solid #4863DB;
+
+        &.adaptive {
+            @include respond-to($tablet) {
+                width: 40px;
+                height: 40px;
+            }
+        }
     }
 }

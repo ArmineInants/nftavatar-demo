@@ -60,6 +60,7 @@ export const Header: React.FC = observer(() => {
 								<Socials
 									iconsList={iconsList}
 									theme="bordered"
+									withAdaptive
 								/>
 							</div>
 							<UserState />
