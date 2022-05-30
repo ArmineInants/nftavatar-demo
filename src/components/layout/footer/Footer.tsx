@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 							<li className={style.usefulLinks__list__item}>
 								<Link
 									to={ERoute.Main}
-									onClick={() => viewportScrollTo('how-it-works-section')}
+									onClick={() => viewportScrollTo('novacity-block2-section')}
 								>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
