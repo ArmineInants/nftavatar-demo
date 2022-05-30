@@ -9,6 +9,14 @@
         padding: 35px 0 16px 0;
     }
 
+    &.transparent {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(180deg, rgba(18, 12, 64, 0) 0%, #120C40 100%);
+    }
+
     &Dark {
         .contactUs {
             &__socials {

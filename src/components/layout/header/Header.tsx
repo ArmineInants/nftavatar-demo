@@ -24,7 +24,9 @@ export const Header: React.FC = observer(() => {
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
-	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.twitter] : undefined;
+	const iconsList = isMobileWidth()
+		? [socialTypes.twitter, socialTypes.discord]
+		: [socialTypes.twitter, socialTypes.discord, socialTypes.instagram];
 
 	return (
 		<>
@@ -55,7 +57,10 @@ export const Header: React.FC = observer(() => {
 						</div>
 						<div className={style.userStateAndSocials}>
 							<div className={style.headerSocials}>
-								<Socials iconsList={iconsList} />
+								<Socials
+									iconsList={iconsList}
+									theme="bordered"
+								/>
 							</div>
 							<UserState />
 						</div>

@@ -13,9 +13,13 @@ import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
 import { viewportScrollTo } from 'utils/viewport';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+	transparent?: boolean;
+}
+
+export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 	return (
-		<footer className={cx(style.footerWrapper, style.footerWrapperDark)}>
+		<footer className={cx(style.footerWrapper, style.footerWrapperDark, transparent && style.transparent)}>
 			<ConstrainedBox>
 				<div className={style.footer}>
 					<Logo
@@ -39,6 +43,9 @@ export const Footer: React.FC = () => {
 							</li>
 						</ul>
 						<ul className={style.usefulLinks__list}>
+							<li className={style.usefulLinks__list__item}>
+								<Link to={ERoute.Main}>Comics</Link>
+							</li>
 							<li className={style.usefulLinks__list__item}>
 								<Link href={avatarPaperPath}>Novatar Paper</Link>
 							</li>

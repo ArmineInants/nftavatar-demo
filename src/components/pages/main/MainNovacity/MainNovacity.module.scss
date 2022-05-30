@@ -6,6 +6,15 @@
     background-size: 100%;
     // background-image: url('./images/novaBackground.jpg');
     color: white;
+    padding-bottom: 236px;
+
+    @include respond-to($tablet) {
+        padding-bottom: 435px;
+    }
+
+    @include respond-to($mobile) {
+        padding-bottom: 438px;
+    }
 
     & > section {
         display: flex;
