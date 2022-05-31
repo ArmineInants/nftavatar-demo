@@ -10,6 +10,7 @@ interface IImageProps {
 	loading?: "lazy" | "eager" | undefined;
 	style?: any;
 	withShimmer?: boolean;
+	id?: string;
 
 	mobile?: string;
 	mobile2x?: string;
@@ -46,6 +47,7 @@ const Image: React.FC<IImageProps> = ({
 	alt,
 	loading = 'lazy',
 	withShimmer,
+	id,
 
 	mobile,
 	mobile2x,
@@ -191,6 +193,7 @@ const Image: React.FC<IImageProps> = ({
 					className={className}
 					loading={loading}
 					style={style}
+					id={id}
 				/>
 			</picture>
 		</>

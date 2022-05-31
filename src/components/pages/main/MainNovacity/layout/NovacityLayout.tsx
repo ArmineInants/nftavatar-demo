@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import styles from 'components/pages/main/MainNovacity/layout/NovacityLayout.module.scss';
 
@@ -91,11 +91,13 @@ import { isMoreThanLaptopWidth, isWatchWidth } from 'utils/responsive';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 
 export const NovacityLayout: React.FC = () => {
+	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
 
 	return (
 		<>
-			<div className={styles.layout}>
+			<div className={styles.layout} id={'cityBG'}>
 				<Image
+					id={'novacity-block1-left'}
 					alt=""
 					className={styles.block1Left}
 					desktop={block1LeftDesktop}
@@ -109,6 +111,7 @@ export const NovacityLayout: React.FC = () => {
 				/>
 
 				<Image
+					id={'novacity-block1-right'}
 					alt=""
 					className={styles.block1Right}
 					desktop={block1RightDesktop}
@@ -242,13 +245,15 @@ export const NovacityLayout: React.FC = () => {
 					</>
 				}
 			</div>
-			<div className={styles.grafityBtn} onClick={() => ''}>
+			<div id={'graffityBtn'} className={styles.grafityBtn} onClick={() => setIsOpenedTooltip(false)}>
 				<img src={grafityBtn} alt={''} />
-				<div className={styles.tooltip}>
-					<p>GRAFFITY WALL</p>
-					<p>Try to add your nickname!</p>
-					<ExitIcon className={styles.exit} />
-				</div>
+				{!!isOpenedTooltip &&
+					<div className={styles.tooltip}>
+						<p>GRAFFITY WALL</p>
+						<p>Try to add your nickname!</p>
+						<ExitIcon className={styles.exit} />
+					</div>
+				}
 			</div>
 		</>
 	);

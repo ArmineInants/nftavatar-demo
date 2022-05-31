@@ -87,7 +87,7 @@ export const Gens: React.FC<GensProps> = ({forNovacity = false}) => {
 	};
 
 	return (
-		<section className={cx(style.section, forNovacity && style.sectionForNovacity)} id={'genes'}>
+		<section className={cx(style.section, forNovacity && style.sectionForNovacity)} id={forNovacity ? 'novacity-genes' : 'genes'}>
 			{!isMobileWidth() ? (
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.wrapper} id={'genes-wrapper'}>

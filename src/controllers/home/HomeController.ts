@@ -7,6 +7,7 @@ import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
 import { PRESALE_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
+import { NovacityAppearController } from './AppearControllerNovacity';
 
 export class HomeController {
 	root: RootController;
@@ -15,6 +16,7 @@ export class HomeController {
 	congratsTransactionHash: string | null = null;
 
 	appearing: HomeAppearController;
+	appearingNovacity: NovacityAppearController;
 	reserveController: ReservesController;
 	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
@@ -29,6 +31,7 @@ export class HomeController {
 		this.root = root;
 		// this.parallax = new PresaleLandingParallaxController();
 		this.appearing = new HomeAppearController();
+		this.appearingNovacity = new NovacityAppearController();
 		this.reserveController = new ReservesController(root);
 
 		this.video = new HomeVideoController();
@@ -39,6 +42,7 @@ export class HomeController {
 
 	onArrive(): void {
 		this.appearing.init();
+		this.appearingNovacity.init();
 		// this.parallax.init();
 		if (!this.isPresaleDateNotExpired) {
 			this.root.home.reserveController.onArrive();

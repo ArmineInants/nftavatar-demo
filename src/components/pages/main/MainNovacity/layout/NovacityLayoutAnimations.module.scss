@@ -1,0 +1,98 @@
+@import "src/styles/common/variables";
+@import 'src/styles/common/mixins';
+@import 'src/styles/common/animations';
+
+.novacity-block1-left-appeared, .graffityBtn-appeared {
+    animation: appearLeft 2s cubic-bezier(.36,.07,.19,1) both;
+}
+
+.novacity-block1-right-appeared {
+    animation: appearRight 2s cubic-bezier(.36,.07,.19,1) both;
+    
+}
+
+.layout {
+    background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
+    &:before {
+        animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 1s linear both;
+    }
+}
+
+// .novacity-block1-left-appeared-first, .graffityBtn-appeared-first {
+//     animation: appearLeft 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 0.5s linear both;
+// }
+
+// .novacity-block1-right-appeared-first {
+//     animation: appearRight 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 0.5s linear both;
+    
+// }
+
+.novacity-block1-left-disappeared, .graffityBtn-disappeared  {
+    animation: disappearLeft 2s cubic-bezier(.36,.07,.19,1) both;
+}
+
+.novacity-block1-right-disappeared {
+    animation: disappearRight 2s cubic-bezier(.36,.07,.19,1) both;
+    
+}
+
+.grafityBtn {
+    .tooltip {
+        animation: tooltipAppear 0.3s ease-out backwards, opacityOn 0.2s ease-in-out both;
+        animation-delay: 2s;
+    }
+}
+
+@keyframes appearLeft {
+    0% {
+        transform: translateX(-60px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes appearRight {
+    0% {
+        transform: translateX(60px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes disappearLeft {
+    0% {
+        transform: translateX(0px);
+    }
+    100% {
+        transform: translateX(-60px);
+    }
+}
+
+@keyframes disappearRight {
+    0% {
+        transform: translateX(0px);
+    }
+    100% {
+        transform: translateX(60px);
+    }
+}
+
+@keyframes backgroundUp {
+    0% {
+        transform: translateY(30px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes tooltipAppear {
+    0% {
+        transform: scale(50%);
+    }
+    100% {
+        transform: scale(100%);
+    }
+}

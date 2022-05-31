@@ -21,6 +21,16 @@ export const elementInViewport = (el: any) => {
 	);
 };
 
+export const elementCenterInViewport = (el: any) => {
+	const top = el.offsetTop;
+	const height = el.offsetHeight;
+
+	return (
+		top + height / 4 < window.pageYOffset + window.innerHeight &&
+		top + height / 4 > window.pageYOffset
+	);
+};
+
 export const viewportScrollTo = (elementId: string) => {
 	setTimeout(() => {
 		const el = document.getElementById(elementId);
