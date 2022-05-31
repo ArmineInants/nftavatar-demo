@@ -7,6 +7,15 @@
     background-size: 100%;
     background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
     color: white;
+    padding-bottom: 236px;
+
+    @include respond-to($tablet) {
+        padding-bottom: 435px;
+    }
+
+    @include respond-to($mobile) {
+        padding-bottom: 438px;
+    }
 
     & > section {
         display: flex;

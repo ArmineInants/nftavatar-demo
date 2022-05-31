@@ -7,17 +7,17 @@
 	position: fixed;
 	align-items: center;
 	height: $headerHeight;
-	background-color: transparent;
+	background: linear-gradient(180deg, #120C40 0%, rgba(18, 12, 64, 0) 100%);
 	z-index: 100;
 
 	&--scrolled {
-		background-color: rgba(34, 27, 88, 0.99);
+		background: rgba(34, 27, 88, 0.99);
 	}
 
 	/* if backdrop support: very transparent and blurred */
 	@supports ((-webkit-backdrop-filter: none) or (backdrop-filter: none)) {
 		&--scrolled {
-			background-color: rgba(34, 27, 88, 0.8);
+			background: rgba(34, 27, 88, 0.8);
 			-webkit-backdrop-filter: $primaryBlur;
 			backdrop-filter: $primaryBlur;
 		}
@@ -113,6 +113,14 @@
 
 	.headerSocials {
 		margin-right: 32px;
+
+		@include respond-to($tablet) {
+			margin-right: 19px;
+		}
+
+		@include respond-to($mobile) {
+			margin-right: 16px;
+		}
 	}
 
 	@include respond-to($tablet) {

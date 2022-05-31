@@ -17,6 +17,7 @@ export enum socialTypes {
 interface SocialsProps {
 	theme?: 'bordered';
 	withBorder?: boolean;
+	withAdaptive?: boolean;
 	listClass?: string;
 	iconsList?: socialTypes[];
 }
@@ -28,6 +29,7 @@ export const Socials: React.FC<SocialsProps> = ({
 	listClass,
 	withBorder = false,
 	iconsList,
+	withAdaptive = false,
 }) => {
 	const icons: { [key: string]: { icon: React.FC; link: string } } = {
 		discord: {
@@ -62,7 +64,8 @@ export const Socials: React.FC<SocialsProps> = ({
 						<a
 							className={cx(
 								styles['socials__link'],
-								theme === 'bordered' && styles.bordered
+								theme === 'bordered' && styles.bordered,
+								withAdaptive && styles.adaptive
 							)}
 							target="_blank"
 							rel="noreferrer"
