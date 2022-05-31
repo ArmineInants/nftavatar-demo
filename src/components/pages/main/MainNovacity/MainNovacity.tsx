@@ -8,6 +8,7 @@ import { NovacityMainBlock } from './NovacityMainBlock/NovacityMainBlock';
 import { NovacityAboutBlock } from './NovacityAboutBlock/NovacityAboutBlock';
 import { RoadmapNovacity } from './RoadmapNovacity/RoadmapNovacity';
 import { WhoAreNovatars } from './WhoAreNovatars/WhoAreNovatars';
+import { FixedFooter } from './FixedFooter/FixedFooter';
 import { NovacityLayout } from './layout/NovacityLayout';
 
 export const MainNovacity: React.FC = () => {
@@ -23,6 +24,7 @@ export const MainNovacity: React.FC = () => {
 			<AvatarReservation reserveBlockOnly forNovacity />
 			<RoadmapNovacity />
 			<NovacityLayout />
+			<FixedFooter />
 		</div>
 	);
 };

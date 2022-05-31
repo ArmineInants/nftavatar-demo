@@ -3,6 +3,7 @@ import { elementInViewport, elementCenterInViewport } from 'utils/viewport';
 // import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
+import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
 
 export class NovacityAppearController {
 	isFirstLoad = true;
@@ -21,6 +22,14 @@ export class NovacityAppearController {
 
 		const block1Left = document.getElementById('novacity-block1-left');
 		const block1Right = document.getElementById('novacity-block1-right');
+
+		const graffityBtn = document.getElementById('graffityBtn');
+
+		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 })) {
+			this.setClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+		} else {
+			this.removeClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+		}
 
 		if (novacityBlock1 && elementCenterInViewport(novacityBlock1)) {
 			this.setClass('novacity-block1-section', styleBlock1, ['appeared']);
