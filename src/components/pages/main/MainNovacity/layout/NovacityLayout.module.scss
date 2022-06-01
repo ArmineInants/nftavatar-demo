@@ -738,7 +738,7 @@
     @include respond-to($laptop) {
         height: 405.6px;
         top: 989.5px;
-        left: calc((100vw - 1280px)/2 + 420.33px);
+        left: calc((100vw - 1280px)/2 + 9px);
     }
     @include respond-to($tablet) {
         height: 586px;
@@ -765,8 +765,8 @@
     z-index: 5;
     @include respond-to($laptop) {
         height: 613.31px;
-        top: 1622.2px;
-        left: calc((100vw - 1280px)/2 + 93px);
+        top: 1334px;
+        left: calc((100vw - 1280px) / 2 + 265px);
     }
     @include respond-to($tablet) {
         height: 1164px;

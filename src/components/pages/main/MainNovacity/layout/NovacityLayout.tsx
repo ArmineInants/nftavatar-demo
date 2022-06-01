@@ -89,16 +89,19 @@ import grafityBtn from './images/grafityBtn.svg';
 
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 import Lottie from 'react-lottie-player';
-import { isMobileWidth, isMobileOrTabletWidth, isWatchWidth, isMoreThanLaptopWidth } from 'utils/responsive';
+import { isMobileWidth, isMobileOrTabletWidth, isWatchWidth, isMoreThanLaptopWidth, isLaptopWidth } from 'utils/responsive';
 import line1 from '../layout/lottie/line_1.json';
+import line1Laptop from '../layout/lottie/line_1_laptop.json';
 import line1Tablet from '../layout/lottie/line_1_tablet.json';
 import line1Mobile from '../layout/lottie/line_1_mobile.json';
 import line1Watch from '../layout/lottie/line_1_watch.json';
 import line2 from '../layout/lottie/line_2.json';
+import line2Laptop from '../layout/lottie/line_2_laptop.json';
 import line2Tablet from '../layout/lottie/line_2_tablet.json';
 import line2Mobile from '../layout/lottie/line_2_mobile.json';
 import line2Watch from '../layout/lottie/line_2_watch.json';
 import line3 from '../layout/lottie/line_3.json';
+import line3Laptop from '../layout/lottie/line_3_laptop.json';
 import line3Tablet from '../layout/lottie/line_3_tablet.json';
 import line3Mobile from '../layout/lottie/line_3_mobile.json';
 import line3Watch from '../layout/lottie/line_3_watch.json';
@@ -123,6 +126,10 @@ export const NovacityLayout: React.FC = observer(() => {
 		lottie1 = line1Tablet;
 		lottie2 = line2Tablet;
 		lottie3 = line3Tablet;
+	}  else if (isLaptopWidth()) {
+		lottie1 = line1Laptop;
+		lottie2 = line2Laptop;
+		lottie3 = line3Laptop;
 	}
 
 	return (
@@ -161,6 +168,7 @@ export const NovacityLayout: React.FC = observer(() => {
 
 				<Image
 					alt=""
+					id={'novacity-block2-left'}
 					className={styles.block2Left}
 					desktop={block2LeftDesktop}
 					desktop2x={block2LeftDesktop2x}
@@ -170,6 +178,7 @@ export const NovacityLayout: React.FC = observer(() => {
 
 				<Image
 					alt=""
+					id={'novacity-block2-right'}
 					className={styles.block2Right}
 					desktop={block2RightDesktop}
 					desktop2x={block2RightDesktop2x}
@@ -179,6 +188,7 @@ export const NovacityLayout: React.FC = observer(() => {
 
 				<Image
 					alt=""
+					id={'novacity-block3'}
 					className={styles.block3}
 					desktop={block3Desktop}
 					desktop2x={block3Desktop2x}
