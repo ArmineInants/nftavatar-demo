@@ -3,7 +3,7 @@ import { makeAutoObservable } from 'mobx';
 
 export class LayoutController {
 	root: RootController;
-	isOnTop = true;
+	isOnTop = false;
 	isOpenedMenu = false;
 
 	constructor(root: RootController) {
