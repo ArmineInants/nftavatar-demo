@@ -5,12 +5,13 @@ import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayou
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 import styleBlock2 from 'components/pages/main/MainNovacity/NovacityAboutBlock/NovacityAboutBlock.module.scss';
 import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
+import { isMobileWidth } from 'utils/responsive';
 
-const backgroundBlocks = {
-	block1Left: ['novacity-block1-left', 'graffityBtn'],
-	block1Right: ['novacity-block1-right'],
-	block2Left: ['novacity-block2-left'],
-	block2Right: ['novacity-block2-right'],
+const backgroundBlocks: any = {
+	block1Left: {ids: ['novacity-block1-left', 'graffityBtn'], pairBlockId: 'novacity-block1-right'},
+	block1Right: {ids: ['novacity-block1-right'], pairBlockId: 'novacity-block1-left'},
+	block2Left: {ids: ['novacity-block2-left'], pairBlockId: 'novacity-block2-right'},
+	block2Right: {ids: ['novacity-block2-right'], pairBlockId: 'novacity-block2-left'},
 };
 
 interface sectionProps {
@@ -47,7 +48,7 @@ const sections : sectionProps[] = [
 			},
 		]
 	},
-]
+];
 
 export class NovacityAppearController {
 	isFirstLoad = true;
@@ -81,9 +82,11 @@ export class NovacityAppearController {
 			this.removeClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
 		}
 
-		for (const block of Object.values(backgroundBlocks)) {
+		for (const blockId in backgroundBlocks) {
+			const block = backgroundBlocks[blockId].ids;
 			const element = document.getElementById(block[0]);
-			if (element && elementCenterInViewport(element)) {
+			const pairElement = document.getElementById(backgroundBlocks[blockId].pairBlockId);
+			if ((isMobileWidth() && element && elementCenterInViewport(element)) || (!isMobileWidth() && element && elementCenterInViewport(element) && pairElement && elementCenterInViewport(pairElement))) {
 				for (const id of block) {
 					this.setClass(id, styleLayout, ['appeared']);
 					this.removeClass(id, styleLayout, ['disappeared']);

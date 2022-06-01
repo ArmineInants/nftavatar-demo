@@ -2,11 +2,11 @@
 @import 'src/styles/common/mixins';
 @import 'src/styles/common/animations';
 
-.novacity-block1-left-appeared, .graffityBtn-appeared {
+.novacity-block1-left-appeared, .graffityBtn-appeared, .novacity-block2-left-appeared {
     animation: appearLeft 2s cubic-bezier(.36,.07,.19,1) both;
 }
 
-.novacity-block1-right-appeared {
+.novacity-block1-right-appeared, .novacity-block2-right-appeared {
     animation: appearRight 2s cubic-bezier(.36,.07,.19,1) both;
     
 }
@@ -27,11 +27,11 @@
     
 // }
 
-.novacity-block1-left-disappeared, .graffityBtn-disappeared  {
+.novacity-block1-left-disappeared, .graffityBtn-disappeared, .novacity-block2-left-disappeared {
     animation: disappearLeft 2s cubic-bezier(.36,.07,.19,1) both;
 }
 
-.novacity-block1-right-disappeared {
+.novacity-block1-right-disappeared, .novacity-block2-right-disappeared {
     animation: disappearRight 2s cubic-bezier(.36,.07,.19,1) both;
     
 }

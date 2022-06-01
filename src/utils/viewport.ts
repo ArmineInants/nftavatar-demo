@@ -26,8 +26,8 @@ export const elementCenterInViewport = (el: any) => {
 	const height = el.offsetHeight;
 
 	return (
-		top + height / 4 < window.pageYOffset + window.innerHeight &&
-		top + height / 4 > window.pageYOffset
+		top + height / 6 < window.pageYOffset + window.innerHeight &&
+		top + height / 3 > window.pageYOffset
 	);
 };
 
