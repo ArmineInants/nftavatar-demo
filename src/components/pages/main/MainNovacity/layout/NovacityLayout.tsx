@@ -87,15 +87,50 @@ import car2shadowWebp from './images/car2shadow@2x.webp';
 
 import grafityBtn from './images/grafityBtn.svg';
 
-import { isMoreThanLaptopWidth, isWatchWidth } from 'utils/responsive';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
+import Lottie from 'react-lottie-player';
+import { isMobileWidth, isMobileOrTabletWidth, isWatchWidth, isMoreThanLaptopWidth } from 'utils/responsive';
+import line1 from '../layout/lottie/line_1.json';
+import line1Tablet from '../layout/lottie/line_1_tablet.json';
+import line1Mobile from '../layout/lottie/line_1_mobile.json';
+import line1Watch from '../layout/lottie/line_1_watch.json';
+import line2 from '../layout/lottie/line_2.json';
+import line2Tablet from '../layout/lottie/line_2_tablet.json';
+import line2Mobile from '../layout/lottie/line_2_mobile.json';
+import line2Watch from '../layout/lottie/line_2_watch.json';
+import line3 from '../layout/lottie/line_3.json';
+import line3Tablet from '../layout/lottie/line_3_tablet.json';
+import line3Mobile from '../layout/lottie/line_3_mobile.json';
+import line3Watch from '../layout/lottie/line_3_watch.json';
+import { controller } from 'controllers/RootController';
+import { observer } from 'mobx-react-lite';
 
-export const NovacityLayout: React.FC = () => {
+export const NovacityLayout: React.FC = observer(() => {
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
+	const {playLottie1, playLottie2, playLottie3} = controller.home.appearingNovacity;
+	let lottie1 = line1;
+	let lottie2 = line2;
+	let lottie3 : any = line3;
+	if (isWatchWidth()) {
+		lottie1 = line1Watch;
+		lottie2 = line2Watch;
+		lottie3 = line3Watch;
+	} else if (isMobileWidth()) {
+		lottie1 = line1Mobile;
+		lottie2 = line2Mobile;
+		lottie3 = line3Mobile;
+	} else if (isMobileOrTabletWidth()) {
+		lottie1 = line1Tablet;
+		lottie2 = line2Tablet;
+		lottie3 = line3Tablet;
+	}
 
 	return (
 		<>
 			<div className={styles.layout} id={'cityBG'}>
+				<div id={'lottie1'}><Lottie className={styles.lottie1} animationData={lottie1} play={playLottie1} loop={false} /></div>
+				<div id={'lottie2'}><Lottie className={styles.lottie2} animationData={lottie2} play={playLottie2} loop={false} /></div>
+				<div id={'lottie3'}><Lottie className={styles.lottie3} animationData={lottie3} play={playLottie3} loop={false} /></div>
 				<Image
 					id={'novacity-block1-left'}
 					alt=""
@@ -176,6 +211,7 @@ export const NovacityLayout: React.FC = () => {
 
 				<Image
 					alt=""
+					id={'airship'}
 					className={styles.airship}
 					desktop={airship}
 					desktop2x={airship2x}
@@ -184,6 +220,7 @@ export const NovacityLayout: React.FC = () => {
 				/>
 				{!isWatchWidth() &&
 					<Image
+						id={'flyingHouse'}
 						alt=""
 						className={styles.flyingHouse}
 						desktop={flyingHouse}
@@ -210,6 +247,7 @@ export const NovacityLayout: React.FC = () => {
 				/>
 				<Image
 					alt=""
+					id={'train'}
 					className={styles.train}
 					desktop={train}
 					desktop2x={train2x}
@@ -257,4 +295,4 @@ export const NovacityLayout: React.FC = () => {
 			</div>
 		</>
 	);
-};
+});

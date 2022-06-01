@@ -65,33 +65,6 @@
     }
 }
 
-.lottie {
-    height: 682px;
-    position: relative;
-    top: 18px;
-    left: 71px;
-    display: none;
-    @include respond-to($laptop) {
-        transform: rotate(4deg);
-        top: 8px;
-        left: 48px;
-        height: 554px;
-    }
-    @include respond-to($tablet) {
-        transform: rotate(0deg);
-        left: 59px;
-        height: 501px;
-    }
-    @include respond-to($mobile) {
-        left: 0;
-        height: 206px;
-    }
-    @include respond-to($watch) {
-        height: 442px;
-    
-    }
-}
-
 .novacity-block1-section-appeared {
     .title {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
@@ -103,12 +76,6 @@
     button {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
         animation-delay: 0.4s;
-    }
-}
-
-.novacity-block1-section-appeared-first {
-    .lottie {
-        display: block;
     }
 }
 
