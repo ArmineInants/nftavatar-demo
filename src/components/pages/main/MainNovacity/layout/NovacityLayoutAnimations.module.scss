@@ -43,6 +43,12 @@
     }
 }
 
+.lottie1-appeared-first, .lottie2-appeared-first, .lottie3-appeared-first {
+    & > * {
+        display: block !important;
+    }
+}
+
 @keyframes appearLeft {
     0% {
         transform: translateX(-60px);

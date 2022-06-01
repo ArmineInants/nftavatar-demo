@@ -87,15 +87,36 @@ import car2shadowWebp from './images/car2shadow@2x.webp';
 
 import grafityBtn from './images/grafityBtn.svg';
 
-import { isMoreThanLaptopWidth, isWatchWidth } from 'utils/responsive';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
+import Lottie from 'react-lottie-player';
+import { isMobileWidth, isMobileOrTablet, isWatchWidth, isMoreThanLaptopWidth } from 'utils/responsive';
+import line1 from '../layout/lottie/line_1.json';
+import line1Tablet from '../layout/lottie/line_1_tablet.json';
+import line1Mobile from '../layout/lottie/line_1_mobile.json';
+import line1Watch from '../layout/lottie/line_1_watch.json';
+import line2 from '../layout/lottie/line_2.json';
+import line3 from '../layout/lottie/line_3.json';
 
 export const NovacityLayout: React.FC = () => {
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
+	let lottie1 = line1;
+	const lottie2 = line2;
+	const lottie3 = line3;
+	if (isWatchWidth()) {
+		lottie1 = line1Watch;
+	} else if (isMobileWidth()) {
+		lottie1 = line1Mobile;
+	}
+	else if (isMobileOrTablet()) {
+		lottie1 = line1Tablet;
+	}
 
 	return (
 		<>
 			<div className={styles.layout} id={'cityBG'}>
+				<div id={'lottie1'}><Lottie className={styles.lottie1} animationData={lottie1} play loop={false} /></div>
+				<div id={'lottie2'}><Lottie className={styles.lottie2} animationData={lottie2} play loop={false} /></div>
+				<div id={'lottie3'}><Lottie className={styles.lottie3} animationData={lottie3} play loop={false} /></div>
 				<Image
 					id={'novacity-block1-left'}
 					alt=""

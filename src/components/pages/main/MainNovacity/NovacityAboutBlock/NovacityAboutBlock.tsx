@@ -7,7 +7,7 @@ import underline from './components/underline.svg';
 export const NovacityAboutBlock: React.FC = () => {
 	return (
 		<section className={style.section} id={'novacity-block2-section'}>
-			<div className={style.wrapper}>
+			<div className={style.wrapper} id={'novacity-block2-row1'}>
 				<h1 className={cx(style.title, 'h1-novacity')}>
 					about novacity
 				</h1>
@@ -15,7 +15,7 @@ export const NovacityAboutBlock: React.FC = () => {
 					Novacity is the center of WebScapes and is seemingly infinite. It is the embodiment of freedom - the cyber utopia where each identity is free of prejudice and pressure.
 				</p>
 			</div>
-			<div className={cx(style.wrapper, style.row2)}>
+			<div className={cx(style.wrapper, style.row2)} id={'novacity-block2-row2'}>
 				<h2 className={cx(style.title2, 'h2-novacity')}>
 					EXPLORE THE CITY <br className='show-mobile' />OF THE <span>FUTURE<img src={underline} alt={''} /></span>
 				</h2>
