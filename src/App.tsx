@@ -95,7 +95,9 @@ const App: React.FC = observer(() => {
 					<ModalNest />
 					<WindowHead />
 				</main>
-				<Footer />
+				<Footer
+					transparent={currentPage === ERoute.Main}
+				/>
 			</HelmetProvider>
 		</Router>
 	);

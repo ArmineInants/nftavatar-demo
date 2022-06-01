@@ -1,0 +1,15 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+
+.section {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 32px;
+    z-index: 5;
+
+    .box {
+        display: flex;
+        justify-content: space-between;
+    }
+}

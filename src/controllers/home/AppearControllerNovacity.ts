@@ -4,68 +4,122 @@ import { elementInViewport, elementCenterInViewport } from 'utils/viewport';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 import styleBlock2 from 'components/pages/main/MainNovacity/NovacityAboutBlock/NovacityAboutBlock.module.scss';
+import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
+
+const backgroundBlocks = {
+	block1Left: ['novacity-block1-left', 'graffityBtn'],
+	block1Right: ['novacity-block1-right'],
+	block2Left: ['novacity-block2-left'],
+	block2Right: ['novacity-block2-right'],
+};
+
+interface sectionProps {
+	id: string;
+	style: any;
+	lotties?: {elementId?: string; name: 'playLottie1' | 'playLottie2' | 'playLottie3' | 'playLottie4' | 'playLottie5' | 'playLottie6'; timeout: number}[];
+};
+
+const elementsInLayout = ['flyingHouse', 'airship', 'train'];
+const sections : sectionProps[] = [
+	{
+		id: 'novacity-block1-section',
+		style: styleBlock1,
+		lotties: [
+			{
+				name: 'playLottie1',
+				timeout: 2000,
+			},
+		]
+	},
+	{
+		id: 'novacity-block2-section',
+		style: styleBlock2,
+		lotties: [
+			{
+				elementId: 'novacity-block2-row1',
+				name: 'playLottie2',
+				timeout: 1000,
+			},
+			{
+				elementId: 'novacity-block2-row2',
+				name: 'playLottie3',
+				timeout: 2000,
+			},
+		]
+	},
+]
 
 export class NovacityAppearController {
 	isFirstLoad = true;
+	playLottie1 = false;
+	playLottie2 = false;
+	playLottie3 = false;
+	playLottie4 = false;
+	playLottie5 = false;
+	playLottie6 = false;
 	constructor() {
 		makeAutoObservable(this);
 	}
 
 	init = (): void => {
 		this.definePresentation();
-		window.addEventListener('scroll', () => this.definePresentation());
+		window.addEventListener('scroll', this.definePresentation);
 	};
 
+	leave = (): void => {
+		window.removeEventListener('scroll', this.definePresentation);
+	};
+
+
 	definePresentation = (): void => {
-		const novacityBlock1 = document.getElementById('novacity-block1-section');
-		const novacityBlock2 = document.getElementById('novacity-block2-section');
-		const novacityBlock2Row1 = document.getElementById('novacity-block2-row1');
-		const novacityBlock2Row2 = document.getElementById('novacity-block2-row2');
 
-		const block1Left = document.getElementById('novacity-block1-left');
-		const block1Right = document.getElementById('novacity-block1-right');
+		const graffityBtn = document.getElementById('graffityBtn');
 
-		if (novacityBlock1 && elementCenterInViewport(novacityBlock1)) {
-			this.setClass('novacity-block1-section', styleBlock1, ['appeared']);
-			if (!!this.isFirstLoad) {
-				this.setClass('lottie1', styleLayout, ['appeared-first']);
+		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 })) {
+			this.setClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+		} else {
+			this.removeClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+		}
+
+		for (const block of Object.values(backgroundBlocks)) {
+			const element = document.getElementById(block[0]);
+			if (element && elementCenterInViewport(element)) {
+				for (const id of block) {
+					this.setClass(id, styleLayout, ['appeared']);
+					this.removeClass(id, styleLayout, ['disappeared']);
+				}
+			} else if (element) {
+				for (const id of block) {
+					this.removeClass(id, styleLayout, ['appeared']);
+					this.setClass(id, styleLayout, ['disappeared']);
+				}
 			}
-		} else if (novacityBlock1) {
-			this.removeClass('novacity-block1-section', styleBlock1, ['appeared']);
 		}
 
-		if (block1Left && elementCenterInViewport(block1Left)) {
-			this.setClass('novacity-block1-left', styleLayout, ['appeared']);
-			this.setClass('graffityBtn', styleLayout, ['appeared']);
-			this.removeClass('novacity-block1-left', styleLayout, ['disappeared']);
-			this.removeClass('graffityBtn', styleLayout, ['disappeared']);
-		} else if (block1Left) {
-			this.removeClass('novacity-block1-left', styleLayout, ['appeared', 'appeared-first']);
-			this.removeClass('graffityBtn', styleLayout, ['appeared', 'appeared-first']);
-			this.setClass('novacity-block1-left', styleLayout, ['disappeared']);
-			this.setClass('graffityBtn', styleLayout, ['disappeared']);
+		for (const id of elementsInLayout) {
+			const element = document.getElementById(id);
+			if (element && elementInViewport(element)) {
+				this.setClass(id, styleLayout, ['appeared']);
+			} else if (element) {
+				this.removeClass(id, styleLayout, ['appeared']);
+			}
 		}
 
-		if (block1Right && elementCenterInViewport(block1Right)) {
-			this.setClass('novacity-block1-right', styleLayout, ['appeared']);
-			this.removeClass('novacity-block1-right', styleLayout, ['disappeared']);
-		} else if (block1Right) {
-			this.removeClass('novacity-block1-right', styleLayout, ['appeared', 'appeared-first']);
-			this.setClass('novacity-block1-right', styleLayout, ['disappeared']);
-		}
-
-		if (novacityBlock2 && elementInViewport(novacityBlock2)) {
-			this.setClass('novacity-block2-section', styleBlock2, ['appeared']);
-		} else if (novacityBlock2) {
-			this.removeClass('novacity-block2-section', styleBlock2, ['appeared']);
-		}
-
-		if (novacityBlock2Row1 && elementInViewport(novacityBlock2Row1) && !!this.isFirstLoad) {
-			this.setClass('lottie2', styleLayout, ['appeared-first']);
-
-		}
-		if (novacityBlock2Row2 && elementInViewport(novacityBlock2Row2) && !!this.isFirstLoad) {
-			this.setClass('lottie3', styleLayout, ['appeared-first']);
+		for (const section of sections) {
+			const element = document.getElementById(section.id);
+			if (element && elementInViewport(element)) {
+				this.setClass(section.id, section.style, ['appeared']);
+			} else if (element) {
+				this.removeClass(section.id, section.style, ['appeared']);
+			}
+			if (section.lotties && section.lotties.length) {
+				for (const lottie of section.lotties) {
+					const elementForLottieVisibility = document.getElementById(lottie.elementId || section.id);
+					if (elementForLottieVisibility && elementInViewport(elementForLottieVisibility)) {
+						setTimeout(() => this[lottie.name] = true, 1000);
+					}
+				}
+			}
 		}
 	};
 
@@ -73,7 +127,6 @@ export class NovacityAppearController {
 		const node = document.getElementById(nodeId);
 		if (node) {
 			for (const suffix of suffixes) {
-				console.log(style, `${nodeId}-${suffix}`)
 				node.classList.add(style[`${nodeId}-${suffix}`]);
 			}
 		}

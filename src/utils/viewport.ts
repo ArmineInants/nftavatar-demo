@@ -1,7 +1,7 @@
 import { isMobileWidth } from "./responsive";
 import { scrollTo } from "./scrollTo";
 
-export const elementInViewport = (el: any) => {
+export const elementInViewport = (el: any, offset = { top: 0 }) => {
 	let top = el.offsetTop;
 	let left = el.offsetLeft;
 	const width = el.offsetWidth;
@@ -14,9 +14,9 @@ export const elementInViewport = (el: any) => {
 	}
 
 	return (
-		top < window.pageYOffset + window.innerHeight &&
+		top + offset.top < window.pageYOffset + window.innerHeight &&
 		left < window.pageXOffset + window.innerWidth &&
-		top + height > window.pageYOffset &&
+		top + height + offset.top > window.pageYOffset &&
 		left + width > window.pageXOffset
 	);
 };

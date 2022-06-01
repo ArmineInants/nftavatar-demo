@@ -76,6 +76,7 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 			root.getCosts();
 		},
 		onPageLeave: () => {
+			root.home.appearingNovacity.leave();
 			// root.onboarding.endTour();
 		},
 	},

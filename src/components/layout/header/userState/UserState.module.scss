@@ -8,6 +8,12 @@
         align-items: center;
         min-width: 120px;
 
+        .buttonText {
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.04em;
+        }
+
         @include respond-to($watch) {
             justify-content: flex-end;
         }
