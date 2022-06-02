@@ -271,6 +271,10 @@
         top: 4671px;
         left: calc((100vw - 1440px) / 2 - 787px);
         z-index: 5;
+        img {
+            width: 100%;
+            height: 100%;
+        }
         @include respond-to($largeDesktop) {
             width: 3220px;
             height: 1471.36px;
@@ -288,6 +292,16 @@
             height: 1621px;
             top: 4432px;
             left: calc((100vw - 768px)/2 - 1253px);
+            &::after {
+                position: absolute;
+                content: '';
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 6;
+                background: linear-gradient(180deg, transparent 0%, transparent 80%, #0e0938 100%);
+            }
         }
         @include respond-to($mobile) {
             position: absolute;
@@ -303,7 +317,7 @@
             left: calc((100vw - 320px)/2 - 614px);
         }
     }
-
+    
     .airship {
         position: absolute;
         width: 201px;
@@ -781,6 +795,84 @@
     @include respond-to($watch) {
         height: 365px;
         top: 1213px;
+        left: calc((100vw - 320px)/2 + 145px);
+    
+    }
+}
+.lottie4 {
+    position: absolute;
+    height: 543.11px;
+    top: 2637.9px;
+    left: calc((100vw - 1440px) / 2 + 458.5px);
+    z-index: 6;
+    @include respond-to($laptop) {
+        height: 386.5px;
+        top: 1952.5px;
+        left: calc((100vw - 1280px) / 2 + 622.5px);
+    }
+    @include respond-to($tablet) {
+        height: 777.55px;
+        left: 196px;
+        top: 2533.45px;
+        left: calc((100vw - 768px) / 2 + 196px);
+    }
+    @include respond-to($mobile) {
+        display: none;
+    }
+}
+.lottie5 {
+    position: absolute;
+    height: 1330.5px;
+    top: 3077.67px;
+    left: calc((100vw - 1440px) / 2 + 5px);
+    z-index: 6;
+    @include respond-to($laptop) {
+        height: 978.5px;
+        top: 2266.67px;
+        left: calc((100vw - 1280px) / 2);
+    }
+    @include respond-to($tablet) {
+        height: 1418px;
+        top: 3234px;
+        left: calc((100vw - 768px) / 2 - 5px);
+    }
+    @include respond-to($mobile) {
+        height: 171px;
+        top: 2307px;
+        left: calc((100vw - 360px)/2 + 172px);
+    }
+    @include respond-to($watch) {
+        height: 83px;
+        top: 2145px;
+        left: calc((100vw - 320px)/2 + 145px);
+    
+    }
+}
+.lottie6 {
+    position: absolute;
+    height: 804.03px;
+    top: 4405.97px;
+    left: calc((100vw - 1440px) / 2 + 586px);
+    z-index: 6;
+    @include respond-to($laptop) {
+        height: 632.5px;
+        top: 3246px;
+        left: calc((100vw - 1280px) / 2 + 577px);
+    }
+    @include respond-to($tablet) {
+        height: 638.5px;
+        left: 311.44px;
+        top: 4645.5px;
+        left: calc((100vw - 768px) / 2 + 82px);
+    }
+    @include respond-to($mobile) {
+        height: 86px;
+        top: 3054px;
+        left: calc((100vw - 360px)/2 + 172px);
+    }
+    @include respond-to($watch) {
+        height: 67px;
+        top: 2809px;
         left: calc((100vw - 320px)/2 + 145px);
     
     }

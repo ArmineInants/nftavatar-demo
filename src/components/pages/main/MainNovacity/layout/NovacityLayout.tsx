@@ -105,39 +105,71 @@ import line3Laptop from '../layout/lottie/line_3_laptop.json';
 import line3Tablet from '../layout/lottie/line_3_tablet.json';
 import line3Mobile from '../layout/lottie/line_3_mobile.json';
 import line3Watch from '../layout/lottie/line_3_watch.json';
+
+import line4 from '../layout/lottie/line_4.json';
+import line4Laptop from '../layout/lottie/line_4_laptop.json';
+import line4Tablet from '../layout/lottie/line_4_tablet.json';
+
+import line5 from '../layout/lottie/line_5.json';
+import line5Laptop from '../layout/lottie/line_5_laptop.json';
+import line5Tablet from '../layout/lottie/line_5_tablet.json';
+import line5Mobile from '../layout/lottie/line_4_mobile.json';
+import line5Watch from '../layout/lottie/line_4_watch.json';
+
+import line6 from '../layout/lottie/line_6.json';
+import line6Laptop from '../layout/lottie/line_6_laptop.json';
+import line6Tablet from '../layout/lottie/line_6_tablet.json';
+import line6Mobile from '../layout/lottie/line_5_mobile.json';
+import line6Watch from '../layout/lottie/line_5_watch.json';
 import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 
 export const NovacityLayout: React.FC = observer(() => {
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
-	const {playLottie1, playLottie2, playLottie3} = controller.home.appearingNovacity;
+	const {playLottie1, playLottie2, playLottie3, playLottie4, playLottie5, playLottie6} = controller.home.appearingNovacity;
 	let lottie1 = line1;
 	let lottie2 = line2;
-	let lottie3 : any = line3;
+	let lottie3: any = line3;
+	let lottie4: any = line4;
+	let lottie5: any = line5;
+	let lottie6: any = line6;
 	if (isWatchWidth()) {
 		lottie1 = line1Watch;
 		lottie2 = line2Watch;
 		lottie3 = line3Watch;
+		lottie5 = line5Watch;
+		lottie6 = line6Watch;
 	} else if (isMobileWidth()) {
 		lottie1 = line1Mobile;
 		lottie2 = line2Mobile;
 		lottie3 = line3Mobile;
+		lottie5 = line5Mobile;
+		lottie6 = line6Mobile;
 	} else if (isMobileOrTabletWidth()) {
 		lottie1 = line1Tablet;
 		lottie2 = line2Tablet;
 		lottie3 = line3Tablet;
+		lottie4 = line4Tablet;
+		lottie5 = line5Tablet;
+		lottie6 = line6Tablet;
 	}  else if (isLaptopWidth()) {
 		lottie1 = line1Laptop;
 		lottie2 = line2Laptop;
 		lottie3 = line3Laptop;
+		lottie4 = line4Laptop;
+		lottie5 = line5Laptop;
+		lottie6 = line6Laptop;
 	}
 
 	return (
 		<>
 			<div className={styles.layout} id={'cityBG'}>
-				<div id={'lottie1'}><Lottie className={styles.lottie1} animationData={lottie1} play={playLottie1} loop={false} /></div>
-				<div id={'lottie2'}><Lottie className={styles.lottie2} animationData={lottie2} play={playLottie2} loop={false} /></div>
-				<div id={'lottie3'}><Lottie className={styles.lottie3} animationData={lottie3} play={playLottie3} loop={false} /></div>
+				<Lottie id={'lottie1'} className={styles.lottie1} animationData={lottie1} play={playLottie1} loop={false} />
+				<Lottie id={'lottie2'} className={styles.lottie2} animationData={lottie2} play={playLottie2} loop={false} />
+				<Lottie id={'lottie3'} className={styles.lottie3} animationData={lottie3} play={playLottie3} loop={false} />
+				<Lottie id={'lottie4'} className={styles.lottie4} animationData={lottie4} play={playLottie4} loop={false} />
+				<Lottie id={'lottie5'} className={styles.lottie5} animationData={lottie5} play={playLottie5} loop={false} />
+				<Lottie id={'lottie6'} className={styles.lottie6} animationData={lottie6} play={playLottie6} loop={false} />
 				<Image
 					id={'novacity-block1-left'}
 					alt=""
@@ -209,15 +241,16 @@ export const NovacityLayout: React.FC = observer(() => {
 					/>
 				}
 
+				<div className={styles.block4}>
+					<Image
+						alt=""
+						desktop={block4Desktop}
+						desktop2x={block4Desktop2x}
+						desktopWebp={block4DesktopWebp}
+						desktopWebp2x={block4Desktop2xWebp}
+					/>
 
-				<Image
-					alt=""
-					className={styles.block4}
-					desktop={block4Desktop}
-					desktop2x={block4Desktop2x}
-					desktopWebp={block4DesktopWebp}
-					desktopWebp2x={block4Desktop2xWebp}
-				/>
+				</div>
 
 				<Image
 					alt=""
