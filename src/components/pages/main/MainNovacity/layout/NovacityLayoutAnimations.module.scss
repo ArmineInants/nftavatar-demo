@@ -100,6 +100,14 @@
     }
 }
 
+.avatar-reservation-appeared {
+    animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+}
+
+.roadmap-novacity-appeared {
+    animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+}
+
 
 @keyframes appearUp {
     0% {

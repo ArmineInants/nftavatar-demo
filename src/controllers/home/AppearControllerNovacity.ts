@@ -4,6 +4,8 @@ import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 import styleBlock2 from 'components/pages/main/MainNovacity/NovacityAboutBlock/NovacityAboutBlock.module.scss';
+import styleBlock5 from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
+import styleBlock6 from 'components/pages/main/MainNovacity/RoadmapNovacity/RoadmapNovacity.module.scss';
 import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
 import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
@@ -71,13 +73,17 @@ const sections : sectionProps[] = [
 	},
 	{
 		id: 'avatar-reservation',
-		// style: styleGens,
+		style: styleBlock5,
 		lotties: [
 			{
 				name: 'playLottie6',
 				timeout: 2000,
 			},
-		]
+		],
+	},
+	{
+		id: 'roadmap-novacity',
+		style: styleBlock6,
 	},
 ];
 

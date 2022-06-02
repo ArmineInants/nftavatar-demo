@@ -1,6 +1,7 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
 @import "src/styles/common/animations";
+@import '../../MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 
 .section {
     margin-top: 128px;
@@ -1159,6 +1160,7 @@
 .reserveSection {
     margin-top: 64px;
     width: 100%;
+    transform: translateY(60px);
     @include respond-to($tablet) {
         margin-top: 50px;
     }
