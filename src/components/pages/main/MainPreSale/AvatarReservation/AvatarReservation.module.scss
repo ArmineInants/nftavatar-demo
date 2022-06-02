@@ -1159,6 +1159,7 @@
 .reserveSection {
     margin-top: 64px;
     width: 100%;
+    transform: translateY(60px);
     @include respond-to($tablet) {
         margin-top: 50px;
     }
@@ -1277,5 +1278,18 @@
     }
     .visible {
         display: block;
+    }
+}
+
+.avatar-reservation-appeared {
+    animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+}
+
+@keyframes appearUp {
+    0% {
+        transform: translateY(60px);
+    }
+    100% {
+        transform: translateY(0);
     }
 }
