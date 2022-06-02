@@ -4,6 +4,8 @@ import { elementInViewport, elementCenterInViewport } from 'utils/viewport';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 import styleBlock2 from 'components/pages/main/MainNovacity/NovacityAboutBlock/NovacityAboutBlock.module.scss';
+import styleBlock5 from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
+import styleBlock6 from 'components/pages/main/MainNovacity/RoadmapNovacity/RoadmapNovacity.module.scss';
 import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
 import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
@@ -48,6 +50,14 @@ const sections : sectionProps[] = [
 				timeout: 2000,
 			},
 		]
+	},
+	{
+		id: 'avatar-reservation',
+		style: styleBlock5,
+	},
+	{
+		id: 'roadmap-novacity',
+		style: styleBlock6,
 	},
 ];
 

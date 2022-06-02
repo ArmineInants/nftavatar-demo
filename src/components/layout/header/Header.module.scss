@@ -9,8 +9,9 @@
 	height: $headerHeight;
 	background: linear-gradient(180deg, #120C40 0%, rgba(18, 12, 64, 0) 100%);
 	z-index: 100;
-	transform: none;
+	transform: translateY(-100%);
 	transition: transform 0.5s;
+	animation: top-to-bottom 0.5s linear both;
 
 	&.hidden {
 		transform: translateY(-100%);
@@ -150,9 +151,9 @@
 
 @keyframes top-to-bottom {
 	0% {
-		top: -100%;
+		transform: translateY(-100%);
 	}
 	100% {
-		top: 0;
+		transform: none;
 	}
 }

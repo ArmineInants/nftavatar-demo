@@ -2,6 +2,7 @@
 @import "src/styles/common/variables";
 
 .section {
+    transform: translateY(60px);
     .wrapper {
         position: relative;
         .image {
@@ -111,5 +112,20 @@
                 margin-bottom: 16px;
             }
         }
+    }
+}
+
+
+.roadmap-novacity-appeared {
+    animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+}
+
+
+@keyframes appearUp {
+    0% {
+        transform: translateY(60px);
+    }
+    100% {
+        transform: translateY(0);
     }
 }
