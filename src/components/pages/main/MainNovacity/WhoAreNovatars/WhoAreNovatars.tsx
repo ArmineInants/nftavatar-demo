@@ -10,7 +10,7 @@ import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
 
 export const WhoAreNovatars: React.FC = () => {
 	return (
-		<section className={style.section} id={'novacity-block2-section'}>
+		<section className={style.section} id={'novacity-block3-section'}>
 			<ConstrainedBox boxClass={style.box}>
 				{!isMobileOrTabletWidth() && <img src={board} alt={''} className={cx(style.board, 'hidden-tablet')} loading='lazy' />}
 				<div className={style.wrapper}>

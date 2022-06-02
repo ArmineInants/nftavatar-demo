@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 import { elementInViewport, elementCenterInViewport } from 'utils/viewport';
-// import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
+import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 import styleBlock2 from 'components/pages/main/MainNovacity/NovacityAboutBlock/NovacityAboutBlock.module.scss';
@@ -13,11 +13,12 @@ const backgroundBlocks: any = {
 	block1Right: {ids: ['novacity-block1-right'], pairBlockId: 'novacity-block1-left'},
 	block2Left: {ids: ['novacity-block2-left'], pairBlockId: 'novacity-block2-right'},
 	block2Right: {ids: ['novacity-block2-right'], pairBlockId: 'novacity-block2-left'},
+	block3: {ids: ['novacity-block3', 'novacity-block3-section'], pairBlockId: 'novacity-block3-section', checkFunction: elementInViewport},
 };
 
 interface sectionProps {
 	id: string;
-	style: any;
+	style?: any;
 	lotties?: {elementId?: string; name: 'playLottie1' | 'playLottie2' | 'playLottie3' | 'playLottie4' | 'playLottie5' | 'playLottie6'; timeout: number}[];
 };
 
@@ -45,6 +46,35 @@ const sections : sectionProps[] = [
 			{
 				elementId: 'novacity-block2-row2',
 				name: 'playLottie3',
+				timeout: 2000,
+			},
+		]
+	},
+	{
+		id: 'novacity-block3-section',
+		lotties: [
+			{
+				name: 'playLottie4',
+				timeout: 1000,
+			},
+		]
+	},
+	{
+		id: 'genes',
+		style: styleGens,
+		lotties: [
+			{
+				name: 'playLottie5',
+				timeout: 2000,
+			},
+		]
+	},
+	{
+		id: 'avatar-reservation',
+		// style: styleGens,
+		lotties: [
+			{
+				name: 'playLottie6',
 				timeout: 2000,
 			},
 		]
@@ -89,7 +119,8 @@ export class NovacityAppearController {
 			const block = backgroundBlocks[blockId].ids;
 			const element = document.getElementById(block[0]);
 			const pairElement = document.getElementById(backgroundBlocks[blockId].pairBlockId);
-			if ((isMobileWidth() && element && elementCenterInViewport(element)) || (!isMobileWidth() && element && elementCenterInViewport(element) && pairElement && elementCenterInViewport(pairElement))) {
+			const viewportCheckFunction = backgroundBlocks[blockId].checkFunction || elementCenterInViewport;
+			if ((isMobileWidth() && element && viewportCheckFunction(element)) || (!isMobileWidth() && element && viewportCheckFunction(element) && pairElement && viewportCheckFunction(pairElement))) {
 				for (const id of block) {
 					this.setClass(id, styleLayout, ['appeared']);
 					this.removeClass(id, styleLayout, ['disappeared']);
@@ -113,16 +144,18 @@ export class NovacityAppearController {
 
 		for (const section of sections) {
 			const element = document.getElementById(section.id);
-			if (element && elementInViewport(element)) {
-				this.setClass(section.id, section.style, ['appeared']);
-			} else if (element) {
-				this.removeClass(section.id, section.style, ['appeared']);
+			if (element && section.style) {
+				if (elementInViewport(element)) {
+					this.setClass(section.id, section.style, ['appeared']);
+				} else {
+					this.removeClass(section.id, section.style, ['appeared']);
+				}
 			}
 			if (section.lotties && section.lotties.length) {
 				for (const lottie of section.lotties) {
 					const elementForLottieVisibility = document.getElementById(lottie.elementId || section.id);
 					if (elementForLottieVisibility && elementInViewport(elementForLottieVisibility)) {
-						setTimeout(() => this[lottie.name] = true, 1000);
+						setTimeout(() => this[lottie.name] = true, lottie.timeout);
 					}
 				}
 			}

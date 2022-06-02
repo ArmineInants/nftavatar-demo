@@ -1,5 +1,6 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import '../layout/NovacityLayoutAnimations.module.scss';
 
 .section {
     .wrapper {
@@ -86,7 +87,7 @@
             text-align: center;
             letter-spacing: 0.02em;
             text-transform: uppercase;
-            margin-bottom: 24px;
+            margin-bottom: 48px;
 
             @include respond-to($laptop) {
                 font-size: 48px;
@@ -103,12 +104,12 @@
             @include respond-to($mobile) {
                 font-size: 44px;
                 line-height: 48px;
-                margin-bottom: 24px;
+                margin-bottom: 4px;
             }
             @include respond-to($watch) {
                 font-size: 34px;
                 line-height: 48px;
-                margin-bottom: 16px;
+                margin-bottom: 0px;
             }
         }
     }

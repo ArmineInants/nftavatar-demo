@@ -62,6 +62,54 @@
     animation: resizeShadow 4s ease-in-out both infinite;
 }
 
+.novacity-block3-section-appeared, .novacity-block3-appeared {
+    animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1);
+}
+
+.novacity-block1-section-appeared {
+    .title {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+    }
+    p {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0.2s;
+    }
+    button {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0.4s;
+    }
+}
+
+.novacity-block2-section-appeared {
+    .title {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+    }
+    p {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0.2s;
+    }
+    .title2 {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0.4s;
+    }
+    .row2 {
+        p {
+            animation-delay: 0.6s;
+        }
+        
+    }
+}
+
+
+@keyframes appearUp {
+    0% {
+        transform: translateY(60px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
 @keyframes up-down-2 {
     0% {
         transform: translate3d(0, -2px, 0);

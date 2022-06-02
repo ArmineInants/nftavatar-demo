@@ -1,5 +1,6 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
+@import '../layout/NovacityLayoutAnimations.module.scss';
 
 .section {
     position: relative;
@@ -62,29 +63,5 @@
                 color: #221F5C;
             }
         }
-    }
-}
-
-.novacity-block1-section-appeared {
-    .title {
-        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
-    }
-    p {
-        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
-        animation-delay: 0.2s;
-    }
-    button {
-        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
-        animation-delay: 0.4s;
-    }
-}
-
-
-@keyframes appearUp {
-    0% {
-        transform: translateY(60px);
-    }
-    100% {
-        transform: translateY(0);
     }
 }
