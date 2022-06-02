@@ -4,6 +4,7 @@ import React from 'react';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 import GraffitiWall from './GraffitiWall';
+import SalesStatus from './SalesStatus';
 import style from './FixedFooter.module.scss';
 
 export const FixedFooter: React.FC = () => {
@@ -13,7 +14,9 @@ export const FixedFooter: React.FC = () => {
 				<GraffitiWall
 					id="short-graffiti-wall"
 				/>
-				<div />
+				<SalesStatus
+					id="sales-status"
+				/>
 			</ConstrainedBox>
 		</section>
 	);

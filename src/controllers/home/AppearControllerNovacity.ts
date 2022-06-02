@@ -5,6 +5,7 @@ import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayou
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 import styleBlock2 from 'components/pages/main/MainNovacity/NovacityAboutBlock/NovacityAboutBlock.module.scss';
 import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
+import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
 
 const backgroundBlocks: any = {
@@ -78,8 +79,10 @@ export class NovacityAppearController {
 
 		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 })) {
 			this.setClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+			this.setClass('sales-status', styleSalesStatus, ['appeared']);
 		} else {
 			this.removeClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+			this.removeClass('sales-status', styleSalesStatus, ['appeared']);
 		}
 
 		for (const blockId in backgroundBlocks) {

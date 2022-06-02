@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import style from 'components/layout/header/Header.module.scss';
 import { observer } from 'mobx-react-lite';
 import { UserState } from 'components/layout/header/userState/UserState';
@@ -15,12 +15,25 @@ import { Logo } from 'components/common/Logo/Logo';
 import { isMobileWidth } from 'utils/responsive';
 
 export const Header: React.FC = observer(() => {
-	const { isOnTop, setIsOnTop, isOpenedMenu, setIsOpenedMenu } = controller.layout;
+	const {
+		isOnTop,
+		setIsOnTop,
+		isOpenedMenu,
+		setIsOpenedMenu,
+	} = controller.layout;
 	const { isRegistered, isInWishlist } = controller.currentUser;
+	const scrollTopRef = useRef(0);
 
 	const changeStylesWhenIsOnTop = throttle(() => {
 		const bodyCoordinates = document.body.getBoundingClientRect();
-		setIsOnTop(bodyCoordinates.y === 0);
+
+		if (bodyCoordinates.top > scrollTopRef.current) {
+			setIsOnTop(false);
+		} else if (bodyCoordinates.top < scrollTopRef.current) {
+			setIsOnTop(true);
+		}
+
+		scrollTopRef.current = bodyCoordinates.top;
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
@@ -36,7 +49,8 @@ export const Header: React.FC = observer(() => {
 					style.headerWrapper,
 					showFilledMenu && style['headerWrapper--scrolled'],
 					isOpenedMenu && style['headerWrapper--openMenu'],
-					style['headerWrapper--transparent']
+					style['headerWrapper--transparent'],
+					isOnTop ? style.hidden : style.visible,
 				)}
 			>
 				<ConstrainedBox>

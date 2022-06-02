@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
+import { isMobileWidth } from 'utils/responsive';
 
 import Image from 'components/common/Image';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
@@ -15,7 +16,7 @@ export interface GraffitiWallProps {
 }
 
 const GraffitiWall: React.FC<GraffitiWallProps> = ({ id }) => {
-	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
+	const [isOpenedTooltip, setIsOpenedTooltip] = useState(!isMobileWidth());
 
 	return (
 		<div className={style.graffitiWall} id={id}>

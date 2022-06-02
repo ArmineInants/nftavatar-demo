@@ -1,0 +1,117 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import "src/styles/common/animations";
+
+.salesStatus {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border: 2px solid #FFC404;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(50, 41, 118, 0.92) 0%, rgba(34, 27, 88, 0.92) 100%);
+    width: 360px;
+    height: 80px;
+    overflow: hidden;
+    padding-left: 190px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    @include respond-to($tablet) {
+        width: 328px;
+        padding-left: 174px;
+    }
+
+    @include respond-to($mobile) {
+        width: 158px;
+        padding-left: 14px;
+    }
+
+    @include respond-to($watch) {
+        width: 136px;
+        padding-left: 10px;
+    }
+
+    .image {
+        height: 100%;
+        width: 210px;
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        @include respond-to($tablet) {
+            left: -9px;
+        }
+
+        @include respond-to($mobile) {
+            display: none;
+        }
+    }
+
+    .phase {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        line-height: 14px;
+        color: #fff;
+
+        @include respond-to($mobile) {
+            font-size: 16px;
+        }
+
+        @include respond-to($watch) {
+            font-size: 14px;
+        }
+
+        .circle {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: #ff0404;
+            margin-left: 8px;
+            animation: blink 1s ease infinite;
+
+            @include respond-to($watch) {
+                margin-left: 6px;
+            }
+        }
+
+        .live {
+            margin-left: 4px;
+        }
+    }
+
+    .getYourNovatar {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 14px;
+        color: #FFC404;
+
+        @include respond-to($mobile) {
+            font-size: 12px;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &.sales-status-appeared {
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    from, to {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
