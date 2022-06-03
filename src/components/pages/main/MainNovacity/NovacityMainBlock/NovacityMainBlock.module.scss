@@ -40,6 +40,10 @@
         @include respond-to($watch) {
             max-width: 296px;
         }
+        .title, p, button {
+            opacity: 0;
+        }
+        
         .title {
             letter-spacing: 0.1em;
             line-height: 70px;

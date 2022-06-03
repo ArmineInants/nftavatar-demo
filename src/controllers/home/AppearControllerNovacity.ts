@@ -21,6 +21,7 @@ const backgroundBlocks: any = {
 interface sectionProps {
 	id: string;
 	style?: any;
+	useFirst?: boolean;
 	lotties?: {elementId?: string; name: 'playLottie1' | 'playLottie2' | 'playLottie3' | 'playLottie4' | 'playLottie5' | 'playLottie6'; timeout: number}[];
 };
 
@@ -29,6 +30,7 @@ const sections : sectionProps[] = [
 	{
 		id: 'novacity-block1-section',
 		style: styleBlock1,
+		useFirst: true,
 		lotties: [
 			{
 				name: 'playLottie1',
@@ -152,9 +154,12 @@ export class NovacityAppearController {
 			const element = document.getElementById(section.id);
 			if (element && section.style) {
 				if (elementInViewport(element)) {
-					this.setClass(section.id, section.style, ['appeared']);
+					this.setClass(section.id, section.style, [`appeared${section.useFirst && this.isFirstLoad ? '-first' : ''}`]);
+					if (section.useFirst && this.isFirstLoad) {
+						this.isFirstLoad = false;
+					}
 				} else {
-					this.removeClass(section.id, section.style, ['appeared']);
+					this.removeClass(section.id, section.style, ['appeared', 'appeared-first']);
 				}
 			}
 			if (section.lotties && section.lotties.length) {

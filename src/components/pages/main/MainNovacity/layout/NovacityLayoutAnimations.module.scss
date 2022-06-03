@@ -67,8 +67,26 @@
 }
 
 .novacity-block1-section-appeared {
+    .title, p, button {
+        opacity: 1 !important;
+    }
+    .title {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
+    }
+    p {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
+        animation-delay: 0.2s;
+    }
+    button {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
+        animation-delay: 0.4s;
+    }
+}
+
+.novacity-block1-section-appeared-first {
     .title {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0s;
     }
     p {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
@@ -97,6 +115,33 @@
             animation-delay: 0.6s;
         }
         
+    }
+}
+
+.genes-appeared {
+    .genBlockOuter, .genBlockOuter-mob {
+        animation: opacityOn 1s linear both;
+    }
+    .outer-block1, .outer-block14 {
+        animation-delay: 0.2s;
+    }
+    .outer-block2, .outer-block13 {
+        animation-delay: 0.4s;
+    }
+    .outer-block3, .outer-block12 {
+        animation-delay: 0.6s;
+    }
+    .outer-block4, .outer-block11 {
+        animation-delay: 0.8s;
+    }
+    .outer-block5, .outer-block10 {
+        animation-delay: 1s;
+    }
+    .outer-block6, .outer-block9 {
+        animation-delay: 1.2s;
+    }
+    .outer-block7, .outer-block8 {
+        animation-delay: 1.4s;
     }
 }
 
