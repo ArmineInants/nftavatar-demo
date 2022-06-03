@@ -272,7 +272,6 @@ export const Gens: React.FC<GensProps> = ({forNovacity = false}) => {
 											mobile2x={womanNovacityDesktop2x}
 											mobileWebp={womanNovacityDesktopWebp}
 											mobileWebp2x={womanNovacityDesktopWebp2x}
-											withShimmer
 										/>
 									) : (
 										<Image
@@ -331,6 +330,7 @@ export const Gens: React.FC<GensProps> = ({forNovacity = false}) => {
 										</div>
 									</div>
 								))}
+								<div className={style.fakeBlock} />
 							</div>
 						</ConstrainedBox>
 					</div>
