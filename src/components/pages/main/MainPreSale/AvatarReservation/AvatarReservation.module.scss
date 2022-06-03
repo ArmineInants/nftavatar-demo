@@ -1204,6 +1204,19 @@
     }
     @include respond-to($watch) {
         height: 534px;
+        .block {
+            &__illustration {
+                height: 190px;
+                &__image {
+                    max-width: 335px;
+                    width: 335px;
+                    left: -24px;
+                    position: relative;
+                    top: -8px;
+                }
+            }
+        }
+
     }
 }
 
