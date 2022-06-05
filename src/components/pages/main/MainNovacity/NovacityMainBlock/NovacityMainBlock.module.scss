@@ -22,11 +22,10 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        text-align: center;
-        margin-left: 146px;
-        max-width: 465px;
+        margin-left: 94px;
+        max-width: 581px;
         @include respond-to($laptop) {
-            margin-left: 120px;
+            margin-left: 66px;
         }
         @include respond-to($tablet) {
             margin-left: 84px;
@@ -45,8 +44,11 @@
         }
         
         .title {
-            letter-spacing: 0.1em;
+            letter-spacing: 0.25em;
             line-height: 70px;
+            @include respond-to($tablet) {
+                letter-spacing: 0.1em;
+            }
         }
         p {
             @include respond-to($watch) {
