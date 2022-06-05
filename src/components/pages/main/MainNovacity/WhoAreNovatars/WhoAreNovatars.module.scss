@@ -82,19 +82,23 @@
         }
     }
     p {
-        max-width:  615px;
+        max-width:  699px;
+        font-size: 24px;
         @include respond-to($laptop) {
-            max-width:  663px;
+            max-width:  692px;
         }
         @include respond-to($tablet) {
-            max-width: 288px;
+            max-width: 306px;
+            font-size: 18px;
         }
         @include respond-to($mobile) {
             max-width: 329px;
+            font-size: 16px;
         }
         @include respond-to($watch) {
             max-width: 296px;
             line-height: 22px;
+            font-size: 14px;
         }
     }
     .board {
