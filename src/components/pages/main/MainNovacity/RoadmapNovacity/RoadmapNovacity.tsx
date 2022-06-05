@@ -7,12 +7,6 @@ import styles from 'components/pages/main/MainNovacity/RoadmapNovacity/RoadmapNo
 
 import { langService } from 'services/LangService';
 import lighteningIcon from './images/lightening.svg';
-import Image from 'components/common/Image';
-
-import roadmapImg from './images/roadmapImg.png';
-import roadmapImg2x from './images/roadmapImg@2x.png';
-import roadmapImgWebp from './images/roadmapImg.webp';
-import roadmapImgWebp2x from './images/roadmapImg@2x.webp';
 
 export interface IRoadmapStage {
 	title: string;
@@ -81,14 +75,14 @@ export const RoadmapNovacity: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
-					<Image
+					{/* <Image
 						alt=""
 						desktop={roadmapImg}
 						desktop2x={roadmapImg2x}
 						desktopWebp={roadmapImgWebp}
 						desktopWebp2x={roadmapImgWebp2x}
 						className={cx(styles.image, 'hidden-tablet')}
-					/>
+					/> */}
 					<ConstrainedBox>
 						<div className={styles.content}>
 							{Object.values(steps).map((stage, index) => (

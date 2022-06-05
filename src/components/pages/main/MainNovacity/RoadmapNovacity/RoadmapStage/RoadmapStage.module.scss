@@ -1,6 +1,7 @@
 @import "src/styles/common/mixins";
 @import "src/styles/common/variables";
 @import "src/styles/common/font-colors";
+@import "src/styles/common/animations";
 
 .phase {
     display: flex;
@@ -16,6 +17,18 @@
     align-items: flex-start;
     text-align: left;
     cursor: pointer;
+    .image {
+        position: absolute;
+        width: 247px;
+        top: -168px;
+        left: -11px;
+        z-index: 3;
+        @include respond-to($laptop) {
+            width: 171px;
+            top: -82px;
+            left: -6px;
+        }
+    }
 
     .number {
         position: absolute;
@@ -59,22 +72,23 @@
     }
 
     &:hover {
-        width: calc(200% + 24px);
+        animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
         z-index: 2;
         &:nth-child(4n) {
-            transform: translateX(-288px);
+            animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
         }
         @include respond-to($laptop) {
             &:nth-child(4n) {
-                transform: translateX(-260px);
+                animation: transformLastColumnLaptop 0.2s linear both, opacityOn 0.5s linear;
             }
         }
         @include respond-to($tablet) {
             &:nth-child(2n) {
-                transform: translateX(-352px);
+                animation: transformLastColumnTablet 0.1s linear both, opacityOn 0.5s linear;
             }
         }
         @include respond-to($mobile) {
+            transform: unset;
             &:nth-child(2n) {
                 transform: unset;
             }
@@ -108,5 +122,47 @@
             background: #FFC404;
             color: #221F5C;
         }
+    }
+}
+
+@keyframes widthOnHover {
+    0% {
+        width: 100%;
+    }
+    100% {
+        width: calc(200% + 24px);
+    }
+}
+
+@keyframes transformLastColumn {
+    0% {
+        width: 100%;
+        transform: translateX(0px);
+    }
+    100% {
+        width: calc(200% + 24px);
+        transform: translateX(-288px);
+    }
+}
+
+@keyframes transformLastColumnLaptop {
+    0% {
+        width: 100%;
+        transform: translateX(0px);
+    }
+    100% {
+        width: calc(200% + 24px);
+        transform: translateX(-260px);
+    }
+}
+
+@keyframes transformLastColumnTablet {
+    0% {
+        width: 100%;
+        transform: translateX(0px);
+    }
+    100% {
+        width: calc(200% + 24px);
+        transform: translateX(-356px);
     }
 }
