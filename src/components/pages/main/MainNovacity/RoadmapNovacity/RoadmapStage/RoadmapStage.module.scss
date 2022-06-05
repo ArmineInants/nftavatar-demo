@@ -74,6 +74,7 @@
     &:hover {
         animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
         z-index: 2;
+        backdrop-filter: blur(25px);
         &:nth-child(4n) {
             animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
         }
