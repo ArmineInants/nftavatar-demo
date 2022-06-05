@@ -48,12 +48,12 @@
         }
     }
     p {
-        max-width:  615px;
+        max-width:  705px;
         @include respond-to($laptop) {
-            max-width:  663px;
+            max-width:  689px;
         }
         @include respond-to($tablet) {
-            max-width: 523px;
+            max-width: 531px;
         }
         @include respond-to($mobile) {
             max-width: 329px;
@@ -79,6 +79,13 @@
         }
         p {
             margin-top: 12px;
+            max-width:  661px;
+            @include respond-to($laptop) {
+                max-width:  652px;
+            }
+            @include respond-to($tablet) {
+                max-width: 523px;
+            }
             @include respond-to($mobile) {
                 margin-top: 8px;
                 max-width: 312px;
