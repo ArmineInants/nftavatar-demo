@@ -1,5 +1,5 @@
 import { isMobileWidth } from "./responsive";
-import { scrollTo } from "./scrollTo";
+import { animateScroll } from "./animateScroll";
 
 export const elementInViewport = (el: any, offset = { top: 0 }) => {
 	let top = el.offsetTop;
@@ -32,10 +32,15 @@ export const elementCenterInViewport = (el: any) => {
 };
 
 export const viewportScrollTo = (elementId: string) => {
-		const el = document.getElementById(elementId);
-		if (!el) return;
-		const padding = isMobileWidth() ? 80 : 95;
+	const el = document.getElementById(elementId);
+	if (!el) return;
+	const padding = isMobileWidth() ? 80 : 95;
+	// the position of the scroll bar before the user clicks the button
+	const initialPosition = window.scrollY;
 
-		scrollTo(window.scrollY + el.getBoundingClientRect().y - padding,
-		500);
+	animateScroll({
+		targetPosition: window.scrollY + el.getBoundingClientRect().y - padding,
+		initialPosition,
+		duration: 500,
+	});
 };

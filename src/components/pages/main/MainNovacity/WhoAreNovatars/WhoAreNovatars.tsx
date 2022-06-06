@@ -4,9 +4,9 @@ import cx from 'classnames';
 import style from 'components/pages/main/MainNovacity/WhoAreNovatars/WhoAreNovatars.module.scss';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import board from './components/board.svg';
-import questionMark1 from './components/question1.svg';
-import questionMark2 from './components/question2.svg';
-import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
+// import questionMark1 from './components/question1.svg';
+// import questionMark2 from './components/question2.svg';
+import { isMobileOrTabletWidth } from 'utils/responsive';
 
 export const WhoAreNovatars: React.FC = () => {
 	return (
@@ -15,9 +15,9 @@ export const WhoAreNovatars: React.FC = () => {
 				{!isMobileOrTabletWidth() && <img src={board} alt={''} className={cx(style.board, 'hidden-tablet')} loading='lazy' />}
 				<div className={style.wrapper}>
 					<h1 className={cx(style.title, 'h1-novacity')}>
-						{!isMobileWidth() && <img src={questionMark1} alt={''} className={cx(style.question1, 'hidden-mobile')} />}
+						{/* {!isMobileWidth() && <img src={questionMark1} alt={''} className={cx(style.question1, 'hidden-mobile')} />} */}
 						who are novatars
-						{!isMobileWidth() && <img src={questionMark2} alt={''} className={cx(style.question2, 'hidden-mobile')} />}
+						{/* {!isMobileWidth() && <img src={questionMark2} alt={''} className={cx(style.question2, 'hidden-mobile')} />} */}
 					</h1>
 					<p className={'p-novacity'}>
 						Novatars are meta-bodies created to navigate the NovaCity. They enter WebScapes as unique babies and can grow up into adults 30 days after the Reveal.
