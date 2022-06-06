@@ -147,7 +147,7 @@ export const MobileBurgerMenu: React.FC<{
 							</Button>
 						)}
 					</div>
-					<div className={style.mobileBurgerMenu__footer}>
+					<div className={style.footer}>
 						{!!isRegistered() && !!isInWishlist && (
 							<div className={style.wishlistBlock}>
 								<div className={style.mark} />
