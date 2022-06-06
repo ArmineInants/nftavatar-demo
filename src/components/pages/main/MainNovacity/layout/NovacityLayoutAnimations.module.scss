@@ -2,6 +2,13 @@
 @import 'src/styles/common/mixins';
 @import 'src/styles/common/animations';
 
+.block1Left, .graffityBtn {
+    transform: translateX(-60px);
+}
+.block1Right {
+    transform: translateX(60px);
+}
+
 .novacity-block1-left-appeared, .graffityBtn-appeared, .novacity-block2-left-appeared {
     animation: appearLeft 2s cubic-bezier(.36,.07,.19,1) both;
 }
