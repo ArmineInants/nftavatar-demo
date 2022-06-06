@@ -20,7 +20,10 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 	return (
-		<footer className={cx(style.footerWrapper, style.footerWrapperDark, transparent && style.transparent)}>
+		<footer
+			className={cx(style.footerWrapper, style.footerWrapperDark, transparent && style.transparent)}
+			id="footer"
+		>
 			<ConstrainedBox>
 				<div className={style.footer}>
 					<Logo

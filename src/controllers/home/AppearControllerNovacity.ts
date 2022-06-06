@@ -114,8 +114,9 @@ export class NovacityAppearController {
 	definePresentation = (): void => {
 
 		const graffityBtn = document.getElementById('graffityBtn');
+		const footer = document.getElementById('footer');
 
-		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 })) {
+		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 }) && !elementInViewport(footer)) {
 			this.setClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
 			this.setClass('sales-status', styleSalesStatus, ['appeared']);
 		} else {
