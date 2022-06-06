@@ -12,9 +12,9 @@ import { MobileBurgerMenu } from 'components/layout/header/MobileBurgerMenu/Mobi
 import { controller } from 'controllers/RootController';
 import { Socials, socialTypes } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
-import { isMobileWidth } from 'utils/responsive';
+import { mobile } from 'constants/CSS';
 
-export const Header: React.FC = observer(() => {
+export const Header: React.FC<{width: number}> = observer(({width}) => {
 	const {
 		isOnTop,
 		setIsOnTop,
@@ -37,7 +37,7 @@ export const Header: React.FC = observer(() => {
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
-	const iconsList = isMobileWidth()
+	const iconsList = width <= mobile
 		? [socialTypes.twitter, socialTypes.discord]
 		: [socialTypes.twitter, socialTypes.discord, socialTypes.instagram];
 
