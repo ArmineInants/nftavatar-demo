@@ -15,6 +15,7 @@ import { viewportScrollTo } from 'utils/viewport';
 
 interface FooterProps {
 	transparent?: boolean;
+	id?: string;
 }
 
 export const Footer: React.FC<FooterProps> = ({ transparent }) => {

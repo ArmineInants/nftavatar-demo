@@ -24,6 +24,7 @@ import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
+import { useWindowDimensions } from 'hooks/useWindowDimensions';
 
 // для chrome под ОС window, принудительно включить полиффил плавного скролла
 // причина: на chrome под управлением ОС window, не работает стандартный behavior: smooth
@@ -39,6 +40,7 @@ const App: React.FC = observer(() => {
 	const { isRightNetwork } = web3Controller;
 	const { removeItem } = controller.storage;
 	const { closeAllModals } = controller.modal;
+	const {width} = useWindowDimensions();
 
 	//Чтобы подписка метамаска в приложении не открывалась после логаута
 	window.onload = () => removeItem('userLogout');
@@ -67,14 +69,15 @@ const App: React.FC = observer(() => {
 	return (
 		<Router history={customHistory}>
 			<HelmetProvider>
-				<Header />
+				<Header width={width} />
 				<main
 					className={cx(
 						'contentWrapper',
 						currentPage === ERoute.Main &&
 						!shouldShowWrongNetworkBanner &&
 						'removeTopPadding'
-					)}
+						)}
+					id={`${width}-main`}
 				>
 					{shouldShowWrongNetworkBanner ? (
 						<WrongNetworkBanner />
@@ -97,6 +100,7 @@ const App: React.FC = observer(() => {
 				</main>
 				<Footer
 					transparent={currentPage === ERoute.Main}
+					id={`${width}-footer`}
 				/>
 			</HelmetProvider>
 		</Router>
