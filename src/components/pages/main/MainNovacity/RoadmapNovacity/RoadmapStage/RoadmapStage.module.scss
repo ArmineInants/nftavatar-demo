@@ -17,146 +17,155 @@
             left: -6px;
         }
     }
-}
-
-.phase {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    height: 276px;
-    background-color: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-    backdrop-filter: blur(8px);
-    border-radius: 20px;
-    padding: 32px;
-    justify-content: flex-end;
-    align-items: flex-start;
-    text-align: left;
-    cursor: pointer;
-
-    .number {
-        position: absolute;
-        top: 24px;
-        right: 24px;
-        border-radius: 50%;
+    .phase {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #FFC404;
-        width: 56px;
-        height: 56px;
-        font-weight: 700;
-        font-size: 24px;
-        line-height: 26px;
-        text-align: center;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        color: #FFFFFF;
-    }
-
-    .content {
-
-        .title {
+        flex-direction: column;
+        position: relative;
+        height: 276px;
+        background-color: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
+        backdrop-filter: blur(8px);
+        border-radius: 20px;
+        padding: 32px;
+        justify-content: flex-end;
+        align-items: flex-start;
+        text-align: left;
+        cursor: pointer;
+    
+        .number {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #FFC404;
+            width: 56px;
+            height: 56px;
             font-weight: 700;
             font-size: 24px;
             line-height: 26px;
+            text-align: center;
             letter-spacing: 0.02em;
             text-transform: uppercase;
+            color: #FFFFFF;
         }
-
-        .description {
-            display: none;
-            font-family: 'Inter';
-            font-size: 14px;
-            line-height: 24px;
-            letter-spacing: 0.01em;
-            color: white;
-            margin-top: 8px;
+    
+        .content {
+    
+            .title {
+                font-weight: 700;
+                font-size: 24px;
+                line-height: 26px;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+            }
+    
+            .description {
+                display: none;
+                font-family: 'Inter';
+                font-size: 14px;
+                line-height: 24px;
+                letter-spacing: 0.01em;
+                color: white;
+                margin-top: 8px;
+            }
         }
     }
     @include respond-to($moreThanMobile) {
         &:hover {
-            animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
-            z-index: 2;
-            backdrop-filter: blur(25px);
+            .phase {
+                animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
+                z-index: 2;
+                backdrop-filter: blur(25px);
+                .content {
+                    .description {
+                        display: block;
+                    }
+                }
+                &:before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    border-radius: 20px; 
+                    border: 3px solid transparent;
+                    background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
+                    -webkit-mask:
+                    linear-gradient(#fff 0 0) padding-box, 
+                    linear-gradient(#fff 0 0);
+                    -webkit-mask-composite: destination-out;
+                    mask-composite: exclude;
+                }
+                .number {
+                    background: #FFC404;
+                    color: #221F5C;
+                }
+
+            }
             &:nth-child(4n) {
-                animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
+                .phase {
+                    animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
+                }
             }
             @include respond-to($laptop) {
                 &:nth-child(4n) {
-                    animation: transformLastColumnLaptop 0.2s linear both, opacityOn 0.5s linear;
+                    .phase {
+                        animation: transformLastColumnLaptop 0.2s linear both, opacityOn 0.5s linear;
+                    }
                 }
             }
             @include respond-to($tablet) {
                 &:nth-child(2n) {
-                    animation: transformLastColumnTablet 0.1s linear both, opacityOn 0.5s linear;
+                    .phase {
+                        animation: transformLastColumnTablet 0.1s linear both, opacityOn 0.5s linear;
+                    }
                 }
             }
-            .content {
-                .description {
-                    display: block;
-                }
+        }
+    }
+    .phaseActive {
+        color: #FFFFFF;
+        width: 328px;
+        height: 460px;
+        backdrop-filter: blur(25px);
+        @include respond-to($watch) {
+            width: 288px;
+            height: 460px;
+        }
+        .content {
+            .description {
+                display: block;
+                max-width: 227px;
             }
-            &:before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                border-radius: 20px; 
-                border: 3px solid transparent;
-                background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
-                -webkit-mask:
-                linear-gradient(#fff 0 0) padding-box, 
-                linear-gradient(#fff 0 0);
-                -webkit-mask-composite: destination-out;
-                mask-composite: exclude;
-            }
-            .number {
-                background: #FFC404;
-                color: #221F5C;
-            }
+        }
+        &:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px; 
+            border: 3px solid transparent;
+            background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
+            -webkit-mask:
+            linear-gradient(#fff 0 0) padding-box, 
+            linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+        }
+        .number {
+            background: #FFC404;
+            color: #221F5C;
         }
     }
 }
 
-.phaseActive {
-    color: #FFFFFF;
-    width: 328px;
-    height: 460px;
-    backdrop-filter: blur(25px);
-    @include respond-to($watch) {
-        width: 288px;
-        height: 460px;
-    }
-    .content {
-        .description {
-            display: block;
-            max-width: 227px;
-        }
-    }
-    &:before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        border-radius: 20px; 
-        border: 3px solid transparent;
-        background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
-        -webkit-mask:
-        linear-gradient(#fff 0 0) padding-box, 
-        linear-gradient(#fff 0 0);
-        -webkit-mask-composite: destination-out;
-        mask-composite: exclude;
-    }
-    .number {
-        background: #FFC404;
-        color: #221F5C;
-    }
-}
+
 
 @keyframes widthOnHover {
     0% {
