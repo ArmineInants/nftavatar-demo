@@ -70,59 +70,87 @@
             margin-top: 8px;
         }
     }
-
-    &:hover {
-        animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
-        z-index: 2;
-        backdrop-filter: blur(25px);
-        &:nth-child(4n) {
-            animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
-        }
-        @include respond-to($laptop) {
+    @include respond-to($moreThanMobile) {
+        &:hover {
+            animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
+            z-index: 2;
+            backdrop-filter: blur(25px);
             &:nth-child(4n) {
-                animation: transformLastColumnLaptop 0.2s linear both, opacityOn 0.5s linear;
+                animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
+            }
+            @include respond-to($laptop) {
+                &:nth-child(4n) {
+                    animation: transformLastColumnLaptop 0.2s linear both, opacityOn 0.5s linear;
+                }
+            }
+            @include respond-to($tablet) {
+                &:nth-child(2n) {
+                    animation: transformLastColumnTablet 0.1s linear both, opacityOn 0.5s linear;
+                }
+            }
+            .content {
+                .description {
+                    display: block;
+                }
+            }
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                border-radius: 20px; 
+                border: 3px solid transparent;
+                background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
+                -webkit-mask:
+                linear-gradient(#fff 0 0) padding-box, 
+                linear-gradient(#fff 0 0);
+                -webkit-mask-composite: destination-out;
+                mask-composite: exclude;
+            }
+            .number {
+                background: #FFC404;
+                color: #221F5C;
             }
         }
-        @include respond-to($tablet) {
-            &:nth-child(2n) {
-                animation: transformLastColumnTablet 0.1s linear both, opacityOn 0.5s linear;
-            }
+    }
+}
+
+.phaseActive {
+    color: #FFFFFF;
+    width: 328px;
+    height: 460px;
+    backdrop-filter: blur(25px);
+    @include respond-to($watch) {
+        width: 288px;
+        height: 460px;
+    }
+    .content {
+        .description {
+            display: block;
+            max-width: 227px;
         }
-        @include respond-to($mobile) {
-            transform: unset;
-            &:nth-child(2n) {
-                transform: unset;
-            }
-            &:nth-child(9) {
-                width: 1px;
-                transform: none;
-            }
-        }
-        .content {
-            .description {
-                display: block;
-            }
-        }
-        &:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 20px; 
-            border: 3px solid transparent;
-            background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
-            -webkit-mask:
-              linear-gradient(#fff 0 0) padding-box, 
-              linear-gradient(#fff 0 0);
-            -webkit-mask-composite: destination-out;
-            mask-composite: exclude;
-        }
-        .number {
-            background: #FFC404;
-            color: #221F5C;
-        }
+    }
+    &:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 20px; 
+        border: 3px solid transparent;
+        background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
+        -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box, 
+        linear-gradient(#fff 0 0);
+        -webkit-mask-composite: destination-out;
+        mask-composite: exclude;
+    }
+    .number {
+        background: #FFC404;
+        color: #221F5C;
     }
 }
 
