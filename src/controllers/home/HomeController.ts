@@ -8,6 +8,7 @@ import { HomeGalleryController } from './HomeGalleryController';
 import { PRESALE_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
 import { NovacityAppearController } from './AppearControllerNovacity';
+import { ModalTemplateController } from './ModalTemplateController';
 
 export class HomeController {
 	root: RootController;
@@ -21,6 +22,7 @@ export class HomeController {
 	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
+	modalTemplate: ModalTemplateController;
 	presaleDate = PRESALE_DATE;
 	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
 	isOpenedTwitterModal = false;
@@ -36,6 +38,7 @@ export class HomeController {
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
+		this.modalTemplate = new ModalTemplateController();
 
 		makeAutoObservable(this);
 	}

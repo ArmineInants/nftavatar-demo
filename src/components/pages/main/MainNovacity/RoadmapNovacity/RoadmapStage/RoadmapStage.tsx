@@ -9,28 +9,47 @@ import roadmapImg from '../images/roadmapImg.png';
 import roadmapImg2x from '../images/roadmapImg@2x.png';
 import roadmapImgWebp from '../images/roadmapImg.webp';
 import roadmapImgWebp2x from '../images/roadmapImg@2x.webp';
-import { isMobileOrTabletWidth } from 'utils/responsive';
+import { isMobileOrTabletWidth, isMobileWidth } from 'utils/responsive';
+import { controller } from 'controllers/RootController';
 
 export const RoadmapStage: React.FC<IRoadmapStage> = ({
 	title,
 	description,
 	id,
-}) => (
-	<div className={styles.phase}>
-		{id === 1 && !isMobileOrTabletWidth() &&
-			<Image
-				alt=""
-				desktop={roadmapImg}
-				desktop2x={roadmapImg2x}
-				desktopWebp={roadmapImgWebp}
-				desktopWebp2x={roadmapImgWebp2x}
-				className={cx(styles.image, 'hidden-tablet')}
-			/>
-		}
-		<div className={styles.number}>{id}</div>
-		<div className={styles.content}>
-			<h6 className={styles.title}>{title}</h6>
-			<p className={styles.description}>{description}</p>
+}) => {
+	const {openModal, setContent} = controller.home.modalTemplate;
+
+	const content = (
+		<div className={cx(styles.phase, styles.phaseActive)}>
+			<div className={styles.number}>{id}</div>
+			<div className={styles.content}>
+				<h6 className={styles.title}>{title}</h6>
+				<p className={styles.description}>{description}</p>
+			</div>
 		</div>
-	</div>
-);
+	);
+
+	const onOpenModal = () => {
+		setContent(content);
+		openModal();
+	}
+	return (
+		<div className={styles.phase} onClick={() => isMobileWidth() && onOpenModal()}>
+			{id === 1 && !isMobileOrTabletWidth() &&
+				<Image
+					alt=""
+					desktop={roadmapImg}
+					desktop2x={roadmapImg2x}
+					desktopWebp={roadmapImgWebp}
+					desktopWebp2x={roadmapImgWebp2x}
+					className={cx(styles.image, 'hidden-tablet')}
+				/>
+			}
+			<div className={styles.number}>{id}</div>
+			<div className={styles.content}>
+				<h6 className={styles.title}>{title}</h6>
+				<p className={styles.description}>{description}</p>
+			</div>
+		</div>
+	);
+};
