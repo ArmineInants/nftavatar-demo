@@ -3,6 +3,22 @@
 @import "src/styles/common/font-colors";
 @import "src/styles/common/animations";
 
+.phaseOuter {
+    position: relative;
+    .image {
+        position: absolute;
+        width: 247px;
+        top: -168px;
+        left: -11px;
+        z-index: 3;
+        @include respond-to($laptop) {
+            width: 171px;
+            top: -82px;
+            left: -6px;
+        }
+    }
+}
+
 .phase {
     display: flex;
     flex-direction: column;
@@ -17,18 +33,6 @@
     align-items: flex-start;
     text-align: left;
     cursor: pointer;
-    .image {
-        position: absolute;
-        width: 247px;
-        top: -168px;
-        left: -11px;
-        z-index: 3;
-        @include respond-to($laptop) {
-            width: 171px;
-            top: -82px;
-            left: -6px;
-        }
-    }
 
     .number {
         position: absolute;
