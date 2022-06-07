@@ -20,11 +20,13 @@ export const RoadmapStage: React.FC<IRoadmapStage> = ({
 	const {openModal, setContent} = controller.home.modalTemplate;
 
 	const content = (
-		<div className={cx(styles.phase, styles.phaseActive)}>
-			<div className={styles.number}>{id}</div>
-			<div className={styles.content}>
-				<h6 className={styles.title}>{title}</h6>
-				<p className={styles.description}>{description}</p>
+		<div className={styles.phaseOuter} >
+			<div className={cx(styles.phase, styles.phaseActive)}>
+				<div className={styles.number}>{id}</div>
+				<div className={styles.content}>
+					<h6 className={styles.title}>{title}</h6>
+					<p className={styles.description}>{description}</p>
+				</div>
 			</div>
 		</div>
 	);
@@ -34,7 +36,7 @@ export const RoadmapStage: React.FC<IRoadmapStage> = ({
 		openModal();
 	}
 	return (
-		<div className={styles.phase} onClick={() => isMobileWidth() && onOpenModal()}>
+		<div className={styles.phaseOuter} >
 			{id === 1 && !isMobileOrTabletWidth() &&
 				<Image
 					alt=""
@@ -45,11 +47,14 @@ export const RoadmapStage: React.FC<IRoadmapStage> = ({
 					className={cx(styles.image, 'hidden-tablet')}
 				/>
 			}
-			<div className={styles.number}>{id}</div>
-			<div className={styles.content}>
-				<h6 className={styles.title}>{title}</h6>
-				<p className={styles.description}>{description}</p>
+			<div className={styles.phase} onClick={() => isMobileWidth() && onOpenModal()}>
+				<div className={styles.number}>{id}</div>
+				<div className={styles.content}>
+					<h6 className={styles.title}>{title}</h6>
+					<p className={styles.description}>{description}</p>
+				</div>
 			</div>
+
 		</div>
 	);
 };
