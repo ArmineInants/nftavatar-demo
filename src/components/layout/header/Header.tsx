@@ -39,7 +39,7 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
 	const iconsList = width <= mobile
 		? [socialTypes.twitter, socialTypes.discord]
-		: [socialTypes.twitter, socialTypes.discord, socialTypes.instagram];
+		: undefined;
 
 	return (
 		<>
