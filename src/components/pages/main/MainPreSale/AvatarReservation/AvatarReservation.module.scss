@@ -1160,11 +1160,16 @@
 .reserveSection {
     margin-top: 64px;
     width: 100%;
+    visibility: hidden;
     @include respond-to($tablet) {
         margin-top: 50px;
     }
     @include respond-to($mobile) {
         margin-top: 34px;
+    }
+
+    &.avatar-reservation-appeared {
+        visibility: visible;
     }
 }
 .reserveNovacitySection {
