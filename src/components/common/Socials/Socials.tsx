@@ -32,13 +32,13 @@ export const Socials: React.FC<SocialsProps> = ({
 	withAdaptive = false,
 }) => {
 	const icons: { [key: string]: { icon: React.FC; link: string } } = {
-		discord: {
-			icon: Discord,
-			link: DISCORD_LINK,
-		},
 		twitter: {
 			icon: Twitter,
 			link: TWITTER_LINK,
+		},
+		discord: {
+			icon: Discord,
+			link: DISCORD_LINK,
 		},
 		instagram: {
 			icon: Instagram,
