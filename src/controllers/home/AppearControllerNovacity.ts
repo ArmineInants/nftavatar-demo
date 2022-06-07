@@ -115,14 +115,19 @@ export class NovacityAppearController {
 
 		const graffityBtn = document.getElementById('graffityBtn');
 		const footer = document.getElementById('footer');
+		const avatarReservation = document.getElementById('avatar-reservation');
 
 		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 })
 				&& !elementInViewport(footer)
 				&& (window.pageYOffset + window.innerHeight) > graffityBtn?.offsetTop) {
 			this.setClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
-			this.setClass('sales-status', styleSalesStatus, ['appeared']);
 		} else {
 			this.removeClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
+		}
+
+		if (!elementInViewport(avatarReservation) && !elementInViewport(footer)) {
+			this.setClass('sales-status', styleSalesStatus, ['appeared']);
+		} else {
 			this.removeClass('sales-status', styleSalesStatus, ['appeared']);
 		}
 
