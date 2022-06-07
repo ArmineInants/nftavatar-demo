@@ -1160,7 +1160,6 @@
 .reserveSection {
     margin-top: 64px;
     width: 100%;
-    transform: translateY(60px);
     @include respond-to($tablet) {
         margin-top: 50px;
     }
