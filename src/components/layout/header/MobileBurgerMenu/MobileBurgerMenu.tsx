@@ -102,6 +102,7 @@ export const MobileBurgerMenu: React.FC<{
 											target: '_blank',
 											rel: 'noreferrer',
 										})}
+										id={path.name}
 									>
 										<div
 											className={cx(
