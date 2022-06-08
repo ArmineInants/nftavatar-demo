@@ -20,7 +20,7 @@ export const WhoAreNovatars: React.FC = () => {
 						{/* {!isMobileWidth() && <img src={questionMark2} alt={''} className={cx(style.question2, 'hidden-mobile')} />} */}
 					</h1>
 					<p className={'p-novacity'}>
-						Novatars are meta-bodies created to navigate the NovaCity. They enter WebScapes as unique babies and can grow up into adults 30 days after the Reveal.
+						{isMobileOrTabletWidth() ?  'The Novacity is set in the WebScapes - the world between the Blockchain and real life' : 'Novatars are meta-bodies created to navigate the NovaCity. They enter WebScapes as unique babies and can grow up into adults 30 days after the Reveal.'}
 					</p>
 				</div>
 			</ConstrainedBox>
