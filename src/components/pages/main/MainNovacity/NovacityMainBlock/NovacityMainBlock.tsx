@@ -6,6 +6,7 @@ import style from 'components/pages/main/MainNovacity/NovacityMainBlock/Novacity
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import { viewportScrollTo } from 'utils/viewport';
+import { isMobileOrTabletWidth } from 'utils/responsive';
 
 export const NovacityMainBlock: React.FC = () => {
 	return (
@@ -17,7 +18,7 @@ export const NovacityMainBlock: React.FC = () => {
 					</h1>
 					<div className={style.textBlock}>
 						<p className={'p-novacity'}>
-							The Novacity is located in WebScapes - the world between the Blockchain and real life. It is meant to be the home for your new identities - the Novatars.
+							{isMobileOrTabletWidth() ? <>Novatars enter WebScapes as <br className={cx('show-tablet', 'hidden-mobile')} />babies and become adults 30 days after Reveal to live and explore the Novacity.</> : 'The Novacity is located in WebScapes - the world between the Blockchain and real life. It is meant to be the home for your new identities - the Novatars.'}
 						</p>
 					</div>
 					<Button

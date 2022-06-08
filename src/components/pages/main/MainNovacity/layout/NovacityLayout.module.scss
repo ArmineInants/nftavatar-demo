@@ -783,9 +783,9 @@
         left: calc((100vw - 1280px) / 2 + 265px);
     }
     @include respond-to($tablet) {
-        height: 1164px;
+        height: 1208px;
         top: 1520px;
-        left: calc((100vw - 768px) / 2 - 5px);
+        left: calc((100vw - 768px) / 2 - 9px);
     }
     @include respond-to($mobile) {
         height: 340px;
@@ -811,10 +811,10 @@
         left: calc((100vw - 1280px) / 2 + 622.5px);
     }
     @include respond-to($tablet) {
-        height: 777.55px;
+        height: 741.55px;
         left: 196px;
-        top: 2533.45px;
-        left: calc((100vw - 768px) / 2 + 196px);
+        top: 2567.45px;
+        left: calc((100vw - 768px) / 2 + 213px);
     }
     @include respond-to($mobile) {
         display: none;

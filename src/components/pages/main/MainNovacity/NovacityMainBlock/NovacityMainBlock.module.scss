@@ -28,13 +28,13 @@
             margin-left: 66px;
         }
         @include respond-to($tablet) {
-            margin-left: 84px;
-            max-width: 295px;
+            margin-left: 60px;
+            max-width: 345px;
         }
         @include respond-to($mobile) {
             margin-left: 0;
             margin: 0 auto;
-            max-width: 302px;
+            max-width: 314px;
         }
         @include respond-to($watch) {
             max-width: 296px;
@@ -46,13 +46,17 @@
         .title {
             letter-spacing: 0.25em;
             line-height: 70px;
+            width: 100%;
             @include respond-to($tablet) {
                 letter-spacing: 0.1em;
             }
         }
         p {
+            @include respond-to($tablet) {
+                font-size: 16px;
+            }
             @include respond-to($watch) {
-                font-size: 15px;
+                font-size: 14px;
             }
         }
         button {

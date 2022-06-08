@@ -9,7 +9,7 @@
         height: 943px;
     }
     @include respond-to($tablet) {
-        height: 1664px;
+        height: 1706px;
     }
     @include respond-to($mobile) {
         height: 940px;
@@ -100,7 +100,6 @@
                 max-width: 312px;
             }
             @include respond-to($watch) {
-                max-width: 248px;
                 font-size: 14px;
                 line-height: 22px;
             }
