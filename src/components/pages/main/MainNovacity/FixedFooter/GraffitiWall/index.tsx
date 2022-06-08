@@ -22,25 +22,28 @@ const GraffitiWall: React.FC<GraffitiWallProps> = ({ id }) => {
 
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(!isMobileWidth());
 
-	const handleClick = () => {
+	const goToGraffiti = () => {
 		history.push(ERoute.Graffiti);
-		setIsOpenedTooltip(false);
 	};
 
 	return (
 		<div className={style.graffitiWall} id={id}>
-			<button className={style.button} onClick={handleClick}>
-				<FullScreenIcon />
+			<div className={style.button}>
+				<FullScreenIcon
+					onClick={goToGraffiti}
+				/>
 				{
 					isOpenedTooltip && (
 						<div className={style.tooltip}>
 							<p>GRAFFITY WALL</p>
 							<p>Try to add your nickname!</p>
-							<ExitIcon className={style.exit} />
+							<button onClick={() => setIsOpenedTooltip(false)}>
+								<ExitIcon className={style.exit} />
+							</button>
 						</div>
 					)
 				}
-			</button>
+			</div>
 			<Image
 				alt=""
 				className={style.image}

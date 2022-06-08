@@ -165,6 +165,10 @@ export const NovacityLayout: React.FC = observer(() => {
 		lottie6 = line6Laptop;
 	}
 
+	const goToGraffiti = () => {
+		history.push(ERoute.Graffiti);
+	};
+
 	return (
 		<>
 			<div className={styles.layout} id={'cityBG'}>
@@ -330,16 +334,19 @@ export const NovacityLayout: React.FC = observer(() => {
 					</>
 				}
 			</div>
-			<div id={'graffityBtn'} className={styles.grafityBtn} onClick={() => {
-				history.push(ERoute.Graffiti);
-				setIsOpenedTooltip(false);
-			}}>
-				<img src={grafityBtn} alt={''} />
+			<div id={'graffityBtn'} className={styles.grafityBtn}>
+				<img
+					src={grafityBtn}
+					alt={''}
+					onClick={goToGraffiti}
+				/>
 				{!!isOpenedTooltip &&
 					<div className={styles.tooltip}>
 						<p>GRAFFITY WALL</p>
 						<p>Try to add your nickname!</p>
-						<ExitIcon className={styles.exit} />
+						<button onClick={() => setIsOpenedTooltip(false)}>
+							<ExitIcon className={styles.exit} />
+						</button>
 					</div>
 				}
 			</div>
