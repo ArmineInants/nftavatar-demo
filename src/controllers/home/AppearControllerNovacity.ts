@@ -22,6 +22,7 @@ interface sectionProps {
 	id: string;
 	style?: any;
 	useFirst?: boolean;
+	useOnce?: boolean;
 	lotties?: {elementId?: string; name: 'playLottie1' | 'playLottie2' | 'playLottie3' | 'playLottie4' | 'playLottie5' | 'playLottie6'; timeout: number}[];
 };
 
@@ -66,6 +67,7 @@ const sections : sectionProps[] = [
 	{
 		id: 'genes',
 		style: styleGens,
+		useOnce: true,
 		lotties: [
 			{
 				name: 'playLottie5',
@@ -162,7 +164,7 @@ export class NovacityAppearController {
 					if (section.useFirst && this.isFirstLoad) {
 						this.isFirstLoad = false;
 					}
-				} else {
+				} else if(!section.useOnce) {
 					this.removeClass(section.id, section.style, ['appeared', 'appeared-first']);
 				}
 			}
