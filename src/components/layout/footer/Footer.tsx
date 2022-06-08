@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 						</ul>
 						<ul className={style.usefulLinks__list}>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} id={'Comics'}>Comics</Link>
+								<Link to={ERoute.Comics} id={'Comics'}>Comics</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
 								<Link href={avatarPaperPath}>Novatar Paper</Link>
