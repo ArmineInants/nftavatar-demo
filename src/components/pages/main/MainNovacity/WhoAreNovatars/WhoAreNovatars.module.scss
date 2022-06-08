@@ -88,15 +88,12 @@
             max-width:  692px;
         }
         @include respond-to($tablet) {
-            max-width: 306px;
-            font-size: 18px;
-        }
-        @include respond-to($mobile) {
-            max-width: 329px;
+            max-width: 274px;
             font-size: 16px;
         }
+
         @include respond-to($watch) {
-            max-width: 296px;
+            max-width: 241px;
             line-height: 22px;
             font-size: 14px;
         }
