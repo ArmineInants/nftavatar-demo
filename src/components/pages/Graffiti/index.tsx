@@ -8,6 +8,7 @@ import graffitiTablet from './images/graffiti_tablet.png';
 import graffitiTablet2x from './images/graffiti_tablet@2x.png';
 import graffitiMobile from './images/graffiti_mobile.png';
 import graffitiMobile2x from './images/graffiti_mobile@2x.png';
+import styles from './Graffiti.module.scss';
 
 const Graffiti: React.FC<any> = ({ history }) => {
   const goToMain = () => {
@@ -17,6 +18,7 @@ const Graffiti: React.FC<any> = ({ history }) => {
   return (
     <Plug
       title="graffiti is coming"
+      illustrationClass={styles.illustration}
       onClick={goToMain}
       desktopImage={graffitiDesktop}
       desktopImage2x={graffitiDesktop2x}
