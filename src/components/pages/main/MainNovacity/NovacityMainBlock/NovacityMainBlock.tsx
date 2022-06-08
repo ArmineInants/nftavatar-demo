@@ -28,6 +28,7 @@ export const NovacityMainBlock: React.FC = () => {
 						elevation={false}
 						width={145}
 						height={64}
+						id={'EXPLORE'}
 					>
 						Explore
 					</Button>

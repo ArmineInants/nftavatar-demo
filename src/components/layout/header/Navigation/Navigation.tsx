@@ -43,6 +43,7 @@ export const Navigation: React.FC = observer(() => {
 							to={path.isExternalUrl ? { pathname: path.url } : path.url}
 							{...(path.isTargetBlank && { target: '_blank', rel: 'noreferrer' })}
 							onClick={() => (path.blockId ? viewportScrollTo(path.blockId) : '')}
+							id={path.name}
 						>
 							{path.name}
 						</NavLink>
