@@ -1,5 +1,6 @@
 export enum ERoute {
 	Main = '/',
+	DebugInfo = '/debug-info',
 
 	Cabinet = '/cabinet',
 	CabinetSettings = '/cabinet/settings',

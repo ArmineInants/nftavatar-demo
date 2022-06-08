@@ -2,6 +2,7 @@ import React from 'react';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/layout/footer/Footer.module.scss';
 import { ERoute } from 'enum/route';
+import { useHistory } from "react-router-dom";
 import cx from 'classnames';
 import { Socials } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
@@ -18,7 +19,30 @@ interface FooterProps {
 	id?: string;
 }
 
+const isTripleClick = (() => {
+	let cnt = 0
+
+	return () => {
+		cnt++
+		if(cnt > 0)
+			setTimeout(() => cnt = 0, 500)
+
+		if(cnt >=3) {
+			cnt = 0
+			return true
+		}
+
+		return false
+	}
+})()
+/***********************************************/
+
 export const Footer: React.FC<FooterProps> = ({ transparent }) => {
+	const history = useHistory()
+
+	const onClick = (e: any) => {
+		if (isTripleClick()) history.push(ERoute.DebugInfo)
+	}
 	return (
 		<footer className={cx(style.footerWrapper, style.footerWrapperDark, transparent && style.transparent)}>
 			<ConstrainedBox>
@@ -72,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 					</div>
 				</div>
 				<div className={style.footerBottom}>
-					<div className={cx('footer-font-12', 'moon-font-color')}>
+					<div className={cx('footer-font-12', 'moon-font-color')} onClick={onClick}>
 						{`© ${CURRENT_YEAR} Novatar. All rights reserved.`}
 					</div>
 					<div className={style.footerBottom__infoLinks}>
