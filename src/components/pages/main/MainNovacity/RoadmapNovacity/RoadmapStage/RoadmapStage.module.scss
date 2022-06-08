@@ -64,6 +64,7 @@
     
             .description {
                 display: none;
+                opacity: 0;
                 font-family: 'Inter';
                 font-size: 14px;
                 line-height: 24px;
@@ -76,7 +77,7 @@
     @include respond-to($moreThanMobile) {
         &:hover {
             .phase {
-                animation: widthOnHover 0.2s linear both, opacityOn 0.5s linear;
+                animation: widthOnHover 0.2s linear both;
                 z-index: 2;
                 // backdrop-filter: blur(25px);
                 &::after {
@@ -92,8 +93,14 @@
                     overflow: hidden;
                 }
                 .content {
+                    .title {
+                        animation: opacityOn 0.2s linear both;
+                        animation-delay: 0.2s;
+                    }
                     .description {
                         display: block;
+                        animation: opacityOn 0.2s linear both;
+                        animation-delay: 0.2s;
                     }
                 }
                 &:before {
@@ -120,13 +127,13 @@
             }
             &:nth-child(4n) {
                 .phase {
-                    animation: transformLastColumn 0.2s linear both, opacityOn 0.5s linear;
+                    animation: transformLastColumn 0.2s linear both;
                 }
             }
             @include respond-to($laptop) {
                 &:nth-child(4n) {
                     .phase {
-                        animation: transformLastColumnLaptop 0.2s linear both, opacityOn 0.5s linear;
+                        animation: transformLastColumnLaptop 0.2s linear both
                     }
                 }
             }
