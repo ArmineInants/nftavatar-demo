@@ -19,11 +19,11 @@ import { web3Controller } from 'controllers/Web3Controller';
 import { ERoute } from 'enum/route';
 
 import { customHistory } from 'utils/history';
-// import { isChrome, isWindowsOS } from 'utils/responsive';
 import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
+import { DebugInfoPage } from './components/pages/_debug-info-page';
 import { useWindowDimensions } from 'hooks/useWindowDimensions';
 
 // для chrome под ОС window, принудительно включить полиффил плавного скролла
@@ -84,6 +84,7 @@ const App: React.FC = observer(() => {
 					) : (
 						<Switch>
 							<Route path={ERoute.User} component={User} exact strict />
+							<Route path={ERoute.DebugInfo} component={DebugInfoPage} />
 							<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
 
 							<Route exact path={ERoute.Main} component={Main} />
