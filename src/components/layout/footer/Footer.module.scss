@@ -4,6 +4,7 @@
 .footerWrapper {
     background-color: rgba(12, 6, 51, 0.5);
     padding: 48px 0 16px 0;
+    user-select: none;
     position: relative;
 
     @include respond-to($mobile) {
