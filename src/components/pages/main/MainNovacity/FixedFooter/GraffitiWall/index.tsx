@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { isMobileWidth } from 'utils/responsive';
+import { useHistory } from 'react-router-dom';
 
+import { isMobileWidth } from 'utils/responsive';
+import { ERoute } from 'enum/route';
 import Image from 'components/common/Image';
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 
@@ -16,11 +18,18 @@ export interface GraffitiWallProps {
 }
 
 const GraffitiWall: React.FC<GraffitiWallProps> = ({ id }) => {
+	const history = useHistory();
+
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(!isMobileWidth());
+
+	const handleClick = () => {
+		history.push(ERoute.Graffiti);
+		setIsOpenedTooltip(false);
+	};
 
 	return (
 		<div className={style.graffitiWall} id={id}>
-			<button className={style.button} onClick={() => setIsOpenedTooltip(false)}>
+			<button className={style.button} onClick={handleClick}>
 				<FullScreenIcon />
 				{
 					isOpenedTooltip && (

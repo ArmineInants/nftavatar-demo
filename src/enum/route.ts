@@ -8,6 +8,9 @@ export enum ERoute {
 
 	User = '/user/:id',
 
+	Graffiti = '/graffiti',
+	Comics = '/comics',
+
 	Faq = '/faq',
 	About = '/about',
 	LatestUpdates = '/latest-updates',

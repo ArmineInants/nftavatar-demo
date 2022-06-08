@@ -12,6 +12,8 @@ import { User } from 'components/pages/user/User';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { WindowHead } from 'components/utils/WindowHead/WindowHead';
 import { WrongNetworkBanner } from 'components/common/WrongNetworkBanner/WrongNetworkBanner';
+import Comics from 'components/pages/Comics';
+import Graffiti from 'components/pages/Graffiti';
 
 import { controller } from 'controllers/RootController';
 import { web3Controller } from 'controllers/Web3Controller';
@@ -89,6 +91,9 @@ const App: React.FC = observer(() => {
 
 							<Route exact path={ERoute.Main} component={Main} />
 
+							<Route path={ERoute.Graffiti} component={Graffiti} />
+							<Route path={ERoute.Comics} component={Comics} />
+
 							<Route path={ERoute.TermsOfUse} component={Document} />
 							<Route path={ERoute.PrivacyPolicy} component={Document} />
 							<Route path={ERoute.NotFound} component={NotFound} />
@@ -99,10 +104,14 @@ const App: React.FC = observer(() => {
 					<ModalNest />
 					<WindowHead />
 				</main>
-				<Footer
-					transparent={currentPage === ERoute.Main}
-					id={`${width}-footer`}
-				/>
+				{
+					(currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) && (
+						<Footer
+							transparent={currentPage === ERoute.Main}
+							id={`${width}-footer`}
+						/>
+					)
+				}
 			</HelmetProvider>
 		</Router>
 	);
