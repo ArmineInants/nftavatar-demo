@@ -106,6 +106,10 @@
 }
 
 .novacity-block2-section-appeared {
+    .wrapper {
+        animation: opacityOn 2s linear both;
+        animation-delay: 0.6s;
+    }
     .title {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
     }
