@@ -102,7 +102,8 @@ export class NovacityAppearController {
 	}
 
 	init = (): void => {
-		this.definePresentation();
+		this.isFirstLoad = true;
+		setTimeout(() => this.definePresentation(), 0);
 		window.addEventListener('scroll', this.definePresentation);
 	};
 
