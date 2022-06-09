@@ -301,6 +301,7 @@
                 height: 100%;
                 z-index: 6;
                 background: linear-gradient(180deg, transparent 0%, transparent 80%, #0e0938 100%);
+                background-repeat: no-repeat;
             }
         }
         @include respond-to($mobile) {
@@ -727,9 +728,9 @@
     }
     @include respond-to($tablet) {
         transform: rotate(0deg);
-        height: 500px;
-        top: 420px;
-        left: calc((100vw - 768px)/2 + 250px);
+        height: 554px;
+        top: 361px;
+        left: calc((100vw - 768px)/2 + 255px);
     }
     @include respond-to($mobile) {
         height: 206px;
@@ -783,9 +784,9 @@
         left: calc((100vw - 1280px) / 2 + 265px);
     }
     @include respond-to($tablet) {
-        height: 1208px;
+        height: 1204px;
         top: 1520px;
-        left: calc((100vw - 768px) / 2 - 9px);
+        left: calc((100vw - 768px) / 2 - 14px);
     }
     @include respond-to($mobile) {
         height: 340px;
@@ -811,10 +812,9 @@
         left: calc((100vw - 1280px) / 2 + 622.5px);
     }
     @include respond-to($tablet) {
-        height: 741.55px;
-        left: 196px;
-        top: 2567.45px;
-        left: calc((100vw - 768px) / 2 + 213px);
+        height: 770.27px;
+        top: 2540.73px;
+        left: calc((100vw - 768px) / 2 + 215px);
     }
     @include respond-to($mobile) {
         display: none;

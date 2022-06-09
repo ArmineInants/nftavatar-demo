@@ -2,7 +2,7 @@
 @import 'src/styles/common/mixins';
 @import 'src/styles/common/animations';
 
-.block1Left, .graffityBtn {
+.block1Left, .grafityBtn {
     transform: translateX(-60px);
 }
 .block1Right {
@@ -21,18 +21,9 @@
 .layout {
     background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
     &:before {
-        animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 1s linear both;
+        animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1) both;
     }
 }
-
-// .novacity-block1-left-appeared-first, .graffityBtn-appeared-first {
-//     animation: appearLeft 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 0.5s linear both;
-// }
-
-// .novacity-block1-right-appeared-first {
-//     animation: appearRight 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 0.5s linear both;
-    
-// }
 
 .novacity-block1-left-disappeared, .graffityBtn-disappeared, .novacity-block2-left-disappeared {
     animation: disappearLeft 2s cubic-bezier(.36,.07,.19,1) both;
@@ -69,8 +60,9 @@
     animation: resizeShadow 4s ease-in-out both infinite;
 }
 
+
 .novacity-block3-section-appeared, .novacity-block3-appeared {
-    animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1);
+    animation: backgroundUp 2s ease-in-out;
 }
 
 .novacity-block1-section-appeared {
