@@ -31,6 +31,7 @@ const GraffitiWall: React.FC<GraffitiWallProps> = ({ id }) => {
 			<div className={style.button}>
 				<FullScreenIcon
 					onClick={goToGraffiti}
+					className={style.fullScreenIcon}
 				/>
 				{
 					isOpenedTooltip && (
