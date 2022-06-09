@@ -100,10 +100,10 @@
 .novacity-block2-section-appeared {
     .wrapper {
         animation: opacityOn 2s linear both;
-        animation-delay: 0.6s;
     }
     .title {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0s;
     }
     p {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
@@ -111,11 +111,11 @@
     }
     .title2 {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
-        animation-delay: 0.4s;
+        animation-delay: 0.1s;
     }
     .row2 {
         p {
-            animation-delay: 0.6s;
+            animation-delay: 0.3s;
         }
         
     }

@@ -711,16 +711,21 @@
 
 }
 
+.lottie1, .lottie2, .lottie3, .lottie4, .lottie5, .lottie6 {
+    width: auto;
+    svg {
+     width: auto !important;
+    }
+}
+
 .lottie1 {
     position: absolute;
     height: 682px;
     height: 718px;
-    width: auto;
     left: 491.39px;
     top: 436px;
     left: calc((100vw - 1440px)/2 + 491.39px);
     z-index: 2;
-    transition: 2s;
     @include respond-to($laptop) {
         height: 555px;
         transform: rotate(3deg);
@@ -730,7 +735,7 @@
         transform: rotate(0deg);
         height: 554px;
         top: 361px;
-        left: calc((100vw - 768px)/2 + 255px);
+        left: calc((100vw - 768px)/2 + 245px);
     }
     @include respond-to($mobile) {
         height: 206px;
