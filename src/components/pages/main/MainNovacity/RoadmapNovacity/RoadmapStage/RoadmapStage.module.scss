@@ -116,7 +116,7 @@
                     -webkit-mask:
                     linear-gradient(#fff 0 0) padding-box, 
                     linear-gradient(#fff 0 0);
-                    -webkit-mask-composite: destination-out;
+                    -webkit-mask-composite: xor;
                     mask-composite: exclude;
                 }
                 .number {
