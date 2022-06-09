@@ -150,7 +150,6 @@ export const Gens: React.FC<GensProps> = ({forNovacity = false}) => {
 											desktop2x={womanNovacityDesktop2x}
 											desktopWebp={womanNovacityDesktopWebp}
 											desktopWebp2x={womanNovacityDesktopWebp2x}
-											withShimmer
 										/>
 									) : (
 										<Image

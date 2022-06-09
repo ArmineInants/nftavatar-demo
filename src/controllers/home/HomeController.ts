@@ -2,7 +2,7 @@ import { makeAutoObservable, reaction } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
-import { HomeAppearController } from 'controllers/home/AppearController';
+// import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
 import { PRESALE_DATE } from 'constants/constants';
@@ -16,7 +16,7 @@ export class HomeController {
 	isCongratsOpen = false;
 	congratsTransactionHash: string | null = null;
 
-	appearing: HomeAppearController;
+	// appearing: HomeAppearController;
 	appearingNovacity: NovacityAppearController;
 	reserveController: ReservesController;
 	// parallax: PresaleLandingParallaxController;
@@ -32,7 +32,7 @@ export class HomeController {
 	constructor(root: RootController) {
 		this.root = root;
 		// this.parallax = new PresaleLandingParallaxController();
-		this.appearing = new HomeAppearController();
+		// this.appearing = new HomeAppearController();
 		this.appearingNovacity = new NovacityAppearController();
 		this.reserveController = new ReservesController(root);
 
@@ -44,7 +44,7 @@ export class HomeController {
 	}
 
 	onArrive(): void {
-		this.appearing.init();
+		// this.appearing.init();
 		this.appearingNovacity.init();
 		// this.parallax.init();
 		if (!this.isPresaleDateNotExpired) {

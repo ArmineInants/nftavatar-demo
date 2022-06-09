@@ -9,6 +9,7 @@ import styleBlock6 from 'components/pages/main/MainNovacity/RoadmapNovacity/Road
 import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
 import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
+import { throttle } from 'lodash';
 
 const backgroundBlocks: any = {
 	block1Left: {ids: ['novacity-block1-left', 'graffityBtn'], pairBlockId: 'novacity-block1-right'},
@@ -106,7 +107,7 @@ export class NovacityAppearController {
 	init = (): void => {
 		this.isFirstLoad = true;
 		setTimeout(() => this.definePresentation(), 0);
-		window.addEventListener('scroll', this.definePresentation);
+		window.addEventListener('scroll', throttle(this.definePresentation, 50));
 	};
 
 	leave = (): void => {
@@ -115,7 +116,6 @@ export class NovacityAppearController {
 
 
 	definePresentation = (): void => {
-
 		const graffityBtn = document.getElementById('graffityBtn');
 		const footer = document.getElementById('footer');
 		const avatarReservation = document.getElementById('avatar-reservation');
@@ -139,7 +139,7 @@ export class NovacityAppearController {
 			const element = document.getElementById(block[0]);
 			const pairElement = document.getElementById(backgroundBlocks[blockId].pairBlockId);
 			const viewportCheckFunction = backgroundBlocks[blockId].checkFunction || elementCenterInViewport;
-			if ((isMobileWidth() && element && viewportCheckFunction(element)) || (!isMobileWidth() && element && viewportCheckFunction(element) && pairElement && viewportCheckFunction(pairElement))) {
+			if ((isMobileWidth() && element && viewportCheckFunction(element)) || (!isMobileWidth() && element && pairElement && (viewportCheckFunction(element) || viewportCheckFunction(pairElement)))) {
 				for (const id of block) {
 					this.setClass(id, styleLayout, ['appeared']);
 					this.removeClass(id, styleLayout, ['disappeared']);
@@ -164,7 +164,7 @@ export class NovacityAppearController {
 		for (const section of sections) {
 			const element = document.getElementById(section.id);
 			if (element && section.style) {
-				if (elementInViewport(element)) {
+				if (elementInViewport(element, { top: -80 })) {
 					this.setClass(section.id, section.style, [`appeared${section.useFirst && this.isFirstLoad ? '-first' : ''}`]);
 					if (section.useFirst && this.isFirstLoad) {
 						this.isFirstLoad = false;

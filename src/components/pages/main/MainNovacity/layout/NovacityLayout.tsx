@@ -91,7 +91,7 @@ import grafityBtn from './images/grafityBtn.svg';
 
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 import Lottie from 'react-lottie-player';
-import { isMobileWidth, isMobileOrTabletWidth, isWatchWidth, isMoreThanLaptopWidth, isLaptopWidth } from 'utils/responsive';
+import { isWatchWidth, isMoreThanLaptopWidth, isMobileWidth, isMobileOrTabletWidth, isLaptopWidth } from 'utils/responsive';
 import line1 from '../layout/lottie/line_1.json';
 import line1Laptop from '../layout/lottie/line_1_laptop.json';
 import line1Tablet from '../layout/lottie/line_1_tablet.json';

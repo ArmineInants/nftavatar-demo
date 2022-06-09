@@ -4,13 +4,17 @@
 
 .section {
     position: relative;
-    height: 320px;
+    height: 442px;
     z-index: 2;
+    padding-top: 122px;
+    margin-top: -22px !important;
     @include respond-to($laptop) {
-        height: 416px;
+        height: 538px;
     }
     @include respond-to($tablet) {
         height: 369px;
+        padding-top: 0;
+        margin-top: 100px !important;
     }
     @include respond-to($mobile) {
         height: 209px;
