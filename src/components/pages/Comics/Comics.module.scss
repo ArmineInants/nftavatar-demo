@@ -1,0 +1,25 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.image {
+    margin-top: 72px;
+    border-radius: 20px;
+    width: 562px;
+    height: 864px;
+    min-height: 864px;
+
+    @include respond-to($tablet) {
+        margin-top: 64px;
+        width: 504px;
+        height: 774px;
+        min-height: 774px;
+    }
+
+    @include respond-to($mobile) {
+        margin-top: 48px;
+        border-radius: 6px;
+        width: 328px;
+        height: 504px;
+        min-height: 504px;
+    }
+}

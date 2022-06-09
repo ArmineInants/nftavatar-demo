@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { useHistory } from 'react-router-dom';
 
+import { ERoute } from 'enum/route';
 import styles from 'components/pages/main/MainNovacity/layout/NovacityLayout.module.scss';
 
 import Image from 'components/common/Image';
@@ -125,6 +127,8 @@ import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
 
 export const NovacityLayout: React.FC = observer(() => {
+	const history = useHistory();
+
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
 	const {playLottie1, playLottie2, playLottie3, playLottie4, playLottie5, playLottie6} = controller.home.appearingNovacity;
 	let lottie1 = line1;
@@ -160,6 +164,10 @@ export const NovacityLayout: React.FC = observer(() => {
 		lottie5 = line5Laptop;
 		lottie6 = line6Laptop;
 	}
+
+	const goToGraffiti = () => {
+		history.push(ERoute.Graffiti);
+	};
 
 	return (
 		<>
@@ -326,13 +334,19 @@ export const NovacityLayout: React.FC = observer(() => {
 					</>
 				}
 			</div>
-			<div id={'graffityBtn'} className={styles.grafityBtn} onClick={() => setIsOpenedTooltip(false)}>
-				<img src={grafityBtn} alt={''} />
+			<div id={'graffityBtn'} className={styles.grafityBtn}>
+				<img
+					src={grafityBtn}
+					alt={''}
+					onClick={goToGraffiti}
+				/>
 				{!!isOpenedTooltip &&
 					<div className={styles.tooltip}>
 						<p>GRAFFITY WALL</p>
 						<p>Try to add your nickname!</p>
-						<ExitIcon className={styles.exit} />
+						<button onClick={() => setIsOpenedTooltip(false)}>
+							<ExitIcon className={styles.exit} />
+						</button>
 					</div>
 				}
 			</div>

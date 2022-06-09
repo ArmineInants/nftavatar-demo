@@ -50,10 +50,12 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 		>
 			<ConstrainedBox>
 				<div className={style.footer}>
-					<Logo
-						className={style.logoAndCopyright}
-						onClick={() => window.scrollTo({ top: 0 })}
-					/>
+					<div className={style.logoWrapper}>
+						<Logo
+							className={style.logoAndCopyright}
+							onClick={() => window.scrollTo({ top: 0 })}
+						/>
+					</div>
 					<div className={style.usefulLinks}>
 						<ul className={style.usefulLinks__list}>
 							<li className={style.usefulLinks__list__item}>
@@ -72,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 						</ul>
 						<ul className={style.usefulLinks__list}>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} id={'Comics'}>Comics</Link>
+								<Link to={ERoute.Comics} id={'Comics'}>Comics</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
 								<Link href={avatarPaperPath}>Novatar Paper</Link>

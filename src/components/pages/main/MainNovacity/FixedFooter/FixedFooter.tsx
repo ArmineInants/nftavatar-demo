@@ -1,5 +1,4 @@
 import React from 'react';
-// import cx from 'classnames';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
