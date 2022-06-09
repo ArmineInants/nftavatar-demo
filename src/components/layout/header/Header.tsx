@@ -63,6 +63,7 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 						</div>
 						<Logo
 							className={style.logoOuther}
+							hoverPink
 							hiddenOnMobile
 							withWishlistText={isRegistered() && isInWishlist ? true : false}
 						/>
