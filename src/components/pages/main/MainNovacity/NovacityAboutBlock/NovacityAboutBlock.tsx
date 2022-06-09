@@ -7,7 +7,7 @@ import { isMobileWidth } from 'utils/responsive';
 
 export const NovacityAboutBlock: React.FC = () => {
 	return (
-		<section className={style.section} id={'novacity-block2-section'}>
+		<section className={style.section2} id={'novacity-block2-section'}>
 			<div className={style.wrapper} id={'novacity-block2-row1'}>
 				<h1 className={cx(style.title, 'h1-novacity')}>
 					about novacity

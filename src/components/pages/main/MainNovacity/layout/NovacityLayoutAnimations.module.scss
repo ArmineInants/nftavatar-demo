@@ -2,10 +2,10 @@
 @import 'src/styles/common/mixins';
 @import 'src/styles/common/animations';
 
-.block1Left, .grafityBtn {
+.block1Left, .grafityBtn, .block2Left {
     transform: translateX(-60px);
 }
-.block1Right {
+.block1Right, .block2Right {
     transform: translateX(60px);
 }
 
@@ -41,6 +41,14 @@
     }
 }
 
+.flyingHouse, .airship {
+    transform: translateX(-30px);
+}
+
+.train {
+    transform: translateX(100px);
+}
+
 .flyingHouse-appeared {
     animation: appearLeft30 3s ease-out both;
 }
@@ -59,7 +67,6 @@
 .car1shadow, .car2shadow {
     animation: resizeShadow 4s ease-in-out both infinite;
 }
-
 
 .novacity-block3-section-appeared, .novacity-block3-appeared {
     animation: backgroundUp 2s ease-in-out;
@@ -97,13 +104,24 @@
     }
 }
 
+.section2 {
+    .wrapper:after {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    .title, .title2, p {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+}
+
 .novacity-block2-section-appeared {
-    .wrapper {
-        animation: opacityOn 2s linear both;
+    .wrapper:after {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
     }
     .title {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
-        animation-delay: 0s;
     }
     p {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
@@ -116,8 +134,7 @@
     .row2 {
         p {
             animation-delay: 0.3s;
-        }
-        
+        } 
     }
 }
 
@@ -148,11 +165,19 @@
     }
 }
 
-.avatar-reservation-appeared {
+.reserveNovacitySection > div {
+    transform: translateY(60px);
+}
+
+.avatar-reservation-appeared > div {
     animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
 }
 
-.roadmap-novacity-appeared {
+.section6 > div {
+    transform: translateY(60px);
+}
+
+.roadmap-novacity-appeared > div {
     animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
 }
 

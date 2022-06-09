@@ -107,7 +107,7 @@ export class NovacityAppearController {
 	init = (): void => {
 		this.isFirstLoad = true;
 		setTimeout(() => this.definePresentation(), 0);
-		window.addEventListener('scroll', throttle(this.definePresentation, 50));
+		window.addEventListener('scroll', this.definePresentation);
 	};
 
 	leave = (): void => {
@@ -115,7 +115,7 @@ export class NovacityAppearController {
 	};
 
 
-	definePresentation = (): void => {
+	definePresentation = throttle((): void => {
 		const graffityBtn = document.getElementById('graffityBtn');
 		const footer = document.getElementById('footer');
 		const avatarReservation = document.getElementById('avatar-reservation');
@@ -182,13 +182,13 @@ export class NovacityAppearController {
 				}
 			}
 		}
-	};
+	}, 200);
 
 	setClass = (nodeId: string, style: any, suffixes: string[]) => {
 		const node = document.getElementById(nodeId);
 		if (node) {
 			for (const suffix of suffixes) {
-				node.classList.add(style[`${nodeId}-${suffix}`]);
+				setTimeout(() => node.classList.add(style[`${nodeId}-${suffix}`]), 0);
 			}
 		}
 	};
@@ -197,7 +197,7 @@ export class NovacityAppearController {
 		const node = document.getElementById(nodeId);
 		if (node) {
 			for (const suffix of suffixes) {
-				node.classList.remove(style[`${nodeId}-${suffix}`]);
+				setTimeout(() => node.classList.remove(style[`${nodeId}-${suffix}`]), 0);
 			}
 		}
 	};
