@@ -2,6 +2,7 @@ import { isMobileWidth } from "./responsive";
 // import { animateScroll } from "./animateScroll";
 
 export const elementInViewport = (el: any, offset = { top: 0 }) => {
+	if (!el) { return; }
 	let top = el.offsetTop;
 	let left = el.offsetLeft;
 	const width = el.offsetWidth;
@@ -22,6 +23,7 @@ export const elementInViewport = (el: any, offset = { top: 0 }) => {
 };
 
 export const elementCenterInViewport = (el: any) => {
+	if (!el) { return; }
 	const top = el.offsetTop;
 	const height = el.offsetHeight;
 

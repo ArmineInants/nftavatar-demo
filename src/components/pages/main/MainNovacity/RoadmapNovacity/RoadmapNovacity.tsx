@@ -62,7 +62,7 @@ const steps = {
 
 export const RoadmapNovacity: React.FC = () => {
 	return (
-		<section className={styles.section} id="roadmap-novacity">
+		<section className={styles.section6} id="roadmap-novacity">
 				<div className={styles.header} id={'roadmap'}>
 					<h1 className={cx(styles.title, 'headline-semi-large-font')}>
 						{langService.getTranslationByPath(
