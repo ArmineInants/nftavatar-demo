@@ -1,32 +1,32 @@
-import React, {useEffect} from 'react';
-import {observer} from 'mobx-react-lite';
-import {Redirect, Route, Router, Switch} from 'react-router';
-import {HelmetProvider} from 'react-helmet-async';
+import React, { useEffect } from 'react';
+import { observer } from 'mobx-react-lite';
+import { Redirect, Route, Router, Switch } from 'react-router';
+import { HelmetProvider } from 'react-helmet-async';
 import cx from 'classnames';
 import smoothscroll from 'smoothscroll-polyfill';
 
-import {Header} from 'components/layout/header/Header';
-import {Main} from 'components/pages/main/Main';
-import {Footer} from 'components/layout/footer/Footer';
-import {User} from 'components/pages/user/User';
-import {NotFound} from 'components/pages/notFound/NotFound';
-import {WindowHead} from 'components/utils/WindowHead/WindowHead';
-import {WrongNetworkBanner} from 'components/common/WrongNetworkBanner/WrongNetworkBanner';
+import { Header } from 'components/layout/header/Header';
+import { Main } from 'components/pages/main/Main';
+import { Footer } from 'components/layout/footer/Footer';
+import { User } from 'components/pages/user/User';
+import { NotFound } from 'components/pages/notFound/NotFound';
+import { WindowHead } from 'components/utils/WindowHead/WindowHead';
+import { WrongNetworkBanner } from 'components/common/WrongNetworkBanner/WrongNetworkBanner';
 import Comics from 'components/pages/Comics';
 import Graffiti from 'components/pages/Graffiti';
 
-import {controller} from 'controllers/RootController';
-import {web3Controller} from 'controllers/Web3Controller';
+import { controller } from 'controllers/RootController';
+import { web3Controller } from 'controllers/Web3Controller';
 
-import {ERoute} from 'enum/route';
+import { ERoute } from 'enum/route';
 
-import {customHistory} from 'utils/history';
-import {ModalNest} from 'components/layout/modalNest/ModalNest';
-import {Document} from 'components/pages/static/document/Document';
-import {CabinetTransactions} from 'components/pages/cabinet/transactions/CabinetTransactions';
-import {MaintenanceBanner} from 'components/common/MaintenanceBanner/MaintenanceBanner';
-import {DebugInfoPage} from './components/pages/_debug-info-page';
-import {useWindowDimensions} from 'hooks/useWindowDimensions';
+import { customHistory } from 'utils/history';
+import { ModalNest } from 'components/layout/modalNest/ModalNest';
+import { Document } from 'components/pages/static/document/Document';
+import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
+import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
+import { DebugInfoPage } from './components/pages/_debug-info-page';
+import { useWindowDimensions } from 'hooks/useWindowDimensions';
 
 // для chrome под ОС window, принудительно включить полиффил плавного скролла
 // причина: на chrome под управлением ОС window, не работает стандартный behavior: smooth
@@ -51,7 +51,7 @@ const App: React.FC = observer(() => {
 
 	useEffect(() => {
 		closeAllModals();
-		if (!document.location.hash && currentPage !== ERoute.Main) {
+		if (!document.location.hash) {
 			window.scrollTo({
 				top: 0,
 			});
