@@ -8,6 +8,7 @@
     height: 100px;
     opacity: 0;
     transition: opacity 0.4s ease;
+    user-select: none;
 
     @include respond-to($mobile) {
         width: 80px;
@@ -94,6 +95,7 @@
     &.short-graffiti-wall-appeared {
         visibility: visible;
         opacity: 1;
+        pointer-events: auto;
 
         .tooltip {
             animation:
