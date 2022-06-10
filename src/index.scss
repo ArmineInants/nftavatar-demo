@@ -27,6 +27,10 @@ body {
         //     position: fixed;
         // };
     }
+
+    &.page-without-scroll {
+        overflow-y: hidden !important;
+    }
 }
 
 a {

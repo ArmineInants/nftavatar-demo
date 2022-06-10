@@ -66,22 +66,6 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 			root.userProfile.reset();
 		},
 	},
-	[ERoute.Graffiti]: {
-		onPageArrive: () => {
-			document.body.classList.add('modal-open');
-		},
-		onPageLeave: () => {
-			document.body.classList.remove('modal-open');
-		},
-	},
-	[ERoute.Comics]: {
-		onPageArrive: () => {
-			document.body.classList.add('modal-open');
-		},
-		onPageLeave: () => {
-			document.body.classList.remove('modal-open');
-		},
-	},
 	[ERoute.Main]: {
 		onPageArrive: async () => {
 			root.home.onArrive();
