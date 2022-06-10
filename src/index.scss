@@ -30,6 +30,8 @@ body {
 
     &.page-without-scroll {
         overflow-y: hidden !important;
+        position: fixed;
+        width: 100vw;
     }
 }
 
