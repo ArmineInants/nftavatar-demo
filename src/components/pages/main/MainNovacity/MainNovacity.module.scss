@@ -23,7 +23,7 @@
         align-items: center;
         text-align: center;
         margin-top: 100px;
-        &:first-child {
+        &:nth-child(2) {
             margin-top: 141px;
             @include respond-to($laptop) {
                 margin-top: 127px;
