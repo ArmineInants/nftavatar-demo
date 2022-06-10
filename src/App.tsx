@@ -107,7 +107,7 @@ const App: React.FC = observer(() => {
 				{
 					(currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) && (
 						<Footer
-							transparent={currentPage === ERoute.Main}
+							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
 							id={`${width}-footer`}
 						/>
 					)
