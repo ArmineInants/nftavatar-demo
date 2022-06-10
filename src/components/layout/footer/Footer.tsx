@@ -54,6 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 						<Logo
 							className={style.logoAndCopyright}
 							onClick={() => window.scrollTo({ top: 0 })}
+							hoverPink
 						/>
 					</div>
 					<div className={style.usefulLinks}>
