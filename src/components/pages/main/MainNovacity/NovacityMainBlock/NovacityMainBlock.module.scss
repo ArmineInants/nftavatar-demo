@@ -5,16 +5,22 @@
 .section {
     position: relative;
     height: 864px;
+    margin-top: 141px;
+
     @include respond-to($laptop) {
+        margin-top: 127px;
         height: 712px;
     }
     @include respond-to($tablet) {
+        margin-top: 118px;
         height: 668px;
     }
     @include respond-to($mobile) {
+        margin-top: 87px;
         height: 360px;
     }
     @include respond-to($watch) {
+        margin-top: 78px;
         height: 602px;
     }
     .wrapper {
