@@ -15,6 +15,7 @@ export const MainNovacity: React.FC = () => {
 
 	return (
 		<div className={styles.main}>
+			<NovacityLayout />
 			<NovacityMainBlock />
 			<NovacityAboutBlock />
 			<WhoAreNovatars />
@@ -23,7 +24,6 @@ export const MainNovacity: React.FC = () => {
 			</LazyLoad>
 			<AvatarReservation reserveBlockOnly forNovacity />
 			<RoadmapNovacity />
-			<NovacityLayout />
 			<FixedFooter />
 		</div>
 	);

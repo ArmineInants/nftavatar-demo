@@ -4,4 +4,6 @@
 .image {
     position: absolute !important;
     visibility: hidden;
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
 }

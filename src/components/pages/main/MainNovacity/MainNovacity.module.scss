@@ -22,22 +22,6 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        margin-top: 100px;
-        &:first-child {
-            margin-top: 141px;
-            @include respond-to($laptop) {
-                margin-top: 127px;
-            }
-            @include respond-to($tablet) {
-                margin-top: 118px;
-            }
-            @include respond-to($mobile) {
-                margin-top: 87px;
-            }
-            @include respond-to($watch) {
-                margin-top: 78px;
-            }
-        }
     }
     & > * {
         z-index: 1;
