@@ -112,7 +112,7 @@ export class NovacityAppearController {
 		this.isFirstLoad = true;
 		this.definePresentation();
 		setTimeout(() => {
-			const main = document.getElementById('father');
+			const main = document.getElementById('mainNovacity');
 			if (main) {
 				this.setClass('footer', styleLayout, ['appeared']);
 				this.setClass('cityBG', styleLayout, ['appeared']);
