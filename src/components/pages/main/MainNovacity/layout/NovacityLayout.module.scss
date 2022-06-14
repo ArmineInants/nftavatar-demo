@@ -11,6 +11,8 @@
     z-index: 0;
     background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
     will-change: transform;
+    width: 100vw;
+    overflow: hidden;
     &:before {
         content: '';
         position: absolute;

@@ -1,5 +1,6 @@
 import React from 'react';
-import LazyLoad from 'react-lazyload';
+import ReactDOM from 'react-dom';
+// import LazyLoad from 'react-lazyload';
 
 import styles from 'components/pages/main/MainNovacity/MainNovacity.module.scss';
 import { AvatarReservation } from '../MainPreSale/AvatarReservation/AvatarReservation';
@@ -10,21 +11,31 @@ import { RoadmapNovacity } from './RoadmapNovacity/RoadmapNovacity';
 import { WhoAreNovatars } from './WhoAreNovatars/WhoAreNovatars';
 import { FixedFooter } from './FixedFooter/FixedFooter';
 import { NovacityLayout } from './layout/NovacityLayout';
+import {Footer} from "../../../layout/footer/Footer";
 
 export const MainNovacity: React.FC = () => {
 
 	return (
-		<div className={styles.main}>
+		<div className={styles.main} id="father">
 			<NovacityLayout />
 			<NovacityMainBlock />
 			<NovacityAboutBlock />
 			<WhoAreNovatars />
-			<LazyLoad offset={500} once className={styles.gens}>
+			{/*<LazyLoad offset={500} once className={styles.gens}>*/}
 				<Gens forNovacity />
-			</LazyLoad>
+			{/*</LazyLoad>*/}
 			<AvatarReservation reserveBlockOnly forNovacity />
 			<RoadmapNovacity />
-			<FixedFooter />
+			{
+				ReactDOM.createPortal(
+					<FixedFooter />,
+					document.body
+				)
+			}
+			{/*<FixedFooter />*/}
+			<Footer
+				transparent
+			/>
 		</div>
 	);
 };
