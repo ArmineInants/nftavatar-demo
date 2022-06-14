@@ -21,6 +21,15 @@
             z-index: 1;
         }
     }
+    .scrollbar-track {
+        right: 3px !important;
+        width: 2px !important;
+        background: none !important;
+    }
+    .scrollbar-thumb {
+        width: 2px !important;
+        background: #5f5f6087 !important;
+    }
 }
 
 .main {

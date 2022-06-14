@@ -7,7 +7,7 @@ import smoothscroll from 'smoothscroll-polyfill';
 
 import { Header } from 'components/layout/header/Header';
 import { Main } from 'components/pages/main/Main';
-// import { Footer } from 'components/layout/footer/Footer';
+import { Footer } from 'components/layout/footer/Footer';
 import { User } from 'components/pages/user/User';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { WindowHead } from 'components/utils/WindowHead/WindowHead';
@@ -105,12 +105,11 @@ const App: React.FC = observer(() => {
 					<WindowHead />
 				</main>
 				{
-					((currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
-						null
-						// <Footer
-						// 	transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
-						// 	id={`${width}-footer`}
-						// />
+					((currentPage !== ERoute.Main && currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
+						<Footer
+							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
+							id={`${width}-footer`}
+						/>
 					)
 				}
 			</HelmetProvider>
