@@ -111,7 +111,7 @@ export class NovacityAppearController {
 	init = (): void => {
 		this.isFirstLoad = true;
 		setTimeout(() => {
-			const main = document.getElementById('father');
+			const main = document.getElementById('mainNovacity');
 			if (main) {
 				this.scrollbar = Scrollbar.init(main, { damping: 0.13 });
 				this.definePresentation();
