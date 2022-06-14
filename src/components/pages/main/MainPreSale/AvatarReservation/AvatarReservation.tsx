@@ -359,7 +359,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 											id={'reserve_avatar'}
 											disabled={isPending}
 											buttonType={'battery'}
-											animated
+											animated={controller.home.appearingNovacity.playLottie6}
 											isLoading={isPending}
 										>
 											Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH
@@ -394,7 +394,6 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 								)
 							}
 						</div>
-						<div className={style.block__blur} />
 					</div>
 					{status === ESaleStageState.SoldOut && (
 						<div className={classNames(style.wrapper, style.finished)}>
