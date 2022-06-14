@@ -9,7 +9,6 @@ import { Avatar } from 'components/common/Avatar/Avatar';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { controller } from 'controllers/RootController';
-import { viewportScrollTo } from 'utils/viewport';
 import { getAvatarIconImageUrl } from 'utils/url';
 import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
@@ -31,11 +30,12 @@ export const User: React.FC = observer(() => {
 		maximumNovatars,
 	} = controller.userProfile;
 	const { isRegistered } = controller.currentUser;
+	const { scrollIntoView } = controller.home.appearingNovacity;
 	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
 
 	const handleClickBuyAvatar = () => {
 		setTimeout(() => {
-			viewportScrollTo('avatar-reservation');
+			scrollIntoView('avatar-reservation');
 		}, 1000);
 	};
 

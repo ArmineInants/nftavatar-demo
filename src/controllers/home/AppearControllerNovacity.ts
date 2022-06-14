@@ -109,17 +109,18 @@ export class NovacityAppearController {
 	}
 
 	init = (): void => {
-		console.log('init');
 		this.isFirstLoad = true;
-		const main = document.getElementById('father');
-		// @ts-ignore
-		this.scrollbar = Scrollbar.init(main, { damping: 0.13 });
-		setTimeout(() => this.definePresentation(), 0);
-		this.scrollbar.addListener(this.definePresentation)
+		setTimeout(() => {
+			const main = document.getElementById('father');
+			if (main) {
+				this.scrollbar = Scrollbar.init(main, { damping: 0.13 });
+				this.definePresentation();
+				this.scrollbar.addListener(this.definePresentation);
+			}
+		}, 0);
 	};
 
 	leave = (): void => {
-		console.log('leave')
 		if (this.scrollbar) {
 			this.scrollbar.removeListener(this.definePresentation);
 			this.scrollbar.destroy();
@@ -221,10 +222,9 @@ export class NovacityAppearController {
 
 	scrollIntoView = (elementId: string) => {
 		if (this.scrollbar) {
-			const el = document.getElementById('novacity-block2-section' || elementId);
+			const el = document.getElementById(elementId);
 			if (!el) return;
 
-			console.log('el', el);
 			const headerHeight = 80;
 			this.scrollbar.scrollIntoView(el, { offsetTop: headerHeight });
 		}
