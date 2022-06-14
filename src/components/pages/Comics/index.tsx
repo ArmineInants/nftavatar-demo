@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { observer } from 'mobx-react-lite';
 
 import Plug from 'components/common/Plug';
+
+import { controller } from 'controllers/RootController';
+import { web3Controller } from 'controllers/Web3Controller';
 
 import comicsDesktop from './images/comics.jpg';
 import comicsDesktop2x from './images/comics@2x.jpg';
@@ -11,10 +15,24 @@ import comicsMobilw2x from './images/comics_mobile@2x.jpg';
 
 import styles from './Comics.module.scss';
 
-const Comics: React.FC<any> = ({ history }) => {
+const Comics: React.FC<any> = observer(({ history }) => {
+  const { isRegistered } = controller.currentUser;
+  const { isRightNetwork } = web3Controller;
+  const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
+
   const goToMain = () => {
     history.push('/');
   };
+
+  useEffect(() => {
+    if (!shouldShowWrongNetworkBanner) {
+      document.body.classList.add('page-without-scroll');
+    }
+
+    return () => {
+      document.body.classList.remove('page-without-scroll');
+    }
+  }, [shouldShowWrongNetworkBanner]);
 
   return (
     <Plug
@@ -29,6 +47,6 @@ const Comics: React.FC<any> = ({ history }) => {
       onClick={goToMain}
     />
   );
-};
+});
 
 export default Comics;

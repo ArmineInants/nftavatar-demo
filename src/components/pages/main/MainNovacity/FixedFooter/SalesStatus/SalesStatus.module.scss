@@ -20,6 +20,7 @@
     opacity: 0;
     transition: opacity 0.2s;
     visibility: hidden;
+    user-select: none;
 
     @include respond-to($tablet) {
         width: 328px;
@@ -106,6 +107,7 @@
     &.sales-status-appeared {
         visibility: visible;
         opacity: 1;
+        pointer-events: auto;
     }
 }
 

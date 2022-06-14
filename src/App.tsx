@@ -37,7 +37,7 @@ import { useWindowDimensions } from 'hooks/useWindowDimensions';
 smoothscroll.polyfill();
 
 const App: React.FC = observer(() => {
-	const { currentPage } = controller.router;
+	const { currentPage, prevPage } = controller.router;
 	const { isRegistered } = controller.currentUser;
 	const { isRightNetwork } = web3Controller;
 	const { removeItem } = controller.storage;
@@ -51,7 +51,7 @@ const App: React.FC = observer(() => {
 
 	useEffect(() => {
 		closeAllModals();
-		if (!document.location.hash) {
+		if (!document.location.hash && (currentPage !== ERoute.Main || prevPage === null)) {
 			window.scrollTo({
 				top: 0,
 			});
@@ -105,9 +105,9 @@ const App: React.FC = observer(() => {
 					<WindowHead />
 				</main>
 				{
-					(currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) && (
+					((currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
 						<Footer
-							transparent={currentPage === ERoute.Main}
+							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
 							id={`${width}-footer`}
 						/>
 					)

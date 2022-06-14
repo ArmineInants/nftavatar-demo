@@ -8,12 +8,14 @@
 
   &.hoverPink {
     &:hover {
-      .logoWrapper {
-        background-color: #da20cc;
-      }
+      @include respond-to($moreThanTablet) {
+        .logoWrapper {
+          background-color: #da20cc;
+        }
 
-      .logoTextIcon {
-        fill: rgb(189,	184, 205);
+        .logoTextIcon {
+          fill: rgb(189, 184, 205);
+        }
       }
     }
   }
