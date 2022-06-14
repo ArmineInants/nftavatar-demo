@@ -11,6 +11,7 @@ import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/Sal
 import { isMobileWidth } from 'utils/responsive';
 import { throttle } from 'lodash';
 import Scrollbar from 'smooth-scrollbar';
+import { Scrollbar as IScrollbar } from 'smooth-scrollbar/src/interfaces/index';
 
 const backgroundBlocks: any = {
 	block1Left: {ids: ['novacity-block1-left', 'graffityBtn'], pairBlockId: 'novacity-block1-right'},
@@ -101,12 +102,14 @@ export class NovacityAppearController {
 	playLottie4 = false;
 	playLottie5 = false;
 	playLottie6 = false;
-	scrollbar: any;
+	scrollbar: IScrollbar | undefined;
+
 	constructor() {
 		makeAutoObservable(this);
 	}
 
 	init = (): void => {
+		console.log('init');
 		this.isFirstLoad = true;
 		const main = document.getElementById('father');
 		// @ts-ignore
@@ -116,12 +119,19 @@ export class NovacityAppearController {
 	};
 
 	leave = (): void => {
-		this.scrollbar.removeListener(this.definePresentation);
-		this.scrollbar.destroy();
+		console.log('leave')
+		if (this.scrollbar) {
+			this.scrollbar.removeListener(this.definePresentation);
+			this.scrollbar.destroy();
+		}
 	};
 
 
 	definePresentation = throttle((): void => {
+		if (!this.scrollbar) {
+			return;
+		}
+
 		const graffityBtn = document.getElementById('graffityBtn');
 		const footer = document.getElementById('footer');
 		const avatarReservation = document.getElementById('avatar-reservation');
@@ -206,6 +216,17 @@ export class NovacityAppearController {
 			for (const suffix of suffixes) {
 				setTimeout(() => node.classList.remove(style[`${nodeId}-${suffix}`]), 0);
 			}
+		}
+	};
+
+	scrollIntoView = (elementId: string) => {
+		if (this.scrollbar) {
+			const el = document.getElementById('novacity-block2-section' || elementId);
+			if (!el) return;
+
+			console.log('el', el);
+			const headerHeight = 80;
+			this.scrollbar.scrollIntoView(el, { offsetTop: headerHeight });
 		}
 	};
 }

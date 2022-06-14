@@ -1,9 +1,11 @@
 import React from 'react';
+import { useHistory } from 'react-router-dom';
+import { observer } from 'mobx-react-lite';
+import cx from 'classnames';
+
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import style from 'components/layout/footer/Footer.module.scss';
 import { ERoute } from 'enum/route';
-import { useHistory } from "react-router-dom";
-import cx from 'classnames';
 import { Socials } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
 import { Link } from 'components/common/Link/Link';
@@ -12,7 +14,6 @@ import { langService } from 'services/LangService';
 import { avatarPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
-import { viewportScrollTo } from 'utils/viewport';
 
 interface FooterProps {
 	transparent?: boolean;
@@ -37,7 +38,8 @@ const isTripleClick = (() => {
 })()
 /***********************************************/
 
-export const Footer: React.FC<FooterProps> = ({ transparent }) => {
+export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
+	const { scrollIntoView } = controller.home.appearingNovacity;
 	const history = useHistory()
 
 	const onClick = (e: any) => {
@@ -62,13 +64,13 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 							<li className={style.usefulLinks__list__item}>
 								<Link
 									to={ERoute.Main}
-									onClick={() => viewportScrollTo('novacity-block2-section')}
+									onClick={() => scrollIntoView('novacity-block2-section')}
 								>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
+								<Link to={ERoute.Main} onClick={() => scrollIntoView('roadmap')}>
 									Roadmap
 								</Link>
 							</li>
@@ -125,4 +127,4 @@ export const Footer: React.FC<FooterProps> = ({ transparent }) => {
 			</ConstrainedBox>
 		</footer>
 	);
-};
+});
