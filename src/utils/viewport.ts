@@ -34,8 +34,11 @@ export const elementCenterInViewport = (el: any) => {
 };
 
 export const viewportScrollTo = (elementId: string) => {
-	const el = document.getElementById(elementId);
-	if (!el) return;
-	const padding = isMobileWidth() ? 80 : 95;
-	window.scrollTo({top: window.scrollY + el.getBoundingClientRect().y - padding})
+	setTimeout(() => {
+		const el = document.getElementById(elementId);
+		if (!el) return;
+		const padding = isMobileWidth() ? 80 : 95;
+		window.scrollTo({top: window.scrollY + el.getBoundingClientRect().y - padding})
+
+	}, 100)
 };
