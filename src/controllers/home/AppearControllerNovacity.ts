@@ -110,9 +110,12 @@ export class NovacityAppearController {
 
 	init = (): void => {
 		this.isFirstLoad = true;
+		this.definePresentation();
 		setTimeout(() => {
 			const main = document.getElementById('father');
 			if (main) {
+				this.setClass('footer', styleLayout, ['appeared']);
+				this.setClass('cityBG', styleLayout, ['appeared']);
 				this.scrollbar = Scrollbar.init(main, { damping: 0.13 });
 				this.definePresentation();
 				this.scrollbar.addListener(this.definePresentation);

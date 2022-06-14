@@ -23,6 +23,7 @@
         background-image: url('./images/city_desktop.jpg');
         background-position: center top;
         background-size:  1440px;
+        transform: translateY(30px);
         @include respond-to($largeDesktop) {
             background-image: url('./images/city_large.jpg');
             background-size: 1920px;

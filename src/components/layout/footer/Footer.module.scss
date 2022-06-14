@@ -12,6 +12,7 @@
     }
 
     &.transparent {
+        opacity: 0;
         position: absolute;
         right: 0;
         bottom: 0;

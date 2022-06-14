@@ -18,11 +18,14 @@
     
 }
 
-.layout {
-    background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
+.cityBG-appeared {
     &:before {
         animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1) both;
     }
+}
+
+.footer-appeared {
+    opacity: 1 !important;
 }
 
 .novacity-block1-left-disappeared, .graffityBtn-disappeared, .novacity-block2-left-disappeared {

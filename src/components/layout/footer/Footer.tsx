@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} onClick={() => scrollIntoView('roadmap')}>
+								<Link to={ERoute.Main} onClick={() => scrollIntoView('roadmap-novacity')}>
 									Roadmap
 								</Link>
 							</li>
