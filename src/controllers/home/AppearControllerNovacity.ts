@@ -1,5 +1,5 @@
 import { makeAutoObservable } from 'mobx';
-import { elementInViewportNew } from 'utils/viewport';
+import { elementCenterInViewport, elementInViewportNew } from 'utils/viewport';
 import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
@@ -145,7 +145,7 @@ export class NovacityAppearController {
 			const block = backgroundBlocks[blockId].ids;
 			const element = document.getElementById(block[0]);
 			const pairElement = document.getElementById(backgroundBlocks[blockId].pairBlockId);
-			const viewportCheckFunction = backgroundBlocks[blockId].checkFunction || elementInViewportNew;
+			const viewportCheckFunction = backgroundBlocks[blockId].checkFunction || elementCenterInViewport;
 			if ((isMobileWidth() && element && viewportCheckFunction(this.scrollbar, element)) || (!isMobileWidth() && element && pairElement && (viewportCheckFunction(this.scrollbar, element) || viewportCheckFunction(this.scrollbar, pairElement)))) {
 				for (const id of block) {
 					this.setClass(id, styleLayout, ['appeared']);

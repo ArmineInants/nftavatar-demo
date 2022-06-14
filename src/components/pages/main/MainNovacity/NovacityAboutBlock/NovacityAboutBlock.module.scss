@@ -30,9 +30,16 @@
             content: "";
             filter: blur(31px);
             position: absolute;
-            //inset: -12px;
-            z-index: -1;
+            inset: -12px;
+            z-index: 0;
             border-radius: 45px;
+            @include respond-to($mobile) {
+                display: none;
+            }
+
+        }
+        & * {
+            z-index: 1;
         }
     }
     .title {

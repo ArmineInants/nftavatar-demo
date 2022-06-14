@@ -426,6 +426,28 @@
 // Novacity
 
 .sectionForNovacity {
+    margin-top: 100px;
+    height: 1053px;
+
+    @include respond-to($laptop) {
+        margin-top: -100px;
+        height: 766px;
+    }
+    @include respond-to($tablet) {
+        margin-top: 95px;
+        height: 926px;
+    }
+    @include respond-to($mobile) {
+        margin-top: 0;
+        height: 590px;
+        .scrollWrapper {
+            padding: 300px 0 210px;
+        }
+    }
+    @include respond-to($watch) {
+        height: 424px;
+    }
+    
     .genBlock {
         background: none;
         border-radius: 6px;
@@ -456,6 +478,7 @@
         picture {
             margin: 0 -55px;
             width: 712px;
+            z-index: 0;
             img {
                 border: none;
                 background: none;

@@ -1,39 +1,37 @@
 @import "src/styles/common/variables";
 @import 'src/styles/common/mixins';
+:global {
+    .scroll-content {
+        padding-bottom: 236px;
+
+        @include respond-to($tablet) {
+            padding-bottom: 435px;
+        }
+
+        @include respond-to($mobile) {
+            padding-bottom: 438px;
+        }
+        & > section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        & > * {
+            z-index: 1;
+        }
+    }
+}
 
 .main {
     overflow: hidden;
-    position: relative;
     background-size: 100%;
     background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
     color: white;
     height: 100vh;
 
-    :global {
-        .scroll-content {
-            padding-bottom: 236px;
-
-            @include respond-to($tablet) {
-                padding-bottom: 435px;
-            }
-
-            @include respond-to($mobile) {
-                padding-bottom: 438px;
-            }
-        }
-    }
-
-    & > section {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    & > * {
-        z-index: 1;
-        position: relative;
-    }
-
+    
+    
     .gens {
         margin-top: 100px;
         // NOTE: don't touch, фикс height нужен для LazyLoad компонента
