@@ -1,33 +1,46 @@
 @import "src/styles/common/variables";
 @import 'src/styles/common/mixins';
+:global {
+    .scroll-content {
+        padding-bottom: 236px;
+
+        @include respond-to($tablet) {
+            padding-bottom: 435px;
+        }
+
+        @include respond-to($mobile) {
+            padding-bottom: 438px;
+        }
+        & > section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        & > * {
+            z-index: 1;
+        }
+    }
+    .scrollbar-track {
+        right: 3px !important;
+        width: 2px !important;
+        background: none !important;
+    }
+    .scrollbar-thumb {
+        width: 2px !important;
+        background: #5f5f6087 !important;
+    }
+}
 
 .main {
     overflow: hidden;
-    position: relative;
     background-size: 100%;
     background: linear-gradient(180deg, #3D1180 0%, #09052D 100%);
     color: white;
-    padding-bottom: 236px;
+    height: 100vh;
 
-    @include respond-to($tablet) {
-        padding-bottom: 435px;
-    }
-
-    @include respond-to($mobile) {
-        padding-bottom: 438px;
-    }
-
-    & > section {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    & > * {
-        z-index: 1;
-        position: relative;
-    }
-
+    
+    
     .gens {
         margin-top: 100px;
         // NOTE: don't touch, фикс height нужен для LazyLoad компонента

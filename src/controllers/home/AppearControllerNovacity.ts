@@ -1,5 +1,5 @@
 import { makeAutoObservable } from 'mobx';
-import { elementInViewport, elementCenterInViewport } from 'utils/viewport';
+import { elementCenterInViewport, elementInViewportNew } from 'utils/viewport';
 import styleGens from 'components/pages/main/MainPreSale/Gens/Gens.module.scss';
 import styleLayout from 'components/pages/main/MainNovacity/layout/NovacityLayoutAnimations.module.scss';
 import styleBlock1 from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
@@ -10,13 +10,15 @@ import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/Gr
 import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
 import { throttle } from 'lodash';
+import Scrollbar from 'smooth-scrollbar';
+import { Scrollbar as IScrollbar } from 'smooth-scrollbar/src/interfaces/index';
 
 const backgroundBlocks: any = {
 	block1Left: {ids: ['novacity-block1-left', 'graffityBtn'], pairBlockId: 'novacity-block1-right'},
 	block1Right: {ids: ['novacity-block1-right'], pairBlockId: 'novacity-block1-left'},
 	block2Left: {ids: ['novacity-block2-left'], pairBlockId: 'novacity-block2-right'},
 	block2Right: {ids: ['novacity-block2-right'], pairBlockId: 'novacity-block2-left'},
-	block3: {ids: ['novacity-block3', 'novacity-block3-section'], pairBlockId: 'novacity-block3-section', checkFunction: elementInViewport},
+	block3: {ids: ['novacity-block3', 'novacity-block3-section'], pairBlockId: 'novacity-block3-section', checkFunction: elementInViewportNew},
 };
 
 interface sectionProps {
@@ -100,35 +102,54 @@ export class NovacityAppearController {
 	playLottie4 = false;
 	playLottie5 = false;
 	playLottie6 = false;
+	scrollbar: IScrollbar | undefined;
+
 	constructor() {
 		makeAutoObservable(this);
 	}
 
 	init = (): void => {
 		this.isFirstLoad = true;
-		setTimeout(() => this.definePresentation(), 0);
-		window.addEventListener('scroll', this.definePresentation);
+		this.definePresentation();
+		setTimeout(() => {
+			const main = document.getElementById('mainNovacity');
+			if (main) {
+				this.setClass('footer', styleLayout, ['appeared']);
+				this.setClass('cityBG', styleLayout, ['appeared']);
+				this.scrollbar = Scrollbar.init(main, { damping: 0.13 });
+				this.definePresentation();
+				this.scrollbar.addListener(this.definePresentation);
+			}
+		}, 0);
 	};
 
 	leave = (): void => {
-		window.removeEventListener('scroll', this.definePresentation);
+		if (this.scrollbar) {
+			this.scrollbar.removeListener(this.definePresentation);
+			this.scrollbar.destroy();
+		}
 	};
 
 
 	definePresentation = throttle((): void => {
+		if (!this.scrollbar) {
+			return;
+		}
+
 		const graffityBtn = document.getElementById('graffityBtn');
 		const footer = document.getElementById('footer');
 		const avatarReservation = document.getElementById('avatar-reservation');
 
-		if (graffityBtn && !elementInViewport(graffityBtn, { top: -80 })
-				&& !elementInViewport(footer)
-				&& (window.pageYOffset + window.innerHeight) > graffityBtn?.offsetTop) {
+		const targetBounding = graffityBtn?.getBoundingClientRect() || { top: 0 }
+		if (graffityBtn && !elementInViewportNew(this.scrollbar, graffityBtn, { top: -80 })
+				&& !elementInViewportNew(this.scrollbar, footer)
+				&& targetBounding.top < 0) {
 			this.setClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
 		} else {
 			this.removeClass('short-graffiti-wall', styleGraffitiWall, ['appeared']);
 		}
 
-		if (!elementInViewport(avatarReservation) && !elementInViewport(footer)) {
+		if (!elementInViewportNew(this.scrollbar, avatarReservation) && !elementInViewportNew(this.scrollbar, footer)) {
 			this.setClass('sales-status', styleSalesStatus, ['appeared']);
 		} else {
 			this.removeClass('sales-status', styleSalesStatus, ['appeared']);
@@ -139,7 +160,7 @@ export class NovacityAppearController {
 			const element = document.getElementById(block[0]);
 			const pairElement = document.getElementById(backgroundBlocks[blockId].pairBlockId);
 			const viewportCheckFunction = backgroundBlocks[blockId].checkFunction || elementCenterInViewport;
-			if ((isMobileWidth() && element && viewportCheckFunction(element)) || (!isMobileWidth() && element && pairElement && (viewportCheckFunction(element) || viewportCheckFunction(pairElement)))) {
+			if ((isMobileWidth() && element && viewportCheckFunction(this.scrollbar, element)) || (!isMobileWidth() && element && pairElement && (viewportCheckFunction(this.scrollbar, element) || viewportCheckFunction(this.scrollbar, pairElement)))) {
 				for (const id of block) {
 					this.setClass(id, styleLayout, ['appeared']);
 					this.removeClass(id, styleLayout, ['disappeared']);
@@ -154,7 +175,7 @@ export class NovacityAppearController {
 
 		for (const id of elementsInLayout) {
 			const element = document.getElementById(id);
-			if (element && elementInViewport(element)) {
+			if (element && elementInViewportNew(this.scrollbar, element)) {
 				this.setClass(id, styleLayout, ['appeared']);
 			} else if (element) {
 				this.removeClass(id, styleLayout, ['appeared']);
@@ -164,7 +185,7 @@ export class NovacityAppearController {
 		for (const section of sections) {
 			const element = document.getElementById(section.id);
 			if (element && section.style) {
-				if (elementInViewport(element, { top: -80 })) {
+				if (elementInViewportNew(this.scrollbar, element, { top: -80 })) {
 					this.setClass(section.id, section.style, [`appeared${section.useFirst && this.isFirstLoad ? '-first' : ''}`]);
 					if (section.useFirst && this.isFirstLoad) {
 						this.isFirstLoad = false;
@@ -176,7 +197,7 @@ export class NovacityAppearController {
 			if (section.lotties && section.lotties.length) {
 				for (const lottie of section.lotties) {
 					const elementForLottieVisibility = document.getElementById(lottie.elementId || section.id);
-					if (elementForLottieVisibility && elementInViewport(elementForLottieVisibility)) {
+					if (elementForLottieVisibility && elementInViewportNew(this.scrollbar, elementForLottieVisibility)) {
 						setTimeout(() => this[lottie.name] = true, lottie.timeout);
 					}
 				}
@@ -199,6 +220,16 @@ export class NovacityAppearController {
 			for (const suffix of suffixes) {
 				setTimeout(() => node.classList.remove(style[`${nodeId}-${suffix}`]), 0);
 			}
+		}
+	};
+
+	scrollIntoView = (elementId: string) => {
+		if (this.scrollbar) {
+			const el = document.getElementById(elementId);
+			if (!el) return;
+
+			const headerHeight = 80;
+			this.scrollbar.scrollIntoView(el, { offsetTop: headerHeight });
 		}
 	};
 }

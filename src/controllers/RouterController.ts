@@ -35,6 +35,7 @@ const triggerGameStartIfMetamaskMobile = async (root: RootController): Promise<v
 	}
 };
 
+let prevPathname = '';
 const getPageListeners = (root: RootController): IPageListeners => ({
 	[ERoute.CabinetTransactions]: {
 		onPageArrive: async () => {
@@ -68,6 +69,10 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.Main]: {
 		onPageArrive: async () => {
+			if (prevPathname === window.location.pathname) {
+				return;
+			}
+			prevPathname = window.location.pathname;
 			root.home.onArrive();
 
 			// тригерим авторизацию если юзер зашел с метамаска мобильного
@@ -76,6 +81,10 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 			root.getCosts();
 		},
 		onPageLeave: () => {
+			if (prevPathname === window.location.pathname) {
+				return;
+			}
+			prevPathname = window.location.pathname;
 			root.home.appearingNovacity.leave();
 			// root.onboarding.endTour();
 		},

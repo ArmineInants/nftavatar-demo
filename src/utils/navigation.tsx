@@ -30,7 +30,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 	{
 		url: ERoute.Main,
 		name: 'Roadmap',
-		blockId: 'roadmap',
+		blockId: 'roadmap-novacity',
 	},
 	{
 		url: ERoute.Comics,

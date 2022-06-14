@@ -10,7 +10,6 @@ import {
 	mainScreenMobileVideoPath,
 	mainScreenVideoPoster
 } from 'constants/static';
-import { viewportScrollTo } from 'utils/viewport';
 import { isMobileWidth } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
 import { ESaleStageState } from 'controllers/presale/ReserveController';
@@ -34,6 +33,7 @@ const calendarHref = 'https://www.google.com/calendar/render?action=TEMPLATE&tex
 
 export const MainScreen: React.FC = observer(() => {
 	const { currentSale } = controller.home.reserveController;
+	const { scrollIntoView } = controller.home.appearingNovacity;
 	const { presaleDate } = controller.home;
 	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
@@ -117,7 +117,7 @@ export const MainScreen: React.FC = observer(() => {
 									buttonType="battery"
 									size="small"
 									disabled={false}
-									onClick={() => viewportScrollTo('avatar-reservation')}
+									onClick={() => scrollIntoView('avatar-reservation')}
 									isLoading={false}
 									width={264}
 									height={80}
@@ -176,7 +176,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 						<div className={style.whyYourNovatar}>
 							<WhyYourNovatar
-								onClick={() => viewportScrollTo('specialness-section')}
+								onClick={() => scrollIntoView('specialness-section')}
 								big={status === ESaleStageState.Live}
 							/>
 						</div>
