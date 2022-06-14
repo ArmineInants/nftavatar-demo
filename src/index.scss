@@ -23,9 +23,10 @@ body {
     &.modal-open {
         overflow-y: hidden !important;
 
-        // @include respond-to($mobile){
-        //     position: fixed;
-        // };
+         @include respond-to($tablet) {
+             position: fixed;
+             width: 100vw;
+         };
     }
 
     &.page-without-scroll {
