@@ -3,12 +3,14 @@ import cx from 'classnames';
 
 import style from 'components/pages/main/MainNovacity/NovacityMainBlock/NovacityMainBlock.module.scss';
 
+import { controller } from 'controllers/RootController';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
-import { viewportScrollTo } from 'utils/viewport';
 import { isMobileOrTabletWidth } from 'utils/responsive';
 
 export const NovacityMainBlock: React.FC = () => {
+	const { scrollIntoView } = controller.home.appearingNovacity;
+
 	return (
 		<section className={style.section} id={'novacity-block1-section'}>
 			<ConstrainedBox boxClass={style.box}>
@@ -22,7 +24,7 @@ export const NovacityMainBlock: React.FC = () => {
 						</p>
 					</div>
 					<Button
-						onClick={() => viewportScrollTo('novacity-block2-section')}
+						onClick={() => scrollIntoView('novacity-block2-section')}
 						size="medium"
 						fontSize="small"
 						elevation={false}
