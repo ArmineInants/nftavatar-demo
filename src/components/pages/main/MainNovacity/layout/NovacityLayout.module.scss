@@ -680,10 +680,15 @@
                 text-transform: uppercase;
             }
         }
-        .exit {
+        button {
             position: absolute;
             top: 13.5px;
             right: 13.5px;
+        }
+        .exit {
+            position: absolute;
+            top: 0;
+            right: 0;
             width: 13px;
             height: 13px;
             color: white;
