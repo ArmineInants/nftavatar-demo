@@ -224,12 +224,15 @@ export class NovacityAppearController {
 	};
 
 	scrollIntoView = (elementId: string) => {
-		if (this.scrollbar) {
-			const el = document.getElementById(elementId);
-			if (!el) return;
+		setTimeout(() => {
+			if (this.scrollbar) {
+				const el = document.getElementById(elementId);
+				if (!el) return;
 
-			const headerHeight = 80;
-			this.scrollbar.scrollIntoView(el, { offsetTop: headerHeight });
-		}
+				const headerHeight = 80;
+				this.scrollbar.scrollIntoView(el, { offsetTop: headerHeight });
+
+			}
+		}, 100);
 	};
 }
