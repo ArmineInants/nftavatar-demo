@@ -34,11 +34,14 @@ const GraffitiWall: React.FC<GraffitiWallProps> = ({ id }) => {
 					className={style.fullScreenIcon}
 				/>
 				{
-					isOpenedTooltip && (
+					isOpenedTooltip && localStorage.getItem('graffity-btn') !== 'true' && (
 						<div className={style.tooltip}>
 							<p>GRAFFITY WALL</p>
 							<p>Try to add your nickname!</p>
-							<button onClick={() => setIsOpenedTooltip(false)}>
+							<button onClick={() => {
+								setIsOpenedTooltip(false);
+								localStorage.setItem('graffity-btn', 'true')
+							}}>
 								<ExitIcon className={style.exit} />
 							</button>
 						</div>
