@@ -198,21 +198,20 @@
 
     .block3 {
         position: absolute;
-        width: 2883px;
-        height: 2202px;
-        left: -782px;
-        top: 2952px;
-        left: calc((100vw - 1440px) / 2 - 782px);
+        width: 2933px;
+        height: 2387px;
+        top: 2799px;
+        left: calc((100vw - 1440px) / 2 - 798px);
         z-index: 4;
         @include respond-to($largeDesktop) {
-            width: 2883px;
-            height: 2202px;
-            top: 2952px;
-            left: calc((100vw - 1920px) / 2 - 543px);
+            width: 2933px;
+            height: 2387px;
+            top: 2799px;
+            left: calc((100vw - 1920px) / 2 - 558px);
         }
         @include respond-to($laptop) {
             height: 1638px;
-            width: 2041px;
+            width: 2157px;
             left: -467px;
             top: 2157px;
             left: calc((100vw - 1280px)/2 - 467px);
@@ -240,11 +239,17 @@
     }
 
     .cat {
-        display: none;
+        position: absolute;
+        z-index: 5;
+        width: 836px;
+        height: 374px;
+        top: 3873px;
+        left: calc((100vw - 1440px) / 2 + 679px);
+        @include respond-to($largeDesktop) {
+            top: 3873px;
+            left: calc((100vw - 1920px) / 2 + 919px);
+        }
         @include respond-to($laptop) {
-            display: block;
-            position: absolute;
-            z-index: 5;
             width: 556px;
             height: 280.29px;
             top: 2873px;

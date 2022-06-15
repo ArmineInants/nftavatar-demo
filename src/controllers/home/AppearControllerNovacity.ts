@@ -18,7 +18,7 @@ const backgroundBlocks: any = {
 	block1Right: {ids: ['novacity-block1-right'], pairBlockId: 'novacity-block1-left'},
 	block2Left: {ids: ['novacity-block2-left'], pairBlockId: 'novacity-block2-right'},
 	block2Right: {ids: ['novacity-block2-right'], pairBlockId: 'novacity-block2-left'},
-	block3: {ids: ['novacity-block3', 'novacity-block3-section'], pairBlockId: 'novacity-block3-section', checkFunction: elementInViewportNew},
+	block3: {ids: ['novacity-block3', 'novacity-block3-section', 'cat'], pairBlockId: 'novacity-block3-section', checkFunction: elementInViewportNew},
 };
 
 interface sectionProps {
