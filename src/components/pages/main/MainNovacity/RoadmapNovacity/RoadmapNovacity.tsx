@@ -75,14 +75,6 @@ export const RoadmapNovacity: React.FC = () => {
 					</h1>
 				</div>
 				<div className={styles.wrapper}>
-					{/* <Image
-						alt=""
-						desktop={roadmapImg}
-						desktop2x={roadmapImg2x}
-						desktopWebp={roadmapImgWebp}
-						desktopWebp2x={roadmapImgWebp2x}
-						className={cx(styles.image, 'hidden-tablet')}
-					/> */}
 					<ConstrainedBox>
 						<div className={styles.content}>
 							{Object.values(steps).map((stage, index) => (

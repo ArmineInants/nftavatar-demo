@@ -87,7 +87,7 @@ import car2Webp from './images/car2@2x.webp';
 import car2shadow from './images/car2shadow@2x.png';
 import car2shadowWebp from './images/car2shadow@2x.webp';
 
-import grafityBtn from './images/grafityBtn.svg';
+import grafityBtn from './images/grafityBtn.png';
 
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 import Lottie from 'react-lottie-player';
