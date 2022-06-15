@@ -160,8 +160,10 @@ export class NovacityAppearController {
 			const element = document.getElementById(block[0]);
 			const pairElement = document.getElementById(backgroundBlocks[blockId].pairBlockId);
 			const viewportCheckFunction = backgroundBlocks[blockId].checkFunction || elementCenterInViewport;
-			if ((isMobileWidth() && element && viewportCheckFunction(this.scrollbar, element)) || (!isMobileWidth() && element && pairElement && (viewportCheckFunction(this.scrollbar, element) || viewportCheckFunction(this.scrollbar, pairElement)))) {
+			if ((isMobileWidth() && element && elementInViewportNew(this.scrollbar, element)) || (!isMobileWidth() && element && pairElement && (viewportCheckFunction(this.scrollbar, element) || viewportCheckFunction(this.scrollbar, pairElement)))) {
 				for (const id of block) {
+					if (id === 'novacity-block2-left') {
+					}
 					this.setClass(id, styleLayout, ['appeared']);
 					this.removeClass(id, styleLayout, ['disappeared']);
 				}
