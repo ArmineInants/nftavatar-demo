@@ -10,8 +10,8 @@ import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/Gr
 import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
 import { throttle } from 'lodash';
-import Scrollbar from 'smooth-scrollbar';
-import { Scrollbar as IScrollbar } from 'smooth-scrollbar/src/interfaces/index';
+import Scrollbar, { ScrollbarPlugin } from 'smooth-scrollbar';
+import { Scrollbar as IScrollbar, Data2d } from 'smooth-scrollbar/src/interfaces/index';
 
 const backgroundBlocks: any = {
 	block1Left: {ids: ['novacity-block1-left', 'graffityBtn'], pairBlockId: 'novacity-block1-right'},
@@ -93,6 +93,19 @@ const sections : sectionProps[] = [
 		style: styleBlock6,
 	},
 ];
+
+class LockDirectionPlugin extends ScrollbarPlugin {
+	static pluginName = 'verticalOnly'
+	static defaultOptions = {}
+
+	transformDelta({x, y}: Data2d, _evt: Event): Data2d {
+		const ax = Math.abs(x)
+		const ay = Math.abs(y)
+		return ay > ax ? {x: 0, y} : {x, y: 0}
+	}
+}
+
+Scrollbar.use(LockDirectionPlugin);
 
 export class NovacityAppearController {
 	isFirstLoad = true;
