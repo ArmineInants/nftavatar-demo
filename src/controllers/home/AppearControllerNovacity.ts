@@ -120,7 +120,7 @@ export class NovacityAppearController {
 				this.definePresentation();
 				this.scrollbar.addListener(this.definePresentation);
 			}
-		}, 0);
+		}, 50);
 	};
 
 	leave = (): void => {
