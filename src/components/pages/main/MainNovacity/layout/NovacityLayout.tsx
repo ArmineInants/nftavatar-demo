@@ -33,17 +33,15 @@ import block2RightDesktopWebp from './images/block-3-right-side_desktop.webp';
 import block2RightDesktop2x from './images/block-3-right-side_desktop@2x.png';
 import block2RightDesktop2xWebp from './images/block-3-right-side_desktop@2x.webp';
 
-import block3Desktop from './images/block4-5_desktop.png';
-import block3DesktopWebp from './images/block4-5_desktop.webp';
-import block3Desktop2x from './images/block4-5_desktop@2x.png';
-import block3Desktop2xWebp from './images/block4-5_desktop@2x.webp';
+import block3Desktop from './images/block4-5-clear_desktop.png';
+import block3DesktopWebp from './images/block4-5-clear_desktop.webp';
 import block3Clear from './images/block4-5clear.png';
 import block3ClearWebp from './images/block4-5clear.webp';
 
-import catDesktop from './images/cat_desktop.png';
-import catDesktopWebp from './images/cat_desktop.webp';
-import catDesktop2x from './images/cat_desktop@2x.png';
-import catDesktop2xWebp from './images/cat_desktop@2x.webp';
+import catLaptop from './images/cat_laptop.png';
+import catLaptopWebp from './images/cat_laptop.webp';
+import catDesktop from './images/cat_desktop@2x.png';
+import catDesktopWebp from './images/cat_desktop@2x.webp';
 
 import block4Desktop from './images/block6_desktop.png';
 import block4DesktopWebp from './images/block6_desktop.webp';
@@ -91,7 +89,7 @@ import grafityBtn from './images/grafityBtn.png';
 
 import { ExitIcon } from 'components/common/icons/ExitIcon';
 import Lottie from 'react-lottie-player';
-import { isWatchWidth, isMoreThanLaptopWidth, isMobileWidth, isMobileOrTabletWidth, isLaptopWidth } from 'utils/responsive';
+import { isWatchWidth, isMobileWidth, isMobileOrTabletWidth, isLaptopWidth } from 'utils/responsive';
 import line1 from '../layout/lottie/line_1.json';
 import line1Laptop from '../layout/lottie/line_1_laptop.json';
 import line1Tablet from '../layout/lottie/line_1_tablet.json';
@@ -231,21 +229,20 @@ export const NovacityLayout: React.FC = observer(() => {
 					id={'novacity-block3'}
 					className={styles.block3}
 					desktop={block3Desktop}
-					desktop2x={block3Desktop2x}
 					desktopWebp={block3DesktopWebp}
-					desktopWebp2x={block3Desktop2xWebp}
 					laptop={block3Clear}
 					laptopWebp={block3ClearWebp}
 				/>
 
-				{!isMoreThanLaptopWidth() && !isWatchWidth() &&
+				{!isWatchWidth() &&
 					<Image
 						alt=""
+						id={'cat'}
 						className={(styles.cat)}
+						laptop={catLaptop}
+						laptopWebp={catLaptopWebp}
 						desktop={catDesktop}
-						desktop2x={catDesktop2x}
 						desktopWebp={catDesktopWebp}
-						desktopWebp2x={catDesktop2xWebp}
 					/>
 				}
 
