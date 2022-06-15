@@ -337,11 +337,14 @@ export const NovacityLayout: React.FC = observer(() => {
 					alt={''}
 					onClick={goToGraffiti}
 				/>
-				{!!isOpenedTooltip &&
+				{!!isOpenedTooltip && localStorage.getItem('graffity-wall-btn') !== 'true' &&
 					<div className={styles.tooltip}>
 						<p>GRAFFITY WALL</p>
 						<p>Try to add your nickname!</p>
-						<button onClick={() => setIsOpenedTooltip(false)}>
+						<button onClick={() => {
+								setIsOpenedTooltip(false);
+								localStorage.setItem('graffity-wall-btn', 'true')
+							}}>
 							<ExitIcon className={styles.exit} />
 						</button>
 					</div>
