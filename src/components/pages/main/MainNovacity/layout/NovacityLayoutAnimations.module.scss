@@ -65,10 +65,10 @@
 }
 
 .car1, .car2 {
-    animation: up-down-2 4s ease-in-out both infinite;
+    animation: up-down-2 3s ease-in-out both infinite;
 }
 .car1shadow, .car2shadow {
-    animation: resizeShadow 4s ease-in-out both infinite;
+    animation: resizeShadow 3s ease-in-out both infinite;
 }
 
 .novacity-block3-section-appeared, .novacity-block3-appeared {
@@ -195,13 +195,13 @@
 
 @keyframes up-down-2 {
     0% {
-        transform: translate3d(0, -2px, 0);
+        transform: translate3d(0, -3px, 0);
     }
     50% {
-        transform: translate3d(0, 2px, 0);
+        transform: translate3d(0, 3px, 0);
     }
     100% {
-        transform: translate3d(0, -2px, 0);
+        transform: translate3d(0, -3px, 0);
     }
 }
 
@@ -211,7 +211,7 @@
     }
 
     50% {
-        transform: scale(1.2) ;
+        transform: scale(1.3) ;
     }
 
     100% {
