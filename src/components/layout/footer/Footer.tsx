@@ -42,7 +42,7 @@ export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
 	const { scrollIntoView } = controller.home.appearingNovacity;
 	const history = useHistory()
 
-	const onClick = (e: any) => {
+	const onClick = () => {
 		if (isTripleClick()) history.push(ERoute.DebugInfo)
 	}
 	return (
