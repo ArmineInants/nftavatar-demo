@@ -266,6 +266,10 @@
 		&:hover {
 			&::before {
 				background-color: #DDF5FC;
+
+				@include respond-to($tablet) {
+					background-color: white;
+				}
 			}
 		}
 		&.disabled {

@@ -23,9 +23,16 @@ body {
     &.modal-open {
         overflow-y: hidden !important;
 
-        // @include respond-to($mobile){
-        //     position: fixed;
-        // };
+         @include respond-to($tablet) {
+             position: fixed;
+             width: 100vw;
+         };
+    }
+
+    &.page-without-scroll {
+        overflow-y: hidden !important;
+        position: fixed;
+        width: 100vw;
     }
 }
 
@@ -46,6 +53,7 @@ div {
     display: flex;
     flex-direction: column;
     background-color: $cosmos_2;
+    position: relative;
     // background-image: url('./static/backgrounds/plus.png');
 }
 
@@ -68,6 +76,7 @@ input,
 textarea {
     font-family: $fontFamilyMain;
     outline: none;
+    border: none;
 }
 
 textarea,

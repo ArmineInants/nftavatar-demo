@@ -1,0 +1,14 @@
+@import 'src/styles/common/variables';
+@import 'src/styles/common/mixins';
+
+.illustration {
+    width: 1076px;
+    height: 694px;
+    min-height: 694px;
+
+    @include respond-to($tablet) {
+        width: unset;
+        height: unset;
+        min-height: unset;
+    }
+}

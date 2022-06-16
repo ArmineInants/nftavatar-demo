@@ -12,7 +12,6 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
 import { EWindowEvent } from 'enum/windowEvents';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { getAvatarIconImageUrl } from 'utils/url';
-// import { isMobileWidth } from 'utils/responsive';
 import { langService } from 'services/LangService';
 import { web3Controller } from 'controllers/Web3Controller';
 

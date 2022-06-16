@@ -1,0 +1,19 @@
+@import '../../../styles/common/colors';
+
+.Component {
+  color: whitesmoke;
+
+  h1, h2, h3 {
+    padding-bottom: 20px;
+  }
+
+  a, .styledLink {
+    color: $nipple_1;
+    cursor: pointer;
+  }
+
+  p {
+    line-height: 2;
+    font-size: 20px;
+  }
+}

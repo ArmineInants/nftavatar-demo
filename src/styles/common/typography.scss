@@ -279,3 +279,68 @@
 .boldText {
 	font-weight: bold;
 }
+
+.p-novacity {
+	margin-top: 20px;
+	color: white;
+	font-family: 'Inter';
+	font-size: 24px;
+	line-height: 36px;
+	@include respond-to($tablet) {
+		margin-top: 8px;
+		font-size: 18px;
+		line-height: 28px;
+	}
+	@include respond-to($mobile) {
+		font-size: 16px;
+		line-height: 24px;
+	}
+	@include respond-to($watch) {
+		font-size: 14px;
+		line-height: 24px;
+	}
+}
+
+.h1-novacity {
+	font-style: normal;
+	font-weight: 700;
+	font-size: 96px;
+	line-height: 100px;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #FFFFFF;
+
+	@include respond-to($laptop){
+		line-height: 80px;
+	}
+
+	@include respond-to($tablet){
+		font-size: 56px;
+		line-height: 60px;
+	}
+
+	@include respond-to($mobile){
+		font-size: 56px;
+		line-height: 104%;
+	};
+}
+
+.h2-novacity {
+	font-style: normal;
+	font-weight: 700;
+	font-size: 48px;
+	line-height: 50px;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #FFFFFF;
+
+	@include respond-to($tablet){
+		font-size: 40px;
+		line-height: 42px;
+	}
+
+	@include respond-to($mobile){
+		font-size: 34px;
+		line-height: 36px;
+	};
+}

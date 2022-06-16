@@ -5,12 +5,12 @@ import styles from 'components/layout/header/Navigation/Navigation.module.scss';
 import { COMMON_PATHS } from 'utils/navigation';
 import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
-import { viewportScrollTo } from 'utils/viewport';
 
 export const Navigation: React.FC = observer(() => {
 	const location = useLocation();
 	const [currentRoute, setCurrentRoute] = useState<string>(location.pathname);
 	const { highlightedPages } = controller.router;
+	const { scrollIntoView } = controller.home.appearingNovacity;
 
 	useEffect(() => {
 		setCurrentRoute(location.pathname);
@@ -42,7 +42,13 @@ export const Navigation: React.FC = observer(() => {
 							)}
 							to={path.isExternalUrl ? { pathname: path.url } : path.url}
 							{...(path.isTargetBlank && { target: '_blank', rel: 'noreferrer' })}
-							onClick={() => (path.blockId ? viewportScrollTo(path.blockId) : '')}
+							onClick={(e) => {
+								if (path.blockId) {
+									e.stopPropagation();
+									scrollIntoView(path.blockId);
+								}
+							}}
+							id={path.name}
 						>
 							{path.name}
 						</NavLink>

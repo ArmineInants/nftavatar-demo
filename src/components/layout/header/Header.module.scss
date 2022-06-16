@@ -7,20 +7,19 @@
 	position: fixed;
 	align-items: center;
 	height: $headerHeight;
-	background-color: transparent;
+	background: linear-gradient(180deg, #120C40 0%, rgba(18, 12, 64, 0) 100%);
 	z-index: 100;
+	transform: translateY(-100%);
+	transition: transform 0.5s;
+	animation: top-to-bottom 0.5s linear both;
 
-	&--scrolled {
-		background-color: rgba(34, 27, 88, 0.99);
+	&.hidden {
+		transform: translateY(-100%);
+		transition: transform 0.5s;
 	}
 
-	/* if backdrop support: very transparent and blurred */
-	@supports ((-webkit-backdrop-filter: none) or (backdrop-filter: none)) {
-		&--scrolled {
-			background-color: rgba(34, 27, 88, 0.8);
-			-webkit-backdrop-filter: $primaryBlur;
-			backdrop-filter: $primaryBlur;
-		}
+	&.visible {
+		transition: transform 0.5s;
 	}
 
 	&--openMenu {
@@ -113,6 +112,14 @@
 
 	.headerSocials {
 		margin-right: 32px;
+
+		@include respond-to($tablet) {
+			margin-right: 19px;
+		}
+
+		@include respond-to($mobile) {
+			margin-right: 16px;
+		}
 	}
 
 	@include respond-to($tablet) {
@@ -140,5 +147,13 @@
 	100% {
 		box-shadow: none;
 	}
-	
+}
+
+@keyframes top-to-bottom {
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: none;
+	}
 }

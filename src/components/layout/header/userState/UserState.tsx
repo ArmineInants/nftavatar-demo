@@ -96,13 +96,13 @@ export const UserState: React.FC = observer(() => {
 				animated
 				accent
 			>
-				<div className="hidden-mobile">
+				<div className={cx('hidden-mobile', style.buttonText)}>
 					{langService.getTranslationText(
 						(path) => path('common', 'connectWallet'),
 						(t) => t('Wallet')
 					)}
 				</div>
-				<div className="show-mobile">
+				<div className={cx('show-mobile', style.buttonText)}>
 					{langService.getTranslationByPath('layout', 'startAction')}
 				</div>
 			</Button>

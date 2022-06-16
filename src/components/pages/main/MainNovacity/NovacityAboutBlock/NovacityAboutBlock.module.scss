@@ -1,0 +1,116 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import '../layout/NovacityLayoutAnimations.module.scss';
+
+.section2 {
+    position: relative;
+    height: 1547px;
+    margin-top: 100px;
+    @include respond-to($laptop) {
+        height: 943px;
+    }
+    @include respond-to($tablet) {
+        height: 1706px;
+    }
+    @include respond-to($mobile) {
+        height: 940px;
+    }
+    @include respond-to($watch) {
+        height: 710px;
+    }
+    .wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        &::after {
+            box-shadow: inset 0 0 1269px rgb(18 12 64 / 94%);
+            content: "";
+            filter: blur(31px);
+            position: absolute;
+            inset: -12px;
+            z-index: 0;
+            border-radius: 45px;
+            @include respond-to($mobile) {
+                display: none;
+            }
+
+        }
+        & * {
+            z-index: 1;
+        }
+    }
+    .title {
+        @include respond-to($mobile) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+        @include respond-to($watch) {
+            font-size: 34px;
+            line-height: 36px;
+        }
+    }
+    .title2 {
+        span {
+            position: relative;
+            img {
+                position: absolute;
+                left: 0;
+                right: 0;
+                width: 100%;
+                bottom: -6px;
+            }
+        }
+    }
+    p {
+        max-width:  705px;
+        @include respond-to($laptop) {
+            max-width:  689px;
+        }
+        @include respond-to($tablet) {
+            max-width: 531px;
+        }
+        @include respond-to($mobile) {
+            max-width: 329px;
+        }
+        @include respond-to($watch) {
+            max-width: 296px;
+            line-height: 22px;
+        }
+    }
+    .row2 {
+        margin-top: 183px;
+        @include respond-to($laptop) {
+            margin-top: 164px;
+        }
+        @include respond-to($tablet) {
+            margin-top: 451px;
+        }
+        @include respond-to($mobile) {
+            margin-top: 366px;
+        }
+        @include respond-to($watch) {
+            margin-top: 109px;
+        }
+        p {
+            margin-top: 12px;
+            max-width:  661px;
+            @include respond-to($laptop) {
+                max-width:  652px;
+            }
+            @include respond-to($tablet) {
+                max-width: 523px;
+            }
+            @include respond-to($mobile) {
+                margin-top: 8px;
+                max-width: 312px;
+            }
+            @include respond-to($watch) {
+                font-size: 14px;
+                line-height: 22px;
+            }
+        }
+    }
+}

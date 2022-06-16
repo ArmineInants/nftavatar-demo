@@ -1,0 +1,83 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import '../layout/NovacityLayoutAnimations.module.scss';
+
+.section {
+    position: relative;
+    height: 864px;
+    margin-top: 141px;
+
+    @include respond-to($laptop) {
+        margin-top: 127px;
+        height: 712px;
+    }
+    @include respond-to($tablet) {
+        margin-top: 118px;
+        height: 668px;
+    }
+    @include respond-to($mobile) {
+        margin-top: 87px;
+        height: 360px;
+    }
+    @include respond-to($watch) {
+        margin-top: 78px;
+        height: 602px;
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-left: 94px;
+        max-width: 581px;
+        @include respond-to($laptop) {
+            margin-left: 66px;
+        }
+        @include respond-to($tablet) {
+            margin-left: 60px;
+            max-width: 345px;
+        }
+        @include respond-to($mobile) {
+            margin-left: 0;
+            margin: 0 auto;
+            max-width: 314px;
+        }
+        @include respond-to($watch) {
+            max-width: 296px;
+        }
+        .title, p, button {
+            opacity: 0;
+        }
+        
+        .title {
+            letter-spacing: 0.25em;
+            line-height: 70px;
+            width: 100%;
+            @include respond-to($tablet) {
+                letter-spacing: 0.1em;
+            }
+        }
+        p {
+            @include respond-to($tablet) {
+                font-size: 16px;
+            }
+            @include respond-to($watch) {
+                font-size: 14px;
+            }
+        }
+        button {
+            margin: 20px auto 0;
+            @include respond-to($tablet) {
+                margin: 12px auto 0;
+            }
+            span {
+                font-weight: 700;
+                font-size: 20px;
+                line-height: 150%;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                color: #221F5C;
+            }
+        }
+    }
+}

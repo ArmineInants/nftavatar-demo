@@ -39,7 +39,11 @@
         left: 0px;
         height: calc(100vh - #{$headerHeight});
         &.safariFix {
-            height: calc(100% - 57px);
+            .footer {
+                @include respond-to($tablet) {
+                    margin-top: 40%;
+                }
+            }
         }
         //margin-top: 16px;
         //margin-left: -16px;
@@ -174,7 +178,7 @@
         }
     }
     
-    &__footer {
+    .footer {
         display: flex;
         flex-direction: column;
         align-items: center;

@@ -22,6 +22,7 @@ import { ModalMetamaskLocked } from 'components/modals/metamaskLocked/ModalMetam
 import { ModalAndroidWalletAppWarning } from 'components/modals/androidWalletAppWarning/ModalAndroidWalletAppWarning';
 import { ModalSubscriptionSuccessful } from 'components/modals/subscriptionSuccessful/ModalSubscriptionSuccessful';
 import DownloadMathWallet from 'components/modals/DownloadMathWallet';
+import { ModalTemplate } from 'components/modals/template/ModalTemplate';
 
 export const ModalNest: React.FC = () => {
 	return (
@@ -46,6 +47,7 @@ export const ModalNest: React.FC = () => {
 			<DownloadMathWallet />
 			<ModalAndroidWalletAppWarning />
 			<ModalSubscriptionSuccessful />
+			<ModalTemplate />
 			<Toast />
 			<Backdrop />
 		</div>

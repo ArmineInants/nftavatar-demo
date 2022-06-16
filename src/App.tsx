@@ -12,6 +12,8 @@ import { User } from 'components/pages/user/User';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { WindowHead } from 'components/utils/WindowHead/WindowHead';
 import { WrongNetworkBanner } from 'components/common/WrongNetworkBanner/WrongNetworkBanner';
+import Comics from 'components/pages/Comics';
+import Graffiti from 'components/pages/Graffiti';
 
 import { controller } from 'controllers/RootController';
 import { web3Controller } from 'controllers/Web3Controller';
@@ -19,11 +21,12 @@ import { web3Controller } from 'controllers/Web3Controller';
 import { ERoute } from 'enum/route';
 
 import { customHistory } from 'utils/history';
-// import { isChrome, isWindowsOS } from 'utils/responsive';
 import { ModalNest } from 'components/layout/modalNest/ModalNest';
 import { Document } from 'components/pages/static/document/Document';
 import { CabinetTransactions } from 'components/pages/cabinet/transactions/CabinetTransactions';
 import { MaintenanceBanner } from 'components/common/MaintenanceBanner/MaintenanceBanner';
+import { DebugInfoPage } from './components/pages/_debug-info-page';
+import { useWindowDimensions } from 'hooks/useWindowDimensions';
 
 // для chrome под ОС window, принудительно включить полиффил плавного скролла
 // причина: на chrome под управлением ОС window, не работает стандартный behavior: smooth
@@ -34,11 +37,12 @@ import { MaintenanceBanner } from 'components/common/MaintenanceBanner/Maintenan
 smoothscroll.polyfill();
 
 const App: React.FC = observer(() => {
-	const { currentPage } = controller.router;
+	const { currentPage, prevPage } = controller.router;
 	const { isRegistered } = controller.currentUser;
 	const { isRightNetwork } = web3Controller;
 	const { removeItem } = controller.storage;
 	const { closeAllModals } = controller.modal;
+	const {width} = useWindowDimensions();
 
 	//Чтобы подписка метамаска в приложении не открывалась после логаута
 	window.onload = () => removeItem('userLogout');
@@ -47,7 +51,7 @@ const App: React.FC = observer(() => {
 
 	useEffect(() => {
 		closeAllModals();
-		if (!document.location.hash) {
+		if (!document.location.hash && (currentPage !== ERoute.Main || prevPage === null)) {
 			window.scrollTo({
 				top: 0,
 			});
@@ -67,23 +71,28 @@ const App: React.FC = observer(() => {
 	return (
 		<Router history={customHistory}>
 			<HelmetProvider>
-				<Header />
+				<Header width={width} />
 				<main
 					className={cx(
 						'contentWrapper',
 						currentPage === ERoute.Main &&
 						!shouldShowWrongNetworkBanner &&
 						'removeTopPadding'
-					)}
+						)}
+					id={`${width}-main`}
 				>
 					{shouldShowWrongNetworkBanner ? (
 						<WrongNetworkBanner />
 					) : (
 						<Switch>
 							<Route path={ERoute.User} component={User} exact strict />
+							<Route path={ERoute.DebugInfo} component={DebugInfoPage} />
 							<Route path={ERoute.CabinetTransactions} component={CabinetTransactions} />
 
 							<Route exact path={ERoute.Main} component={Main} />
+
+							<Route path={ERoute.Graffiti} component={Graffiti} />
+							<Route path={ERoute.Comics} component={Comics} />
 
 							<Route path={ERoute.TermsOfUse} component={Document} />
 							<Route path={ERoute.PrivacyPolicy} component={Document} />
@@ -95,7 +104,14 @@ const App: React.FC = observer(() => {
 					<ModalNest />
 					<WindowHead />
 				</main>
-				<Footer />
+				{
+					((currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
+						<Footer
+							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
+							id={`${width}-footer`}
+						/>
+					)
+				}
 			</HelmetProvider>
 		</Router>
 	);

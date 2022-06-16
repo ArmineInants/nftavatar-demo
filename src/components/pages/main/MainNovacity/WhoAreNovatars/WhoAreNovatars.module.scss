@@ -1,0 +1,116 @@
+@import "src/styles/common/mixins";
+@import "src/styles/common/variables";
+@import '../layout/NovacityLayoutAnimations.module.scss';
+
+.section3 {
+    position: relative;
+    height: 442px;
+    z-index: 2;
+    padding-top: 122px;
+    margin-top: -22px;
+    @include respond-to($laptop) {
+        height: 538px;
+    }
+    @include respond-to($tablet) {
+        height: 491px;
+    }
+    @include respond-to($mobile) {
+        height: 331px;
+    }
+    @include respond-to($watch) {
+        height: 249px;
+    }
+    .box {
+        position: relative;
+        @include respond-to($mobile) {
+            padding: 0 12px;
+        }
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        z-index: 1;
+        position: relative;
+        @include respond-to($tablet) {
+            width: 45%;
+        }
+        @include respond-to($mobile) {
+            width: 329px;
+        }
+        @include respond-to($watch) {
+            width: 293px;
+        }
+    }
+    .title {
+        line-height: 80px;
+        position: relative;
+        @include respond-to($tablet) {
+            font-size: 56px;
+            line-height: 60px;
+        }
+        @include respond-to($mobile) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+        @include respond-to($watch) {
+            font-size: 33px;
+            line-height: 28px;
+        }
+        img {
+            position: absolute;
+        }
+    }
+    .question1 {
+        width: 42px;
+        left: -50px;
+        top: -25px;
+        @include respond-to($tablet) {
+            width: 33px;
+            left: 0px;
+            top: -3px;
+        }
+    }
+    .question2 {
+        width: 32px;
+        right: -42px;
+        bottom: -12px;
+        @include respond-to($tablet) {
+            width: 22px;
+            right: -1px;
+            bottom: 12px;
+        }
+    }
+    p {
+        max-width:  699px;
+        font-size: 24px;
+        @include respond-to($laptop) {
+            max-width:  692px;
+        }
+        @include respond-to($tablet) {
+            max-width: 274px;
+            font-size: 16px;
+        }
+
+        @include respond-to($watch) {
+            max-width: 241px;
+            line-height: 22px;
+            font-size: 14px;
+        }
+    }
+    .board {
+        position: absolute;
+        top: -122px;
+        left: 45.5px;
+        right: 45.5px;
+        width: calc(100% - 91px);
+        @include respond-to($laptop) {
+            left: 4px;
+            right: 4px;
+            width: calc(100% - 8px);
+            top: -124px;
+        }
+    }
+}

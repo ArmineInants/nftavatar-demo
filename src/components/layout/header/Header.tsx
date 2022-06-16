@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import style from 'components/layout/header/Header.module.scss';
 import { observer } from 'mobx-react-lite';
 import { UserState } from 'components/layout/header/userState/UserState';
@@ -12,19 +12,34 @@ import { MobileBurgerMenu } from 'components/layout/header/MobileBurgerMenu/Mobi
 import { controller } from 'controllers/RootController';
 import { Socials, socialTypes } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
-import { isMobileWidth } from 'utils/responsive';
+import { mobile } from 'constants/CSS';
 
-export const Header: React.FC = observer(() => {
-	const { isOnTop, setIsOnTop, isOpenedMenu, setIsOpenedMenu } = controller.layout;
+export const Header: React.FC<{width: number}> = observer(({width}) => {
+	const {
+		isOnTop,
+		setIsOnTop,
+		isOpenedMenu,
+		setIsOpenedMenu,
+	} = controller.layout;
 	const { isRegistered, isInWishlist } = controller.currentUser;
+	const scrollTopRef = useRef(0);
 
 	const changeStylesWhenIsOnTop = throttle(() => {
 		const bodyCoordinates = document.body.getBoundingClientRect();
-		setIsOnTop(bodyCoordinates.y === 0);
+
+		if (bodyCoordinates.top > scrollTopRef.current) {
+			setIsOnTop(false);
+		} else if (bodyCoordinates.top < scrollTopRef.current) {
+			setIsOnTop(true);
+		}
+
+		scrollTopRef.current = bodyCoordinates.top;
 	}, 120);
 
 	const showFilledMenu = isOpenedMenu ? true : !isOnTop;
-	const iconsList = isMobileWidth() ? [socialTypes.discord, socialTypes.twitter] : undefined;
+	const iconsList = width <= mobile
+		? [socialTypes.twitter, socialTypes.discord]
+		: undefined;
 
 	return (
 		<>
@@ -34,7 +49,8 @@ export const Header: React.FC = observer(() => {
 					style.headerWrapper,
 					showFilledMenu && style['headerWrapper--scrolled'],
 					isOpenedMenu && style['headerWrapper--openMenu'],
-					style['headerWrapper--transparent']
+					style['headerWrapper--transparent'],
+					isOnTop ? style.hidden : style.visible,
 				)}
 			>
 				<ConstrainedBox>
@@ -47,6 +63,7 @@ export const Header: React.FC = observer(() => {
 						</div>
 						<Logo
 							className={style.logoOuther}
+							hoverPink
 							hiddenOnMobile
 							withWishlistText={isRegistered() && isInWishlist ? true : false}
 						/>
@@ -55,7 +72,11 @@ export const Header: React.FC = observer(() => {
 						</div>
 						<div className={style.userStateAndSocials}>
 							<div className={style.headerSocials}>
-								<Socials iconsList={iconsList} />
+								<Socials
+									iconsList={iconsList}
+									theme="bordered"
+									withAdaptive
+								/>
 							</div>
 							<UserState />
 						</div>

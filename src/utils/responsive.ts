@@ -1,4 +1,4 @@
-import { mobile, tablet } from 'constants/CSS';
+import { laptop, mobile, tablet, watch } from 'constants/CSS';
 import { isCoinbaseBrowser } from 'utils/browser';
 
 export const isWindowsOS = (): boolean => {
@@ -32,12 +32,24 @@ export const isStrictAndroid = (): boolean => {
 	return /android/i.test(navigator.userAgent);
 };
 
+export const isWatchWidth = (): boolean => {
+	return window.innerWidth <= watch;
+};
+
 export const isMobileWidth = (): boolean => {
 	return window.innerWidth <= mobile;
 };
 
 export const isMobileOrTabletWidth = (): boolean => {
 	return window.innerWidth <= tablet;
+};
+
+export const isLaptopWidth = (): boolean => {
+	return window.innerWidth <= laptop && window.innerWidth > tablet;
+};
+
+export const isMoreThanLaptopWidth = (): boolean => {
+	return window.innerWidth > laptop;
 };
 
 export const isMoreThenMobileWidth = (): boolean => {

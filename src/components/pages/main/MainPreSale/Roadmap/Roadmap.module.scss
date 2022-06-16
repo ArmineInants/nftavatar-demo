@@ -3,6 +3,11 @@
 
 .section {
     padding-top: 81px;
+    visibility: hidden;
+
+    &.roadmap-novacity-appeared {
+        visibility: visible;
+    }
 
     @include respond-to($laptop) {
         padding-top: 50px;

@@ -10,6 +10,7 @@ interface IImageProps {
 	loading?: "lazy" | "eager" | undefined;
 	style?: any;
 	withShimmer?: boolean;
+	id?: string;
 
 	mobile?: string;
 	mobile2x?: string;
@@ -21,10 +22,20 @@ interface IImageProps {
 	tabletWebp?: string;
 	tabletWebp2x?: string;
 
+	laptop?: string;
+	laptop2x?: string;
+	laptopWebp?: string;
+	laptopWebp2x?: string;
+
 	desktop?: string;
 	desktop2x?: string;
 	desktopWebp?: string,
 	desktopWebp2x?: string,
+
+	large?: string;
+	large2x?: string;
+	largeWebp?: string,
+	largeWebp2x?: string,
 }
 
 const getSrcSet = (image?: string, image2x?: string) => `${image} 1x${image2x ? `, ${image2x} 2x` : ''}`;
@@ -36,6 +47,7 @@ const Image: React.FC<IImageProps> = ({
 	alt,
 	loading = 'lazy',
 	withShimmer,
+	id,
 
 	mobile,
 	mobile2x,
@@ -47,10 +59,20 @@ const Image: React.FC<IImageProps> = ({
 	tabletWebp,
 	tabletWebp2x,
 
+	laptop,
+	laptop2x,
+	laptopWebp,
+	laptopWebp2x,
+
 	desktop,
 	desktop2x,
 	desktopWebp,
 	desktopWebp2x,
+
+	large,
+	large2x,
+	largeWebp,
+	largeWebp2x,
 }) => {
 	const [isImageLoaded, setIsImageLoaded] = useState(false);
 
@@ -120,6 +142,42 @@ const Image: React.FC<IImageProps> = ({
 					)
 				}
 
+{
+					laptopWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(laptopWebp, laptopWebp2x)}
+							media="(max-width: 1439px)"
+						/>
+					)
+				}
+				{
+					laptop && (
+						<source
+							srcSet={getSrcSet(laptop, laptop2x)}
+							media="(max-width: 1439px)"
+						/>
+					)
+				}
+
+				{
+					largeWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(largeWebp, largeWebp2x)}
+							media="(min-width: 1920px)"
+						/>
+					)
+				}
+				{
+					large && (
+						<source
+							srcSet={getSrcSet(large, large2x)}
+							media="(min-width: 1920px)"
+						/>
+					)
+				}
+
 				{
 					desktopWebp && (
 						<source
@@ -135,6 +193,7 @@ const Image: React.FC<IImageProps> = ({
 					className={className}
 					loading={loading}
 					style={style}
+					id={id}
 				/>
 			</picture>
 		</>
