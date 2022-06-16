@@ -1,5 +1,4 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
 
 import { Footer } from 'components/layout/footer/Footer';
 import styles from 'components/pages/main/MainNovacity/MainNovacity.module.scss';
@@ -23,12 +22,7 @@ export const MainNovacity: React.FC = () => {
 			<Gens forNovacity />
 			<AvatarReservation reserveBlockOnly forNovacity />
 			<RoadmapNovacity />
-			{
-				ReactDOM.createPortal(
-					<FixedFooter />,
-					document.body
-				)
-			}
+			<FixedFooter />
 			<Footer
 				transparent
 			/>
