@@ -163,28 +163,25 @@ export class NovacityAppearController {
 			}
 		}
 
-		sections
-		// for (const section of sections) {
-		// 	const element = document.getElementById(section.id);
-		// 	if (element && section.style) {
-		// 		if (elementInViewport(element, { top: -80 })) {
-		// 			this.setClass(section.id, section.style, [`appeared${section.useFirst && this.isFirstLoad ? '-first' : ''}`]);
-		// 			if (section.useFirst && this.isFirstLoad) {
-		// 				this.isFirstLoad = false;
-		// 			}
-		// 		} else if(!section.useOnce) {
-		// 			this.removeClass(section.id, section.style, ['appeared', 'appeared-first']);
-		// 		}
-		// 	}
-		// 	if (section.lotties && section.lotties.length) {
-		// 		for (const lottie of section.lotties) {
-		// 			const elementForLottieVisibility = document.getElementById(lottie.elementId || section.id);
-		// 			if (elementForLottieVisibility && elementInViewport(elementForLottieVisibility)) {
-		// 				setTimeout(() => this[lottie.name] = true, lottie.timeout);
-		// 			}
-		// 		}
-		// 	}
-		// }
+		for (const section of sections) {
+			const element = document.getElementById(section.id);
+			if (element && section.style) {
+				if (elementInViewport(element, { top: -80 })) {
+					this.setClass(section.id, section.style, [`appeared${section.useFirst && this.isFirstLoad ? '-first' : ''}`]);
+					if (section.useFirst && this.isFirstLoad) {
+						this.isFirstLoad = false;
+					}
+				}
+			}
+			if (section.lotties && section.lotties.length) {
+				for (const lottie of section.lotties) {
+					const elementForLottieVisibility = document.getElementById(lottie.elementId || section.id);
+					if (elementForLottieVisibility && elementInViewport(elementForLottieVisibility)) {
+						setTimeout(() => this[lottie.name] = true, lottie.timeout);
+					}
+				}
+			}
+		}
 	}, 200);
 
 	setClass = (nodeId: string, style: any, suffixes: string[]) => {
