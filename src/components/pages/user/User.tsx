@@ -10,6 +10,7 @@ import { NotFound } from 'components/pages/notFound/NotFound';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { controller } from 'controllers/RootController';
 import { getAvatarIconImageUrl } from 'utils/url';
+import { viewportScrollTo } from 'utils/viewport';
 import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
 import novatarChild from 'static/images/novatarChild.png';
@@ -30,13 +31,10 @@ export const User: React.FC = observer(() => {
 		maximumNovatars,
 	} = controller.userProfile;
 	const { isRegistered } = controller.currentUser;
-	const { scrollIntoView } = controller.home.appearingNovacity;
 	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
 
 	const handleClickBuyAvatar = () => {
-		setTimeout(() => {
-			scrollIntoView('avatar-reservation');
-		}, 1000);
+		viewportScrollTo('avatar-reservation');
 	};
 
 	if (controller.userProfile.isPageNotFound()) {
