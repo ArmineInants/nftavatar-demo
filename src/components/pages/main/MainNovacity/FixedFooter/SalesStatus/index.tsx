@@ -2,6 +2,7 @@ import React from 'react';
 import { observer } from 'mobx-react-lite';
 
 import { controller } from 'controllers/RootController';
+import { viewportScrollTo } from 'utils/viewport';
 import Image from 'components/common/Image';
 
 import threeChildrenDesktop from '../images/three-children_desktop.png';
@@ -17,10 +18,9 @@ export interface SalesStatusProps {
 
 const SalesStatus: React.FC<SalesStatusProps> = observer(({ id }) => {
 	const { activePhase } = controller.home.reserveController;
-	const { scrollIntoView } = controller.home.appearingNovacity;
 
 	const handleClick = () => {
-		scrollIntoView('avatar-reservation');
+		viewportScrollTo('avatar-reservation', 'smooth');
 	};
 
 	return (
