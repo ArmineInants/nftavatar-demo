@@ -46,7 +46,6 @@
     "sass": "^1.34.1",
     "save-dev": "^0.0.1-security",
     "slick-carousel": "^1.8.1",
-    "smooth-scrollbar": "^8.7.4",
     "smoothscroll-polyfill": "^0.4.4",
     "swiper": "^8.0.3",
     "ts-loader": "^9.2.6",

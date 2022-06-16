@@ -662,12 +662,17 @@
         top: 545px;
     }
     .tooltip {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         position: absolute;
         bottom: 64px;
         left: 15px;
         background: #463B9A;
         border-radius: 6px;
-        padding: 12px 40px 13px 12px;
+        padding: 0 40px 0 12px;
+        width: 203px;
+        height: 71px;
         z-index: 10;
         p {
             font-family: 'Inter';
