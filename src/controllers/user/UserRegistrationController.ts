@@ -21,6 +21,7 @@ export class UserRegistrationController {
 	isOpenedMetamaskLockedModal = false;
 	isOpenedDownloadMathWalletModal = false;
 	isBrowserNotSupportedOpened = false;
+	isAddGraffiti = false;
 	registrationState: EAsyncState = EAsyncState.IDLE;
 
 	constructor(root: RootController) {
@@ -104,6 +105,14 @@ export class UserRegistrationController {
 
 	closeBrowserNotSupported = (): void => {
 		this.isBrowserNotSupportedOpened = false;
+	};
+
+	openAddGraffiti = (): void => {
+		this.isAddGraffiti = true;
+	};
+
+	closeAddGraffiti = (): void => {
+		this.isAddGraffiti = false;
 	};
 
 	metamaskInstalled = (): void => {
