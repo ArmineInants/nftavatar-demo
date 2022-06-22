@@ -71,7 +71,11 @@ const App: React.FC = observer(() => {
 	return (
 		<Router history={customHistory}>
 			<HelmetProvider>
-				<Header width={width} />
+				{
+					currentPage !== ERoute.Graffiti && (
+						<Header width={width} />
+					)
+				}
 				<main
 					className={cx(
 						'contentWrapper',

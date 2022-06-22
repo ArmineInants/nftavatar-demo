@@ -1,14 +1,66 @@
-@import 'src/styles/common/variables';
 @import 'src/styles/common/mixins';
 
-.illustration {
-    width: 1076px;
-    height: 694px;
-    min-height: 694px;
+.graffitiScreen {
+    display: flex;
+    background-color: black;
+    margin-top: -88px;
+    height: 100vh;
+    width: 100vw;
 
-    @include respond-to($tablet) {
-        width: unset;
-        height: unset;
-        min-height: unset;
+    @include respond-to($mobile) {
+        margin-top: -64px;
+    }
+
+    .controlsWrapper {
+        position: absolute;
+        bottom: 32px;
+        right: 0;
+        left: 0;
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            .addGraffiti {
+                width: 319px !important;
+                height: 88px !important;
+
+                @include respond-to($mobile) {
+                    width: 169px !important;
+                    height: 60px !important;
+                }
+
+                .plusIcon {
+                    width: 24px;
+                    height: 24px;
+                    margin-right: 8px;
+
+                    @include respond-to($mobile) {
+                        width: 16px;
+                        height: 16px;
+                        margin-right: 6px;
+                    }
+                }
+            }
+
+            .backButton {
+                width: 72px !important;
+                height: 72px !important;
+                border-radius: 37px;
+                margin-left: 24px;
+
+                @include respond-to($mobile) {
+                    width: 60px !important;
+                    height: 60px !important;
+                    margin-left: 16px;
+                }
+
+                .fullScreenIcon {
+                    width: 32px;
+                    height: 32px;
+                }
+            }
+        }
     }
 }
