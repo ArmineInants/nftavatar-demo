@@ -1,36 +1,53 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 
+import { isMobileOrTablet } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
-import { web3Controller } from 'controllers/Web3Controller';
 
+import getCenterCoordinates from './getCenterCoordinates';
 import { ReactComponent as CollapseIcon } from './components/collapse.svg';
 import { ReactComponent as PlusIcon } from './components/plus.svg';
+import CustomScroll from './CustomScroll';
+import Wall from './Wall';
 import styles from './Graffiti.module.scss';
 
-const Graffiti: React.FC<any> = observer(() => {
-  const { isRegistered } = controller.currentUser;
-  const {
-    openAddGraffiti,
-  } = controller.registration;
-  const { isRightNetwork } = web3Controller;
-  const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
+const Graffiti: React.FC = observer(() => {
+  const { openAddGraffiti } = controller.registration;
+  const defaultScroll = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!shouldShowWrongNetworkBanner) {
-      document.body.classList.add('page-without-scroll');
+    document.documentElement.classList.add('screen-with-graffiti');
+
+    if (defaultScroll.current) {
+      const { x, y } = getCenterCoordinates();
+
+      defaultScroll.current.scrollTo({
+        left: x,
+        top: y,
+      })
     }
 
     return () => {
-      document.body.classList.remove('page-without-scroll');
+      document.documentElement.classList.remove('screen-with-graffiti');
     }
-  }, [shouldShowWrongNetworkBanner]);
+  }, []);
 
   return (
     <div className={styles.graffitiScreen}>
+      {
+        isMobileOrTablet() ? (
+          <div className={styles.defaultScroll} ref={defaultScroll}>
+            <Wall />
+          </div>
+        ) : (
+          <CustomScroll>
+            <Wall />
+          </CustomScroll>
+        )
+      }
       <ConstrainedBox
         wrapperClass={styles.controlsWrapper}
         boxClass={styles.controls}
