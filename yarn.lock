@@ -2134,6 +2134,84 @@
     prop-types "^15.6.1"
     react-lifecycles-compat "^3.0.4"
 
+"@react-spring/animated@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/animated/-/animated-9.0.0-canary.808.15.d4e5904.tgz#77b87bbbf90157cd1d1a686843f8d0fb75a88f03"
+  integrity sha512-+MMo4Koixn5k3khRdLj3FqAa0qiRNVRJNAIWTMm+FtHwm0CryRTH6kPqfEqDedFG+ZwF4BHGpUDdn5Yr9+8dwQ==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+    react-layout-effect "^1.0.1"
+
+"@react-spring/core@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/core/-/core-9.0.0-canary.808.15.d4e5904.tgz#bb0341f5dc2b571793ec42f820264d7eebd34260"
+  integrity sha512-7xjkqNvTj2WtAjGUeAsPRvrHuXeZZK6udt8N5eDcYMRO/j38aN2Bs+dDeynE3DUJnN99D2s+rN1Sl2/ogc/Atw==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/animated" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+    react-layout-effect "^1.0.1"
+    use-memo-one "^1.1.0"
+
+"@react-spring/konva@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/konva/-/konva-9.0.0-canary.808.15.d4e5904.tgz#14431d230a4bb4a07b6c6a7458c8f890f37b8b29"
+  integrity sha512-vbuw6ugVApg7f/zyTJ8rKHNm9MHtig2PaeII+gXGjfL14BkIzrvRGFlKJZjS0xzDJbXry5WJ3bjna7QOSbdnZA==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/animated" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/core" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+
+"@react-spring/native@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/native/-/native-9.0.0-canary.808.15.d4e5904.tgz#84a5ebd393d2384652c481fad7e6d12c20a8a066"
+  integrity sha512-RUtcVjpkb15Uxd/UWh19SQkRERtDeXMsVb883myxBf/uWUnrPqy4DSGjcurF5ys6LbhgqI1RLPzG0M5HnucYdQ==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/animated" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/core" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+
+"@react-spring/shared@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/shared/-/shared-9.0.0-canary.808.15.d4e5904.tgz#15840dbee565ab69f1450d29e3cfdc50fe4a8749"
+  integrity sha512-fCEoTgkxYQ3lnf+XIp8MtU+U5v9X/wIaqVA1aXB/a6OUft20AOEBtwAjJ9h8DVh6Ozf7k11Wbq2UMRtXqm+mvA==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    fluids "^0.1.0"
+
+"@react-spring/three@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/three/-/three-9.0.0-canary.808.15.d4e5904.tgz#566f72136b8d0938f437d545933e2e0b06c2cac4"
+  integrity sha512-4WG5In/1Sh5xJ8BYgZcdRepua23X/Kyxm/BHbZ2rTYaQ7RZVnjtRwmLIvcqv605pm1ZxOrJPj+2EjukHIKYHmg==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/animated" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/core" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+
+"@react-spring/web@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/web/-/web-9.0.0-canary.808.15.d4e5904.tgz#e25e75f8ac5f65c3ec56da1a86e1d87f82d9d5b2"
+  integrity sha512-U5PPXs3vCqTQJn9JMD2WHsgrsZTD29rGEchSSrHqUTKMq6HYCpl26+8HyCg/39JiDvaHzTSrP0nYj0AtPqRqhg==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/animated" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/core" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+
+"@react-spring/zdog@9.0.0-canary.808.15.d4e5904":
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/@react-spring/zdog/-/zdog-9.0.0-canary.808.15.d4e5904.tgz#840c7e50b1a6fc77ae1e0c12d9e0d45f9e22aadd"
+  integrity sha512-3E+kZvg8cSVhlGdSkyw46l3OhBz0QsHNBA4TnqA6FL/TCgb68q/hrTIqw5GC+7ACIdRGd/VLsI63wRmXXuDWrQ==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/animated" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/core" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/shared" "9.0.0-canary.808.15.d4e5904"
+
 "@rollup/plugin-babel@^5.3.0":
   version "5.3.0"
   resolved "https://registry.npmjs.org/@rollup/plugin-babel/-/plugin-babel-5.3.0.tgz"
@@ -6435,7 +6513,7 @@ core-js@^2.4.0:
   resolved "https://registry.npmjs.org/core-js/-/core-js-2.6.12.tgz"
   integrity sha512-Kb2wC0fvsWfQrgk8HU5lW6U/Lcs8+9aaYcy4ZFc6DDlo4nZ7n70dEgE5rtR0oG6ufKDUnrwfWL1mXR5ljDatrQ==
 
-core-js@^3.0.4, core-js@^3.4.4, core-js@^3.6.4, core-js@^3.6.5, core-js@^3.8.2:
+core-js@^3.0.4, core-js@^3.4.4, core-js@^3.6.5, core-js@^3.8.2:
   version "3.19.0"
   resolved "https://registry.npmjs.org/core-js/-/core-js-3.19.0.tgz"
   integrity sha512-L1TpFRWXZ76vH1yLM+z6KssLZrP8Z6GxxW4auoCj+XiViOzNPJCAuTIkn03BGdFe6Z5clX5t64wRIRypsZQrUg==
@@ -9067,6 +9145,11 @@ flatten@^1.0.2:
   version "1.0.3"
   resolved "https://registry.npmjs.org/flatten/-/flatten-1.0.3.tgz"
   integrity sha512-dVsPA/UwQ8+2uoFe5GHtiBMu48dWLTdsuEd7CKGlZlD78r1TTWBvDuFaFGKCo/ZfEr95Uk56vZoX86OsHkUeIg==
+
+fluids@^0.1.0:
+  version "0.1.10"
+  resolved "https://registry.yarnpkg.com/fluids/-/fluids-0.1.10.tgz#0517e7a53dbce1db011dddec301b75178518ba0e"
+  integrity sha512-66FLmUJOrkvEHIsRVeM+88MG0bjd2TOBuR0BkM0hzyCb68W9drzqeX/AHDNp3ouZALQN7JvBvmKdVhHI+PZsdg==
 
 flush-write-stream@^1.0.0:
   version "1.1.1"
@@ -12187,11 +12270,6 @@ locate-path@^6.0.0:
   integrity sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==
   dependencies:
     p-locate "^5.0.0"
-
-lodash-es@^4.17.21:
-  version "4.17.21"
-  resolved "https://registry.npmjs.org/lodash-es/-/lodash-es-4.17.21.tgz"
-  integrity sha512-mKnC+QJ9pWVzv+C4/U3rRsHapFfHvQFoFB92e52xeyGMcX6/OlIl78je1u8vePzYZSkkogMPJ2yjxxsb89cxyw==
 
 lodash._reinterpolate@^3.0.0:
   version "3.0.0"
@@ -15535,6 +15613,11 @@ react-is@^16.12.0, react-is@^16.6.0, react-is@^16.7.0, react-is@^16.8.1:
   resolved "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz"
   integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
 
+react-layout-effect@^1.0.1:
+  version "1.0.5"
+  resolved "https://registry.yarnpkg.com/react-layout-effect/-/react-layout-effect-1.0.5.tgz#0dc4e24452aee5de66c93c166f0ec512dfb1be80"
+  integrity sha512-zdRXHuch+OBHU6bvjTelOGUCM+UDr/iCY+c0wXLEAc+G4/FlcJruD/hUOzlKH5XgO90Y/BUJPNhI/g9kl+VAsA==
+
 react-lazyload@^3.2.0:
   version "3.2.0"
   resolved "https://registry.npmjs.org/react-lazyload/-/react-lazyload-3.2.0.tgz"
@@ -15705,6 +15788,19 @@ react-sizeme@^3.0.1:
     shallowequal "^1.1.0"
     throttle-debounce "^3.0.1"
 
+react-spring@9.0.0-canary.808.15.d4e5904:
+  version "9.0.0-canary.808.15.d4e5904"
+  resolved "https://registry.yarnpkg.com/react-spring/-/react-spring-9.0.0-canary.808.15.d4e5904.tgz#a6c50b3174951139a479d90ab6bc2ef61c1320e2"
+  integrity sha512-2gl1seb1wf+ssWBkLyx0nKgvHnwoLJnYxxs9pTyu7hZeRL0tNKUjV3VhOnwjB3k3zKVeqVkLuem+4yCJKaDLog==
+  dependencies:
+    "@babel/runtime" "^7.3.1"
+    "@react-spring/core" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/konva" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/native" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/three" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/web" "9.0.0-canary.808.15.d4e5904"
+    "@react-spring/zdog" "9.0.0-canary.808.15.d4e5904"
+
 react-syntax-highlighter@^13.5.3:
   version "13.5.3"
   resolved "https://registry.npmjs.org/react-syntax-highlighter/-/react-syntax-highlighter-13.5.3.tgz"
@@ -15731,6 +15827,16 @@ react-toastify@^7.0.4:
   integrity sha512-Rol7+Cn39hZp5hQ/k6CbMNE2CKYV9E5OQdC/hBLtIQU2xz7DdAm7xil4NITQTHR6zEbE5RVFbpgSwTD7xRGLeQ==
   dependencies:
     clsx "^1.1.1"
+
+react-use-dimensions@^1.2.1:
+  version "1.2.1"
+  resolved "https://registry.yarnpkg.com/react-use-dimensions/-/react-use-dimensions-1.2.1.tgz#eb1561db7b06c393209d2bffa449931dd93f7870"
+  integrity sha512-XL+Rup9Hosxx3Ap9xpyQMbVwuUa4BSqiOjfBb2zDuGs4uv2FesFV+m8Z/huRx2BNptMd9ARPqFuSNA62zhCozg==
+
+react-use-gesture@^9.1.3:
+  version "9.1.3"
+  resolved "https://registry.yarnpkg.com/react-use-gesture/-/react-use-gesture-9.1.3.tgz#92bd143e4f58e69bd424514a5bfccba2a1d62ec0"
+  integrity sha512-CdqA2SmS/fj3kkS2W8ZU8wjTbVBAIwDWaRprX7OKaj7HlGwBasGEFggmk5qNklknqk9zK/h8D355bEJFTpqEMg==
 
 react@^17.0.2:
   version "17.0.2"
@@ -16872,15 +16978,6 @@ slick-carousel@^1.8.1:
   version "1.8.1"
   resolved "https://registry.npmjs.org/slick-carousel/-/slick-carousel-1.8.1.tgz"
   integrity sha512-XB9Ftrf2EEKfzoQXt3Nitrt/IPbT+f1fgqBdoxO3W/+JYvtEOW6EgxnWfr9GH6nmULv7Y2tPmEX3koxThVmebA==
-
-smooth-scrollbar@^8.7.4:
-  version "8.7.4"
-  resolved "https://registry.npmjs.org/smooth-scrollbar/-/smooth-scrollbar-8.7.4.tgz"
-  integrity sha512-BSqZJExXoGbl9FGA4ci33DNmlHFRvDxJk4Q8OXmYykRLa1Hzg2YiV5slVogMd1UsxzNf6m0nralT8GdanKWoYw==
-  dependencies:
-    core-js "^3.6.4"
-    lodash-es "^4.17.21"
-    tslib "^1.10.0"
 
 smoothscroll-polyfill@^0.4.4:
   version "0.4.4"
@@ -18049,7 +18146,7 @@ tsconfig-paths@^3.11.0:
     minimist "^1.2.0"
     strip-bom "^3.0.0"
 
-tslib@^1.10.0, tslib@^1.8.1, tslib@^1.9.0, tslib@^1.9.3:
+tslib@^1.8.1, tslib@^1.9.0, tslib@^1.9.3:
   version "1.14.1"
   resolved "https://registry.npmjs.org/tslib/-/tslib-1.14.1.tgz"
   integrity sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==
@@ -18498,6 +18595,11 @@ use-latest@^1.0.0:
   integrity sha512-d2TEuG6nSLKQLAfW3By8mKr8HurOlTkul0sOpxbClIv4SQ4iOd7BYr7VIzdbktUCnv7dua/60xzd8igMU6jmyw==
   dependencies:
     use-isomorphic-layout-effect "^1.0.0"
+
+use-memo-one@^1.1.0:
+  version "1.1.2"
+  resolved "https://registry.yarnpkg.com/use-memo-one/-/use-memo-one-1.1.2.tgz#0c8203a329f76e040047a35a1197defe342fab20"
+  integrity sha512-u2qFKtxLsia/r8qG0ZKkbytbztzRb317XCkT7yP8wxL0tZ/CzK2G+WWie5vWvpyeP7+YoPIwbJoIHJ4Ba4k0oQ==
 
 use@^3.1.0:
   version "3.1.1"

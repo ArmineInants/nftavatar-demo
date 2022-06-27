@@ -623,6 +623,10 @@
 		font-size: 27px;
 		letter-spacing: 0.04em;
 
+		#{$buttonContext}__custom-icon-wrapper {
+			display: flex;
+		}
+
 		&:hover {
 			border: 4px solid #ffc404;
 			box-shadow: 0 0 45px rgba(255, 196, 4, 0.3);

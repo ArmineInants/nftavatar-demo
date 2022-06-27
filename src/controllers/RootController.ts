@@ -10,6 +10,7 @@ import { UserTransactionsController } from 'controllers/user/UserTransactionsCon
 import { UserSettingsWalletController } from 'controllers/user/settings/UserSettingsWalletController';
 import { UserSettingsAvatarsController } from 'controllers/user/settings/UserSettingsAvatarsController';
 import { UserProfileController } from 'controllers/user/userProfile/UserProfileController';
+import { GraffitiController } from 'controllers/GraffitiController';
 
 import { ShareController } from 'controllers/util/ShareController';
 import { ToastController } from 'controllers/util/ToastController';
@@ -67,6 +68,7 @@ export class RootController {
 	documents: DocumentsController;
 	layout: LayoutController;
 	modal: ModalController;
+	graffiti: GraffitiController;
 	storage: StorageController;
 
 	exampleTransactionState: EAsyncState = EAsyncState.IDLE;
@@ -97,6 +99,7 @@ export class RootController {
 		this.documents = new DocumentsController(this);
 		this.avatars = new UserSettingsAvatarsController(this);
 		this.layout = new LayoutController(this);
+		this.graffiti = new GraffitiController();
 
 		this.router = new RouterController(this);
 		this.analytics = new AnalyticsController(this);
