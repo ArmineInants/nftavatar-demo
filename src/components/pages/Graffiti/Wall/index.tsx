@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 
-import { ReactComponent as DiscordIcon } from 'static/icons/Socials/box/discord.svg';
+import { ReactComponent as TwitterIcon } from 'static/icons/Socials/box/twitter-box.svg';
 import { controller } from 'controllers/RootController';
+import { graffitiWallPath } from 'constants/static';
+import Image from 'components/common/Image';
 
 import styles from './Wall.module.scss';
 
@@ -18,10 +20,15 @@ const Wall: React.FC = observer(() => {
   return (
     <div
       className={styles.wall}
-      style={{
-        backgroundImage: `url(${'https://i.postimg.cc/C1Rdj4j8/graffiti-min-2.jpg'})`
-      }}
     >
+      <Image
+        className={styles.image}
+        alt="illustration"
+        desktop={`${graffitiWallPath}.jpg`}
+        desktopWebp={`${graffitiWallPath}.webp`}
+        desktop2x={`${graffitiWallPath}@2x.jpg`}
+        desktopWebp2x={`${graffitiWallPath}@2x.webp`}
+      />
       {
         !!graffiti && graffiti.map(({
           geometry: {
@@ -44,12 +51,12 @@ const Wall: React.FC = observer(() => {
           >
             <a
               className={styles.tooltip}
-              href={`https://google.com`}
+              href={`https://twitter.com/${user}`}
               target="_blank"
               rel="noreferrer"
             >
-              <DiscordIcon className={styles.discordIcon} />
-              {user}
+              <TwitterIcon className={styles.twitterIcon} />
+              {`@${user}`}
             </a>
           </div>
         ))

@@ -21,7 +21,7 @@ export const mainVideoPath = mainVideo;
 export const mainScreenVideoPath = `${staticHost}/MainPage.mp4`;
 export const mainScreenMobileVideoPath = `${staticHost}/MainPage_mobile.mp4`;
 export const graffitiPath = `${staticHost}/graffiti_v1.json`;
-export const graffitiWallPath = `${staticHost}/graffiti-wall_v1.jpg`;
+export const graffitiWallPath = `${staticHost}/graffiti-wall_v1`;
 export const mainScreenVideoPoster = mainScreenPoster;
 
 export const timesVideoPath = timesScreenVideo;

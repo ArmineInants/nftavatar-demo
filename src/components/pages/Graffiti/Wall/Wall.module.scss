@@ -4,7 +4,13 @@
     width: 1920px;
     height: 1000px;
     position: relative;
-    background-size: contain;
+
+    .image {
+        position: absolute;
+        width: 1920px;
+        height: 1000px;
+        pointer-events: none;
+    }
 
     .graffiti {
         display: flex;
@@ -56,7 +62,7 @@
                 height: 15px;
             }
 
-            .discordIcon {
+            .twitterIcon {
                 margin-right: 8px;
             }
         }
