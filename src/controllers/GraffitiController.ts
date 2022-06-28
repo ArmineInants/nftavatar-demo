@@ -2,6 +2,7 @@ import { makeAutoObservable } from 'mobx';
 import axios from 'axios';
 
 import { EAsyncState } from 'enum/async';
+import { graffitiPath } from 'constants/static';
 
 interface IGeometry {
 	top: number,
@@ -29,7 +30,7 @@ export class GraffitiController {
 		this.graffitiState = EAsyncState.PENDING;
 
 		try {
-			const { data } = await axios.get('http://localhost:3000/graffiti.json');
+			const { data } = await axios.get(graffitiPath);
 
 			this.graffiti = data;
 			this.graffitiState = EAsyncState.IDLE;
