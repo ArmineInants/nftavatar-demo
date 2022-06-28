@@ -51,6 +51,13 @@ export const MobileBurgerMenu: React.FC<{
 				)}
 			>
 				{isOpenedMenu ? <CrossIcon /> : <BurgerIcon />}
+				{
+					!isOpenedMenu && (
+						<div className={style.newBadge}>
+							New
+						</div>
+					)
+				}
 			</div>
 			<div
 				className={cx(
@@ -64,28 +71,6 @@ export const MobileBurgerMenu: React.FC<{
 					boxClass={style.constrainedBox}
 				>
 					<div className={style.mobileBurgerMenu__body}>
-						{isRegistered() && (
-							<>
-								{/* <div className={style.userBar}>
-									<HeaderAvatar size={64} url={getAvatarIconImageUrl(avatarId)} />
-
-									<div className={cx(style.userBar__info)}>
-										<div className={style.userBar__nicknameWrapper}>
-											<span
-												className={cx(
-													style.userBar__nickname,
-													'body-semi-large-font',
-													'overflow-ellipsis'
-												)}
-											>
-												{nickname}
-											</span>
-										</div>
-										<MetamaskConnection walletStatus={walletStatus} />
-									</div>
-								</div> */}
-							</>
-						)}
 						<ul className={style.mobileBurgerMenu__body__nav}>
 							{COMMON_PATHS.map((path, index) => (
 								<li key={index}>
@@ -111,7 +96,7 @@ export const MobileBurgerMenu: React.FC<{
 										>
 											{path.icon}
 										</div>
-										<span
+										<div
 											className={cx(
 												'body-large-font',
 												style.mobileBurgerMenu__body__nav__item__text
@@ -119,14 +104,14 @@ export const MobileBurgerMenu: React.FC<{
 											{...(path.id && { id: path.id })}
 										>
 											{path.name}
-											{/*<div
-												className={cx(style.notification, {
-													[style['notification--showed']]:
-														path.url === ERoute.Arena &&
-														!!getCountOfMessages,
-												})}
-											/>*/}
-										</span>
+											{
+												path.isNew && (
+													<div className={style.newBadge}>
+														New
+													</div>
+												)
+											}
+										</div>
 									</Link>
 								</li>
 							))}
