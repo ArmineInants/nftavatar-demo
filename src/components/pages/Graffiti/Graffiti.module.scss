@@ -33,6 +33,7 @@
             .addGraffiti {
                 width: 319px !important;
                 height: 88px !important;
+                animation: pulse 1.5s ease-in-out both infinite;
 
                 @include respond-to($mobile) {
                     width: 169px !important;
@@ -70,5 +71,20 @@
                 }
             }
         }
+    }
+}
+
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
     }
 }
