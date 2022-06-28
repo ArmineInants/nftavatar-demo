@@ -13,6 +13,7 @@ interface ICommonPath {
 	isWithMark?: boolean;
 	id?: string;
 	blockId?: string;
+	isNew?: boolean;
 }
 
 interface IOnlyAuthPath {
@@ -35,6 +36,7 @@ export const COMMON_PATHS: ICommonPath[] = [
 	{
 		url: ERoute.Comics,
 		name: 'Comics',
+		isNew: true,
 	},
 	{
 		url: avatarPaperPath as ERoute,

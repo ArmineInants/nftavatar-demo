@@ -51,6 +51,11 @@ export const Navigation: React.FC = observer(() => {
 							id={path.name}
 						>
 							{path.name}
+							{
+								path.isNew && (
+									<div className={styles.newBadge}>New</div>
+								)
+							}
 						</NavLink>
 					</div>
 				);
