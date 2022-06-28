@@ -10,6 +10,7 @@ import timesScreenPoster from 'static/images/timesPoster.jpg';
 import timesScreenPosterModal from 'static/images/timesVideoPoster.png';
 
 const staticHost = 'https://media.thenovatar.com/novatar';
+const tempStaticHost = `${window.location.origin}/temp`;
 
 export const avatarPaperPath = '/Novatar_Paper.pdf';
 export const smartContractsPath = langService.getTranslationByPath(
@@ -20,10 +21,10 @@ export const legendPath = langService.getTranslationByPath('variable', 'legendPa
 export const mainVideoPath = mainVideo;
 export const mainScreenVideoPath = `${staticHost}/MainPage.mp4`;
 export const mainScreenMobileVideoPath = `${staticHost}/MainPage_mobile.mp4`;
-export const graffitiPath = `${staticHost}/graffiti_v1.json`;
-export const graffitiWallPath = `${staticHost}/graffiti-wall_v1`;
 export const mainScreenVideoPoster = mainScreenPoster;
-export const comicsVideoPath = `${staticHost}/comics.mp4`;
+export const graffitiPath = `${tempStaticHost}/graffiti_v1.json`;
+export const graffitiWallPath = `${tempStaticHost}/graffiti-wall_v1`;
+export const comicsVideoPath = `${tempStaticHost}/comics_v1.mp4`;
 
 export const timesVideoPath = timesScreenVideo;
 export const timesMobileVideoPath = timesScreenMobileVideo;

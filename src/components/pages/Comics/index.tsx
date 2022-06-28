@@ -67,7 +67,10 @@ const Comics: React.FC = observer(() => {
         </video>
         {
           !isPlay && (
-            <PlayIcon className={styles.play} onClick={handlePlayVideo} />
+            <PlayIcon
+              className={styles.play}
+              onClick={handlePlayVideo}
+            />
           )
         }
         {
