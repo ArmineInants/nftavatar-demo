@@ -11,10 +11,29 @@ export function useInertia(initialProps: ICustomScroll): [any, (config: any) => 
 
   const setInertia = useCallback(
     ({ config = {}, ...to }) => {
-      const { inertia, bounds, velocities, ...rest } = config
+      const { inertia, bounds, velocities, ...rest } = config;
+      let {
+        x: nextX,
+        y: nextY,
+      } = to;
+
+      if (to.x > 0) {
+        nextX = 0;
+      } else if (to.x < bounds.x[0]) {
+        nextX = bounds.x[0];
+      }
+
+      if (to.y > 0) {
+        nextY = 0;
+      } else if (to.y < bounds.y[0]) {
+        nextY = bounds.y[0];
+      }
+
       if (inertia) {
         set({
           ...to,
+          x: nextX,
+          y: nextY,
           onChange: (values) => {
             Object.entries(values).forEach(([key, v]) => {
               const vel = props[key]?.velocity
@@ -39,7 +58,12 @@ export function useInertia(initialProps: ICustomScroll): [any, (config: any) => 
           config: (k: string) => ({ decay: true, velocity: velocities[k] })
         })
       } else {
-        set({ ...to, config: rest })
+        set({
+          ...to,
+          x: nextX,
+          y: nextY,
+          config: rest,
+        })
       }
     },
     [props, set]
