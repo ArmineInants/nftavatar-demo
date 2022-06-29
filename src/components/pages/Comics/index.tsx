@@ -54,7 +54,6 @@ const Comics: React.FC = observer(() => {
     >
       <div className={styles.videoWrapper}>
         <video
-          muted
           preload="metadata"
           loop
           playsInline
