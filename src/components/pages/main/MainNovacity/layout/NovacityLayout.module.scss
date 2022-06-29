@@ -145,16 +145,17 @@
             left: calc((100vw - 768px)/2 - 351px);
         }
         @include respond-to($mobile) {
-            width: 419.38px;
-            height: 1236px;
-            left: -150px;
-            top: 1162px;
+            width: 282px;
+            height: 438px;
+            left: 0;
+            top: 1237px;
         }
         @include respond-to($watch) {
-            width: 417px;
-            height: 1125px;
-            left: -170px;
-            top: 1039px;
+            width: 238px;
+            height: 438px;
+            top: 1090px;
+            left: -31px;
+            object-fit: contain;
         }
 
     }

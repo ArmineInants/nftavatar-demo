@@ -27,6 +27,10 @@ import block2LeftDesktop from './images/block-3-left-side_desktop.png';
 import block2LeftDesktopWebp from './images/block-3-left-side_desktop.webp';
 import block2LeftDesktop2x from './images/block-3-left-side_desktop@2x.png';
 import block2LeftDesktop2xWebp from './images/block-3-left-side_desktop@2x.webp';
+import block2LeftMobile from './images/block-3-left-side_mobile.png';
+// import block2LeftMobileWebp from './images/block-3-left-side_mobile.webp';
+import block2LeftMobile2x from './images/block-3-left-side_mobile@2x.png';
+// import block2LeftMobile2xWebp from './images/block-3-left-side_mobile@2x.webp';
 
 import block2RightDesktop from './images/block-3-right-side_desktop.png';
 import block2RightDesktopWebp from './images/block-3-right-side_desktop.webp';
@@ -212,6 +216,11 @@ export const NovacityLayout: React.FC = observer(() => {
 					desktop2x={block2LeftDesktop2x}
 					desktopWebp={block2LeftDesktopWebp}
 					desktopWebp2x={block2LeftDesktop2xWebp}
+
+					mobile={block2LeftMobile}
+					mobile2x={block2LeftMobile2x}
+					// mobileWebp={block2LeftMobileWebp}
+					// mobileWebp2x={block2LeftMobile2xWebp}
 				/>
 
 				<Image
