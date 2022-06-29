@@ -26,11 +26,21 @@ const CustomScroll: React.FC<any> = ({ children }) => {
   const bind = useGesture(
     {
       onDrag: ({ down, movement: [mx, my], vxvy: [vx, vy] }) => {
+        const bounds = {
+          y: [-height + wHeight, 0],
+          x: [-width + wWidth, 0]
+        };
+
         if (down) {
           set({
             y: my,
             x: mx,
-            config: { decay: false, velocity: 0, bounce: 0 }
+            config: {
+              decay: false,
+              velocity: 0,
+              bounce: 0,
+              bounds,
+            }
           });
         } else {
           set({
@@ -38,10 +48,7 @@ const CustomScroll: React.FC<any> = ({ children }) => {
             x: mx,
             config: {
               inertia: true,
-              bounds: {
-                y: [-height + wHeight, 0],
-                x: [-width + wWidth, 0]
-              },
+              bounds,
               velocities: { y: vy, x: vx },
               bounce: 0
             }
