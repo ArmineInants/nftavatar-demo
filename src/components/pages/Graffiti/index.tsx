@@ -64,6 +64,7 @@ const Graffiti: React.FC = observer(() => {
             side: 'left',
             gap: 0,
           }}
+          id="add-your-graffiti"
         >
           add your graffiti
         </Button>

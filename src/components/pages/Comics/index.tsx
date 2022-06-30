@@ -60,6 +60,7 @@ const Comics: React.FC = observer(() => {
           className={styles.video}
           poster={videoPoster}
           onClick={handlePlayVideo}
+          id="video-comics"
           ref={videoRef}
         >
           <source src={comicsVideoPath} type="video/mp4" />
@@ -68,7 +69,6 @@ const Comics: React.FC = observer(() => {
           !isPlay && (
             <PlayIcon
               className={styles.play}
-              onClick={handlePlayVideo}
             />
           )
         }
