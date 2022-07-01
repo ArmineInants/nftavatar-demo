@@ -615,11 +615,8 @@
 
 		&:active {
 			background-color: rgba(255, 196, 4, 0.7);
-
-			@include respond-to($tablet) {
-				border: 4px solid #120C40;
-				box-shadow: 0 0 45px rgba(255, 196, 4, 0.3);
-			}
+			border: 4px solid #120C40;
+			box-shadow: 0 0 45px rgba(255, 196, 4, 0.3);
 
 			svg {
 				opacity: 0.7;
@@ -652,11 +649,8 @@
 		&:active {
 			background: rgba(18, 12, 64, 0.7);
 			color: rgb(255, 255, 255, 0.7);
-
-			@include respond-to($tablet) {
-				border: 4px solid #ffc404;
-				box-shadow: 0 0 45px rgba(255, 196, 4, 0.3);
-			}
+			border: 4px solid #ffc404;
+			box-shadow: 0 0 45px rgba(255, 196, 4, 0.3);
 
 			svg {
 				opacity: 0.7;
