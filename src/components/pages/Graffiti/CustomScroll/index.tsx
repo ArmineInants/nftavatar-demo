@@ -23,14 +23,14 @@ const CustomScroll: React.FC<any> = ({ children }) => {
   const wHeight = window.innerHeight;
   const wWidth = window.innerWidth;
 
+  const bounds = {
+    y: [-height + wHeight, 0],
+    x: [-width + wWidth, 0]
+  };
+
   const bind = useGesture(
     {
       onDrag: ({ down, movement: [mx, my], vxvy: [vx, vy] }) => {
-        const bounds = {
-          y: [-height + wHeight, 0],
-          x: [-width + wWidth, 0]
-        };
-
         if (down) {
           set({
             y: my,
@@ -59,7 +59,11 @@ const CustomScroll: React.FC<any> = ({ children }) => {
         set({
           y: Math.max(-height + wHeight, Math.min(y.get() - dy * 3, 0)),
           x: Math.max(-width + wWidth, Math.min(x.get() - dx * 3, 0)),
-          config: { ...config.stiff, bounce: 0 }
+          config: {
+            ...config.stiff,
+            bounds,
+            bounce: 0,
+          }
         });
       }
     },
