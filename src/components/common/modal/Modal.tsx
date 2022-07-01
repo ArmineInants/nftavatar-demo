@@ -38,6 +38,7 @@ interface IModalProps {
 	isRemovedMobalBoxPaddingOnMobile?: boolean;
 	isLoadingSubmitButton?: boolean;
 	isTransparentHeader?: boolean;
+	isNew?: boolean;
 	content?: any;
 }
 
@@ -64,6 +65,7 @@ export const Modal: React.FC<IModalProps> = ({
 	classNames = [],
 	contentClassNames = [],
 	isTransparentHeader = false,
+  isNew = false,
 }) => {
 	const {
 		addOnCancelMethod,
@@ -110,7 +112,8 @@ export const Modal: React.FC<IModalProps> = ({
 				className={cx(
 					style.modalWrapper,
 					isOpened && style['modalWrapper--active'],
-					frameless && style['modalWrapper--frameless']
+					frameless && style['modalWrapper--frameless'],
+					isNew && style.new
 				)}
 			>
 				<div
