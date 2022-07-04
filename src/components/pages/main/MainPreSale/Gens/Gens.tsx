@@ -19,6 +19,10 @@ import womanNovacityDesktop from './components/novacity/woman_novacity_desktop.p
 import womanNovacityDesktop2x from './components/novacity/woman_novacity_desktop@2x.png';
 import womanNovacityDesktopWebp from './components/novacity/woman_novacity_desktop.webp';
 import womanNovacityDesktopWebp2x from './components/novacity/woman_novacity_desktop@2x.webp';
+import womanNovacityMobile from './components/novacity/woman_novacity_mobile.png';
+import womanNovacityMobile2x from './components/novacity/woman_novacity_mobile@2x.png';
+import womanNovacityMobileWebp from './components/novacity/woman_novacity_mobile.webp';
+import womanNovacityMobileWebp2x from './components/novacity/woman_novacity_mobile@2x.webp';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { isMobileWidth } from 'utils/responsive';
@@ -267,10 +271,10 @@ export const Gens: React.FC<GensProps> = ({forNovacity = false}) => {
 								{forNovacity ? (
 										<Image
 											alt="woman"
-											mobile={womanNovacityDesktop}
-											mobile2x={womanNovacityDesktop2x}
-											mobileWebp={womanNovacityDesktopWebp}
-											mobileWebp2x={womanNovacityDesktopWebp2x}
+											mobile={womanNovacityMobile}
+											mobile2x={womanNovacityMobile2x}
+											mobileWebp={womanNovacityMobileWebp}
+											mobileWebp2x={womanNovacityMobileWebp2x}
 										/>
 									) : (
 										<Image

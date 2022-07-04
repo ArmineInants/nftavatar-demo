@@ -18,7 +18,7 @@
     
 }
 
-.cityBG-appeared {
+.layout {
     &:before {
         animation: backgroundUp 2s cubic-bezier(.36,.07,.19,1) both;
     }
