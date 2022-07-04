@@ -7,15 +7,15 @@ module.exports = function override(config, env) {
   config.cache = true;
   config.optimization = {
     runtimeChunk: 'single',
-   splitChunks: {
-     cacheGroups: {
-       vendor: {
-         test: /[\\/]node_modules[\\/]/,
-         name: 'vendors',
-         chunks: 'all',
-       },
-     },
-   },
+    splitChunks: {
+      cacheGroups: {
+        vendor: {
+          test: /[\\/]node_modules[\\/]/,
+          name: 'vendors',
+          chunks: 'all',
+        },
+      },
+    },
   };
   return config;
 }
