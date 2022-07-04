@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import cx from 'classnames';
 import styles from 'components/layout/header/Navigation/Navigation.module.scss';
+import NewBadge from 'components/common/NewBadge';
 import { COMMON_PATHS } from 'utils/navigation';
 import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
@@ -51,6 +52,13 @@ export const Navigation: React.FC = observer(() => {
 							id={path.name}
 						>
 							{path.name}
+							{
+								path.isNew && (
+									<NewBadge
+										className={styles.newBadge}
+									/>
+								)
+							}
 						</NavLink>
 					</div>
 				);

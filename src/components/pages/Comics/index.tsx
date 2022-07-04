@@ -1,51 +1,116 @@
-import React, { useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 
-import Plug from 'components/common/Plug';
+import Image from 'components/common/Image';
+import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
+import { comicsVideoPath } from 'constants/static';
 
-import { controller } from 'controllers/RootController';
-import { web3Controller } from 'controllers/Web3Controller';
+import videoPoster from './images/video-poster.jpg';
 
-import comicsDesktop from './images/comics.jpg';
-import comicsDesktop2x from './images/comics@2x.jpg';
-import comicsTablet from './images/comics_tablet.jpg';
-import comicsTablet2x from './images/comics_tablet@2x.jpg';
-import comicsMobile from './images/comics_mobile.jpg';
-import comicsMobilw2x from './images/comics_mobile@2x.jpg';
+// import firstPageDesktop from './images/comics-1.jpg';
+// import firstPageDesktop2x from './images/comics-1@2x.jpg';
+import firstPageDesktopWebp from './images/comics-1.webp';
+import firstPageDesktop2xWebp from './images/comics-1@2x.webp';
+import firstPageMobile from './images/comics-1_mobile.jpg';
+import firstPageMobile2x from './images/comics-1_mobile@2x.jpg';
+import firstPageMobileWebp from './images/comics-1_mobile.webp';
+import firstPageMobile2xWebp from './images/comics-1_mobile@2x.webp';
+
+// import secondPageDesktop from './images/comics-2.jpg';
+// import secondPageDesktop2x from './images/comics-2@2x.jpg';
+import secondPageDesktopWebp from './images/comics-2.webp';
+import secondPageDesktop2xWebp from './images/comics-2@2x.webp';
+import secondPageMobile from './images/comics-2_mobile.jpg';
+import secondPageMobile2x from './images/comics-2_mobile@2x.jpg';
+import secondPageMobileWebp from './images/comics-2_mobile.webp';
+import secondPageMobile2xWebp from './images/comics-2_mobile@2x.webp';
+
+import { ReactComponent as PlayIcon } from './components/play.svg';
 
 import styles from './Comics.module.scss';
 
-const Comics: React.FC<any> = observer(({ history }) => {
-  const { isRegistered } = controller.currentUser;
-  const { isRightNetwork } = web3Controller;
-  const shouldShowWrongNetworkBanner = !isRightNetwork && isRegistered();
+const Comics: React.FC = observer(() => {
+  const [isPlay, setIsPlay] = useState(false);
+  const [isPlayed, setIsPlayed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const goToMain = () => {
-    history.push('/');
-  };
+  const handlePlayVideo = () => {
+    if (videoRef.current) {
+      setIsPlayed(true);
 
-  useEffect(() => {
-    if (!shouldShowWrongNetworkBanner) {
-      document.body.classList.add('page-without-scroll');
+      if (videoRef.current.paused) {
+        videoRef.current.play();
+        setIsPlay(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlay(false);
+      }
     }
-
-    return () => {
-      document.body.classList.remove('page-without-scroll');
-    }
-  }, [shouldShowWrongNetworkBanner]);
+  }
 
   return (
-    <Plug
-      title="comics is coming"
-      desktopImage={comicsDesktop}
-      desktopImage2x={comicsDesktop2x}
-      tabletImage={comicsTablet}
-      tabletImage2x={comicsTablet2x}
-      mobileImage={comicsMobile}
-      mobileImage2x={comicsMobilw2x}
-      illustrationClass={styles.image}
-      onClick={goToMain}
-    />
+    <ConstrainedBox
+      boxClass={styles.comics}
+    >
+      <div className={styles.videoWrapper}>
+        <video
+          preload="metadata"
+          loop
+          playsInline
+          className={styles.video}
+          poster={videoPoster}
+          onClick={handlePlayVideo}
+          id="video-comics"
+          ref={videoRef}
+        >
+          <source src={comicsVideoPath} type="video/mp4" />
+        </video>
+        {
+          !isPlay && (
+            <PlayIcon
+              className={styles.play}
+            />
+          )
+        }
+        {
+          !isPlayed && (
+            <div className={styles.title}>
+              video version of comics
+            </div>
+          )
+        }
+      </div>
+      <Image
+        alt="first page"
+        classNamePicture={styles.page}
+        className={styles.image}
+
+        // desktop={firstPageDesktop}
+        // desktop2x={firstPageDesktop2x}
+        desktopWebp={firstPageDesktopWebp}
+        desktopWebp2x={firstPageDesktop2xWebp}
+
+        mobile={firstPageMobile}
+        mobile2x={firstPageMobile2x}
+        mobileWebp={firstPageMobileWebp}
+        mobileWebp2x={firstPageMobile2xWebp}
+      />
+      <Image
+        alt="second page"
+        classNamePicture={styles.page}
+        className={styles.image}
+
+        // desktop={secondPageDesktop}
+        // desktop2x={secondPageDesktop2x}
+        desktopWebp={secondPageDesktopWebp}
+        desktopWebp2x={secondPageDesktop2xWebp}
+
+        mobile={secondPageMobile}
+        mobile2x={secondPageMobile2x}
+        mobileWebp={secondPageMobileWebp}
+        mobileWebp2x={secondPageMobile2xWebp}
+      />
+    </ConstrainedBox>
   );
 });
 

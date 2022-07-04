@@ -89,6 +89,12 @@
                 transform: translateX(100%);
             }
         }
+
+        .newBadge {
+            position: absolute;
+            top: -15px;
+            right: -20px;
+        }
     }
     .mark  {
         width: 10px;

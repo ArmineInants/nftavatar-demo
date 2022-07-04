@@ -11,7 +11,7 @@ import { ReactComponent as BatteryRightBig } from './images/battery-right-yellow
 import lines from './images/lines-yellow.png';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'battery' | 'gold';
+	buttonType?: 'default' | 'transparent' | 'blue' | 'void' | 'mars' | 'dark' | 'battery' | 'gold' | 'orange' | 'dark-blue';
 	batterySize?: 'big' | 'small',
 	icon?:
 		| {

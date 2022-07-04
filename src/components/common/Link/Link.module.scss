@@ -10,6 +10,10 @@
 
   &:hover {
     color: $nipple_1;
+
+    @include respond-to($tablet) {
+      color: #fff;
+    }
   }
 
   &--underline {

@@ -71,7 +71,11 @@ const App: React.FC = observer(() => {
 	return (
 		<Router history={customHistory}>
 			<HelmetProvider>
-				<Header width={width} />
+				{
+					currentPage !== ERoute.Graffiti && (
+						<Header width={width} />
+					)
+				}
 				<main
 					className={cx(
 						'contentWrapper',
@@ -105,7 +109,7 @@ const App: React.FC = observer(() => {
 					<WindowHead />
 				</main>
 				{
-					((currentPage !== ERoute.Comics && currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
+					((currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
 						<Footer
 							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
 							id={`${width}-footer`}

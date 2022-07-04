@@ -8,6 +8,7 @@ import style from 'components/layout/footer/Footer.module.scss';
 import { ERoute } from 'enum/route';
 import { Socials } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
+import NewBadge from 'components/common/NewBadge';
 import { Link } from 'components/common/Link/Link';
 import { CURRENT_YEAR } from 'constants/constants';
 import { langService } from 'services/LangService';
@@ -77,7 +78,12 @@ export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
 						</ul>
 						<ul className={style.usefulLinks__list}>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Comics} id={'Comics'}>Comics</Link>
+								<Link to={ERoute.Comics} id="Comics">
+									Comics
+									<NewBadge
+										className={style.newBadge}
+									/>
+								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
 								<Link href={avatarPaperPath}>Novatar Paper</Link>

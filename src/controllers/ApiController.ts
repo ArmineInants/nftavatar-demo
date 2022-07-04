@@ -10,6 +10,7 @@ import {
 import { getApiHost } from 'utils/url';
 import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
+import { isProd } from 'utils/url';
 
 const apiHostUrl = getApiHost('https');
 const apiUserUrl = apiHostUrl + '/user/v1';
@@ -66,7 +67,7 @@ class ApiController {
 					id: '1',
 				},
 				maintenance: {
-					enabled: true
+					enabled: isProd(),
 				}
 			};
 		}
