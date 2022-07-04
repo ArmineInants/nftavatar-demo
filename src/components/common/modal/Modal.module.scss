@@ -311,4 +311,26 @@ $headerHeight: 64px;
             background-color: rgba(34, 27, 88, 0.92);
         }
     }
+
+    &.new {
+        .modalContent {
+            margin-top: 0;
+        }
+
+        .modalHeaderExit {
+            width: 24px;
+            height: 24px;
+            top: 0;
+            right: -48px;
+
+            @include respond-to($mobile) {
+                right: 14px;
+                top: 16px;
+            }
+
+            .modalHeaderExitIcon {
+                fill: #fff;
+            }
+        }
+    }
 }

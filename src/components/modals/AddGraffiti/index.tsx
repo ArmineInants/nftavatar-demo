@@ -15,7 +15,7 @@ const AddGraffiti: React.FC = observer(() => {
 		isAddGraffiti,
 		closeAddGraffiti,
 	} = controller.registration;
-	const buttonWidth = isMobileWidth() ? 328 : 350;
+	const buttonWidth = isMobileWidth() ? 328 : 311;
 
 	return (
 		<Modal
@@ -27,6 +27,8 @@ const AddGraffiti: React.FC = observer(() => {
 			onCancel={closeAddGraffiti}
 			contentClassNames={[style.modalContent]}
 			description="Submit your graffiti idea on our Discord and we'll post it with your nickname."
+			isNew
+			maxWidth="391px"
 		>
 			<Button
 				buttonType="default"
