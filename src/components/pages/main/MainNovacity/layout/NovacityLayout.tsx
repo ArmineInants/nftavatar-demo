@@ -27,16 +27,26 @@ import block2LeftDesktop from './images/block-3-left-side_desktop.png';
 import block2LeftDesktopWebp from './images/block-3-left-side_desktop.webp';
 import block2LeftDesktop2x from './images/block-3-left-side_desktop@2x.png';
 import block2LeftDesktop2xWebp from './images/block-3-left-side_desktop@2x.webp';
+import block2LeftMobile from './images/block-3-left-side_mobile.png';
+import block2LeftMobileWebp from './images/block-3-left-side_mobile.webp';
+import block2LeftMobile2x from './images/block-3-left-side_mobile@2x.png';
+import block2LeftMobile2xWebp from './images/block-3-left-side_mobile@2x.webp';
 
 import block2RightDesktop from './images/block-3-right-side_desktop.png';
 import block2RightDesktopWebp from './images/block-3-right-side_desktop.webp';
 import block2RightDesktop2x from './images/block-3-right-side_desktop@2x.png';
 import block2RightDesktop2xWebp from './images/block-3-right-side_desktop@2x.webp';
+import block2RightMobile from './images/block-3-right-side_mobile.png';
+import block2RightMobileWebp from './images/block-3-right-side_mobile.webp';
+import block2RightMobile2x from './images/block-3-right-side_mobile@2x.png';
+import block2RightMobile2xWebp from './images/block-3-right-side_mobile@2x.webp';
 
 import block3Desktop from './images/block4-5-clear_desktop.png';
 import block3DesktopWebp from './images/block4-5-clear_desktop.webp';
 import block3Clear from './images/block4-5clear.png';
 import block3ClearWebp from './images/block4-5clear.webp';
+import block3ClearMobile from './images/block4-5clear_mobile.png';
+import block3ClearMobileWebp from './images/block4-5clear_mobile.webp';
 
 import catLaptop from './images/cat_laptop.png';
 import catLaptopWebp from './images/cat_laptop.webp';
@@ -47,6 +57,10 @@ import block4Desktop from './images/block6_desktop.png';
 import block4DesktopWebp from './images/block6_desktop.webp';
 import block4Desktop2x from './images/block6_desktop@2x.png';
 import block4Desktop2xWebp from './images/block6_desktop@2x.webp';
+import block4Mobile from './images/block6_mobile.png';
+import block4MobileWebp from './images/block6_mobile.webp';
+import block4Mobile2x from './images/block6_mobile@2x.png';
+import block4Mobile2xWebp from './images/block6_mobile@2x.webp';
 
 import airship from './images/airship.png';
 import airshipWebp from './images/airship.webp';
@@ -212,6 +226,10 @@ export const NovacityLayout: React.FC = observer(() => {
 					desktop2x={block2LeftDesktop2x}
 					desktopWebp={block2LeftDesktopWebp}
 					desktopWebp2x={block2LeftDesktop2xWebp}
+					mobile={block2LeftMobile}
+					mobile2x={block2LeftMobile2x}
+					mobileWebp={block2LeftMobileWebp}
+					mobileWebp2x={block2LeftMobile2xWebp}
 				/>
 
 				<Image
@@ -222,6 +240,10 @@ export const NovacityLayout: React.FC = observer(() => {
 					desktop2x={block2RightDesktop2x}
 					desktopWebp={block2RightDesktopWebp}
 					desktopWebp2x={block2RightDesktop2xWebp}
+					mobile={block2RightMobile}
+					mobile2x={block2RightMobile2x}
+					mobileWebp={block2RightMobileWebp}
+					mobileWebp2x={block2RightMobile2xWebp}
 				/>
 
 				<Image
@@ -232,6 +254,8 @@ export const NovacityLayout: React.FC = observer(() => {
 					desktopWebp={block3DesktopWebp}
 					laptop={block3Clear}
 					laptopWebp={block3ClearWebp}
+					mobile={block3ClearMobile}
+					mobileWebp={block3ClearMobileWebp}
 				/>
 
 				{!isWatchWidth() &&
@@ -253,6 +277,10 @@ export const NovacityLayout: React.FC = observer(() => {
 						desktop2x={block4Desktop2x}
 						desktopWebp={block4DesktopWebp}
 						desktopWebp2x={block4Desktop2xWebp}
+						mobile={block4Mobile}
+						mobile2x={block4Mobile2x}
+						mobileWebp={block4MobileWebp}
+						mobileWebp2x={block4Mobile2xWebp}
 					/>
 
 				</div>
@@ -265,6 +293,10 @@ export const NovacityLayout: React.FC = observer(() => {
 					desktop2x={airship2x}
 					desktopWebp={airshipWebp}
 					desktopWebp2x={airship2xWebp}
+					mobile={airship}
+					mobile2x={airship}
+					mobileWebp={airshipWebp}
+					mobileWebp2x={airshipWebp}
 				/>
 				{!isWatchWidth() &&
 					<Image
@@ -275,6 +307,10 @@ export const NovacityLayout: React.FC = observer(() => {
 						desktop2x={flyingHouse2x}
 						desktopWebp={flyingHouseWebp}
 						desktopWebp2x={flyingHouse2xWebp}
+						mobile={flyingHouse}
+						mobile2x={flyingHouse}
+						mobileWebp={flyingHouseWebp}
+						mobileWebp2x={flyingHouseWebp}
 					/>
 				}
 				<Image
@@ -301,6 +337,10 @@ export const NovacityLayout: React.FC = observer(() => {
 					desktop2x={train2x}
 					desktopWebp={trainWebp}
 					desktopWebp2x={train2xWebp}
+					mobile={train}
+					mobile2x={train}
+					mobileWebp={trainWebp}
+					mobileWebp2x={trainWebp}
 				/>
 				{!isWatchWidth() &&
 					<>
