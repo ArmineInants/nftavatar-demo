@@ -9,7 +9,7 @@ import { isMobileWidth, isMobileOrTabletWidth } from 'utils/responsive';
 import { Controls } from './Controls/Controls';
 import styles from './SwiperComponent.module.scss';
 import cx from 'classnames';
-import { range } from 'lodash';
+import range from 'lodash/range';
 
 interface ISwiperProps {
 	slide: (i: number) => React.ReactNode;

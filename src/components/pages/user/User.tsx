@@ -1,7 +1,7 @@
 import React from 'react';
 import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
-import { range } from 'lodash';
+import range from 'lodash/range';
 
 import { Button } from 'components/common/buttons/Button/Button';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';

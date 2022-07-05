@@ -1,5 +1,5 @@
 import { makeObservable, observable } from 'mobx';
-import { get } from 'lodash';
+import get from 'lodash/get';
 
 import getWeb3 from 'web3/getWeb3';
 

@@ -4,7 +4,6 @@ import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import style from 'components/modals/twitter/ModalTwitter.module.scss';
 // import cx from 'classnames';
-// import { map, range } from 'lodash';
 // import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 // import { ReactComponent as Box } from 'static/images/AvatarBox.svg';
 import BG from './components/BG-image.png';

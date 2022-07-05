@@ -1,6 +1,6 @@
 import React from 'react';
 import cx from 'classnames';
-import { map } from 'lodash';
+import map from 'lodash/map';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { RoadmapStage } from 'components/pages/main/MainPreSale/Roadmap/RoadmapStage/RoadmapStage';

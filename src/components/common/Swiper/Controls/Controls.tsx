@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import cx from 'classnames';
 import { useSwiper } from 'swiper/react/swiper-react';
-import { range} from 'lodash';
+import range from 'lodash/range';
 
 import style from './Controls.module.scss';
 
