@@ -171,7 +171,6 @@ const isTokenExpired = (token: Token): boolean => {
  */
 const getTimestampFromToken = (token: Token): number | undefined => {
 	const decoded = jwtDecode(token) as { [key: string]: number };
-	console.log('decoded?.exp', decoded?.exp)
 
 	return decoded?.exp;
 };

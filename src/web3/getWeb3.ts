@@ -17,7 +17,10 @@ if (isMobileOrTablet()) {
 const providers = {
 	// Для Coinbase, Metamask, MathWallet
 	[EProviders.Common]: async () => {
-		return new Web3(window.ethereum);
+		// return new Web3(window.ethereum);
+		return import('web3').then((module) => {
+			return new module.default((window.ethereum));
+		});
 	},
 	[EProviders.WalletConnect]: async () => {
 		if (walletConnect) {
