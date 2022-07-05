@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, Suspense } from 'react';
 import { observer } from 'mobx-react-lite';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
+import { BackdropLoader } from 'components/common/Loader/BackdropLoader/BackdropLoader';
 
 import { isMobileOrTablet } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
@@ -10,9 +11,10 @@ import { controller } from 'controllers/RootController';
 import getCenterCoordinates from './getCenterCoordinates';
 import { ReactComponent as CollapseIcon } from './components/collapse.svg';
 import { ReactComponent as PlusIcon } from './components/plus.svg';
-import CustomScroll from './CustomScroll';
 import Wall from './Wall';
 import styles from './Graffiti.module.scss';
+
+const CustomScroll = React.lazy(() => import('./CustomScroll'));
 
 const Graffiti: React.FC = observer(() => {
   const { openAddGraffiti } = controller.registration;
@@ -43,9 +45,11 @@ const Graffiti: React.FC = observer(() => {
             <Wall />
           </div>
         ) : (
-          <CustomScroll>
-            <Wall />
-          </CustomScroll>
+          <Suspense fallback={<BackdropLoader />}>
+            <CustomScroll>
+              <Wall />
+            </CustomScroll>
+          </Suspense>
         )
       }
       <ConstrainedBox
