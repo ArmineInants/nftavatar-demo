@@ -1,5 +1,5 @@
 import en from 'constants/translationSource/en.json';
-import { get } from 'lodash';
+import get from 'lodash/get';
 import { ELang } from 'enum/lang';
 import { ITranslationData } from 'interfaces/translation/interfaceTranslationData';
 

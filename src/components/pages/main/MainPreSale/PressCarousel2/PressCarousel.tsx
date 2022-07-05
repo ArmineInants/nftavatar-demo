@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Autoplay, Navigation } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react/swiper-react';
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 import 'swiper/swiper-bundle.min.css';
 import 'swiper/swiper.min.css';
 import 'swiper/modules/navigation/navigation.min.css';

@@ -1,6 +1,6 @@
 import React from 'react';
 import cx from 'classnames';
-import { range } from 'lodash';
+import range from 'lodash/range';
 
 import { Button } from 'components/common/buttons/Button/Button';
 import { ReactComponent as ChevronIcon } from 'static/icons/Chevron_24.svg';

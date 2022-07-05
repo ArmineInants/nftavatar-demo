@@ -7,7 +7,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import cx from 'classnames';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { EWindowEvent } from 'enum/windowEvents';
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 import { MobileBurgerMenu } from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu';
 import { controller } from 'controllers/RootController';
 import { Socials, socialTypes } from 'components/common/Socials/Socials';

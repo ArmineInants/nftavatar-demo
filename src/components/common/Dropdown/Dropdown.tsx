@@ -3,7 +3,7 @@ import cx from 'classnames';
 import { Button, ButtonProps } from 'components/common/buttons/Button/Button';
 import { AngleBottomIcon } from 'components/common/icons/AngleBottomIcon';
 import style from 'components/common/Dropdown/Dropdown.module.scss';
-import { isUndefined } from 'lodash';
+import isUndefined from 'lodash/isUndefined';
 
 interface DropdownProps {
 	dropSide?: 'left' | 'right';

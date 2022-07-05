@@ -6,7 +6,10 @@ import style from 'components/pages/main/MainPreSale/SalePhases/SaleStageLine/Sa
 import { observer } from 'mobx-react-lite';
 import { SaleStage } from '../SaleStage/SaleStage';
 import { ESaleStageState, IPhaseStep } from 'controllers/presale/ReserveController';
-import { clamp, map, range, throttle } from 'lodash';
+import clamp from 'lodash/clamp';
+import map from 'lodash/map';
+import range from 'lodash/range';
+import throttle from 'lodash/throttle';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { isMobileOrTabletWidth } from 'utils/responsive';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';

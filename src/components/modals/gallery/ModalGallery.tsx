@@ -4,7 +4,8 @@ import { controller } from 'controllers/RootController';
 import { Modal } from 'components/common/modal/Modal';
 import style from 'components/modals/gallery/ModalGallery.module.scss';
 import cx from 'classnames';
-import { map, range } from 'lodash';
+import map from 'lodash/map';
+import range from 'lodash/range';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
 export const ModalGallery: React.FC = observer(() => {

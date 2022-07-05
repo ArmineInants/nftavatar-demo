@@ -9,7 +9,6 @@ import { StaticLayout } from 'components/pages/static/StaticLayout/StaticLayout'
 import { ERoute } from 'enum/route';
 import styles from 'components/pages/static/faq/Faq.module.scss';
 import { langService } from 'services/LangService';
-// import { map } from 'lodash';
 // import en from 'constants/translationSource/en.json';
 
 // type TFaq = {
