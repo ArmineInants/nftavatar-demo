@@ -58,10 +58,10 @@
                 height: 88px !important;
                 border-radius: 48px;
 
-
                 @include respond-to($mobile) {
                     width: 97px !important;
                     height: 60px !important;
+                    font-weight: 700;
                 }
 
                 .fullScreenIcon {
