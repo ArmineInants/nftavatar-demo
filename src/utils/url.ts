@@ -15,6 +15,12 @@ export const isLocal = () => {
 	);
 };
 
+export const isGoogleTranslate = () => {
+	return (
+		window.location.href.includes('.translate.goog')
+	);
+};
+
 export const getApiHost = (protocol: 'wss' | 'https'): string => {
 	if (isLocal()) {
 		let currentProtocol: string = protocol;
@@ -27,6 +33,11 @@ export const getApiHost = (protocol: 'wss' | 'https'): string => {
 		}
 		return `${currentProtocol}://${process.env.REACT_APP_API_HOSTNAME}`;
 	}
+
+	if (isGoogleTranslate()) {
+		return `${protocol}://api.thenovatar.com`;
+	}
+
 	const hostname = window.location.hostname;
 	return `${protocol}://api.${hostname}`;
 };
