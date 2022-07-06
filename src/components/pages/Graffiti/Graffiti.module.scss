@@ -28,7 +28,7 @@
         .controls {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: space-between;
 
             .addGraffiti {
                 width: 319px !important;
@@ -54,20 +54,24 @@
             }
 
             .backButton {
-                width: 72px !important;
-                height: 72px !important;
-                border-radius: 37px;
-                margin-left: 24px;
+                width: 168px !important;
+                height: 88px !important;
+                border-radius: 48px;
+
 
                 @include respond-to($mobile) {
-                    width: 60px !important;
+                    width: 97px !important;
                     height: 60px !important;
-                    margin-left: 16px;
                 }
 
                 .fullScreenIcon {
-                    width: 32px;
-                    height: 32px;
+                    width: 16px;
+                    height: 16px;
+                    margin-right: 4px;
+
+                    @include respond-to($mobile) {
+                        margin-right: 0;
+                    }
                 }
             }
         }
