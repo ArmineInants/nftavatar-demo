@@ -7,9 +7,12 @@ import { controller } from 'controllers/RootController';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
 import { isMobileOrTabletWidth } from 'utils/responsive';
+import { Timer } from '../../MainPreSale/MainScreen/Timer/Timer';
+import { viewportScrollTo } from 'utils/viewport';
 
 export const NovacityMainBlock: React.FC = () => {
 	const { scrollIntoView } = controller.home.appearingNovacity;
+	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
 	return (
 		<section className={style.section} id={'novacity-block1-section'}>
@@ -34,6 +37,18 @@ export const NovacityMainBlock: React.FC = () => {
 					>
 						Explore
 					</Button>
+					{!!isPresaleDateNotExpired &&
+						<div className={style.timerWrap} onClick={() => viewportScrollTo('avatar-reservation', 'smooth')}>
+							<Timer
+								title={''}
+								deadlineDate={presaleDate}
+								theme="darkBobble"
+								isReminderVisible={false}
+								noBackground
+								compact
+							/>
+						</div>
+					}
 				</div>
 			</ConstrainedBox>
 		</section>

@@ -756,8 +756,8 @@
     }
     @include respond-to($tablet) {
         transform: rotate(0deg);
-        height: 554px;
-        top: 361px;
+        height: 626px;
+        top: 295px;
         left: calc((100vw - 768px)/2 + 245px);
     }
     @include respond-to($mobile) {
