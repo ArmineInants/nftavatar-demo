@@ -21,7 +21,6 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 		isOpenedMenu,
 		setIsOpenedMenu,
 	} = controller.layout;
-	const { isRegistered, isInWishlist } = controller.currentUser;
 	const scrollTopRef = useRef(0);
 
 	const changeStylesWhenIsOnTop = throttle(() => {
@@ -65,7 +64,6 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 							className={style.logoOuther}
 							hoverPink
 							hiddenOnMobile
-							withWishlistText={isRegistered() && isInWishlist ? true : false}
 						/>
 						<div className={cx(style.navigationWrapper, 'hidden-tablet')}>
 							<Navigation />

@@ -76,19 +76,23 @@
 }
 
 .novacity-block1-section-appeared {
-    .title, p, button {
+    .title, p, button, .timerWrap {
         opacity: 1 !important;
     }
     .title {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
     }
-    p {
+    .textBlock p {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
         animation-delay: 0.2s;
     }
     button {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
         animation-delay: 0.4s;
+    }
+    .timerWrap {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both;
+        animation-delay: 0.6s;
     }
 }
 
@@ -97,13 +101,17 @@
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
         animation-delay: 0s;
     }
-    p {
+    .textBlock p {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
         animation-delay: 0.2s;
     }
     button {
         animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
         animation-delay: 0.4s;
+    }
+    .timerWrap {
+        animation: appearUp 2s cubic-bezier(.36,.07,.19,1) both, opacityOn 2s linear both;
+        animation-delay: 0.6s;
     }
 }
 

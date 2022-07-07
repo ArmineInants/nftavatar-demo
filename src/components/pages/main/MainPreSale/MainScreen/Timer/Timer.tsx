@@ -4,20 +4,11 @@ import style from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer.modu
 import { langService } from 'services/LangService';
 import { observer } from 'mobx-react-lite';
 import { useCountDown } from 'hooks/useCountDown';
+import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRightYellow.svg';
 
-import { controller } from 'controllers/RootController';
 import { GradientText } from 'components/common/GradientText/GradientText';
 
 import { AddCalendarReminder } from 'components/common/CalendarReminder/AddCalendarReminder';
-
-// const Dots: React.FC = () => {
-// 	return (
-// 		<div className={style.dots}>
-// 			<div className={style.dot} />
-// 			<div className={style.dot} />
-// 		</div>
-// 	);
-// };
 
 const ShadowWrapper: React.FC<{ noBackground?: boolean; compact?: boolean }> = ({
 	children,
@@ -48,6 +39,9 @@ const NumberAnimation: React.FC<{ number: number; maxValue: number }> = ({ numbe
 
 	return (
 		<div>
+			{/* <div className={style['move-up']}>
+				{number === maxValue - 1 ? '00' : addZero(number + 2)}
+			</div> */}
 			<div className={style['move-up']}>
 				{number === maxValue ? '00' : addZero(number + 1)}
 			</div>
@@ -78,13 +72,8 @@ export const Timer: React.FC<ITimer> = observer(
 		noBackground = false,
 		compact = false,
 	}) => {
-		const { isInWishlist, isRegistered } = controller.currentUser;
 
 		const updatedDeadlineDate = deadlineDate;
-		let time = '2:00';
-		if (isInWishlist && isRegistered()) {
-			time = '1:45';
-		}
 
 		const { days, hours, minutes, seconds, isTimeOver } = useCountDown(updatedDeadlineDate);
 		return (
@@ -100,10 +89,15 @@ export const Timer: React.FC<ITimer> = observer(
 					onClick={onClick}
 				>
 					{title && (
-						<div className={style.title}>
+						<div className={style.timerTitle}>
 							<div />
 							<p>{title}</p>
 							<div />
+						</div>
+					)}
+					{theme === 'darkBobble' && (
+						<div className={style.timerTitle}>
+							<p><span className={style.firstLine}>MINT STARTS ON</span><br className={'show-watch'} /><span className={style.yellowBtn}>July 13</span> to July 23 <ArrowIcon /></p>
 						</div>
 					)}
 					{showStage && (
@@ -184,23 +178,6 @@ export const Timer: React.FC<ITimer> = observer(
 							</span>
 						</div>
 					</div>
-					{(theme === 'bobble' || theme === 'darkBobble' || theme === 'bigBobble') && (
-						<div
-							className={cx(
-								style.bobbleTitleWrapper,
-								showStage && style.bobbleTitleWrapper__stageBobbleWrapper
-							)}
-						>
-							<div
-								className={cx(
-									style.bobbleTitle,
-									showStage && style.bobbleTitle__stageBobble
-								)}
-							>
-								{`February 27, ${time} PM EST`}
-							</div>
-						</div>
-					)}
 				</div>
 				{isReminderVisible && (
 					<AddCalendarReminder classStyle={showStage ? style.calendarStageStyle : ''} />

@@ -23,7 +23,6 @@ export class CurrentUserController {
 	isAuthorized = false;
 	isBlocked = false;
 	nickname: string | null = null;
-	isInWishlist = false;
 	userState: {
 		bought: number;
 		claimed: number;

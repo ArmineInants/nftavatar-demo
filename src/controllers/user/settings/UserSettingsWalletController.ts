@@ -41,7 +41,6 @@ export class UserSettingsWalletController {
 			if (this.root.currentUser.walletId === null) throw new Error('wallet ID is null');
 			await apiController.addToWishlist(email);
 			this.openCongratsWishlistModal();
-			this.root.currentUser.isInWishlist = true;
 		} catch (_) {
 			this.root.toast.makeToast('Incorrect email, please try again', 'error');
 			// return;
@@ -54,7 +53,6 @@ export class UserSettingsWalletController {
 		try {
 			if (this.root.currentUser.walletId === null) throw new Error('wallet ID is null');
 			await apiController.removeFromWishlist();
-			this.root.currentUser.isInWishlist = false;
 		} catch (_) {
 			this.root.toast.makeToast('Failed to disconnect', 'error');
 			return;
