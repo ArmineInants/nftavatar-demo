@@ -1,18 +1,18 @@
 import { getWeb3Type } from 'interfaces/web3';
 import { EProviders } from 'enum/web3';
 import { isProd } from 'utils/url';
-import { isMobileOrTablet } from 'utils/responsive';
+// import { isMobileOrTablet } from 'utils/responsive';
 import Web3 from 'web3';
 
 export const NETWORK_NAME = isProd() ? 'mainnet' : 'rinkeby';
 export const NETWORK_ID = isProd() ? 1 : 4;
 
-let walletConnect: any = null;
-if (isMobileOrTablet()) {
-	import('web3/providers/WalletConnect').then((resp) => {
-		walletConnect = resp;
-	});
-}
+// let walletConnect: any = null;
+// if (isMobileOrTablet()) {
+// 	import('web3/providers/WalletConnect').then((resp) => {
+// 		walletConnect = resp;
+// 	});
+// }
 
 const providers = {
 	// Для Coinbase, Metamask, MathWallet
@@ -23,9 +23,9 @@ const providers = {
 		});
 	},
 	[EProviders.WalletConnect]: async () => {
-		if (walletConnect) {
-			return walletConnect.connectToWalletConnect();
-		}
+		// if (walletConnect) {
+		// 	return walletConnect.connectToWalletConnect();
+		// }
 
 		return import(
 			/* webpackChunkName: "[WalletConnect]" */

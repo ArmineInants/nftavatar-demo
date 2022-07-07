@@ -9,7 +9,7 @@ import { isMobileOrTablet } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
 
 import getCenterCoordinates from './getCenterCoordinates';
-import { ReactComponent as CollapseIcon } from './components/collapse.svg';
+import { ReactComponent as ChevronIcon } from './components/chevron.svg';
 import { ReactComponent as PlusIcon } from './components/plus.svg';
 import Wall from './Wall';
 import styles from './Graffiti.module.scss';
@@ -57,6 +57,23 @@ const Graffiti: React.FC = observer(() => {
         boxClass={styles.controls}
       >
         <Button
+          classNames={[styles.backButton]}
+          elevation={false}
+          buttonType="dark-blue-transparent"
+          to="/"
+          icon={{
+            component: (
+              <ChevronIcon
+                className={styles.chevronIcon}
+              />
+            ),
+            side: 'left',
+            gap: 0,
+          }}
+        >
+          back
+        </Button>
+        <Button
           onClick={openAddGraffiti}
           classNames={[styles.addGraffiti]}
           elevation={false}
@@ -72,21 +89,6 @@ const Graffiti: React.FC = observer(() => {
         >
           add your graffiti
         </Button>
-        <Button
-          classNames={[styles.backButton]}
-          elevation={false}
-          buttonType="orange"
-          to="/"
-          icon={{
-            component: (
-              <CollapseIcon
-                className={styles.fullScreenIcon}
-              />
-            ),
-            side: 'left',
-            gap: 0,
-          }}
-        />
       </ConstrainedBox>
     </div>
   );
