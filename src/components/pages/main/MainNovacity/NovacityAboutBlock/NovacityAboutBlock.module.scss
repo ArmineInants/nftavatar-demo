@@ -17,6 +17,7 @@
     }
     @include respond-to($watch) {
         height: 710px;
+        padding: 0 12px;
     }
     .wrapper {
         position: relative;
