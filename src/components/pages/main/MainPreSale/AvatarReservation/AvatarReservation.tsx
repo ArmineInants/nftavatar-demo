@@ -60,8 +60,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
 	const { isPresaleDateNotExpired } = controller.home;
 
-	const { reserve, currentSale, reservationPending } =
-		controller.home.publicSaleController;
+	const { reserve, currentSale, reservationPending } = isPresaleDateNotExpired ? controller.home.reserveController : controller.home.publicSaleController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
@@ -87,11 +86,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	};
 
 	const onAvatarReserve = async () => {
-		if (isPresaleDateNotExpired) {
-			await controller.home.reserveController.reserve(reservedAvatarsCount);
-		} else {
-			await reserve(reservedAvatarsCount);
-		}
+		await reserve(reservedAvatarsCount);
 	};
 
 	// let props: any = {};
