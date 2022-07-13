@@ -3,7 +3,8 @@ import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 
 import style from './SwiperSemiConstrained.module.scss';
-import { map, range } from 'lodash';
+import range from 'lodash/range';
+import map from 'lodash/map';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 import { isMobileOrTabletWidth } from 'utils/responsive';

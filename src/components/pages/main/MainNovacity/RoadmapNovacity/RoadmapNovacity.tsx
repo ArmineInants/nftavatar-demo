@@ -38,7 +38,7 @@ const steps = {
 		id: 4,
 	},
 	5: {
-		description: 'Novatars’ world is not only about individual freedom - it is about artistic one. NovaCity will include a unique art space where talented artists exhibit their works.',
+		description: 'Novatars’ world is not only about individual freedom - it is about artistic one. NovatarCity will include a unique art space where talented artists exhibit their works.',
 		title: 'Novatar Art Space',
 		id: 5,
 	},
@@ -48,12 +48,12 @@ const steps = {
 		id: 6,
 	},
 	7: {
-		description: 'The Novacity was created as a utopian safe space for any digital identity. We are to develop this space further to achieve the genuine Web 3.0 experience.',
+		description: 'The NovatarCity was created as a utopian safe space for any digital identity. We are to develop this space further to achieve the genuine Web 3.0 experience.',
 		title: 'Vision',
 		id: 7,
 	},
 	8: {
-		description: 'NovaCity is to become tangible and to be experienced - in other words, to be a real Metaverse.',
+		description: 'NovatarCity is to become tangible and to be experienced - in other words, to be a real Metaverse.',
 		title: 'Metaverse',
 		id: 8,
 	},

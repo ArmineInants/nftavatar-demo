@@ -12,7 +12,9 @@ import calendar from 'static/icons/Socials/calendar.png';
 import RedditMiniIcon from './components/reddit-mini-icon.png';
 import ShieldMiniIcon from './components/shield-mini-icon.png';
 import { TWITTER_LINK } from 'constants/socials';
-import { map, range, throttle } from 'lodash';
+import map from 'lodash/map';
+import range from 'lodash/range';
+import throttle from 'lodash/throttle';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRight.svg';
 
 const pointsCount = 3;

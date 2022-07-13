@@ -1,4 +1,4 @@
-import { identity } from 'lodash';
+import identity from 'lodash/identity';
 
 export const genomeNumberToName = (type: number, genome: number): number => {
 	return genome;

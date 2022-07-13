@@ -76,10 +76,13 @@
             height: 395.91px;
             width: 165px;
             top: 723px;
-            left: 0;
+            left: -6px;
         }
         @include respond-to($watch) {
             top: 437px;
+            left: 0;
+            height: 398px;
+            width: 175px;
         }
     }
     .block1Right {
@@ -145,16 +148,16 @@
             left: calc((100vw - 768px)/2 - 351px);
         }
         @include respond-to($mobile) {
-            width: 419.38px;
-            height: 1236px;
-            left: -150px;
-            top: 1162px;
+            width: 312px;
+            height: 620px;
+            left: 0;
+            top: 1160px;
         }
         @include respond-to($watch) {
-            width: 417px;
-            height: 1125px;
-            left: -170px;
-            top: 1039px;
+            width: 272px;
+            top: 1032px;
+            left: -16px;
+            height: 540.5px;
         }
 
     }
@@ -183,16 +186,17 @@
             right: calc((100vw - 768px)/2 - 340px);
         }
         @include respond-to($mobile) {
-            width: 369px;
+            position: absolute;
+            width: 169px;
             height: 627px;
             top: 1110px;
-            right: -200px;
+            right: -8px;
         }
         @include respond-to($watch) {
-            width: 386.08px;
+            width: 185px;
             height: 657.15px;
             top: 1017px;
-            right: -190px;
+            right: 0px;
         }
     }
 
@@ -224,16 +228,16 @@
         }
         @include respond-to($mobile) {
             position: absolute;
-            width: 1891px;
+            width: 768px;
             height: 1517px;
             top: 1560px;
-            left: calc((100vw - 360px)/2 - 901px);
+            left: calc((100vw - 768px)/2);
         }
         @include respond-to($watch) {
-            width: 1538px;
+            width: 624.73px;
             height: 1234px;
             top: 1484px;
-            left: calc((100vw - 320px)/2 - 637px);
+            left: calc((100vw - 450px)/2);
         }
 
     }
@@ -315,16 +319,16 @@
         }
         @include respond-to($mobile) {
             position: absolute;
-            width: 1952.84px;
+            width: 768px;
             height: 892px;
             top: 2822px;
-            left: calc((100vw - 360px)/2 - 896px);
+            left: calc((100vw - 768px)/2);
         }
         @include respond-to($watch) {
-            width: 1485px;
+            width: 584px;
             height: 678.31px;
             top: 2524px;
-            left: calc((100vw - 320px)/2 - 614px);
+            left: calc((100vw - 584px)/2);
         }
     }
     
@@ -666,8 +670,8 @@
         flex-direction: column;
         justify-content: center;
         position: absolute;
-        bottom: 64px;
-        left: 15px;
+        bottom: 20px;
+        left: 64px;
         background: #463B9A;
         border-radius: 6px;
         padding: 0 40px 0 12px;
@@ -709,12 +713,20 @@
         &:after {
             content: '';
             position: absolute;
-            bottom: -4px;
-            left: 12px;
+            bottom: 16px;
+            left: -4px;
             background: #463B9A;
             transform: rotate(45deg);
             width: 10px;
             height: 10px;
+        }
+        @include respond-to($tablet) {
+            bottom: 64px;
+            left: 15px;
+            &:after {
+                bottom: -4px;
+                left: 12px;
+            }
         }
         @include respond-to($mobile) {
             padding: 12px 40px 13px 12px;
@@ -725,6 +737,7 @@
             padding: 12px 6px 13px 12px;
             left: 0;
             bottom: 50px;
+            width: 174px;
         }
     }
 
@@ -752,8 +765,8 @@
     }
     @include respond-to($tablet) {
         transform: rotate(0deg);
-        height: 554px;
-        top: 361px;
+        height: 626px;
+        top: 295px;
         left: calc((100vw - 768px)/2 + 245px);
     }
     @include respond-to($mobile) {

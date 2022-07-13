@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
-import { format } from 'date-fns';
 import { observer } from 'mobx-react-lite';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
@@ -11,19 +10,19 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 import Image from 'components/common/Image';
-import { numberWithSpaces } from 'utils/numbers';
-import { Timer } from '../MainScreen/Timer/Timer';
+// import { numberWithSpaces } from 'utils/numbers';
+// import { Timer } from '../MainScreen/Timer/Timer';
 
-import outlineIconDesk from './components/outline-desktop.svg';
-import outlineLiveIconDesk from './components/outline-live-dektop.svg';
-import outlineLiveIconTab from './components/outline-live-tablet.svg';
-import outlineLiveIconMob from './components/outline-live-mobile.svg';
+// import outlineIconDesk from './components/outline-desktop.svg';
+// import outlineLiveIconDesk from './components/outline-live-dektop.svg';
+// import outlineLiveIconTab from './components/outline-live-tablet.svg';
+// import outlineLiveIconMob from './components/outline-live-mobile.svg';
 import outlineFinishedIconDesk from './components/outline-finished-desktop.svg';
 import outlineFinishedIconTab from './components/outline-finished-tablet.svg';
 import outlineFinishedIconMob from './components/outline-finished-mobile.svg';
-import outlineIconTab from './components/outline-tablet.svg';
-import outlineIconMob from './components/outline-mobile.svg';
-import presaleAvatar from './components/presale-avatar.png';
+// import outlineIconTab from './components/outline-tablet.svg';
+// import outlineIconMob from './components/outline-mobile.svg';
+// import presaleAvatar from './components/presale-avatar.png';
 import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
@@ -31,9 +30,9 @@ import avatarsSoldIcon from './components/sold-avatars-mob.png';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
 import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
 import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
-import SoldImage from './components/sold-out.png';
-import SoldImageMob from './components/sold-out-mobile.png';
-import SoldImageTab from './components/sold-out-tablet.png';
+// import SoldImage from './components/sold-out.png';
+// import SoldImageMob from './components/sold-out-mobile.png';
+// import SoldImageTab from './components/sold-out-tablet.png';
 import { ReactComponent as Box } from './components/mini-box.svg';
 
 import reservationDesktop from './components/reservation_desktop.png';
@@ -59,18 +58,14 @@ interface AvatarReservationProps {
 
 export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({reserveBlockOnly = false, forNovacity = false}) => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const { isPresaleDateNotExpired, presaleDate } = controller.home;
+	const { isPresaleDateNotExpired } = controller.home;
 
-	const { reserve, currentSale, reservationPending, activePhase } =
-		controller.home.reserveController;
+	const { reserve, currentSale, reservationPending } = isPresaleDateNotExpired ? controller.home.reserveController : controller.home.publicSaleController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
 	const isRegistered = controller.currentUser.isRegistered();
-	const stageLeft = numberWithSpaces(currentSale.quantity);
-	const date = format(presaleDate, 'MMMM d');
-	const time = '12';
-	const isSoon = currentSale.isSoon;
+	// const stageLeft = numberWithSpaces(currentSale.quantity);
 
 	const maxCount = 5;
 	const avatarsLeft = maxCount - Number(userState.reserved);
@@ -91,45 +86,38 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	};
 
 	const onAvatarReserve = async () => {
-		if (isPresaleDateNotExpired) {
-			controller.toast.makeToast(isSoon
-				? 'The sales will start soon, stay tuned!'
-				: `Phase ${activePhase} start: ${date}, ${time} PM EST`, 'date'
-			);
-		} else {
-			await reserve(reservedAvatarsCount);
-		}
+		await reserve(reservedAvatarsCount);
 	};
 
-	let props: any = {};
-	switch (status) {
-		case ESaleStageState.Live: {
-			props = {
-				title: `Phase ${activePhase} Sales are`,
-				status: 'live',
-				outline: outlineLiveIconDesk,
-				outlineTablet: outlineLiveIconTab,
-				outlineMobile: outlineLiveIconMob,
-			};
-			break;
-		}
-		case ESaleStageState.Pending: {
-			props = {
-				title: 	`Phase ${activePhase} is`,
-				status: 'coming',
-				outline: outlineIconDesk,
-				outlineTablet: outlineIconTab,
-				outlineMobile: outlineIconMob,
-			};
-			break;
-		}
-		default:
-			break;
-	}
+	// let props: any = {};
+	// switch (status) {
+	// 	case ESaleStageState.Live: {
+	// 		props = {
+	// 			title: `Phase ${activePhase} Sales are`,
+	// 			status: 'live',
+	// 			outline: outlineLiveIconDesk,
+	// 			outlineTablet: outlineLiveIconTab,
+	// 			outlineMobile: outlineLiveIconMob,
+	// 		};
+	// 		break;
+	// 	}
+	// 	case ESaleStageState.Pending: {
+	// 		props = {
+	// 			title: 	`Phase ${activePhase} is`,
+	// 			status: 'coming',
+	// 			outline: outlineIconDesk,
+	// 			outlineTablet: outlineIconTab,
+	// 			outlineMobile: outlineIconMob,
+	// 		};
+	// 		break;
+	// 	}
+	// 	default:
+	// 		break;
+	// }
 
 	return (
 		<>
-			{!reserveBlockOnly &&
+			{/* {!reserveBlockOnly &&
 				<section
 					className={classNames(style.section, {
 						[style.finished]: status === ESaleStageState.SoldOut,
@@ -278,7 +266,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 						</div>
 					</ConstrainedBox>
 				</section>
-			}
+			} */}
 			<section id={'avatar-reservation'} className={classNames(style.reserveSection, forNovacity && style.reserveNovacitySection)}>
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.block}>
@@ -364,13 +352,13 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 										>
 											Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH
 										</Button>
-										<p className={style.novatarsLeft}>
+										{/* <p className={style.novatarsLeft}>
 											<span className={'accentText'}>{stageLeft} </span>
 											{isSoon
 												? 'Novatars will be available soon...'
 												: 'Novatars are available'
 											}
-										</p>
+										</p> */}
 									</>
 								) : (
 									<>

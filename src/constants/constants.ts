@@ -11,8 +11,8 @@ export const CURRENT_YEAR: string = new Date().getFullYear() + '';
 export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
-export const PRESALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
-// export const PRESALE_DATE = 164598840;
+// export const PRESALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
+export const PRESALE_DATE = 1658595600000;
 
 enum ESaleStageState {
 	Pending,
@@ -21,6 +21,7 @@ enum ESaleStageState {
 }
 
 export const PRESALE_AMOUNTS = 5;
+export const PUBLICSALE_AMOUNTS = 5;
 
 export const STAGING_CONFIG = {
 	1: {

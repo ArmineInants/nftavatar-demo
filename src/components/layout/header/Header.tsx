@@ -7,7 +7,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import cx from 'classnames';
 import { WindowHandler } from 'components/utils/WindowHandler/WindowHandler';
 import { EWindowEvent } from 'enum/windowEvents';
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 import { MobileBurgerMenu } from 'components/layout/header/MobileBurgerMenu/MobileBurgerMenu';
 import { controller } from 'controllers/RootController';
 import { Socials, socialTypes } from 'components/common/Socials/Socials';
@@ -21,7 +21,6 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 		isOpenedMenu,
 		setIsOpenedMenu,
 	} = controller.layout;
-	const { isRegistered, isInWishlist } = controller.currentUser;
 	const scrollTopRef = useRef(0);
 
 	const changeStylesWhenIsOnTop = throttle(() => {
@@ -65,7 +64,6 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 							className={style.logoOuther}
 							hoverPink
 							hiddenOnMobile
-							withWishlistText={isRegistered() && isInWishlist ? true : false}
 						/>
 						<div className={cx(style.navigationWrapper, 'hidden-tablet')}>
 							<Navigation />

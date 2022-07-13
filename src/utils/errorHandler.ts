@@ -1,6 +1,6 @@
 import { langService } from 'services/LangService';
 import { controller } from 'controllers/RootController';
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 
 const throttledInternetConnection = throttle(
 	() => {

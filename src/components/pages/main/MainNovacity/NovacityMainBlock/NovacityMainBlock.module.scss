@@ -12,8 +12,8 @@
         height: 712px;
     }
     @include respond-to($tablet) {
-        margin-top: 118px;
-        height: 668px;
+        margin-top: 76px;
+        height: 710px;
     }
     @include respond-to($mobile) {
         margin-top: 87px;
@@ -28,13 +28,13 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        margin-left: 94px;
-        max-width: 581px;
+        margin-left: 81px;
+        max-width: 600px;
         @include respond-to($laptop) {
-            margin-left: 66px;
+            margin-left: 46px;
         }
         @include respond-to($tablet) {
-            margin-left: 60px;
+            margin-left: 66px;
             max-width: 345px;
         }
         @include respond-to($mobile) {
@@ -45,21 +45,26 @@
         @include respond-to($watch) {
             max-width: 296px;
         }
-        .title, p, button {
+        .title, .textBlock p, button {
             opacity: 0;
         }
         
         .title {
-            letter-spacing: 0.25em;
             line-height: 70px;
             width: 100%;
             @include respond-to($tablet) {
-                letter-spacing: 0.1em;
+                font-size: 53px;
+                line-height: 60px;
+            }
+            @include respond-to($watch) {
+                font-size: 48px;
             }
         }
-        p {
+        .textBlock p {
             @include respond-to($tablet) {
                 font-size: 16px;
+                line-height: 24px;
+                margin-top: 3px;
             }
             @include respond-to($watch) {
                 font-size: 14px;
@@ -79,5 +84,26 @@
                 color: #221F5C;
             }
         }
+    }
+}
+
+.timerWrap {
+    opacity: 0;
+    margin-top: 28px;
+    margin-left: -26px;
+    @include respond-to($largeDesktop) {
+        margin-left: 0;
+    }
+    @include respond-to($laptop) {
+        margin-left: 0px;
+    }
+    @include respond-to($tablet) {
+        margin-top: 16px;
+    }
+    @include respond-to($mobile) {
+        margin-top: 83px;
+    }
+    @include respond-to($watch) {
+        margin-top: 12px;
     }
 }

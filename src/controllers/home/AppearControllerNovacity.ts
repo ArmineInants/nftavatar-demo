@@ -9,7 +9,7 @@ import styleBlock6 from 'components/pages/main/MainNovacity/RoadmapNovacity/Road
 import styleGraffitiWall from 'components/pages/main/MainNovacity/FixedFooter/GraffitiWall/GraffitiWall.module.scss';
 import styleSalesStatus from 'components/pages/main/MainNovacity/FixedFooter/SalesStatus/SalesStatus.module.scss';
 import { isMobileWidth } from 'utils/responsive';
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 
 const backgroundBlocks: any = {
 	block1Left: {ids: ['novacity-block1-left', 'graffityBtn'], pairBlockId: 'novacity-block1-right'},

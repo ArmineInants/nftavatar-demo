@@ -1,4 +1,4 @@
-import * as jwt from 'jsonwebtoken';
+import jws from 'jws';
 import { AxiosInstance, AxiosRequestConfig } from 'axios';
 import { controller } from 'controllers/RootController';
 
@@ -11,6 +11,24 @@ export interface IAuthTokens {
 	accessToken: Token;
 	refreshToken: Token;
 }
+
+const jwtDecode = (signature: string) => {
+	const decoded = jws.decode(signature);
+	if (!decoded) { return null; }
+	let payload = decoded.payload;
+
+	// try parse the payload
+	if (typeof payload === 'string') {
+		try {
+			const obj = JSON.parse(payload);
+			if(obj !== null && typeof obj === 'object') {
+				payload = obj;
+			}
+		} catch (e) { }
+	}
+
+	return payload;
+};
 
 // EXPORTS
 
@@ -152,7 +170,7 @@ const isTokenExpired = (token: Token): boolean => {
  * @returns {string} Unix timestamp
  */
 const getTimestampFromToken = (token: Token): number | undefined => {
-	const decoded = jwt.decode(token) as { [key: string]: number };
+	const decoded = jwtDecode(token) as { [key: string]: number };
 
 	return decoded?.exp;
 };

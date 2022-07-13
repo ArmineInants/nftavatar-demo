@@ -1,5 +1,5 @@
 import { makeObservable, observable } from 'mobx';
-import { get } from 'lodash';
+import get from 'lodash/get';
 
 import getWeb3 from 'web3/getWeb3';
 
@@ -105,6 +105,13 @@ class Web3Controller {
 				}
 			);
 		});
+
+
+	mintAvatars = (address: string, count: number) => {
+		return this.needInit(async () => {
+			return await this.executeMethod(this.avatarMarketContract, 'claim', [address, count]);
+		})
+	}
 
 	initProvider = async () => {
 		const providerFromLocalStorage = selectedProviderStorage.getProvider();

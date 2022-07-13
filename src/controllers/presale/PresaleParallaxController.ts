@@ -1,7 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { browserType } from '../../utils/browser';
 import { EBrowser } from '../../enum/browser';
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 
 export class PresaleLandingParallaxController {
 	parallaxEnabled = false;

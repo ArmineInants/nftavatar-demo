@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import cx from 'classnames';
 import { getMonth, getYear } from 'date-fns';
-import { range } from 'lodash';
+import range from 'lodash/range';
 
 import style from 'components/common/Calendar/CalendarHeader/CalendarHeader.module.scss';
 

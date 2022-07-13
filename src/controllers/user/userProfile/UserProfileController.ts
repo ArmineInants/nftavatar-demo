@@ -88,8 +88,8 @@ export class UserProfileController extends PageController {
 			this.userState = this.root.currentUser.userState;
 			this.isBlocked = this.root.currentUser.isBlocked;
 			this.walletId = walletId;
-			await this.root.home.reserveController.refresh();
-			this.userState.reserved = this.root.home.reserveController.userReservedItems.count;
+			await this.root.home.publicSaleController.refresh();
+			this.userState.reserved = this.root.home.publicSaleController.userReservedItems.count;
 
 			this.changePageStatus(EPageStatuses.SUCCESS);
 

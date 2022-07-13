@@ -335,11 +335,6 @@ export class ReservesController {
 			return;
 		}
 
-		if (this.root.home.isPresaleDateNotExpired) {
-			this.root.toast.makeToast('Reservation has not started', 'error');
-			return;
-		}
-
 		if (this.presale.left === undefined) return;
 
 		const { walletId } = this.root.currentUser;

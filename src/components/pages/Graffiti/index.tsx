@@ -1,18 +1,20 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, Suspense } from 'react';
 import { observer } from 'mobx-react-lite';
 
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { Button } from 'components/common/buttons/Button/Button';
+import { BackdropLoader } from 'components/common/Loader/BackdropLoader/BackdropLoader';
 
 import { isMobileOrTablet } from 'utils/responsive';
 import { controller } from 'controllers/RootController';
 
 import getCenterCoordinates from './getCenterCoordinates';
-import { ReactComponent as CollapseIcon } from './components/collapse.svg';
+import { ReactComponent as ChevronIcon } from './components/chevron.svg';
 import { ReactComponent as PlusIcon } from './components/plus.svg';
-import CustomScroll from './CustomScroll';
 import Wall from './Wall';
 import styles from './Graffiti.module.scss';
+
+const CustomScroll = React.lazy(() => import('./CustomScroll'));
 
 const Graffiti: React.FC = observer(() => {
   const { openAddGraffiti } = controller.registration;
@@ -43,15 +45,34 @@ const Graffiti: React.FC = observer(() => {
             <Wall />
           </div>
         ) : (
-          <CustomScroll>
-            <Wall />
-          </CustomScroll>
+          <Suspense fallback={<BackdropLoader />}>
+            <CustomScroll>
+              <Wall />
+            </CustomScroll>
+          </Suspense>
         )
       }
       <ConstrainedBox
         wrapperClass={styles.controlsWrapper}
         boxClass={styles.controls}
       >
+        <Button
+          classNames={[styles.backButton]}
+          elevation={false}
+          buttonType="dark-blue-transparent"
+          to="/"
+          icon={{
+            component: (
+              <ChevronIcon
+                className={styles.chevronIcon}
+              />
+            ),
+            side: 'left',
+            gap: 0,
+          }}
+        >
+          back
+        </Button>
         <Button
           onClick={openAddGraffiti}
           classNames={[styles.addGraffiti]}
@@ -68,21 +89,6 @@ const Graffiti: React.FC = observer(() => {
         >
           add your graffiti
         </Button>
-        <Button
-          classNames={[styles.backButton]}
-          elevation={false}
-          buttonType="orange"
-          to="/"
-          icon={{
-            component: (
-              <CollapseIcon
-                className={styles.fullScreenIcon}
-              />
-            ),
-            side: 'left',
-            gap: 0,
-          }}
-        />
       </ConstrainedBox>
     </div>
   );
