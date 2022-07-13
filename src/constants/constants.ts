@@ -21,6 +21,7 @@ enum ESaleStageState {
 }
 
 export const PRESALE_AMOUNTS = 5;
+export const PUBLICSALE_AMOUNTS = 5;
 
 export const STAGING_CONFIG = {
 	1: {

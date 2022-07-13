@@ -105,21 +105,21 @@ export class RootController {
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
 		makeAutoObservable(this);
-		this._setPresaleTestActions();
+		this._setPublicSaleTestActions();
 		// document.getElementById('warmupScreen')?.remove();
 	}
 
-	protected _setPresaleTestActions() {
-		(window as any).testPtesale = {
-			setPresaleTime: (minutes: number) =>
+	protected _setPublicSaleTestActions() {
+		(window as any).testsale = {
+			setTime: (minutes: number) =>
 				this.home.setPresaleDate(new Date().getTime() + (minutes || 0) * 60000),
 			setAmount: (left: number) => {
-				this.home.reserveController.presale.left = left;
-				this.home.reserveController.setFinals();
+				this.home.publicSaleController.publicsale.left = left;
+				this.home.publicSaleController.setFinals();
 			},
 			setPrice: (price: number) => {
-				this.home.reserveController.presale.price = price;
-				this.home.reserveController.setFinals();
+				this.home.publicSaleController.publicsale.price = price;
+				this.home.publicSaleController.setFinals();
 			},
 		};
 	}
@@ -185,7 +185,7 @@ export class RootController {
 		if (this.router.currentPage !== ERoute.Main) {
 			this.isGlobalLoading = true;
 		}
-		await this.home.reserveController.getPresales();
+		await this.home.publicSaleController.getPublicsales();
 		await this.fetchAppSettings();
 		await this.loadFonts();
 		this.reloadWindowIfNeeded();

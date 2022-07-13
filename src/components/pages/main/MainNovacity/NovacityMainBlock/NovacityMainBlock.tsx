@@ -9,8 +9,9 @@ import { Button } from 'components/common/buttons/Button/Button';
 import { isMobileOrTabletWidth } from 'utils/responsive';
 import { Timer } from '../../MainPreSale/MainScreen/Timer/Timer';
 import { viewportScrollTo } from 'utils/viewport';
+import { observer } from 'mobx-react-lite';
 
-export const NovacityMainBlock: React.FC = () => {
+export const NovacityMainBlock: React.FC = observer(() => {
 	const { scrollIntoView } = controller.home.appearingNovacity;
 	const { isPresaleDateNotExpired, presaleDate } = controller.home;
 
@@ -53,4 +54,4 @@ export const NovacityMainBlock: React.FC = () => {
 			</ConstrainedBox>
 		</section>
 	);
-};
+});

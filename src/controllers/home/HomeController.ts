@@ -9,6 +9,7 @@ import { PRESALE_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
 import { NovacityAppearController } from './AppearControllerNovacity';
 import { ModalTemplateController } from './ModalTemplateController';
+import { PublicSaleController } from 'controllers/publicSale/PublicSaleController';
 
 export class HomeController {
 	root: RootController;
@@ -19,6 +20,7 @@ export class HomeController {
 	// appearing: HomeAppearController;
 	appearingNovacity: NovacityAppearController;
 	reserveController: ReservesController;
+	publicSaleController: PublicSaleController;
 	// parallax: PresaleLandingParallaxController;
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
@@ -35,6 +37,7 @@ export class HomeController {
 		// this.appearing = new HomeAppearController();
 		this.appearingNovacity = new NovacityAppearController();
 		this.reserveController = new ReservesController(root);
+		this.publicSaleController = new PublicSaleController(root);
 
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
@@ -48,7 +51,7 @@ export class HomeController {
 		this.appearingNovacity.init();
 		// this.parallax.init();
 		if (!this.isPresaleDateNotExpired) {
-			this.root.home.reserveController.onArrive();
+			this.root.home.publicSaleController.onArrive();
 		}
 		const checkPresaleDateInterval = setInterval(() => {
 			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
@@ -58,7 +61,7 @@ export class HomeController {
 			async () => {
 				if (!this.isPresaleDateNotExpired) {
 					clearInterval(checkPresaleDateInterval);
-					await this.root.home.reserveController.onArrive();
+					await this.root.home.publicSaleController.onArrive();
 				}
 			}
 		);

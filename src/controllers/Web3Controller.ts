@@ -106,6 +106,13 @@ class Web3Controller {
 			);
 		});
 
+
+	mintAvatars = (address: string, count: number) => {
+		return this.needInit(async () => {
+			return await this.executeMethod(this.avatarMarketContract, 'claim', [address, count]);
+		})
+	}
+
 	initProvider = async () => {
 		const providerFromLocalStorage = selectedProviderStorage.getProvider();
 		const provider: EProviders | null = providerFromLocalStorage || this.selectedWeb3Provider;
