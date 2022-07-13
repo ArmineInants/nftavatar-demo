@@ -262,7 +262,7 @@ export class PublicSaleController {
 			
 			if (this.publicsale.left < 1) {
 				this.root.toast.makeToast(
-					this.publicsale.price === 0.19 ? 'There are no Novatars left in this sales round, stay tuned to get your Novatar in the next round coming soon!' : 'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
+					'There are no Novatars left in this sales phase, stay tuned to get your Novatar in the next round!',
 					'warning'
 				);
 				return;
