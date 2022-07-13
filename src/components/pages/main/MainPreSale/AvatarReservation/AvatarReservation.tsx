@@ -11,7 +11,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 import Image from 'components/common/Image';
-import { numberWithSpaces } from 'utils/numbers';
+// import { numberWithSpaces } from 'utils/numbers';
 // import { Timer } from '../MainScreen/Timer/Timer';
 
 // import outlineIconDesk from './components/outline-desktop.svg';
@@ -67,7 +67,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
 	const isRegistered = controller.currentUser.isRegistered();
-	const stageLeft = numberWithSpaces(currentSale.quantity);
+	// const stageLeft = numberWithSpaces(currentSale.quantity);
 	const date = format(presaleDate, 'MMMM d');
 	const time = '12';
 	const isSoon = currentSale.isSoon;
@@ -364,13 +364,13 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 										>
 											Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH
 										</Button>
-										<p className={style.novatarsLeft}>
+										{/* <p className={style.novatarsLeft}>
 											<span className={'accentText'}>{stageLeft} </span>
 											{isSoon
 												? 'Novatars will be available soon...'
 												: 'Novatars are available'
 											}
-										</p>
+										</p> */}
 									</>
 								) : (
 									<>
