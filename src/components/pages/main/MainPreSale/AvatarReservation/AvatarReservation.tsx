@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import classNames from 'classnames';
-import { format } from 'date-fns';
 import { observer } from 'mobx-react-lite';
 
 import style from 'components/pages/main/MainPreSale/AvatarReservation/AvatarReservation.module.scss';
@@ -59,7 +58,7 @@ interface AvatarReservationProps {
 
 export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({reserveBlockOnly = false, forNovacity = false}) => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const { isPresaleDateNotExpired, presaleDate } = controller.home;
+	const { isPresaleDateNotExpired } = controller.home;
 
 	const { reserve, currentSale, reservationPending } =
 		controller.home.publicSaleController;
@@ -68,9 +67,6 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	const status = currentSale.state;
 	const isRegistered = controller.currentUser.isRegistered();
 	// const stageLeft = numberWithSpaces(currentSale.quantity);
-	const date = format(presaleDate, 'MMMM d');
-	const time = '12';
-	const isSoon = currentSale.isSoon;
 
 	const maxCount = 5;
 	const avatarsLeft = maxCount - Number(userState.reserved);
@@ -92,10 +88,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 
 	const onAvatarReserve = async () => {
 		if (isPresaleDateNotExpired) {
-			controller.toast.makeToast(isSoon
-				? 'The sales will start soon, stay tuned!'
-				: `Mint start: ${date}, ${time} PM EST`, 'date'
-			);
+			await controller.home.reserveController.reserve(reservedAvatarsCount);
 		} else {
 			await reserve(reservedAvatarsCount);
 		}
