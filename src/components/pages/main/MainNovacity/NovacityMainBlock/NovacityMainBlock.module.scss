@@ -88,16 +88,18 @@
 .timerWrap {
     opacity: 0;
     margin-top: 28px;
-    margin-left: 40px;
+    margin-left: -26px;
     @include respond-to($largeDesktop) {
         margin-left: 0;
     }
     @include respond-to($laptop) {
-        margin-left: 66px;
+        margin-left: 0px;
     }
     @include respond-to($tablet) {
-        margin-left: 0px;
         margin-top: 16px;
+    }
+    @include respond-to($mobile) {
+        margin-top: 83px;
     }
     @include respond-to($watch) {
         margin-top: 12px;
