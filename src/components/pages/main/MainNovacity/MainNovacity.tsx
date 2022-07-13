@@ -6,7 +6,7 @@ import { AvatarReservation } from '../MainPreSale/AvatarReservation/AvatarReserv
 import { Gens } from '../MainPreSale/Gens/Gens';
 import { NovacityMainBlock } from './NovacityMainBlock/NovacityMainBlock';
 import { NovacityAboutBlock } from './NovacityAboutBlock/NovacityAboutBlock';
-import { RoadmapNovacity } from './RoadmapNovacity/RoadmapNovacity';
+import { Roadmap } from './RoadmapNovacity/RoadmapNovacity';
 import { WhoAreNovatars } from './WhoAreNovatars/WhoAreNovatars';
 import { FixedFooter } from './FixedFooter/FixedFooter';
 import { NovacityLayout } from './layout/NovacityLayout';
@@ -21,7 +21,7 @@ export const MainNovacity: React.FC = () => {
 			<WhoAreNovatars />
 			<Gens forNovacity />
 			<AvatarReservation reserveBlockOnly forNovacity />
-			<RoadmapNovacity />
+			<Roadmap />
 			<FixedFooter />
 			<Footer
 				transparent

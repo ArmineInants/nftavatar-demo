@@ -2,109 +2,280 @@
 @import "src/styles/common/variables";
 @import '../layout/NovacityLayoutAnimations.module.scss';
 
-.section6 {
+.roadmap {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 100px;
+    position: relative;
+    //height: 2428px;
+    //height: 2174px;
+    //height: 2174px;
+    //height: 1700px;
+
+    .title {
+        position: relative;
+        font-weight: 700;
+        font-size: 96px;
+        line-height: 100px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+
+        @include respond-to($laptop) {
+            font-size: 48px;
+            line-height: 50px;
+        }
+
+        @include respond-to($tablet) {
+            font-size: 56px;
+            line-height: 60px;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+        @include respond-to($watch) {
+            font-size: 34px;
+            line-height: 48px;
+        }
+    }
 
     .wrapper {
-        position: relative;
+        z-index: 2;
 
-        @include respond-to($mobile) {
-            width: 100%;
-            display: block;
-            padding: 20px 16px;
-            overflow-x: scroll;
-            overflow-y: hidden;
-            -webkit-overflow-scrolling: touch;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
-        }
-    }
-
-    .content {
-        display: grid;
-        grid-template-columns: repeat(4, 264px);
-        grid-template-rows: auto;
-        column-gap: 24px;
-        row-gap: 24px;
-        @include respond-to($laptop) {
-            grid-template-columns: repeat(4, 236px);
-        }
         @include respond-to($tablet) {
-            grid-template-columns: 1fr 1fr;
+            font-size: 56px;
+            line-height: 60px;
         }
+
         @include respond-to($mobile) {
-            grid-template-columns: repeat(9, 242px);
-            .fakeColumn {
-                width: 1px !important;
+            font-size: 44px;
+            line-height: 48px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+
+            & > div {
+                //max-width: 397px;
+
+                @include respond-to($moreThanTablet) {
+                    &:first-child {
+                        flex-direction: column-reverse;
+
+                        & > div:first-child {
+                            margin-top: 16px;
+                        }
+
+                        & > div:last-child  {
+                            margin-left: 0;
+
+                            &::after {
+                                top: unset;
+                                left: 0;
+                                right: 0;
+                                bottom: -6px;
+                                margin: 0 auto;
+                            }
+                        }
+                    }
+
+                    &:nth-child(4) {
+                        flex-direction: column-reverse;
+                        max-width: 425px;
+                        margin-top: 72px;
+
+                        & > div:first-child {
+                            margin-top: 16px;
+                        }
+
+                        & > div:last-child  {
+                            margin-left: 0;
+
+                            &::after {
+                                top: unset;
+                                left: 0;
+                                right: 0;
+                                bottom: -6px;
+                                margin: 0 auto;
+                            }
+                        }
+                    }
+
+                    &:nth-child(n + 5) {
+                        max-width: 425px;
+                        flex-direction: row-reverse;
+
+                        & > div:last-child  {
+                            margin-right: 16px;
+
+                            &::after {
+                                left: unset;
+                                right: -6px;
+                            }
+                        }
+                    }
+
+                    &:nth-child(2) {
+                        margin-top: 72px;
+                    }
+
+                    &:nth-child(3) {
+                        margin-top: 100px;
+                    }
+
+                    &:nth-child(5) {
+                        margin-top: 68px;
+                    }
+
+                    &:nth-child(6) {
+                        margin-top: 59px;
+                    }
+
+                    &:nth-child(7) {
+                        margin-top: 40px;
+                    }
+
+                    &:nth-child(8) {
+                        margin-top: 56px;
+                    }
+
+                    &:nth-child(9) {
+                        margin-top: 79px;
+                    }
+                }
+
+
+                @include respond-to($tablet) {
+                    &:nth-child(n + 5) {
+                        flex-direction: row-reverse;
+
+                        & > div:last-child  {
+                            margin-right: 16px;
+
+                            &::after {
+                                left: unset;
+                                right: -6px;
+                            }
+                        }
+                    }
+
+                    &:nth-child(1) {
+                        margin-left: 43px;
+
+                        & > div:last-child {
+                            max-width: 567px;
+                        }
+                    }
+
+                    &:nth-child(2) {
+                        margin-top: 51px;
+                        margin-left: 139px;
+
+                        & > div:last-child {
+                            max-width: 516px;
+                        }
+                    }
+
+                    &:nth-child(3) {
+                        margin-top: 31px;
+                        margin-left: 181px;
+
+                        & > div:last-child {
+                            max-width: 453px;
+                        }
+                    }
+
+                    &:nth-child(4) {
+                        margin-top: 42px;
+                        margin-left: 226px;
+
+                        & > div:last-child {
+                            max-width: 428px;
+                        }
+                    }
+
+                    &:nth-child(5) {
+                        margin-top: 34px;
+                        margin-left: 181px;
+
+                        & > div:last-child {
+                            max-width: 425px;
+                        }
+                    }
+
+                    &:nth-child(6) {
+                        margin-top: 37px;
+                        margin-left: 227px;
+
+                        & > div:last-child {
+                            max-width: 425px;
+                        }
+                    }
+
+                    &:nth-child(7) {
+                        margin-top: 37px;
+                        margin-left: 230px;
+
+                        & > div:last-child {
+                            max-width: 425px;
+                        }
+                    }
+
+                    &:nth-child(8) {
+                        margin-top: 28px;
+                        //margin-left: 281px;
+
+                        & > div:last-child {
+                            max-width: 381px;
+                        }
+                    }
+
+                    &:nth-child(9) {
+                        margin-top: 29px;
+                        //margin-left: 540px;
+                    }
+                }
+
+                @include respond-to($mobile) {
+                    margin-left: 13px;
+                    margin-top: 16px;
+                    max-width: unset;
+                }
             }
         }
     }
 
-    .header {
-        .icon {
-            position: absolute;
-            right: -56.5px;
-            top: -27px;
-            width: 47px;
-            @include respond-to($laptop) {
-                width: 27px;
-                right: -34px;
-                top: -14px;
-            }
-            @include respond-to($tablet) {
-                width: 32px;
-                right: -39.5px;
-                top: -18px;
-            }
-            @include respond-to($mobile) {
-                width: 27px;
-                right: -34px;
-                top: -14px;
-            }
-            @include respond-to($watch) {
-                top: -12px;
-            }
+    .background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        z-index: 1;
+        object-fit: cover;
+
+        @include respond-to($largeDesktop) {
+        //    width: 2656px;
+        //    height: 2428px;
         }
-        
-        .title {
-            position: relative;
-            font-weight: 700;
-            font-size: 96px;
-            line-height: 100px;
-            text-align: center;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            margin-bottom: 48px;
 
-            @include respond-to($laptop) {
-                font-size: 48px;
-                line-height: 50px;
-                margin-bottom: 21px;
-            }
+        @include respond-to($desktop) {
+            //width: 2656px;
+            //height: 2174px;
+        }
 
-            @include respond-to($tablet) {
-                font-size: 56px;
-                line-height: 60px;
-                margin-bottom: 40px;
-            }
+        @include respond-to($tablet) {
+            //width: 2656px;
+            //height: 1700px;
+        }
 
-            @include respond-to($mobile) {
-                font-size: 44px;
-                line-height: 48px;
-                margin-bottom: 4px;
-            }
-            @include respond-to($watch) {
-                font-size: 34px;
-                line-height: 48px;
-                margin-bottom: 0px;
-            }
+        @include respond-to($mobile) {
+            //width: 1140px;
+            //height: 1430px;
         }
     }
 }
