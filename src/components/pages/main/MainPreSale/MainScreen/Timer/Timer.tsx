@@ -41,9 +41,6 @@ const NumberAnimation: React.FC<{ number: number; maxValue: number }> = ({ numbe
 
 	return (
 		<div>
-			{/* <div className={style['move-up']}>
-				{number === maxValue - 1 ? '00' : addZero(number + 2)}
-			</div> */}
 			<div className={style['move-up']}>
 				{number === maxValue ? '00' : addZero(number + 1)}
 			</div>
