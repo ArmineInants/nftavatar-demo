@@ -412,12 +412,17 @@
             }
         }
         @include respond-to($watch) {
-            padding: 14px 6px 12px;
-            width: 161px;
-            height: 160px;
+            padding: 10px 6px 10px;
+            width: 191px;
+            height: 138px;
             .timerTitle {
                 p {
                     display: block;
+                    svg {
+                        margin-left: 1.5px;
+                        position: relative;
+                        top: 3px;
+                    }
                 }
                 & * {
                     font-size: 14px;
@@ -426,23 +431,23 @@
             }
             .firstLine {
                 margin-bottom: 14px;
+                margin-left: 0;
             }
             .yellowBtn {
-                margin-left: 0;
-                margin-right: 6px;
+                margin-left: 6px;
                 padding: 1.5px 3px;
                 border-radius: 35px;
             }
             .timer {
-                margin-top: 6px;
+                margin-top: 4px;
                 flex-wrap: wrap;
-                justify-content: space-between;
+                justify-content: center;
                 .number {
                     margin-right: 0px;
                     font-size: 15px;
                     line-height: 14px;
                     height: auto;
-                    width: 47%;
+                    width: 37%;
                     & > *:first-child {
                         height: 20px;
                         font-size: 15px;

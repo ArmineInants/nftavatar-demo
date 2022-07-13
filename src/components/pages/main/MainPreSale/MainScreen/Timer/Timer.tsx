@@ -97,7 +97,7 @@ export const Timer: React.FC<ITimer> = observer(
 					)}
 					{theme === 'darkBobble' && (
 						<div className={style.timerTitle}>
-							<p><span className={style.firstLine}>MINT STARTS ON</span><br className={'show-watch'} /><span className={style.yellowBtn}>July 13</span> <ArrowIcon /></p>
+							<p><span className={style.firstLine}>MINT STARTS ON</span><span className={style.yellowBtn}>July 13</span> <ArrowIcon /></p>
 						</div>
 					)}
 					{showStage && (

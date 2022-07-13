@@ -12,7 +12,7 @@ export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
 // export const PRESALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
-export const PRESALE_DATE = 1659124800000;
+export const PRESALE_DATE = 1658595600000;
 
 enum ESaleStageState {
 	Pending,
