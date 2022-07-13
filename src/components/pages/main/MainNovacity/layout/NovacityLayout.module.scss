@@ -670,8 +670,8 @@
         flex-direction: column;
         justify-content: center;
         position: absolute;
-        bottom: 64px;
-        left: 15px;
+        bottom: 20px;
+        left: 64px;
         background: #463B9A;
         border-radius: 6px;
         padding: 0 40px 0 12px;
@@ -713,12 +713,20 @@
         &:after {
             content: '';
             position: absolute;
-            bottom: -4px;
-            left: 12px;
+            bottom: 16px;
+            left: -4px;
             background: #463B9A;
             transform: rotate(45deg);
             width: 10px;
             height: 10px;
+        }
+        @include respond-to($tablet) {
+            bottom: 64px;
+            left: 15px;
+            &:after {
+                bottom: -4px;
+                left: 12px;
+            }
         }
         @include respond-to($mobile) {
             padding: 12px 40px 13px 12px;
@@ -729,6 +737,7 @@
             padding: 12px 6px 13px 12px;
             left: 0;
             bottom: 50px;
+            width: 174px;
         }
     }
 

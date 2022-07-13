@@ -96,6 +96,7 @@ export class PublicSaleController {
 	setFinals = () => {
 		if (!this.root.home.isPresaleDateNotExpired) {
 			this.currentSale.state = this.publicsale.left ? ESaleStageState.Live : ESaleStageState.SoldOut;
+			this.currentSale.price = this.publicsale.price || 0;
 		}
 	};
 
