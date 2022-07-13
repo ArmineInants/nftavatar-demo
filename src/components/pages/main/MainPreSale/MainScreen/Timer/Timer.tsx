@@ -5,10 +5,12 @@ import { langService } from 'services/LangService';
 import { observer } from 'mobx-react-lite';
 import { useCountDown } from 'hooks/useCountDown';
 import { ReactComponent as ArrowIcon } from 'static/icons/ArrowRightYellow.svg';
+import { formatDate } from 'utils/formatDate';
 
 import { GradientText } from 'components/common/GradientText/GradientText';
 
 import { AddCalendarReminder } from 'components/common/CalendarReminder/AddCalendarReminder';
+import { controller } from 'controllers/RootController';
 
 const ShadowWrapper: React.FC<{ noBackground?: boolean; compact?: boolean }> = ({
 	children,
@@ -97,7 +99,7 @@ export const Timer: React.FC<ITimer> = observer(
 					)}
 					{theme === 'darkBobble' && (
 						<div className={style.timerTitle}>
-							<p><span className={style.firstLine}>MINT STARTS ON</span><span className={style.yellowBtn}>July 13</span> <ArrowIcon /></p>
+							<p><span className={style.firstLine}>MINT STARTS ON</span><span className={style.yellowBtn}>{formatDate(controller.home.presaleDate, 'MMMM d')}</span> <ArrowIcon /></p>
 						</div>
 					)}
 					{showStage && (
