@@ -3,240 +3,118 @@
 @import "src/styles/common/font-colors";
 @import "src/styles/common/animations";
 
-.phaseOuter {
-    position: relative;
-    .image {
-        position: absolute;
-        width: 247px;
-        top: -168px;
-        left: -11px;
-        z-index: 3;
-        @include respond-to($laptop) {
-            width: 171px;
-            top: -82px;
-            left: -6px;
+.roadmapStage {
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease-in;
+    //position: relative;
+
+    .number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(34, 27, 88, 0.92);
+        border: 3px solid #ffc404;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 24px;
+        font-family: $fontFamilySecond;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 24px;
+        letter-spacing: 0.01em;
+        color: #fff;
+
+        @include respond-to($mobile) {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 16px;
+            font-size: 16px;
+            line-height: 16px;
         }
     }
-    .phase {
-        display: flex;
-        flex-direction: column;
+
+    .contentWrapper {
+        padding: 4px;
         position: relative;
-        height: 276px;
-        background-color: rgba(255, 255, 255, 0.1);
-        box-shadow: inset 4px 4px 220px rgba(101, 179, 247, 0.25), inset 4px 4px 52px rgba(101, 179, 247, 0.25);
-        // backdrop-filter: blur(8px);
-        border-radius: 20px;
-        padding: 32px;
-        justify-content: flex-end;
-        align-items: flex-start;
-        text-align: left;
-        cursor: pointer;
-    
-        .number {
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #FFC404;
-            width: 56px;
-            height: 56px;
-            font-weight: 700;
-            font-size: 24px;
-            line-height: 26px;
-            text-align: center;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            color: #FFFFFF;
-        }
-    
+        margin-left: 15px;
+        border-radius: 6px;
+        transition: box-shadow 0.3s ease-in;
+        background: #463b9a;
+
         .content {
-    
+            background-color: #463b9a;
+            border-radius: 6px;
+            padding: 20px;
+            color: #fff;
+            text-align: left !important;
+            transition: all 0.3s ease-in;
+
             .title {
+                display: flex;
+                align-items: center;
                 font-weight: 700;
                 font-size: 24px;
                 line-height: 26px;
                 letter-spacing: 0.02em;
                 text-transform: uppercase;
+
+
+                .icon {
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 24px;
+                    margin-right: 12px;
+
+                    @include respond-to($tablet) {
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 16px;
+                    }
+                }
             }
-    
+
             .description {
-                display: none;
-                opacity: 0;
-                font-family: 'Inter';
+                margin-top: 8px;
+                font-weight: 400;
                 font-size: 14px;
                 line-height: 24px;
                 letter-spacing: 0.01em;
-                color: white;
-                margin-top: 8px;
             }
         }
-    }
-    @include respond-to($moreThanMobile) {
-        &:hover {
-            .phase {
-                animation: widthOnHover 0.2s linear both;
-                z-index: 2;
-                backdrop-filter: blur(25px);
-                position: relative;
-                &.mozilaFix::after {
-                    background-color: #5c619e;
-                    box-shadow: inset 0 0 2000px rgba(#5c619e, 0.4);
-                    opacity: 0.9;
-                    content: '';
-                    filter: blur(10px);
-                    position: absolute;
-                    inset: 10px;
-                    z-index: -1;
-                    border-radius: 20px;
-                    overflow: hidden;
-                }
-                .content {
-                    .title {
-                        animation: opacityOn 0.2s linear both;
-                        animation-delay: 0.2s;
-                    }
-                    .description {
-                        display: block;
-                        animation: opacityOn 0.2s linear both;
-                        animation-delay: 0.2s;
-                    }
-                }
-                &:before {
-                    content: "";
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    border-radius: 20px; 
-                    border: 3px solid transparent;
-                    background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
-                    -webkit-mask:
-                    linear-gradient(#fff 0 0) padding-box, 
-                    linear-gradient(#fff 0 0);
-                    -webkit-mask-composite: xor;
-                    mask-composite: exclude;
-                }
-                .number {
-                    background: #FFC404;
-                    color: #221F5C;
-                }
 
-            }
-            &:nth-child(4n) {
-                .phase {
-                    animation: transformLastColumn 0.2s linear both;
-                }
-            }
-            @include respond-to($laptop) {
-                &:nth-child(4n) {
-                    .phase {
-                        animation: transformLastColumnLaptop 0.2s linear both
-                    }
-                }
-            }
-            @include respond-to($tablet) {
-                &:nth-child(2n) {
-                    .phase {
-                        animation: transformLastColumnTablet 0.2s linear both
-                    }
-                }
-            }
-        }
-    }
-    .phaseActive {
-        color: #FFFFFF;
-        width: 328px;
-        height: 460px;
-        backdrop-filter: blur(25px);
-        &.mozilaFix::after {
-            background-color: #2a2d5a;
-            opacity: 0.8;
-            content: '';
-            filter: blur(10px);
-            position: absolute;
-            inset: 10px;
-            z-index: -1;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-        @include respond-to($watch) {
-            width: 288px;
-            height: 460px;
-        }
-        .content {
-            .description {
-                display: block;
-                opacity: 1;
-                max-width: 227px;
-            }
-        }
-        &:before {
+        &::after {
             content: "";
             position: absolute;
             top: 0;
-            left: 0;
-            right: 0;
             bottom: 0;
-            border-radius: 20px; 
-            border: 3px solid transparent;
-            background: linear-gradient(180deg,rgba(255, 196, 4, 1),rgba(255, 196, 4, 0.15)) border-box;
-            -webkit-mask:
-            linear-gradient(#fff 0 0) padding-box, 
-            linear-gradient(#fff 0 0);
-            -webkit-mask-composite: destination-out;
-            mask-composite: exclude;
+            left: -6px;
+            width: 13px;
+            height: 13px;
+            transform: rotate(45deg);
+            background-color: #463b9a;
+            margin: auto 0;
+            z-index: -1;
         }
+    }
+
+    &:hover {
+        cursor: pointer;
+
         .number {
-            background: #FFC404;
-            color: #221F5C;
+            background-color: #ffc404;
+            color: #221f5c;
         }
-    }
-}
 
+        .contentWrapper {
+            box-shadow: 0 0 35px rgba(255, 196, 4, 0.59);
+            background: linear-gradient(180deg, #D51FC7 0%, #FFC404 73.44%);
 
-
-@keyframes widthOnHover {
-    0% {
-        width: 100%;
-    }
-    100% {
-        width: calc(200% + 24px);
-    }
-}
-
-@keyframes transformLastColumn {
-    0% {
-        width: 100%;
-        left: 0;
-    }
-    100% {
-        width: calc(200% + 24px);
-        left: -288px;
-    }
-}
-
-@keyframes transformLastColumnLaptop {
-    0% {
-        left: 0;
-        width: 100%;
-    }
-    100% {
-        width: calc(200% + 24px);
-        left: -260px;
-    }
-}
-
-@keyframes transformLastColumnTablet {
-    0% {
-        width: 100%;
-        left: 0;
-    }
-    100% {
-        width: calc(200% + 24px);
-        left: -356px;
+            .content {
+                background-color: rgba(34, 27, 88, 0.92);
+            }
+        }
     }
 }
