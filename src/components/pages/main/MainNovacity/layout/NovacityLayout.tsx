@@ -380,7 +380,7 @@ export const NovacityLayout: React.FC = observer(() => {
 				/>
 				{!!isOpenedTooltip && localStorage.getItem('graffity-wall-btn') !== 'true' &&
 					<div className={styles.tooltip}>
-						<p>GRAFFITY WALL</p>
+						<p>GRAFFITI WALL</p>
 						<p>Try to add your nickname!</p>
 						<button
 							onClick={() => {

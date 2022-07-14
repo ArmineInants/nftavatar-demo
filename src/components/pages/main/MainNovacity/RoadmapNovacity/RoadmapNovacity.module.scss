@@ -2,109 +2,467 @@
 @import "src/styles/common/variables";
 @import '../layout/NovacityLayoutAnimations.module.scss';
 
-.section6 {
+.roadmap {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 100px;
+    position: relative;
+    //height: 2428px;
+    //height: 2174px;
+    //height: 2174px;
+    //height: 1700px;
+
+    .title {
+        position: relative;
+        font-weight: 700;
+        font-size: 96px;
+        line-height: 100px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+
+        @include respond-to($laptop) {
+            font-size: 48px;
+            line-height: 50px;
+        }
+
+        @include respond-to($tablet) {
+            font-size: 56px;
+            line-height: 60px;
+        }
+
+        @include respond-to($mobile) {
+            font-size: 44px;
+            line-height: 48px;
+        }
+        @include respond-to($watch) {
+            font-size: 34px;
+            line-height: 48px;
+        }
+    }
 
     .wrapper {
-        position: relative;
+        z-index: 2;
 
-        @include respond-to($mobile) {
-            width: 100%;
-            display: block;
-            padding: 20px 16px;
-            overflow-x: scroll;
-            overflow-y: hidden;
-            -webkit-overflow-scrolling: touch;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
-        }
-    }
-
-    .content {
-        display: grid;
-        grid-template-columns: repeat(4, 264px);
-        grid-template-rows: auto;
-        column-gap: 24px;
-        row-gap: 24px;
-        @include respond-to($laptop) {
-            grid-template-columns: repeat(4, 236px);
-        }
         @include respond-to($tablet) {
-            grid-template-columns: 1fr 1fr;
+            font-size: 56px;
+            line-height: 60px;
         }
+
         @include respond-to($mobile) {
-            grid-template-columns: repeat(9, 242px);
-            .fakeColumn {
-                width: 1px !important;
+            font-size: 44px;
+            line-height: 48px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+
+            & > div {
+                //max-width: 397px;
+                width: max-content;
+                position: relative;
+                
+                @include respond-to($moreThanTablet) {
+                    & > div:last-child  {
+                        width: 425px;
+                    }
+                    &:first-child {
+                        flex-direction: column-reverse;
+                        left: 2.5px;
+                        margin-top: 140px;
+
+                        & > div:first-child {
+                            margin-top: 16px;
+                        }
+
+                        & > div:last-child  {
+                            margin-left: 0;
+                            width: 397px;
+
+                            &::after {
+                                top: unset;
+                                left: 0;
+                                right: 0;
+                                bottom: -6px;
+                                margin: 0 auto;
+                            }
+                        }
+                    }
+
+                    &:nth-child(4) {
+                        flex-direction: column-reverse;
+                        margin-top: 77px;
+                        left: 21.7%;
+
+                        & > div:first-child {
+                            margin-top: 16px;
+                        }
+
+                        & > div:last-child  {
+                            margin-left: 0;
+
+                            &::after {
+                                top: unset;
+                                left: 0;
+                                right: 0;
+                                bottom: -6px;
+                                margin: 0 auto;
+                            }
+                        }
+                    }
+
+                    &:nth-child(n + 5) {
+                        flex-direction: row-reverse;
+
+                        & > div:last-child  {
+                            margin-right: 16px;
+
+                            &::after {
+                                left: unset;
+                                right: -6px;
+                            }
+                        }
+                    }
+
+                    &:nth-child(2) {
+                        margin-top: 11px;
+                        left: 21.5%;
+                        & > div:last-child  {
+                            width: 397px;
+                        }
+                    }
+
+                    &:nth-child(3) {
+                        margin-top: 74px;
+                        left: 27.7%;
+                        & > div:last-child  {
+                            width: 397px;
+                        }
+                    }
+
+                    &:nth-child(5) {
+                        left: 38.7%;
+                        margin-top: 46px;
+                    }
+
+                    &:nth-child(6) {
+                        margin-top: 38px;
+                        left: 40%;
+                    }
+
+                    &:nth-child(7) {
+                        margin-top: 48px;
+                        left: 40%;
+                    }
+
+                    &:nth-child(8) {
+                        margin-top: 45px;
+                        left: 42%;
+                    }
+
+                    &:nth-child(9) {
+                        margin-top: 25px;
+                        width: -moz-fit-content;
+                        left: 68%;
+                        & > div:last-child  {
+                            width: max-content;
+                        }
+                    }
+                }
+
+                @include respond-to($largeDesktop) {
+                    &:first-child {
+                        left: -10.5px;
+                        margin-top: 141px;
+                    }
+
+                    &:nth-child(4) {
+                        margin-top: 68px;
+                        left: 44.7%;
+                    }
+
+                    &:nth-child(2) {
+                        margin-top: 63px;
+                        left: 18.5%;
+                    }
+
+                    &:nth-child(3) {
+                        margin-top: 117px;
+                        left: 24.7%;
+                    }
+
+                    &:nth-child(5) {
+                        left: 49.7%;
+                        margin-top: 62px;
+                    }
+
+                    &:nth-child(6) {
+                        margin-top: 61px;
+                        left: 50.5%;
+                    }
+
+                    &:nth-child(7) {
+                        margin-top: 37px;
+                        left: 51%;
+                    }
+
+                    &:nth-child(8) {
+                        margin-top: 47px;
+                        left: 52%;
+                    }
+
+                    &:nth-child(9) {
+                        margin-top: 68px;
+                        left: 75%;
+                    }
+                }
+
+                @include respond-to($laptop){
+                    &:first-child {
+                        left: -3.5px;
+                        margin-top: 175px;
+                    }
+
+                    &:nth-child(4) {
+                        margin-top: 77px;
+                        left: 23%;
+                    }
+
+                    &:nth-child(2) {
+                        margin-top: 23px;
+                        left: 23.5%;
+                    }
+
+                    &:nth-child(3) {
+                        margin-top: 77px;
+                        left: 29.7%;
+                    }
+
+                    &:nth-child(5) {
+                        left: 42.1%;
+                        margin-top: 50px;
+                    }
+
+                    &:nth-child(6) {
+                        margin-top: 25px;
+                        left: 43.5%;
+                    }
+
+                    &:nth-child(7) {
+                        margin-top: 19px;
+                        left: 44%;
+                    }
+
+                    &:nth-child(8) {
+                        margin-top: 24px;
+                        left: 44.5%;
+                    }
+
+                    &:nth-child(9) {
+                        margin-top: 26px;
+                        left: 70%;
+                    }
+                }
+
+
+                @include respond-to($tablet) {
+                    &:nth-child(n + 5) {
+                        flex-direction: row-reverse;
+                        
+                        & > div:last-child  {
+                            margin-right: 16px;
+                            width: 425px;
+
+                            &::after {
+                                left: unset;
+                                right: -6px;
+                            }
+                        }
+                    }
+
+                    &:nth-child(1) {
+                        left: -3.5px;
+                        margin-top: 93px;
+
+                        & > div:last-child {
+                            width: 567px;
+                        }
+                    }
+
+                    &:nth-child(2) {
+                        margin-top: 46px;
+                        left: 13.7%;
+
+                        & > div:last-child {
+                            width: 516px;
+                        }
+                    }
+
+                    &:nth-child(3) {
+                        margin-top: 42px;
+                        left: 20.6%;
+
+                        & > div:last-child {
+                            width: 453px;
+                        }
+                    }
+
+                    &:nth-child(4) {
+                        margin-top: 44px;
+                        left: 26.7%;
+
+                        & > div:last-child {
+                            width: 428px;
+                        }
+                    }
+
+                    &:nth-child(5) {
+                        margin-top: 37px;
+                        left: 17.7%;
+
+                        & > div:last-child {
+                            width: 425px;
+                        }
+                    }
+
+                    &:nth-child(6) {
+                        margin-top: 37px;
+                        left: 25%;
+
+                        & > div:last-child {
+                            width: 425px;
+                        }
+                    }
+
+                    &:nth-child(7) {
+                        margin-top: 40px;
+                        left: 25.7%;
+
+                        & > div:last-child {
+                            width: 425px;
+                        }
+                    }
+
+                    &:nth-child(8) {
+                        margin-top: 28px;
+                        left: 32.7%;
+
+                        & > div:last-child {
+                            width: 381px;
+                        }
+                    }
+
+                    &:nth-child(9) {
+                        margin-top: 29px;
+                        left: 69.7%;
+                        & > div:last-child {
+                            width: max-content;
+                        }
+                    }
+                }
+
+                @include respond-to($mobile) {
+                    &:nth-child(n + 1) {
+                        left: 12px;
+                        margin-top: 16px;
+                        & > div:last-child {
+                            width: 273px;
+                        }
+                    }
+                    &:nth-child(1) {
+                        margin-top: 57px;
+                    }
+                    &:nth-child(n + 5) {
+                        flex-direction: row;
+                        & > div:last-child  {
+                            margin-left: 16px;
+
+                            &::after {
+                                right: unset;
+                                left: -6px;
+                            }
+                        }
+                    }
+                    &:nth-child(9) {
+                        & > div:last-child  {
+                            width: max-content;
+                        }
+                    }
+                }
+                @include respond-to($watch) {
+                    &:nth-child(n + 1) {
+                        left: 11px;
+                        margin-top: 16px;
+                        & > div:last-child {
+                            width: 240px;
+                            margin-left: 14px;
+                        }
+                    }
+                    &:nth-child(1) {
+                        margin-top: 21px;
+                    }
+                    &:nth-child(n + 5) {
+                        flex-direction: row;
+                        & > div:last-child  {
+                            margin-left: 14px;
+
+                            &::after {
+                                right: unset;
+                                left: -6px;
+                            }
+                        }
+                    }
+                    &:nth-child(9) {
+                        & > div:last-child  {
+                            width: max-content;
+                        }
+                    }
+                }
             }
         }
     }
 
-    .header {
-        .icon {
-            position: absolute;
-            right: -56.5px;
-            top: -27px;
-            width: 47px;
-            @include respond-to($laptop) {
-                width: 27px;
-                right: -34px;
-                top: -14px;
-            }
-            @include respond-to($tablet) {
-                width: 32px;
-                right: -39.5px;
-                top: -18px;
-            }
-            @include respond-to($mobile) {
-                width: 27px;
-                right: -34px;
-                top: -14px;
-            }
-            @include respond-to($watch) {
-                top: -12px;
-            }
+    .background {
+        position: absolute;
+        top: 158px;
+        width: 1471.98px;
+        height: 2171.92px;
+        z-index: 1;
+        left: calc((100vw - 1440px) / 2 - 16px);
+
+        @include respond-to($largeDesktop) {
+           width: 1941.4px;
+           height: 2864.55px;
+           left: calc((100vw - 1920px) / 2 - 20px);
+           top: -40px;
         }
-        
-        .title {
-            position: relative;
-            font-weight: 700;
-            font-size: 96px;
-            line-height: 100px;
-            text-align: center;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            margin-bottom: 48px;
 
-            @include respond-to($laptop) {
-                font-size: 48px;
-                line-height: 50px;
-                margin-bottom: 21px;
-            }
+        @include respond-to($laptop) {
+            width: 1471.98px;
+            height: 2171.92px;
+            left: calc((100vw - 1280px) / 2 - 96px);
+        }
 
-            @include respond-to($tablet) {
-                font-size: 56px;
-                line-height: 60px;
-                margin-bottom: 40px;
-            }
+        @include respond-to($tablet) {
+            height: 1777.84px;
+            width: 1204.9px;
+            left: calc((100vw - 768px) / 2 - 218.5px);
+            top: -20px;
+        }
 
-            @include respond-to($mobile) {
-                font-size: 44px;
-                line-height: 48px;
-                margin-bottom: 4px;
-            }
-            @include respond-to($watch) {
-                font-size: 34px;
-                line-height: 48px;
-                margin-bottom: 0px;
-            }
+        @include respond-to($mobile) {
+            height: 1667px;
+            width: 1130px;
+            left: calc((100vw - 360px) / 2 - 300px);
+            top: 50px;
+        }
+        @include respond-to($watch) {
+            height: 1667px;
+            width: 1130px;
+            left: calc((100vw - 320px) / 2 - 300px);
+            top: 20px;
         }
     }
 }
