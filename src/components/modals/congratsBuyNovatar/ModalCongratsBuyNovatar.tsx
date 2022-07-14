@@ -10,7 +10,7 @@ import { getEtherscanUrl, getReplacedUrlById } from 'utils/url';
 import { ERoute } from 'enum/route';
 
 export const ModalCongratsBuyNovatar: React.FC = observer(() => {
-	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash } = controller.home;
+	const { isCongratsOpen, closeCongratsBuyNovatar, congratsTransactionHash, isPublicsaleDateNotExpired } = controller.home;
 	const { walletId, isRegistered, startAction } = controller.currentUser;
 
 	//TODO: incorrect implementation. the modal window should not check the status of other pages. there should be a clean redirect to the profile page, and the profile page itself should check and activate its state (possibly via react prehook)
@@ -46,14 +46,24 @@ export const ModalCongratsBuyNovatar: React.FC = observer(() => {
 						<span className={'accentText'}>CONGRATULATIONS</span>
 					</h4>
 					<p className={cx('body-medium-font', style.congratsContent__description)}>
-						<span>
-							You <span className={'accentText'}>successfully</span> bought your
-							Novatar!
-							<br />
-							Soon you will be able to mint it with your{' '}
-							<br className={'show-tablet'} />
-							preferred gas charge.
-						</span>
+						{isPublicsaleDateNotExpired ? (
+							<span>
+								You <span className={'accentText'}>successfully</span> bought your
+								Novatar!
+								<br />
+								Soon you will be able to mint it with your{' '}
+								<br className={'show-tablet'} />
+								preferred gas charge.
+							</span>
+						) : (
+							<span>
+								You <span className={'accentText'}>successfully</span> minted your
+								Novatar!
+								<br />
+								Soon you will be able to transform it{' '}
+								<br className={'show-mobile'} />into{' '}<br className={cx('show-tablet', 'hidden-mobile')} /> an adult if you want.
+							</span>
+						)}
 					</p>
 				</div>
 
