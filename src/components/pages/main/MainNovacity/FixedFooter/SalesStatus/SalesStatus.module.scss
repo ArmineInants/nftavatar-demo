@@ -111,6 +111,23 @@
     }
 }
 
+.salesStatusMint {
+    border: 2px solid #DA20CC;
+    .getYourNovatar {
+        background: linear-gradient(180deg, #DA20CC 0%, #FF8FF7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+
+        .icon {
+            path {
+                fill: #DA20CC;
+            }
+        }
+    }
+}
+
 @keyframes blink {
     from, to {
         opacity: 0;

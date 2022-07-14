@@ -58,9 +58,9 @@ interface AvatarReservationProps {
 
 export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({reserveBlockOnly = false, forNovacity = false}) => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const { isPresaleDateNotExpired } = controller.home;
+	const { isPublicsaleDateNotExpired } = controller.home;
 
-	const { reserve, currentSale, reservationPending } = isPresaleDateNotExpired ? controller.home.reserveController : controller.home.publicSaleController;
+	const { reserve, currentSale, reservationPending } = isPublicsaleDateNotExpired ? controller.home.reserveController : controller.home.publicSaleController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
@@ -228,7 +228,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 												</div>
 												<Timer
 													title={''}
-													deadlineDate={presaleDate}
+													deadlineDate={publicsaleDate}
 													theme="default"
 													isReminderVisible={false}
 													showStage={false}

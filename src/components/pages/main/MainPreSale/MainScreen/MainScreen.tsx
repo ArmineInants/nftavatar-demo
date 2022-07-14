@@ -34,10 +34,10 @@ const calendarHref = 'https://www.google.com/calendar/render?action=TEMPLATE&tex
 export const MainScreen: React.FC = observer(() => {
 	const { currentSale } = controller.home.reserveController;
 	const { scrollIntoView } = controller.home.appearingNovacity;
-	const { presaleDate } = controller.home;
+	const { publicsaleDate } = controller.home;
 	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
-	const date = format(presaleDate, 'MMMM d');
+	const date = format(publicsaleDate, 'MMMM d');
 	const time = '12';
 
 	const Square = () => <div className={style.square} />;

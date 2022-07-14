@@ -1,5 +1,6 @@
 @import 'src/styles/common/variables';
 @import 'src/styles/common/mixins';
+@import "src/styles/common/animations";
 
 .timerWrapper {
     //max-width: 272px;
@@ -464,21 +465,4 @@
 
 .calendarStageStyle {
     margin-top: 23px;
-}
-@keyframes borderBounce {
-    0% {
-        transform: scale(1);
-        opacity: 0;
-        // border-width: 2px;
-    }
-    50% {
-        transform: scaleX(1.01) scaleY(1.02);
-        opacity: 1;
-        // border-width: 8px;
-    }
-    100% {
-        transform: scale(1);
-        opacity: 0;
-        // border-width: 2px;
-    }
 }
