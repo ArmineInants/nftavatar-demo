@@ -12,6 +12,11 @@ interface IImageProps {
 	withShimmer?: boolean;
 	id?: string;
 
+	watch?: string;
+	watch2x?: string;
+	watchWebp?: string;
+	watchWebp2x?: string;
+
 	mobile?: string;
 	mobile2x?: string;
 	mobileWebp?: string;
@@ -48,6 +53,11 @@ const Image: React.FC<IImageProps> = ({
 	loading = 'lazy',
 	withShimmer,
 	id,
+
+	watch,
+	watch2x,
+	watchWebp,
+	watchWebp2x,
 
 	mobile,
 	mobile2x,
@@ -106,6 +116,24 @@ const Image: React.FC<IImageProps> = ({
 				})}
 				onLoad={handleLoadImage}
 			>
+
+				{
+					watchWebp && (
+						<source
+							type="image/webp"
+							srcSet={getSrcSet(watchWebp, watchWebp2x)}
+							media="(max-width: 359px)"
+						/>
+					)
+				}
+				{
+					watch && (
+						<source
+							srcSet={getSrcSet(watch, watch2x)}
+							media="(max-width: 359px)"
+						/>
+					)
+				}
 				{
 					mobileWebp && (
 						<source

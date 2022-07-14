@@ -25,7 +25,11 @@ import eighth from  './images/8.png';
 // import roadmapBackgroundTablet2xWebp from './images/roadmap-background_tablet@2x.webp';
 
 import roadmapBackground from './images/roadmap-background.svg';
+import roadmapBackgroundLarge from './images/roadmap-background_large.svg';
+import roadmapBackgroundLaptop from './images/roadmap-background_laptop.svg';
+import roadmapBackgroundTablet from './images/roadmap-background_tablet.svg';
 import roadmapBackgroundMobile from './images/roadmap-background_mobile.svg';
+import roadmapBackgroundWatch from './images/roadmap-background_watch.svg';
 
 import styles from './RoadmapNovacity.module.scss';
 
@@ -94,18 +98,12 @@ export const Roadmap: React.FC = () => (
 		<Image
 			alt=""
 			className={styles.background}
-
+			large={roadmapBackgroundLarge}
 			desktop={roadmapBackground}
-
-			// tablet={roadmapBackgroundTablet}
-			// tablet2x={roadmapBackgroundTablet2x}
-			// tabletWebp={roadmapBackgroundTabletWebp}
-			// tabletWebp2x={roadmapBackgroundTablet2xWebp}
-
+			laptop={roadmapBackgroundLaptop}
+			tablet={roadmapBackgroundTablet}
 			mobile={roadmapBackgroundMobile}
-			// mobile2x={roadmapBackgroundMobile2x}
-			// mobileWebp={roadmapBackgroundMobileWebp}
-			// mobileWebp2x={roadmapBackgroundMobile2xWebp}
+			watch={roadmapBackgroundWatch}
 		/>
 	</section>
 );
