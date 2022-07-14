@@ -111,7 +111,7 @@ class OnSourceLoadingErrorHandler {
 	/* @private. Reload page after timeout */
 	_reloadPage() {
 		console.warn('Source loading error. Try to reload.');
-		setTimeout(() => window.location.reload(true), TIME_TO_RELOAD_MS);
+		// setTimeout(() => window.location.reload(true), TIME_TO_RELOAD_MS);
 	}
 
 	_setPreloaderScreenToFailMode() {

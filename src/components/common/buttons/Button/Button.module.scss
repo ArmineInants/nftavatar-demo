@@ -539,6 +539,20 @@
 			animation: resizeBtn 1.5s ease-in-out both infinite;
 		}
 	}
+	&-pink {
+		border: 2px solid #DA20CC;
+		border-radius: 35px;
+		span {
+			color: white;
+		}
+		&:hover {
+			background-color: #DA20CC;
+		}
+		&:focus, &:active {
+			background: #DA20CC;
+			opacity: 0.7;
+		}
+	}
 
 	&-dark {
 		background-color: $cosmos_2;

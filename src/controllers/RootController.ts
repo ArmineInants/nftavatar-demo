@@ -112,7 +112,7 @@ export class RootController {
 	protected _setPublicSaleTestActions() {
 		(window as any).testsale = {
 			setTime: (minutes: number) =>
-				this.home.setPresaleDate(new Date().getTime() + (minutes || 0) * 60000),
+				this.home.setPublicsaleDate(new Date().getTime() + (minutes || 0) * 60000),
 			setAmount: (left: number) => {
 				this.home.publicSaleController.publicsale.left = left;
 				this.home.publicSaleController.setFinals();

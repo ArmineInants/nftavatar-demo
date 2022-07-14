@@ -94,7 +94,7 @@ export class PublicSaleController {
 	}
 
 	setFinals = () => {
-		if (!this.root.home.isPresaleDateNotExpired) {
+		if (!this.root.home.isPublicsaleDateNotExpired) {
 			this.currentSale.state = this.publicsale.left ? ESaleStageState.Live : ESaleStageState.SoldOut;
 			this.currentSale.price = this.publicsale.price || 0;
 		}
@@ -136,7 +136,7 @@ export class PublicSaleController {
 
 	onArrive = async () => {
 		this.isFirstLoading = true;
-		if (!this.root.home.isPresaleDateNotExpired) {
+		if (!this.root.home.isPublicsaleDateNotExpired) {
 			await this.getPublicsales();
 			this.refreshInterval = setInterval(async () => {
 				await this.getPublicsales();
@@ -249,7 +249,7 @@ export class PublicSaleController {
 			return;
 		}
 
-		if (this.root.home.isPresaleDateNotExpired) {
+		if (this.root.home.isPublicsaleDateNotExpired) {
 			this.root.toast.makeToast('Reservation has not started', 'error');
 			return;
 		}
