@@ -293,7 +293,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 						</div>
 						<div className={style.block__content}>
 							<div className={style.upperText}>
-								Get your novatar
+								{isPublicsaleDateNotExpired ? 'Get your novatar' : 'Mint your novatar'}
 								<div className={style.infoBtn}>
 									<span>?</span>
 									<div className={classNames(style.infoTultip)}>
