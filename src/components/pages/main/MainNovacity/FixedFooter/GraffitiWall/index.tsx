@@ -36,7 +36,7 @@ const GraffitiWall: React.FC<GraffitiWallProps> = ({ id }) => {
 				{
 					isOpenedTooltip && localStorage.getItem('graffity-btn') !== 'true' && (
 						<div className={style.tooltip}>
-							<p>GRAFFITY WALL</p>
+							<p>GRAFFITI WALL</p>
 							<p>Try to add your nickname!</p>
 							<button onClick={() => {
 								setIsOpenedTooltip(false);

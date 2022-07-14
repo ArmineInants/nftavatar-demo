@@ -1,89 +1,109 @@
 import React from 'react';
 import cx from 'classnames';
 
+import Image from 'components/common/Image';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { RoadmapStage } from 'components/pages/main/MainNovacity/RoadmapNovacity/RoadmapStage/RoadmapStage';
-import styles from 'components/pages/main/MainNovacity/RoadmapNovacity/RoadmapNovacity.module.scss';
 
-import { langService } from 'services/LangService';
-import lighteningIcon from './images/lightening.svg';
+import { RoadmapStage, IRoadmapStage } from './RoadmapStage/RoadmapStage';
+import first from  './images/1.png';
+import second from  './images/2.png';
+import third from  './images/3.png';
+import fourth from  './images/4.png';
+import fifth from  './images/5.png';
+import sixth from  './images/6.png';
+import seventh from  './images/7.png';
+import eighth from  './images/8.png';
 
-export interface IRoadmapStage {
-	title: string;
-	description?: string;
-	id: number;
-}
+// import roadmapBackgroundMobile from './images/roadmap-background_mobile.png';
+// import roadmapBackgroundMobile2x from './images/roadmap-background_mobile@2x.png';
+// import roadmapBackgroundMobileWebp from './images/roadmap-background_mobile.webp';
+// import roadmapBackgroundMobile2xWebp from './images/roadmap-background_mobile@2x.webp';
+//
+// import roadmapBackgroundTablet from './images/roadmap-background_tablet.png';
+// import roadmapBackgroundTablet2x from './images/roadmap-background_tablet@2x.png';
+// import roadmapBackgroundTabletWebp from './images/roadmap-background_tablet.webp';
+// import roadmapBackgroundTablet2xWebp from './images/roadmap-background_tablet@2x.webp';
 
+import roadmapBackground from './images/roadmap-background.svg';
+import roadmapBackgroundLarge from './images/roadmap-background_large.svg';
+import roadmapBackgroundLaptop from './images/roadmap-background_laptop.svg';
+import roadmapBackgroundTablet from './images/roadmap-background_tablet.svg';
+import roadmapBackgroundMobile from './images/roadmap-background_mobile.svg';
+import roadmapBackgroundWatch from './images/roadmap-background_watch.svg';
 
-const steps = {
-	1: {
-		description:
-			'Novatars are set to revolutionize people’s experience with NFTs. They are here to be your unique Digital Identity and your Body in a Web 3.0 world.',
+import styles from './RoadmapNovacity.module.scss';
+
+const steps: IRoadmapStage[] = [
+	{
+		icon: first,
 		title: 'The Start',
-		id: 1,
+		description: 'Novatars are set to revolutionize people’s experience with NFTs. They are here to be your unique Digital Identity and your Body in a Web 3.0 world.',
 	},
-	2: {
-		description: 'Novatars are born as babies and are the first-ever NFT-avatars to age. Their aging is not random, and each baby is born with a set of genes, making them unique.',
+	{
+		icon: second,
 		title: 'Novatars Aging',
-		id: 2,
+		description: 'Novatars are born as babies and are the first-ever NFT-avatars to age. Their aging is not random, and each baby is born with a set of genes, making them unique.',
 	},
-	3: {
+	{
+		icon: third,
 		description: ' We are offering a unique digital identity to be used not only in Web 2.0 social media but in the emerging digital future. Novatars are diverse and inclusive - they are to represent your individuality freely.',
 		title: 'Your Own NOVatar',
-		id: 3,
 	},
-	4: {
+	{
+		icon: fourth,
 		description: 'WebScapes welcomes anyone who claimed their Novatar identity and is ready to become their new home.',
 		title: 'The World Between Worlds',
-		id: 4,
 	},
-	5: {
+	{
+		icon: fifth,
 		description: 'Novatars’ world is not only about individual freedom - it is about artistic one. NovatarCity will include a unique art space where talented artists exhibit their works.',
 		title: 'Novatar Art Space',
-		id: 5,
 	},
-	6: {
+	{
+		icon: sixth,
 		description: 'Novatars is the bridge between Web 2.0 and Web 3.0. It’s not only transformative in the way people use their NFTs. It is both aging and shifting to digital worlds.',
 		title: 'Transformation',
-		id: 6,
 	},
-	7: {
+	{
+		icon: seventh,
 		description: 'The NovatarCity was created as a utopian safe space for any digital identity. We are to develop this space further to achieve the genuine Web 3.0 experience.',
 		title: 'Vision',
-		id: 7,
 	},
-	8: {
+	{
+		icon: eighth,
 		description: 'NovatarCity is to become tangible and to be experienced - in other words, to be a real Metaverse.',
 		title: 'Metaverse',
-		id: 8,
 	},
-};
+	{
+		title: 'Coming soon',
+	},
+];
 
-
-export const RoadmapNovacity: React.FC = () => {
-	return (
-		<section className={styles.section6} id="roadmap-novacity">
-				<div className={styles.header} id={'roadmap'}>
-					<h1 className={cx(styles.title, 'headline-semi-large-font')}>
-						{langService.getTranslationByPath(
-							'preSale',
-							'MainPage',
-							'roadmap',
-							'title'
-						)}
-						<img className={styles.icon} src={lighteningIcon} alt={''} />
-					</h1>
-				</div>
-				<div className={styles.wrapper}>
-					<ConstrainedBox>
-						<div className={styles.content}>
-							{Object.values(steps).map((stage, index) => (
-								<RoadmapStage key={index} {...stage} />
-							))}
-							<div className={(styles.fakeColumn, 'show-mobile')} style={{width: '1px'}} />
-						</div>
-					</ConstrainedBox>
-				</div>
-		</section>
-	);
-};
+export const Roadmap: React.FC = () => (
+	<section className={styles.roadmap} id="roadmap-novacity">
+		<h1 className={cx(styles.title, 'headline-semi-large-font')}  id={'roadmap'}>
+			Roadmap
+		</h1>
+		<ConstrainedBox wrapperClass={styles.wrapper}>
+			<div className={styles.content}>
+				{steps.map((stage, index) => (
+					<RoadmapStage
+						key={index}
+						number={index + 1}
+						{...stage}
+					/>
+				))}
+			</div>
+		</ConstrainedBox>
+		<Image
+			alt=""
+			className={styles.background}
+			large={roadmapBackgroundLarge}
+			desktop={roadmapBackground}
+			laptop={roadmapBackgroundLaptop}
+			tablet={roadmapBackgroundTablet}
+			mobile={roadmapBackgroundMobile}
+			watch={roadmapBackgroundWatch}
+		/>
+	</section>
+);

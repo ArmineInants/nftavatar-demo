@@ -12,12 +12,11 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 // import { langService } from 'services/LangService';
 import { observer } from 'mobx-react-lite';
 import { Timer } from '../MainScreen/Timer/Timer';
-// import { PRESALE_DATE } from 'constants/constants';
 import { Button } from 'components/common/buttons/Button/Button';
 import { controller } from 'controllers/RootController';
 
 export const Twitter: React.FC = observer(() => {
-	const { openTwitterModal, presaleDate } = controller.home;
+	const { openTwitterModal, publicsaleDate } = controller.home;
 
 	return (
 		<section className={style.section}>
@@ -78,7 +77,7 @@ export const Twitter: React.FC = observer(() => {
 							<div className={style.timer}>
 								<Timer
 									title={''}
-									deadlineDate={presaleDate}
+									deadlineDate={publicsaleDate}
 									theme={'bobble'}
 									// onClick={() => ''}
 									isReminderVisible={false}

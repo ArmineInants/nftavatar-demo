@@ -5,7 +5,7 @@ import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
-import { PRESALE_DATE } from 'constants/constants';
+import { PUBLICSALE_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
 import { NovacityAppearController } from './AppearControllerNovacity';
 import { ModalTemplateController } from './ModalTemplateController';
@@ -25,8 +25,9 @@ export class HomeController {
 	video: HomeVideoController;
 	gallery: HomeGalleryController;
 	modalTemplate: ModalTemplateController;
-	presaleDate = PRESALE_DATE;
-	isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+	publicsaleDate = PUBLICSALE_DATE;
+	isPresaleDateNotExpired = false;
+	isPublicsaleDateNotExpired = new Date().valueOf() < this.publicsaleDate;
 	isOpenedTwitterModal = false;
 	isAndroidWalletAppWarningOpened = false;
 	androidWalletAppWarningCallback: () => any = () => false;
@@ -50,17 +51,17 @@ export class HomeController {
 		// this.appearing.init();
 		this.appearingNovacity.init();
 		// this.parallax.init();
-		if (!this.isPresaleDateNotExpired) {
+		if (!this.isPublicsaleDateNotExpired) {
 			this.root.home.publicSaleController.onArrive();
 		}
-		const checkPresaleDateInterval = setInterval(() => {
-			this.isPresaleDateNotExpired = new Date().valueOf() < this.presaleDate;
+		const checkPublicsaleDateInterval = setInterval(() => {
+			this.isPublicsaleDateNotExpired = new Date().valueOf() < this.publicsaleDate;
 		}, 1000);
 		reaction(
-			() => this.isPresaleDateNotExpired,
+			() => this.isPublicsaleDateNotExpired,
 			async () => {
-				if (!this.isPresaleDateNotExpired) {
-					clearInterval(checkPresaleDateInterval);
+				if (!this.isPublicsaleDateNotExpired) {
+					clearInterval(checkPublicsaleDateInterval);
 					await this.root.home.publicSaleController.onArrive();
 				}
 			}
@@ -111,7 +112,7 @@ export class HomeController {
 		this.isOpenedTwitterModal = false;
 	};
 
-	setPresaleDate = (date: number) => {
-		this.presaleDate = date;
+	setPublicsaleDate = (date: number) => {
+		this.publicsaleDate = date;
 	};
 }
