@@ -15,15 +15,29 @@ import { ERoute } from 'enum/route';
 import { langService } from 'services/LangService';
 import { selectedProviderStorage } from 'web3/SelectedProviderStorage';
 import { getRefreshToken, IAuthTokens, setAuthTokens } from 'utils/axiosjwt';
+import { AvatarModel } from 'models/avatar.model';
+import range from 'lodash/range';
 
 export class CurrentUserController {
-	root: RootController;
-	walletId: string | null = null;
-	isRegistrationComplete = false;
-	isAuthorized = false;
-	isBlocked = false;
-	nickname: string | null = null;
-	userState: {
+	protected root: RootController;
+
+	protected _avatarInstances: AvatarModel[] = []
+	/** Calculate number of reserved ava's */
+	private get _reservedCnt(): number {
+		return this.userState.reserved - this.userState.claimed - this.userState.bought
+	}
+
+	public walletId: string | null = null;
+
+	public isRegistrationComplete = false;
+
+	public isAuthorized = false;
+
+	public isBlocked = false;
+
+	public nickname: string | null = null;
+
+	public userState: {
 		bought: number;
 		claimed: number;
 		reserved: number;
@@ -34,10 +48,12 @@ export class CurrentUserController {
 		reserved: 0,
 		tokens: [],
 	};
-	// email: string | null = null;
-	avatarId: number | null = null;
-	unreadTransactions = 0;
-	balance: {
+
+	public avatarId: number | null = null;
+
+	public unreadTransactions = 0;
+
+	public balance: {
 		currentEth: number | null;
 		totalEarned: number | null;
 		withdrawGasFee: number | null;
@@ -47,9 +63,54 @@ export class CurrentUserController {
 		withdrawGasFee: null,
 	};
 
+	public get avatars(): AvatarModel[] {
+		return this._avatarInstances
+	}
+
+	public get hasMintedAva(): boolean {
+		return !!this.userState.tokens.length
+	}
+
 	constructor(root: RootController) {
 		this.root = root;
 		makeAutoObservable(this);
+	}
+
+	/**
+	 * Append Avatar instance to _avatarInstances
+	 * If id = 0 then default Scope will be applied
+	 * @param id
+	 * @private
+	 */
+	private _appendAvaInst(id = 0): void {
+		this._avatarInstances.push(AvatarModel.create({ ...AvatarModel.defState, id }))
+	}
+
+	/**
+	 * Appends Avatar Instances with default scope (zero ID) to User Avatar Instances
+	 * @param ids
+	 * @private
+	 */
+	private _appendInstFromMintedAva(ids: number[]): void {
+		ids.map(id => this._appendAvaInst(id))
+	}
+
+	/**
+	 * @private
+	 * Appends Avatar Instances with preset (ID) scope to User Avatar Instances
+	 */
+	private _appendInstFromReservedAva(): void {
+		range(this._reservedCnt).map(() => this._appendAvaInst(0))
+	}
+
+	/**
+	 * @public
+	 * Provides group updates info for each avatar
+	 */
+	public async forceUpdateAvaInfo(): Promise<void> {
+		if(!this.hasMintedAva) return
+		const res = apiController.getAvatarsInfo(this.userState.tokens)
+		// todo Borovikov доделать обновление массива
 	}
 
 	initWallet = () => {
@@ -150,7 +211,10 @@ export class CurrentUserController {
 			this.avatarId = avatarId;
 			this.walletId = walletAddress;
 			this.userState = state;
-			// this.unreadTransactions = unreadTransactions;
+
+			this._appendInstFromMintedAva(this.userState.tokens)
+			this._appendInstFromReservedAva()
+
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 			const email = await apiController.getUserNewsletterEmail();
 

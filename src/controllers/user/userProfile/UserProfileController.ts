@@ -10,15 +10,20 @@ import { EPageStatuses } from 'enum/pageStatus';
 
 import { langService } from 'services/LangService';
 import { copyToClipboard } from 'utils/copyToClipboard';
+import { AvatarModel } from '../../../models/avatar.model';
 
 export class UserProfileController extends PageController {
-	root: RootController;
+	private root: RootController
 
-	walletId: string | null = null;
-	nickname: string | null = null;
-	avatarId: number | null = null;
-	email: string | null = null;
-	userState: {
+	public walletId: string | null = null;
+
+	public nickname: string | null = null;
+
+	public avatarId: number | null = null;
+
+	public email: string | null = null;
+
+	public userState: {
 		bought: number;
 		claimed: number;
 		reserved: number;
@@ -30,20 +35,32 @@ export class UserProfileController extends PageController {
 		tokens: [],
 	};
 
-	maximumNovatars = 5;
+	public maximumNovatars = 5;
 
-	isBlocked = false;
+	public isBlocked = false;
 
-	totalNovatars: number | null = null;
+	public getUserInfoStatus: EAsyncState = EAsyncState.IDLE;
 
-	getUserInfoStatus: EAsyncState = EAsyncState.IDLE;
-	getNovatarsStatus: EAsyncState = EAsyncState.IDLE;
+	public getNovatarsStatus: EAsyncState = EAsyncState.IDLE;
 
-	form: UserProfileReportFormController;
+	public form: UserProfileReportFormController;
 
-	isOpenedReportModal = false;
-	isOpenedSettingsModal = false;
+	public isOpenedReportModal = false;
 
+	public isOpenedSettingsModal = false
+	/* Determines whether the selected profile is the authorized user's own */
+	public get isSelf (): boolean {
+		const isWalletsEqual = this.root.currentUser.walletId?.toUpperCase() === this.walletId?.toUpperCase()
+		return this.root.currentUser.isRegistered() && isWalletsEqual
+	}
+	/* Return avatars for authorized user or zero array for others */
+	public get avatars(): AvatarModel[] {
+		return this.isSelf ? this.root.currentUser.avatars : []
+	}
+	/**
+	 * @constructor UserProfileController
+	 * @param root {RootController}
+	 */
 	constructor(root: RootController) {
 		super();
 
@@ -63,19 +80,13 @@ export class UserProfileController extends PageController {
 			getNovatarsStatus: observable,
 			isOpenedReportModal: observable,
 			isOpenedSettingsModal: observable,
-			totalNovatars: observable,
+			isSelf: computed,
 			getUserInfoByWalletId: action,
-			isSelf: computed
 		});
 	}
 
-	/**
-	 * @public
-	 * Determines whether the selected profile is the authorized user's own
-	 */
-	get isSelf () {
-		const isWalletsEqual = this.root.currentUser.walletId?.toUpperCase() === this.walletId?.toUpperCase()
-		return this.root.currentUser.isRegistered() && isWalletsEqual
+	loadAllUserMintedAvatarsFromServer = async () => {
+		return Promise.resolve()
 	}
 
 	getUserInfoByWalletId = async (walletId: string): Promise<void> => {
@@ -106,18 +117,13 @@ export class UserProfileController extends PageController {
 			const response = await apiController.getUserInfoByWalletId(walletId);
 
 			if (!response) {
-				this.changePageStatus(EPageStatuses.NOT_FOUND);
-
-				return;
+				this.changePageStatus(EPageStatuses.NOT_FOUND)
+				return
 			}
 
 			this.nickname = response.data.nickname;
 			this.avatarId = response.data.avatarId;
-			// this.userState = response.data.state;
-			// this.isBlocked = response.data.isBlocked;
-
 			this.walletId = walletId;
-
 			this.getUserInfoStatus = EAsyncState.IDLE;
 			this.changePageStatus(EPageStatuses.SUCCESS);
 		} catch (e) {
@@ -192,7 +198,6 @@ export class UserProfileController extends PageController {
 			reserved: 0,
 			tokens: [],
 		};
-		this.totalNovatars = null;
 		this.isBlocked = false;
 		this.email = null;
 		this.root.subscription.resetEmail();
