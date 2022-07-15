@@ -65,13 +65,17 @@ export class UserProfileController extends PageController {
 			isOpenedSettingsModal: observable,
 			totalNovatars: observable,
 			getUserInfoByWalletId: action,
-			isProfileWalletEqualCurrentUserWallet: computed,
-			// getNovatarsByPaginate: action,
+			isSelf: computed
 		});
 	}
 
-	get isProfileWalletEqualCurrentUserWallet() {
-		return this.root.currentUser.walletId?.toUpperCase() === this.walletId?.toUpperCase();
+	/**
+	 * @public
+	 * Determines whether the selected profile is the authorized user's own
+	 */
+	get isSelf () {
+		const isWalletsEqual = this.root.currentUser.walletId?.toUpperCase() === this.walletId?.toUpperCase()
+		return this.root.currentUser.isRegistered() && isWalletsEqual
 	}
 
 	getUserInfoByWalletId = async (walletId: string): Promise<void> => {
@@ -118,7 +122,6 @@ export class UserProfileController extends PageController {
 			this.changePageStatus(EPageStatuses.SUCCESS);
 		} catch (e) {
 			this.getUserInfoStatus = EAsyncState.ERROR;
-
 			this.changePageStatus(EPageStatuses.NOT_FOUND);
 		}
 	};
@@ -199,3 +202,4 @@ export class UserProfileController extends PageController {
 		this.email = email;
 	};
 }
+
