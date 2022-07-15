@@ -65,7 +65,7 @@ function windowOpen(
 }
 
 const share = (url: string, type: ESocial, onShareWindowClose?: () => void) => {
-	let link = null;
+	let link;
 	switch (type) {
 		case ESocial.FACEBOOK:
 			link = facebookLink(url, {});

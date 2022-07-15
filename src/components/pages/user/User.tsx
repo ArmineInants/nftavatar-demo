@@ -16,6 +16,35 @@ import style from './User.module.scss';
 import { SubscribeForUpdates } from 'components/pages/user/SubscribeForUpdates/SubscribeForUpdates'
 import { UserCard } from './user.card'
 
+
+const UserProfileTabs = () => {
+	return (
+		<div className={style.profile__content__tabs}>
+			<button
+				className={cx(style.profile__content__tabs__tab, {
+					[style.profile__content__tabs__tab_active]: true,
+				})}
+			>
+				All Novatars
+			</button>
+			<button className={style.profile__content__tabs__tab}>
+				Minted Novatars
+			</button>
+		</div>
+	)
+}
+
+const UserProfileHeader = ({ reserved }) => {
+	return (
+		<h1 className={style.profile__content__title}> My Novatars
+			{!!reserved && <span className={style.profile__content__title__count}>{reserved}</span>}
+		</h1>
+	)
+}
+
+/**
+ * Main Profile Page
+ */
 export const User: React.FC = observer(() => {
 	const { userProfile } = controller
 
@@ -49,26 +78,9 @@ export const User: React.FC = observer(() => {
 				<UserCard />
 
 				<div className={style.profile__content}>
-					<div className={style.profile__content__tabs}>
-						<button
-							className={cx(style.profile__content__tabs__tab, {
-								[style.profile__content__tabs__tab_active]: true,
-							})}
-						>
-							All Novatars
-						</button>
-						<button className={style.profile__content__tabs__tab}>
-							Minted Novatars
-						</button>
-					</div>
-					<h1 className={style.profile__content__title}>
-						My Novatars
-						{!!userState?.reserved && (
-							<span className={style.profile__content__title__count}>
-								{userState.reserved}
-							</span>
-						)}
-					</h1>
+					<UserProfileTabs />
+					<UserProfileHeader reserved={userState.reserved} />
+
 					{userProfile.isSelf && (
 						<>
 							<p className={style.profile__content__description}>
@@ -77,6 +89,7 @@ export const User: React.FC = observer(() => {
 								see your Novatar immediately after buying it, please wait a bit or
 								follow the status change of your transaction on the blockchain.
 							</p>
+
 							<div className={style.profile__content__avatars}>
 								<div className={style.profile__content__avatars__buttonWrapper}>
 									<div className={style.border} />
@@ -93,9 +106,11 @@ export const User: React.FC = observer(() => {
 										Buy an avatar
 									</Button>
 								</div>
+
 								{userState.tokens.map((_, index) => (
 									<div key={index} className={style.profile__content__avatars__avatar} />
 								))}
+
 								{range(userState.reserved - userState.tokens.length).map((_, index) => (
 									<div key={index} className={style.profile__content__avatars__avatar}>
 										<div className={style.border} />
@@ -112,6 +127,7 @@ export const User: React.FC = observer(() => {
 										</div>
 									</div>
 								))}
+
 								{range(maximumNovatars - userState.reserved).map((_, index) => (
 									<div
 										key={index}

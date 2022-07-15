@@ -10,10 +10,10 @@ const formatReactNode = (text: string, ...replace: React.ReactNode[]): React.Rea
 		}
 	}
 	if (onlyStrings) {
-		return formatText(text, ...(replace as string[]));
+		return formatText(text, ...(replace as string[]))
 	}
-	const matches = text.split(textSeparatorRegex);
-	const output = [];
+	const matches: string[] = text.split(textSeparatorRegex)
+	const output: React.ReactNode[] = []
 	for (let i = 0; i < matches.length; i++) {
 		if (i % 2) {
 			output.push(replace[+matches[i]]);
@@ -21,7 +21,7 @@ const formatReactNode = (text: string, ...replace: React.ReactNode[]): React.Rea
 			output.push(matches[i]);
 		}
 	}
-	return React.createElement(React.Fragment, null, ...output);
-};
+	return React.createElement(React.Fragment, null, ...output)
+}
 
-export { formatReactNode };
+export { formatReactNode }
