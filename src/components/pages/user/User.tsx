@@ -5,33 +5,24 @@ import range from 'lodash/range';
 
 import { Button } from 'components/common/buttons/Button/Button';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
-import { Avatar } from 'components/common/Avatar/Avatar';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { controller } from 'controllers/RootController';
-import { getAvatarIconImageUrl } from 'utils/url';
 import { viewportScrollTo } from 'utils/viewport';
 import { ERoute } from 'enum/route';
-import { langService } from 'services/LangService';
 import novatarChild from 'static/images/novatarChild.png';
-import blockedUserAvatar from 'static/images/blocked-user-avatar.png';
 import { ReactComponent as AvatarDefault } from 'static/icons/AvatarIcon.svg';
 import style from './User.module.scss';
 import { SubscribeForUpdates } from 'components/pages/user/SubscribeForUpdates/SubscribeForUpdates'
+import { UserCard } from './user.card'
 
 export const User: React.FC = observer(() => {
+	const { userProfile } = controller
+
 	const {
-		avatarId,
-		walletId,
 		userState,
-		openSettingsModal,
-		isProfileWalletEqualCurrentUserWallet,
-		copyWalletToClipboard,
-		isBlocked,
 		maximumNovatars,
-	} = controller.userProfile;
-	const { isRegistered } = controller.currentUser;
-	const isCurrentUserPage = isProfileWalletEqualCurrentUserWallet && isRegistered();
+	} = userProfile
 
 	const handleClickBuyAvatar = () => {
 		viewportScrollTo('avatar-reservation');
@@ -55,53 +46,8 @@ export const User: React.FC = observer(() => {
 				]}
 			/>
 			<div className={style.profile}>
-				<div className={style.profile__card}>
-					<Avatar
-						wrapperClass={style.profile__card__avatar}
-						src={isBlocked ? blockedUserAvatar : getAvatarIconImageUrl(avatarId)}
-						elevation
-					/>
-					<div className={style.profile__card__myWallet}>MY WALLET</div>
-					<div className={style.profile__card__nickname}>
-						{walletId
-							? `${walletId.substring(0, 4)}...${walletId.substring(
-									walletId.length - 4,
-									walletId.length
-							  )}`
-							: ''}
-					</div>
-					{isBlocked && (
-						<div className={style.userPage__blockedAlert}>
-							<p className="body-small-font">
-								{isCurrentUserPage
-									? langService.getTranslationByPath('user', 'yourAccountBlocked')
-									: langService.getTranslationByPath('user', 'userBlocked')}
-							</p>
-						</div>
-					)}
-					<div className={style.profile__card__buttons}>
-						<Button
-							onClick={openSettingsModal}
-							classNames={[style.profile__card__buttons__firstButton]}
-							size="small"
-							fontSize="small"
-							heightToWidth="high"
-							height={48}
-						>
-							Settings
-						</Button>
-						<Button
-							onClick={copyWalletToClipboard}
-							classNames={[style.profile__card__buttons__secondButton]}
-							size="small"
-							fontSize="small"
-							buttonType="transparent"
-							height={50}
-						>
-							Copy wallet
-						</Button>
-					</div>
-				</div>
+				<UserCard />
+
 				<div className={style.profile__content}>
 					<div className={style.profile__content__tabs}>
 						<button
@@ -123,7 +69,7 @@ export const User: React.FC = observer(() => {
 							</span>
 						)}
 					</h1>
-					{isCurrentUserPage && (
+					{userProfile.isSelf && (
 						<>
 							<p className={style.profile__content__description}>
 								Here you will see all the bought Novatars, they will appear after
