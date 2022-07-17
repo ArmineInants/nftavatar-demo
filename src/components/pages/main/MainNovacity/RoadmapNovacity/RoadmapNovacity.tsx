@@ -6,13 +6,15 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 
 import { RoadmapStage, IRoadmapStage } from './RoadmapStage/RoadmapStage';
 import first from  './images/1.png';
-import second from  './images/2.png';
-import third from  './images/3.png';
-import fourth from  './images/4.png';
+import second from  './images/2.jpg';
+import third from  './images/3.jpg';
+import fourth from  './images/4.jpg';
 import fifth from  './images/5.png';
-import sixth from  './images/6.png';
+import sixth from  './images/6.jpg';
 import seventh from  './images/7.png';
 import eighth from  './images/8.png';
+import nine from  './images/9.jpg';
+import ten from  './images/10.jpg';
 
 // import roadmapBackgroundMobile from './images/roadmap-background_mobile.png';
 // import roadmapBackgroundMobile2x from './images/roadmap-background_mobile@2x.png';
@@ -75,7 +77,14 @@ const steps: IRoadmapStage[] = [
 		title: 'Metaverse',
 	},
 	{
-		title: 'Coming soon',
+		icon: nine,
+		title: 'The Ever-expanding City',
+		description: 'NovatarCity will constantly be enhanced with new levels: digital art gallery, casino, lounge, and more. Some places will be exclusive for Novatar owners, and some adult ones like "Cabaret" will require to have an adult Novatar.',
+	},
+	{
+		icon: ten,
+		description:`'Novatar owners will be able to purchase digital apartments in Novacity and furnish them as they wish. Apartments' prices will range according to a location in NovatarCity and interior design. The first 5000 apartments will be gifted to Novatar owners.`,
+		title: 'Digital Real Estate',
 	},
 ];
 
