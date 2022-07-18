@@ -155,7 +155,7 @@ export class CurrentUserController {
 		this.userState = {
 			bought: 0,
 			claimed: 0,
-			reserved: 0,
+			reserved: 4,
 			tokens: [],
 		};
 	};
@@ -197,6 +197,7 @@ export class CurrentUserController {
 	};
 
 	load = async (): Promise<boolean> => {
+		console.log('load data !!!!!')
 		this.isAuthorized = true;
 		try {
 			await this.refreshTokens();
@@ -214,6 +215,7 @@ export class CurrentUserController {
 
 			this._appendInstFromMintedAva(this.userState.tokens)
 			this._appendInstFromReservedAva()
+			// todo вызвать обогащение сминченных моделей функия - forceUpdateAvaInfo
 
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 			const email = await apiController.getUserNewsletterEmail();

@@ -24,27 +24,36 @@ class AvatarModel {
 	public get id() {
 		return this._scope.id
 	}
+
 	public get mintedAt() {
 		return this._scope.mintedAt
 	}
+
 	public get grownAt() {
 		return this._scope.grownAt
 	}
+	// todo
 	public get imageUrl() {
 		return this._scope.fileName
 	}
-	public get growUpInProgress() {
+	// todo
+	public get chainOperationInProgress() {
 		return this._growUpInProgress
 	}
-	public get claimInProgress() {
-		return this._claimInProgress
-	}
+
+	// todo
 	public get canGrowUp() {
-		return false
+		return false // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
+	// todo
 	public get canClaim() {
-		return false
+		return this.isReserved // market минт открыт
 	}
+
+	public get isReserved() {
+		return !!this.id
+	}
+
 	public static create(avaObject: AvaState) {
 		return new AvatarModel(avaObject)
 	}
