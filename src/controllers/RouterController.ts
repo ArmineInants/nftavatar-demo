@@ -54,13 +54,13 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 	},
 	[ERoute.User]: {
 		onPageArrive: async (match: IMatchResult) => {
-			// root.router.changePage(ERoute.Main);
 
 			// тригерим авторизацию если юзер зашел с метамаска мобильного
 			await triggerGameStartIfMetamaskMobile(root);
 			if (match?.params.id && match?.params.id !== 'null') {
 				await root.userProfile.getUserInfoByWalletId(match.params.id);
 			}
+			root.home.onArrive();
 		},
 		onPageLeave: () => {
 			// root.onboarding.endTour();

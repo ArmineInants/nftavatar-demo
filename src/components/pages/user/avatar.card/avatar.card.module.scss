@@ -54,13 +54,13 @@
     position: relative;
 
     &:hover {
-      .mintSoon {
+      .actionBtn {
         display: flex;
         justify-content: center;
       }
     }
 
-    .mintSoon {
+    .actionBtn {
       position: absolute;
       bottom: 0;
       padding: 8px 0;
@@ -94,4 +94,41 @@
       }
     }
   }
+	@include respond-to($laptop) {
+
+		grid-template-columns: repeat(auto-fill, 230px);
+
+		&__buttonWrapper,
+		&__avatar {
+				height: 230px;
+		}
+	}
+
+	@include respond-to($tablet) {
+
+		grid-template-columns: repeat(auto-fill, 240px);
+
+		&__buttonWrapper {
+				&__icon {
+						margin-right: 8px;
+				}
+		}
+
+		&__buttonWrapper,
+		&__avatar {
+				height: 240px;
+		}
+	}
+
+	@include respond-to($mobile) {
+
+		grid-template-columns: repeat(auto-fill, 156px);
+		margin-top: 24px;
+		gap: 16px;
+
+		&__buttonWrapper,
+		&__avatar {
+				height: 155px;
+		}
+	}
 }

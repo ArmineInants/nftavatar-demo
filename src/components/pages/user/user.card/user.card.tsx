@@ -22,7 +22,7 @@ export const UserCard: React.FC = observer(() => {
 	return (
 		<div className={style.card}>
 		<Avatar
-			wrapperClass={style.card__avatar}
+			wrapperClass={style.avatar}
 			src={isBlocked ? blockedUserAvatar : getAvatarIconImageUrl(avatarId)}
 			elevation
 		/>

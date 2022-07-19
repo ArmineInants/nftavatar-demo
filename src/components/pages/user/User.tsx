@@ -13,18 +13,24 @@ import { SubscribeForUpdates } from 'components/pages/user/SubscribeForUpdates/S
 import { UserCard } from './user.card'
 import { AvatarCardStub, AvatarCard, GetNewAvaCard } from './avatar.card';
 
-
 const UserProfileTabs = () => {
+	const { activeTab, setActiveTab } = controller.userProfile;
 	return (
 		<div className={style.profile__content__tabs}>
 			<button
 				className={cx(style.profile__content__tabs__tab, {
-					[style.profile__content__tabs__tab_active]: true,
+					[style.profile__content__tabs__tab_active]: activeTab === 1,
 				})}
+				onClick={() => setActiveTab(1)}
 			>
 				All Novatars
 			</button>
-			<button className={style.profile__content__tabs__tab}>
+			<button
+				className={cx(style.profile__content__tabs__tab, {
+					[style.profile__content__tabs__tab_active]: activeTab === 2,
+				})}
+				onClick={() => setActiveTab(2)}
+			>
 				Minted Novatars
 			</button>
 		</div>
@@ -50,11 +56,15 @@ export const User: React.FC = observer(() => {
 	const {
 		userState,
 		maximumNovatars,
+		activeTab,
+		avatars,
 	} = userProfile
 
 	if (controller.userProfile.isPageNotFound()) {
 		return <NotFound />;
 	}
+
+	const avatarCards = activeTab === 1 ? avatars : avatars.filter(avatar => !!avatar.mintedAt);
 
 	return (
 		<ConstrainedBox>
@@ -87,8 +97,8 @@ export const User: React.FC = observer(() => {
 
 							<div className={style.profile__content__avatars}>
 								<GetNewAvaCard />
-								{userProfile.avatars.map((ava, i) => <AvatarCard avatar = {ava} key={i}/>)}
-								{range(maximumNovatars - userState.reserved).map((_, i) => <AvatarCardStub key={i} />)}
+								{avatarCards.map((ava, i) => <AvatarCard avatar = {ava} key={i}/>)}
+								{range(maximumNovatars - avatarCards.length).map((_, i) => <AvatarCardStub key={i} />)}
 							</div>
 
 							<div className={style.subscribeForUpdates}>

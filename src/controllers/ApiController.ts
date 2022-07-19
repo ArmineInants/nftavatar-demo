@@ -339,14 +339,24 @@ class ApiController {
 		// const res = (await axiosInstance.get<any, API.AvatarInfo.Response>(
 		// 	`/novatars/v1/info?${qs.stringify({ ids })})}`))
 
-		return Promise.resolve([{
-			id: 2,
-			mintedAt: 0, // timestamp the Ava was minted
-			grownAt: 0, // timestamp the Ava was Grow Up
-			json: '', // something not discovered
-			ipfsJsonUrl: '', // url to IPFS ava image
-			fileName: '/img' // url to S3 ava image
-		}])
+		return Promise.resolve([
+			{
+				id: 1,
+				mintedAt: 0, // timestamp the Ava was minted
+				grownAt: 0, // timestamp the Ava was Grow Up
+				json: '', // something not discovered
+				ipfsJsonUrl: '', // url to IPFS ava image
+				fileName: '/img' // url to S3 ava image
+			},
+			{
+				id: 2,
+				mintedAt: 1242134124124, // timestamp the Ava was minted
+				grownAt: 0, // timestamp the Ava was Grow Up
+				json: '', // something not discovered
+				ipfsJsonUrl: '', // url to IPFS ava image
+				fileName: '/img' // url to S3 ava image
+			},
+		])
 		// return res.data.result
 	}
 }

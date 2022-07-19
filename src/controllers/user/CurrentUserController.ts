@@ -109,8 +109,11 @@ export class CurrentUserController {
 	 */
 	public async forceUpdateAvaInfo(): Promise<void> {
 		if(!this.hasMintedAva) return
-		const res = apiController.getAvatarsInfo(this.userState.tokens)
-		// todo Borovikov доделать обновление массива
+		const res = await apiController.getAvatarsInfo(this.userState.tokens);
+		res.map((data, ind) => {
+			this._avatarInstances[ind] = AvatarModel.create(data);
+			this._avatarInstances[ind].updateStatus();
+		})
 	}
 
 	initWallet = () => {
@@ -196,26 +199,29 @@ export class CurrentUserController {
 		setAuthTokens(tokens);
 	};
 
+	refreshUserData = async (): Promise<void> => {
+		const user = await apiController.getUserSelf();
+		if (!user) {
+			await this.logout();
+			return;
+		}
+
+		const { walletAddress, nickname, avatarId, state } = user;
+		this.nickname = nickname;
+		this.avatarId = avatarId;
+		this.walletId = walletAddress;
+		this.userState = state;
+
+		this._appendInstFromMintedAva(this.userState.tokens);
+		this._appendInstFromReservedAva();
+		this.forceUpdateAvaInfo();
+	};
+
 	load = async (): Promise<boolean> => {
-		console.log('load data !!!!!')
 		this.isAuthorized = true;
 		try {
 			await this.refreshTokens();
-			const user = await apiController.getUserSelf();
-			if (!user) {
-				await this.logout();
-				return false;
-			}
-
-			const { walletAddress, nickname, avatarId, state } = user;
-			this.nickname = nickname;
-			this.avatarId = avatarId;
-			this.walletId = walletAddress;
-			this.userState = state;
-
-			this._appendInstFromMintedAva(this.userState.tokens)
-			this._appendInstFromReservedAva()
-			// todo вызвать обогащение сминченных моделей функия - forceUpdateAvaInfo
+			await this.refreshUserData();
 
 			await Promise.all([this.root.getCosts(), this.root.withdrawal.getUserBalance()]);
 			const email = await apiController.getUserNewsletterEmail();

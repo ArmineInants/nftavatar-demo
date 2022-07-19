@@ -23,6 +23,8 @@ export class UserProfileController extends PageController {
 
 	public email: string | null = null;
 
+	public activeTab: 1 | 2 = 1;
+
 	public userState: {
 		bought: number;
 		claimed: number;
@@ -73,6 +75,7 @@ export class UserProfileController extends PageController {
 			walletId: observable,
 			nickname: observable,
 			email: observable,
+			activeTab: observable,
 			avatarId: observable,
 			userState: observable,
 			isBlocked: observable,
@@ -93,11 +96,9 @@ export class UserProfileController extends PageController {
 		this.changePageStatus(EPageStatuses.LOADING);
 		
 		// Если происходит попытка запросить юзера по кошельку текущего пользователя (например при заходе на свой профиль)
-		// то запрос на бек не будет выполнен, а в userProfile занесутся данные из currentUser
-		if (
-			this.root.currentUser.walletId?.toUpperCase() === walletId.toUpperCase() &&
-			this.root.currentUser.isRegistered()
-		) {
+		// то обновится информация из бэка и занесутся данные из currentUser
+		if (this.isSelf) {
+			await this.root.currentUser.refreshUserData();
 			this.nickname = this.root.currentUser.nickname;
 			this.avatarId = this.root.currentUser.avatarId;
 			this.userState = this.root.currentUser.userState;
@@ -206,5 +207,9 @@ export class UserProfileController extends PageController {
 	setEmail = (email: string): void => {
 		this.email = email;
 	};
+
+	setActiveTab = (tab: 1 | 2) => {
+		this.activeTab = tab;
+	}
 }
 
