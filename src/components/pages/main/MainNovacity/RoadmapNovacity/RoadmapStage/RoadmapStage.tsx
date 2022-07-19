@@ -40,12 +40,12 @@ export const RoadmapStage: React.FC<IRoadmapStage & { number: number }> = ({
 	}, []);
 
 	return (
-		<div className={cn(styles.roadmapStage, isCardHovered && !isAvatarHovered && styles.active)} ref={box}>
-			<div className={styles.number} onMouseEnter={() => setHoverCard(true)} onMouseLeave={() => setHoverCard(false)} onClick={() => setHoverCard(true)}>
+		<div className={cn(styles.roadmapStage, isCardHovered && !isAvatarHovered && styles.active)} ref={box} onMouseEnter={() => setHoverCard(true)} onMouseLeave={() => setHoverCard(false)} onClick={() => setHoverCard(true)}>
+			<div className={styles.number}>
 				{number}
 			</div>
 			<div className={styles.contentWrapper}>
-				<div className={styles.content} onMouseEnter={() => setHoverCard(true)} onMouseLeave={() => setHoverCard(false)} onClick={() => setHoverCard(true)}>
+				<div className={styles.content}>
 					<h6 className={styles.title}>
 						<div
 							ref={avatarIcon}

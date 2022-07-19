@@ -21,7 +21,8 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "noUnusedLocals": true
+//    "noUnusedLocals": false,
+    "noImplicitAny": false
   },
   "include": [
     "src"

@@ -7,6 +7,9 @@
     flex: 1;
     margin-top: 48px;
     margin-bottom: 72px;
+    button {
+        cursor: pointer;
+    }
 
     &__content {
         display: flex;
@@ -191,96 +194,11 @@
 
     @include respond-to($tablet) {
         margin-bottom: 64px;
-
-        &__card {
-            max-width: 151px;
-            padding: 0 0 27px 0;
-
-            &__avatar {
-                margin: -2px -1px 0 -1px;
-                height: 150px;
-                width: 151px;
-            }
-
-            &__buttons {
-                &__firstButton,
-                &__secondButton {
-                    white-space: nowrap;
-                    width: 118px !important;
-                }
-            }
-        }
-
-        &__content {
-            &__avatars {
-                grid-template-columns: repeat(auto-fill, 240px);
-
-                &__buttonWrapper {
-                    &__icon {
-                        margin-right: 8px;
-                    }
-                }
-
-                &__buttonWrapper,
-                &__avatar {
-                    height: 240px;
-                }
-            }
-        }
     }
 
     @include respond-to($mobile) {
         margin-top: 32px;
         margin-bottom: 48px;
         flex-direction: column;
-
-        &__card {
-            padding: 0;
-            border: none;
-            margin-right: unset;
-            align-self: center;
-            max-width: unset;
-
-            &__avatar {
-                height: 168px;
-                width: 168px;
-                margin: 0;
-            }
-
-            &__buttons {
-                flex-direction: row;
-                justify-content: center;
-
-                &__secondButton {
-                    margin-top: 0;
-                    margin-left: 20px;
-                }
-            }
-        }
-
-        &__content {
-            margin-top: 49px;
-
-            &__title {
-                margin-top: 40px;
-                font-size: 44px;
-                line-height: 48px;
-
-                &__count {
-                    margin-left: 16px;
-                }
-            }
-
-            &__avatars {
-                grid-template-columns: repeat(auto-fill, 156px);
-                margin-top: 24px;
-                gap: 16px;
-
-                &__buttonWrapper,
-                &__avatar {
-                    height: 155px;
-                }
-            }
-        }
     }
 }

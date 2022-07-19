@@ -3,34 +3,68 @@ import cx from 'classnames';
 import { observer } from 'mobx-react-lite';
 import range from 'lodash/range';
 
-import { Button } from 'components/common/buttons/Button/Button';
 import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { NotFound } from 'components/pages/notFound/NotFound';
 import { Breadcrumbs } from 'components/common/Breadcrumbs/Breadcrumbs';
 import { controller } from 'controllers/RootController';
-import { viewportScrollTo } from 'utils/viewport';
 import { ERoute } from 'enum/route';
-import novatarChild from 'static/images/novatarChild.png';
-import { ReactComponent as AvatarDefault } from 'static/icons/AvatarIcon.svg';
 import style from './User.module.scss';
 import { SubscribeForUpdates } from 'components/pages/user/SubscribeForUpdates/SubscribeForUpdates'
 import { UserCard } from './user.card'
+import { AvatarCardStub, AvatarCard, GetNewAvaCard } from './avatar.card';
 
+const UserProfileTabs = () => {
+	const { activeTab, setActiveTab } = controller.userProfile;
+	return (
+		<div className={style.profile__content__tabs}>
+			<button
+				className={cx(style.profile__content__tabs__tab, {
+					[style.profile__content__tabs__tab_active]: activeTab === 1,
+				})}
+				onClick={() => setActiveTab(1)}
+			>
+				All Novatars
+			</button>
+			<button
+				className={cx(style.profile__content__tabs__tab, {
+					[style.profile__content__tabs__tab_active]: activeTab === 2,
+				})}
+				onClick={() => setActiveTab(2)}
+			>
+				Minted Novatars
+			</button>
+		</div>
+	)
+}
+
+const UserProfileHeader = ({ isSelfProfile, reserved }) => {
+	const text: string = isSelfProfile ? 'My Novatars' : 'Novatars'
+	const count: string = !!reserved && isSelfProfile ? reserved : ''
+	return (
+		<h1 className={style.profile__content__title}> {text}
+			<span className={style.profile__content__title__count}>{count}</span>
+		</h1>
+	)
+}
+
+/**
+ * Main Profile Page
+ */
 export const User: React.FC = observer(() => {
 	const { userProfile } = controller
 
 	const {
 		userState,
 		maximumNovatars,
+		activeTab,
+		avatars,
 	} = userProfile
-
-	const handleClickBuyAvatar = () => {
-		viewportScrollTo('avatar-reservation');
-	};
 
 	if (controller.userProfile.isPageNotFound()) {
 		return <NotFound />;
 	}
+
+	const avatarCards = activeTab === 1 ? avatars : avatars.filter(avatar => !!avatar.mintedAt);
 
 	return (
 		<ConstrainedBox>
@@ -46,29 +80,12 @@ export const User: React.FC = observer(() => {
 				]}
 			/>
 			<div className={style.profile}>
-				<UserCard />
+				{ userProfile.isSelf && <UserCard /> }
 
 				<div className={style.profile__content}>
-					<div className={style.profile__content__tabs}>
-						<button
-							className={cx(style.profile__content__tabs__tab, {
-								[style.profile__content__tabs__tab_active]: true,
-							})}
-						>
-							All Novatars
-						</button>
-						<button className={style.profile__content__tabs__tab}>
-							Minted Novatars
-						</button>
-					</div>
-					<h1 className={style.profile__content__title}>
-						My Novatars
-						{!!userState?.reserved && (
-							<span className={style.profile__content__title__count}>
-								{userState.reserved}
-							</span>
-						)}
-					</h1>
+					<UserProfileTabs />
+					<UserProfileHeader isSelfProfile={userProfile.isSelf} reserved={userState.reserved} />
+
 					{userProfile.isSelf && (
 						<>
 							<p className={style.profile__content__description}>
@@ -77,55 +94,13 @@ export const User: React.FC = observer(() => {
 								see your Novatar immediately after buying it, please wait a bit or
 								follow the status change of your transaction on the blockchain.
 							</p>
+
 							<div className={style.profile__content__avatars}>
-								<div className={style.profile__content__avatars__buttonWrapper}>
-									<div className={style.border} />
-									<Button
-										buttonType="gold"
-										to="/"
-										onClick={handleClickBuyAvatar}
-									>
-										<AvatarDefault
-											className={
-												style.profile__content__avatars__buttonWrapper__icon
-											}
-										/>
-										Buy an avatar
-									</Button>
-								</div>
-								{userState.tokens.map((_, index) => (
-									<div key={index} className={style.profile__content__avatars__avatar} />
-								))}
-								{range(userState.reserved - userState.tokens.length).map((_, index) => (
-									<div key={index} className={style.profile__content__avatars__avatar}>
-										<div className={style.border} />
-										<img src={novatarChild} alt={'Novatar child'} />
-										<div className={style.mintSoon}>
-											<Button
-												accent
-												buttonType="default"
-												disabled
-												size="small"
-											>
-												Mint is soon
-											</Button>
-										</div>
-									</div>
-								))}
-								{range(maximumNovatars - userState.reserved).map((_, index) => (
-									<div
-										key={index}
-										className={`${style.profile__content__avatars__avatar} ${style.child} ${style.blurred}`}
-									>
-										<div className={style.border} />
-										<img
-											src={novatarChild}
-											alt={'Novatar child'}
-											className={style.blurred}
-										/>
-									</div>
-								))}
+								<GetNewAvaCard />
+								{avatarCards.map((ava, i) => <AvatarCard avatar = {ava} key={i}/>)}
+								{range(maximumNovatars - avatarCards.length).map((_, i) => <AvatarCardStub key={i} />)}
 							</div>
+
 							<div className={style.subscribeForUpdates}>
 								<SubscribeForUpdates />
 							</div>

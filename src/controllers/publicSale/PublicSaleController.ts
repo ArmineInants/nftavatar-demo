@@ -25,6 +25,8 @@ interface IPublicSale {
 	price: number | undefined;
 	sold: number | undefined;
 	total: number | undefined;
+	growUpTime: number;
+	priceOfGrowingUp: number | undefined;
 }
 
 interface IUserReservedItems {
@@ -66,6 +68,8 @@ export class PublicSaleController {
 			total: 25000,
 			left: 10000,
 			sold: 0,
+			growUpTime: 0,
+			priceOfGrowingUp: 0,
 		};
 		this.userReservedItems = {
 			count: 0,
@@ -200,6 +204,27 @@ export class PublicSaleController {
 			this.resetPending();
 		} catch (e) {
 			this.resetPending();
+			handleWeb3Error(e);
+		}
+	};
+
+	public claim = async (count: number) => {
+		try {
+			const { walletId } = controller.currentUser;
+			if (walletId) {
+				await web3Controller.mintAvatars(walletId, count);
+			}
+		} catch (e) {
+			handleWeb3Error(e);
+		}
+	};
+
+	public growUp = async (tokenId: number) => {
+		try {
+			if (tokenId) {
+				await web3Controller.growUp(String(tokenId), 1);
+			}
+		} catch (e) {
 			handleWeb3Error(e);
 		}
 	};

@@ -11,7 +11,7 @@ export const zeroPad = (value: Uint8Array, length: number): Uint8Array => {
 };
 
 export const arrayify = (value: number): Uint8Array => {
-	const result = [];
+	const result: any = [];
 
 	while (value) {
 		result.unshift(value & 0xff);
