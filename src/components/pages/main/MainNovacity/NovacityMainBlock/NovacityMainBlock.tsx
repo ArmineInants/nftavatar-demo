@@ -13,7 +13,6 @@ import { observer } from 'mobx-react-lite';
 import { formatDate } from 'utils/formatDate';
 
 export const NovacityMainBlock: React.FC = observer(() => {
-	const { scrollIntoView } = controller.home.appearingNovacity;
 	const { isPublicsaleDateNotExpired, publicsaleDate } = controller.home;
 
 	return (
