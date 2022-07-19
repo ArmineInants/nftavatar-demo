@@ -31,7 +31,7 @@ export const NovacityMainBlock: React.FC = observer(() => {
 					{isPublicsaleDateNotExpired ? (
 						<>
 							<Button
-								onClick={() => scrollIntoView('novacity-block2-section')}
+								onClick={() => viewportScrollTo('avatar-reservation', 'smooth')}
 								size="medium"
 								fontSize="small"
 								elevation={false}
