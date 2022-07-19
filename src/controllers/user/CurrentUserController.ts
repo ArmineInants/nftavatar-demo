@@ -24,7 +24,7 @@ export class CurrentUserController {
 	protected _avatarInstances: AvatarModel[] = []
 	/** Calculate number of reserved ava's */
 	private get _reservedCnt(): number {
-		return this.userState.reserved - this.userState.claimed - this.userState.bought
+		return this.userState.reserved - this.userState.claimed
 	}
 
 	public walletId: string | null = null;
@@ -110,7 +110,7 @@ export class CurrentUserController {
 	public async forceUpdateAvaInfo(): Promise<void> {
 		if(!this.hasMintedAva) return
 		const res = await apiController.getAvatarsInfo(this.userState.tokens);
-		res.map((data, ind) => {
+		res.forEach((data, ind) => {
 			this._avatarInstances[ind] = AvatarModel.create(data);
 			this._avatarInstances[ind].updateStatus();
 		})

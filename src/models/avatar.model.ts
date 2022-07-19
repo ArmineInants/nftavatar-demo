@@ -1,5 +1,5 @@
 import { controller } from "controllers/RootController"
-import { computed, makeAutoObservable, observable } from "mobx"
+import { computed, makeAutoObservable } from "mobx"
 
 interface AvaState {
 	id: number, // number of token in BlockChain (polygon ID)
