@@ -1,24 +1,24 @@
 import React from 'react'
-import { observer } from 'mobx-react-lite';
-import style from './avatar.card.module.scss';
-import reservedAvatarImg from 'static/images/novatarChild.png';
-import { Button } from 'components/common/buttons/Button/Button';
-import { AvatarModel } from 'models/avatar.model';
-import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
-import cx from 'classnames';
-import DateIcon from 'static/icons/Profile/DateIcon.svg';
+import { observer } from 'mobx-react-lite'
+import style from './avatar.card.module.scss'
+import reservedAvatarImg from 'static/images/novatarChild.png'
+import { Button } from 'components/common/buttons/Button/Button'
+import { AvatarModel } from 'models/avatar.model'
+import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer'
+import cx from 'classnames'
+import DateIcon from 'static/icons/Profile/DateIcon.svg'
 
 
 interface Props {
-	avatar: AvatarModel;
-	index: number;
+	avatar: AvatarModel
+	index: number
 }
 
 const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 	return (
 		<div className={style.avatars__avatar}>
 			<div className={style.border} />
-			{!!avatar.growUpDate && avatar.isMinted && !avatar.canGrowUp &&
+			{avatar.canGrowUp &&
 				<div className={cx(style.timerWrap)}>
 					<div className={cx(style.timerOuter, 'hidden-mobile')}>
 						<Timer
@@ -44,7 +44,12 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 					</div>
 				</div>
 			}
-			<img className={style.novatarImg} src={(!!avatar.isMinted && avatar.novatarSmallUrl) || reservedAvatarImg} alt={'Novatar child'} />
+
+			<img className={style.novatarImg}
+				 src={(avatar.getImgUrl(AvatarModel.IMG_SIZE.small)) || reservedAvatarImg}
+				 alt={'Novatar child'}
+			/>
+
 			<div className={style.actionBtn}>
 				{!avatar.canClaim &&
 					<Button
@@ -56,7 +61,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 						Mint is soon
 					</Button>
 				}
-				{!!avatar.canClaim && !avatar.isMinted &&
+				{avatar.canClaim &&
 					<Button
 						accent
 						buttonType="default"
@@ -67,7 +72,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 						Mint
 					</Button>
 				}
-				{!!avatar.isMinted &&
+				{avatar.canGrowUp &&
 					<Button
 						accent
 						buttonType="default"
