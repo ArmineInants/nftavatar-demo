@@ -9,7 +9,6 @@ const AvatarCardStub: React.FC = () => {
 			<img
 				src={defaultChildImage}
 				alt={'Novatar child'}
-				className={style.blurred}
 			/>
 		</div>
 	)

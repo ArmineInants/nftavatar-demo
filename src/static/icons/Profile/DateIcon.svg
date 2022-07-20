@@ -1,0 +1,6 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.7">
+<circle cx="16" cy="16" r="15" fill="#221B58" fill-opacity="0.92" stroke="#FFC404" stroke-width="2"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 14V12H10L10 22H22V12H20V14L18 14V12L14 12V14H12ZM18 10L14 10V8H12V10H10H8V12L8 22V24H10H22H24L24 22V12V10H22H20V8L18 8V10Z" fill="#FFC404"/>
+</g>
+</svg>

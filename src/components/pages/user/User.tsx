@@ -64,7 +64,7 @@ export const User: React.FC = observer(() => {
 		return <NotFound />;
 	}
 
-	const avatarCards = activeTab === 1 ? avatars : avatars.filter(avatar => !!avatar.mintedAt);
+	const avatarCards = activeTab === 1 ? avatars : avatars.filter(avatar => avatar.isMinted);
 
 	return (
 		<ConstrainedBox>
@@ -97,7 +97,7 @@ export const User: React.FC = observer(() => {
 
 							<div className={style.profile__content__avatars}>
 								<GetNewAvaCard />
-								{avatarCards.map((ava, i) => <AvatarCard avatar = {ava} key={i}/>)}
+								{avatarCards.map((ava, i) => <AvatarCard avatar = {ava} key={i} index={i + 1} />)}
 								{range(maximumNovatars - avatarCards.length).map((_, i) => <AvatarCardStub key={i} />)}
 							</div>
 

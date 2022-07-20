@@ -1,5 +1,13 @@
+import { NOVATAR_URL } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
+
+enum ENovatarUrlSize {
+    med = 'med',
+    small = 'small',
+    large = 'large',
+    orig = 'orig',
+}
 
 interface AvaState {
 	id: number, // number of token in BlockChain (polygon ID)
@@ -16,7 +24,7 @@ const defaultState = {
 	grownAt: 0, // timestamp the Ava was Grow Up
 	json: '', // something not discovered
 	ipfsJsonUrl: '', // url to IPFS ava image
-	fileName: '/img' // url to S3 ava image
+	fileName: '/1.png' // url to S3 ava image
 }
 
 class AvatarModel {
@@ -28,12 +36,16 @@ class AvatarModel {
 		return this._scope.id
 	}
 
+	public get fileName() {
+		return this._scope.fileName
+	}
+
 	public get mintedAt() {
 		return this._scope.mintedAt
 	}
 
 	public get grownAt() {
-		return this._scope.grownAt
+		return Number(this._scope.grownAt)
 	}
 
 	public get imageUrl() {
@@ -53,7 +65,11 @@ class AvatarModel {
 	}
 
 	public get canGrowUp() {
-		return !!this.mintedAt && !this.grownAt && new Date().valueOf() >= new Date(controller.home.publicSaleController.publicsale.growUpTime + this.mintedAt).valueOf() // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+		return !!this.isMinted && !this.grownAt && new Date().valueOf() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+	}
+
+	public get growUpDate() {
+		return !!this.mintedAt ? (controller.testGrowUpDate || (Number(controller.home.publicSaleController.publicsale.growUpTime) + Number(this.mintedAt)) * 1000) : 0
 	}
 
 	public get canClaim() {
@@ -62,6 +78,14 @@ class AvatarModel {
 
 	public get isReserved() {
 		return !!this.id
+	}
+
+	public get isMinted() {
+		return !!this.mintedAt && !controller.home.isPublicsaleDateNotExpired;
+	}
+
+	public get novatarSmallUrl() {
+		return this.fileName ? `${NOVATAR_URL}/${ENovatarUrlSize.large}/${this.fileName}` : '';
 	}
 
 	public static create(avaObject: AvaState) {

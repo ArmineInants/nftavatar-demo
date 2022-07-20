@@ -52,7 +52,7 @@ const NumberAnimation: React.FC<{ number: number; maxValue: number }> = ({ numbe
 interface ITimer {
 	title: string | React.ReactNode;
 	deadlineDate: number;
-	theme: 'default' | 'bobble' | 'darkBobble' | 'bigBobble';
+	theme: 'default' | 'bobble' | 'darkBobble' | 'smallBobble';
 	onClick?: React.MouseEventHandler<HTMLDivElement>;
 	isReminderVisible?: boolean;
 	showStage?: boolean;
