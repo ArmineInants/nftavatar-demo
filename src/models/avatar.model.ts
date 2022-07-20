@@ -1,7 +1,9 @@
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
+import { AvatarModelExt } from './avatar.model.ext'
+import { Resilient } from 'utils/resilient'
 
-interface AvaState {
+interface AvaState extends AvatarModelExt {
 	id: number, // number of token in BlockChain (polygon ID)
 	mintedAt: number, // timestamp the Ava was minted
 	grownAt: number, // timestamp the Ava was Grow Up
@@ -16,101 +18,125 @@ const defaultState = {
 	grownAt: 0, // timestamp the Ava was Grow Up
 	json: '', // something not discovered
 	ipfsJsonUrl: '', // url to IPFS ava image
-	fileName: '/img' // url to S3 ava image
+	fileName: '' // url to S3 ava image
+}
+
+/** Collection keys for be able to keep and restore mining progress in LS. See utils.resilient. */
+enum IPC {
+	MINT = 'MINT',
+	GROWTH = 'GROWTH'
 }
 
 class AvatarModel {
 	private _scope: AvaState
-	private _growUpInProgress = false
-	private _claimInProgress = false
 
-	public get id() {
+	private _throttle: ReturnType<typeof setInterval>
+	
+	private _resilient = new Resilient()
+
+	public get id(): number {
 		return this._scope.id
 	}
 
-	public get mintedAt() {
+	public get mintedAt(): number {
 		return this._scope.mintedAt
 	}
 
-	public get grownAt() {
+	public get grownAt(): number {
 		return this._scope.grownAt
 	}
 
-	public get imageUrl() {
+	public get imageUrl(): string {
 		return this._scope.fileName
 	}
 
-	public get chainOperationInProgress() {
-		return this.mintInProgress || this.growUpInProgress;
+	/** @get Is the blockchain operation (claim, growUp) in progress or server has not update DB yet. */
+	public get mining(): boolean {
+		return this._resilient.col(IPC.MINT).has(this.id) || this._resilient.col(IPC.GROWTH).has(this.id)
 	}
 
-	public get mintInProgress() {
-		return this._claimInProgress || window.localStorage.getItem(`avatar-${this.id}`) === 'mintInProgress';
-	}
-
-	public get growUpInProgress() {
-		return this._growUpInProgress || window.localStorage.getItem(`avatar-${this.id}`) === 'growUpInProgress';
-	}
-
+	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
 	public get canGrowUp() {
 		return !!this.mintedAt && !this.grownAt && new Date().valueOf() >= new Date(controller.home.publicSaleController.publicsale.growUpTime + this.mintedAt).valueOf() // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
 
+	/** @get Current ava may be claimed (minted) if public sale is active */
 	public get canClaim() {
-		return this.isReserved && !controller.home.isPublicsaleDateNotExpired;
+		return this.isReserved && !controller.home.isPublicsaleDateNotExpired
 	}
 
+	/** @get The sign is the current ava is Reserved and has not been claimed (minted) */
 	public get isReserved() {
 		return !!this.id
 	}
 
-	public static create(avaObject: AvaState) {
-		return new AvatarModel(avaObject)
-	}
-	public static defState: AvaState = defaultState
-
+	/**
+	 * @constructor AvatarModel
+	 * @private
+	 * @param object {AvaState} avatar info plain API object
+	 */
 	private constructor(object: AvaState) {
 		this._scope = object
 		makeAutoObservable(this, {
-			chainOperationInProgress: computed,
-		});
+			mining: computed,
+		})
 	}
 
-	public async updateInfo() {
-		alert('stub method updateInfo')
+	private _removeThrottle(key: IPC): void {
+		clearInterval(this._throttle)
+		this._resilient.col(key).delete(this.id)
 	}
 
+	private _setThrottle() {
+		if(this._throttle) return
+
+		this._throttle = setInterval(async () => {
+			await controller.currentUser.forceUpdateAvaInfo([this.id])
+
+			if (!!this.mintedAt && this._resilient.col(IPC.MINT).has(this.id))
+				this._removeThrottle(IPC.MINT)
+
+			if(!!this.grownAt && this._resilient.col(IPC.GROWTH).has(this.id))
+				this._removeThrottle(IPC.GROWTH)
+			// todo брать из settings
+		}, 20000)
+	}
+
+	private async _updateInfo(key: IPC) {
+		this._resilient.col(key).set(this.id)
+		this._setThrottle()
+	}
+
+	/**
+	 * Return instance of AvatarModel
+	 * @param avaObject {AvaState} raw API avatar info object
+	 */
+	public static create(avaObject: AvaState) {
+		return new AvatarModel(avaObject)
+	}
+
+	/** Provide default state object for avatar model. It is used for initiate AvatarModel with default state. */
+	public static defState: AvaState = defaultState
+
+	/**
+	 * Call claim operation for current avatar.
+	 * You can use #this.mining property to manage progress status.
+	 * Progress status automatically restores from localStorage after reloading browser page
+	 */
 	public async claim() {
-		this._claimInProgress = true;
-		window.localStorage.setItem(`avatar-${this.id}`, 'mintInProgress');
-		controller.home.publicSaleController.claim(1);
-		this.updateStatus();
+		if (this.canClaim) return
+		await controller.home.publicSaleController.claim(1)
+		this._updateInfo(IPC.MINT).then()
 	}
 
+	/**
+	 * Call growUp operation for current avatar.
+	 * You can use #this.mining property to manage progress status.
+	 * Progress status automatically restores from localStorage after reloading browser page
+	 */
 	public async growUp() {
-		this._growUpInProgress = true;
-		window.localStorage.setItem(`avatar-${this.id}`, 'growUpInProgress');
-		controller.home.publicSaleController.growUp(this.id);
-		this.updateStatus();
-	}
-
-	public updateStatus() {
-		const mintInProgress = window.localStorage.getItem(`avatar-${this.id}`) === 'mintInProgress';
-		const growUpInProgress = window.localStorage.getItem(`avatar-${this.id}`) === 'growUpInProgress';
-		const chainOperationInProgress = mintInProgress || growUpInProgress;
-		const checkAvatarInfoInterval = chainOperationInProgress && setInterval(() => {
-			controller.currentUser.forceUpdateAvaInfo();
-		}, 20000);
-		if (mintInProgress && this.mintedAt && checkAvatarInfoInterval) {
-			clearInterval(checkAvatarInfoInterval);
-			window.localStorage.removeItem(`avatar-${this.id}`)
-			this._claimInProgress = false;
-		}
-		if (growUpInProgress && this.grownAt && checkAvatarInfoInterval) {
-			clearInterval(checkAvatarInfoInterval);
-			window.localStorage.removeItem(`avatar-${this.id}`)
-			this._growUpInProgress = false;
-		}
+		await controller.home.publicSaleController.growUp(this.id)
+		this._updateInfo(IPC.GROWTH).then()
 	}
 }
 

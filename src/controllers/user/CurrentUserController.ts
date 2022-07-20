@@ -107,9 +107,11 @@ export class CurrentUserController {
 	 * @public
 	 * Provides group updates info for each avatar
 	 */
-	public async forceUpdateAvaInfo(): Promise<void> {
+	public async forceUpdateAvaInfo(tokens = this.userState.tokens): Promise<void> {
 		if(!this.hasMintedAva) return
-		const res = await apiController.getAvatarsInfo(this.userState.tokens);
+
+		const res = await apiController.getAvatarsInfo(tokens);
+
 		res.forEach((data, ind) => {
 			this._avatarInstances[ind] = AvatarModel.create(data);
 			this._avatarInstances[ind].updateStatus();

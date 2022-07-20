@@ -32,7 +32,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar }) => {
 					<Button
 						accent
 						buttonType="default"
-						isLoading={avatar.chainOperationInProgress}
+						isLoading={avatar.mining}
 						size="small"
 						onClick={() => avatar.claim()}
 					>
@@ -43,7 +43,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar }) => {
 					<Button
 						accent
 						buttonType="default"
-						isLoading={avatar.chainOperationInProgress}
+						isLoading={avatar.mining}
 						disabled={!avatar.canGrowUp}
 						size="small"
 						onClick={() => avatar.growUp()}
