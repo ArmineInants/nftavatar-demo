@@ -112,7 +112,7 @@ class AvatarModel {
 		if(this._throttle) return
 
 		this._throttle = setInterval(async () => {
-			await controller.currentUser.refreshUserData()
+			await controller.currentUser.forceUpdateAvaInfo([this.id])
 
 			if (!!this.mintedAt && this._resilient.col(IPC.MINT).has(this.id))
 				this._removeThrottle(IPC.MINT)

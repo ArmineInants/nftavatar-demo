@@ -18,13 +18,16 @@ import { getRefreshToken, IAuthTokens, setAuthTokens } from 'utils/axiosjwt'
 import { AvatarModel } from 'models/avatar.model'
 import range from 'lodash/range'
 
-let i = 0
+let i = 2
 const tkn = []
 
 export class CurrentUserController {
 	protected root: RootController
 
-	protected _avatarInstances: AvatarModel[] = []
+	protected _mintedAvatars: AvatarModel[] = []
+
+	protected _reservedAvatars: AvatarModel[] = []
+
 	/** Calculate number of reserved ava's */
 	private get _reservedCnt(): number {
 		return this.userState.reserved - this.userState.claimed - this.userState.bought
@@ -66,12 +69,16 @@ export class CurrentUserController {
 		withdrawGasFee: null,
 	}
 
-	public get avatars(): AvatarModel[] {
-		return this._avatarInstances
+	public get mintedAvatars(): AvatarModel[] {
+		return this._mintedAvatars
 	}
 
-	public get mintedAvatars(): AvatarModel[] {
-		return this.avatars.filter(ava => ava.id !== 0)
+	public get reservedAvatars(): AvatarModel[] {
+		return this._reservedAvatars
+	}
+
+	public get avatars(): AvatarModel[] {
+		return this.mintedAvatars.concat(this.reservedAvatars)
 	}
 
 	public get hasMintedAva(): boolean {
@@ -84,19 +91,6 @@ export class CurrentUserController {
 	}
 
 	/**
-	 * Append Avatar instance to _avatarInstances.
-	 * If id = 0 then default Scope will be applied.
-	 *
-	 * @param id {number} id of avatar.
-	 * @private
-	 */
-	private _appendAvaInst(id = 0): AvatarModel {
-		const inst = AvatarModel.create({ ...AvatarModel.defState, id })
-		this._avatarInstances.push(inst)
-		return inst
-	}
-
-	/**
 	 * Update Avatar Instances with default scope (zero ID) to User Avatar Instances.
 	 * If new one minted has detected, the first item with zero id will be replaced else pushed at
 	 * the end of _avatarInstances
@@ -106,8 +100,8 @@ export class CurrentUserController {
 	private _updateMintedAvaList(ids: number[]): void {
 		for(const id of ids) {
 			let target: AvatarModel
-			const ava = this.avatars.find(ava => ava.id === id)
-			const firstReserved = this.avatars.find(ava => ava.id === 0)
+			const ava = this.mintedAvatars.find(ava => ava.id === id)
+			const firstReserved = this.reservedAvatars.find(ava => ava.id === 0)
 
 			if (!!ava) {
 				target = ava
@@ -115,7 +109,8 @@ export class CurrentUserController {
 				firstReserved.updateState({ id })
 				target = firstReserved
 			} else {
-				target = this._appendAvaInst(id)
+				target = AvatarModel.create({ ...AvatarModel.defState, id })
+				this._mintedAvatars.push(target)
 			}
 
 			target.update().then()
@@ -127,7 +122,9 @@ export class CurrentUserController {
 	 * Appends Avatar Instances with preset (ID) scope to User Avatar Instances
 	 */
 	private _updateReservedAvaList(): void {
-		range(this._reservedCnt).map(() => this._appendAvaInst(0))
+		this._reservedAvatars = []
+		const inst = AvatarModel.create({ ...AvatarModel.defState, id: 0 })
+		range(this._reservedCnt).map(() => this._reservedAvatars.push(inst))
 	}
 
 	/**
@@ -243,12 +240,14 @@ export class CurrentUserController {
 
 		// todo remove after test
 		i++
+
 		//@ts-ignore
-		tkn.push(i)
-		this.userState = { ...state, tokens: tkn, claimed: i.toString(), reserved: 5 - i }
+		range(i).forEach(e=>tkn.push(e + 1))
+		console.log(i, tkn)
+		console.log({ ...state, tokens: tkn, claimed: i, reserved: 5 })
+		this.userState = { ...state, tokens: tkn, claimed: i, reserved: 5 }
 
 
-		this._avatarInstances = []
 		this._updateMintedAvaList(this.userState.tokens)
 		this._updateReservedAvaList()
 	}
