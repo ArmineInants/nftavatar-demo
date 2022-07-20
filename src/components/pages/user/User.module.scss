@@ -111,7 +111,7 @@
                     }
 
                     @include respond-to($mobile) {
-                        width: 143px !important;
+                        width: 132px !important;
                         font-size: 14px;
                     }
                 }
@@ -191,14 +191,50 @@
             }
         }
     }
-
     @include respond-to($tablet) {
         margin-bottom: 64px;
-    }
+        &__content {
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 240px);
 
+                &__buttonWrapper,
+                &__avatar {
+                    height: 240px;
+                }
+            }
+        }
+    }
     @include respond-to($mobile) {
         margin-top: 32px;
         margin-bottom: 48px;
         flex-direction: column;
+        &__content {
+            margin-top: 49px;
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 156px);
+                margin-top: 24px;
+                gap: 16px;
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 156px;
+                }
+            }
+        }
+    }
+    @include respond-to($watch) {
+        &__content {
+            margin-top: 49px;
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 140px);
+                margin-top: 24px;
+                gap: 8px;
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 140px;
+                }
+            }
+        }
     }
 }

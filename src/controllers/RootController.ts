@@ -76,6 +76,7 @@ export class RootController {
 	preventRedirect = false;
 
 	appSettings: IAppSettings | null = null;
+	testGrowUpDate: number; //only forgrowUp timer testing
 
 	constructor() {
 		/* Modals */
@@ -104,6 +105,7 @@ export class RootController {
 		this.router = new RouterController(this);
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
+		this.testGrowUpDate = 0;
 		makeAutoObservable(this);
 		this._setPublicSaleTestActions();
 		// document.getElementById('warmupScreen')?.remove();
@@ -113,6 +115,8 @@ export class RootController {
 		(window as any).testsale = {
 			setTime: (minutes: number) =>
 				this.home.setPublicsaleDate(new Date().getTime() + (minutes || 0) * 60000),
+			setGrowTime: (minutes: number) =>
+				this.testGrowUpDate = new Date().getTime() + (minutes || 0) * 60000,
 			setAmount: (left: number) => {
 				this.home.publicSaleController.publicsale.left = left;
 				this.home.publicSaleController.setFinals();

@@ -1,9 +1,16 @@
+import { NOVATAR_URL } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
-import { AvatarModelExt } from './avatar.model.ext'
 import { Resilient } from 'utils/resilient'
 
-interface AvaState extends AvatarModelExt {
+enum ENovatarUrlSize {
+    med = 'med',
+    small = 'small',
+    large = 'large',
+    orig = 'orig',
+}
+
+interface AvaState {
 	id: number, // number of token in BlockChain (polygon ID)
 	mintedAt: number, // timestamp the Ava was minted
 	grownAt: number, // timestamp the Ava was Grow Up
@@ -31,11 +38,15 @@ class AvatarModel {
 	private _scope: AvaState
 
 	private _throttle: ReturnType<typeof setInterval>
-	
+
 	private _resilient = new Resilient()
 
 	public get id(): number {
 		return this._scope.id
+	}
+
+	public get fileName() {
+		return this._scope.fileName
 	}
 
 	public get mintedAt(): number {
@@ -43,7 +54,7 @@ class AvatarModel {
 	}
 
 	public get grownAt(): number {
-		return this._scope.grownAt
+		return Number(this._scope.grownAt)
 	}
 
 	public get imageUrl(): string {
@@ -57,7 +68,11 @@ class AvatarModel {
 
 	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
 	public get canGrowUp() {
-		return !!this.mintedAt && !this.grownAt && new Date().valueOf() >= new Date(controller.home.publicSaleController.publicsale.growUpTime + this.mintedAt).valueOf() // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+		return !!this.mintedAt && !this.grownAt && new Date().valueOf() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+	}
+
+	public get growUpDate() {
+		return !!this.mintedAt ? (controller.testGrowUpDate || (Number(controller.home.publicSaleController.publicsale.growUpTime) + Number(this.mintedAt)) * 1000) : 0
 	}
 
 	/** @get Current ava may be claimed (minted) if public sale is active */
@@ -68,6 +83,14 @@ class AvatarModel {
 	/** @get The sign is the current ava is Reserved and has not been claimed (minted) */
 	public get isReserved() {
 		return !!this.id
+	}
+
+	public get isMinted() {
+		return !!this.mintedAt && !controller.home.isPublicsaleDateNotExpired;
+	}
+
+	public get novatarSmallUrl() {
+		return this.fileName ? `${NOVATAR_URL}/${ENovatarUrlSize.large}/${this.fileName}` : '';
 	}
 
 	/**

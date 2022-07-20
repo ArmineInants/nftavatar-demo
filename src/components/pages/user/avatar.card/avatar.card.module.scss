@@ -1,4 +1,5 @@
 @import 'src/styles/common/mixins';
+@import 'src/styles/common/variables';
 
 .avatars {
   display: grid;
@@ -53,19 +54,13 @@
     overflow: hidden;
     position: relative;
 
-    &:hover {
-      .actionBtn {
-        display: flex;
-        justify-content: center;
-      }
-    }
-
     .actionBtn {
       position: absolute;
       bottom: 0;
       padding: 8px 0;
       width: 100%;
-      display: none;
+      display: flex;
+      justify-content: center;
       background: #221B58EB;
       button {
         font-weight: bold !important;
@@ -78,6 +73,23 @@
         height: 48px;
       }
     }
+    .timerWrap {
+      position: absolute;
+      top: 0;
+      height: 63px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #221B58EB;
+      padding: 0 10px;
+      .timerOuter {
+        width: 100%;
+      }
+      .tooltip {
+        display: none;
+      }
+    }
     .border {
       mix-blend-mode: overlay;
       border: 3px solid #FFFFFF;
@@ -86,10 +98,16 @@
       position: absolute;
       top: 0;
     }
-    img {
+    .novatarImg {
       width: 100%;
       height: 100%;
-      &.blurred {
+
+    }
+    &.blurred {
+      overflow: hidden;
+      img {
+        width: 100%;
+        height: 100%;
         filter: blur(15px);
       }
     }
@@ -128,7 +146,93 @@
 
 		&__buttonWrapper,
 		&__avatar {
-				height: 155px;
+				height: 156px;
+        overflow: visible;
+        .timerWrap {
+          background: none;
+          height: 50px;
+          width: 48px;
+          left: unset;
+          right: 0;
+          img {
+            cursor: pointer;
+          }
+
+          .tooltip {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: #463B9A;
+            border-radius: 6px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8px 16px 10px 12px;
+            z-index: 10;
+            width: 251px;
+            height: 100px;
+
+            p {
+                font-family: $fontFamilySecond;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 20px;
+                white-space: nowrap;
+                color: #fff;
+                margin-bottom: 10px;
+            }
+
+            &:after {
+                content: '';
+                position: absolute;
+                top: -4px;
+                right: 17px;
+                background: #463B9A;
+                transform: rotate(45deg);
+                width: 10px;
+                height: 10px;
+            }
+            &.leftTooltip {
+              right: unset;
+              left: -30px;
+              &:after {
+                right: unset;
+                left: 47px;
+            }
+            }
+          }
+          &:hover {
+            .tooltip {
+              display: flex;
+            }
+          }
+        }
+		}
+	}
+  @include respond-to($watch) {
+
+		grid-template-columns: repeat(auto-fill, 140px);
+		gap: 8px;
+
+		&__buttonWrapper,
+		&__avatar {
+      height: 140px;
+      .timerWrap {
+        .tooltip {
+          &.leftTooltip {
+            right: unset;
+            left: -54px;
+            &:after {
+              right: unset;
+              left: 71px;
+            }
+          }
+        }
+      }
 		}
 	}
 }

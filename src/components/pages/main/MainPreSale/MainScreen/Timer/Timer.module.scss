@@ -2,9 +2,14 @@
 @import 'src/styles/common/mixins';
 @import "src/styles/common/animations";
 
+.timerBox {
+    width: 100%;
+}
+
 .timerWrapper {
     //max-width: 272px;
     //max-height: 135px;
+    width: 100%;
     display: flex;
     flex-direction: column;
     // background: #0C0E4E;
@@ -451,6 +456,117 @@
                     width: 37%;
                     & > *:first-child {
                         height: 20px;
+                        font-size: 15px;
+                        min-height: auto;
+                    }
+                    &:first-child, &:nth-child(2) {
+                        margin: 6px 0;
+                    }
+                }
+            }
+        }
+    }
+
+    &.smallBobble {
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        width: 100%;
+        .timer {
+            margin-top: 0;
+            width: 100%;
+            justify-content: space-between;
+            .number {
+                font-weight: 700;
+                font-size: 24px;
+                line-height: 14px;
+                margin-right: 0;
+                width: auto;
+                & > *:first-child {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    align-items: center;
+                    width: 42px;
+                    height: 30px;
+                    background: rgba(255, 255, 255, 0.15);
+                    border-radius: 42px;
+                    margin-bottom: 8px;
+                }
+                &:last-child {
+                    margin-right: 0;
+                }
+                .shadowWrapper {
+                    box-shadow: none;
+                    z-index: 1;
+                    position: relative;
+                    margin-top: 0;
+                    overflow: hidden;
+                    &:after {
+                        content: '';
+                        position: absolute;
+                        top: -2px;
+                        left: 0;
+                        right: 0;
+                        bottom: -2px;
+                        background: linear-gradient(180deg, rgb(45 45 78 / 45%) 0%, transparent 52.08%, rgb(45 45 78 / 45%) 100%);
+                        border-radius: 111px;
+                        z-index: 2;
+                    }
+                    .topShadow, .bottomShadow, .topOpacity, .bottomOpacity, .opacityCompact {
+                        box-shadow: none;
+                    }
+                    .shadowContent {
+                        height: 30px;
+                        max-height: 30px;
+                        & > div > div {
+                            height: 30px;
+                        }
+                    }
+                }
+
+            }
+            .footnote {
+                font-size: 14px;
+                line-height: 14px;
+                text-transform: uppercase;
+                color: #8079CB;
+            }
+        }
+        @include respond-to($tablet) {
+            .timer {
+                .number {
+                    font-size: 22px;
+                    line-height: 14px;
+                    height: auto;
+                    width: auto;
+                    & > *:first-child {
+                        height: 26px;
+                        font-size: 22px;
+                    }
+                    &:last-child {
+                        margin-right: 0;
+                    }
+                }
+            }
+        }
+        @include respond-to($mobile) {
+            .timer {
+                .footnote {
+                    font-size: 14px;
+                    line-height: 14px;
+                    text-transform: uppercase;
+                    color: #8079CB;
+                }
+            }
+        }
+        @include respond-to($watch) {
+            .timer {
+                .number {
+                    font-size: 15px;
+                    line-height: 14px;
+                    & > *:first-child {
+                        height: 30px;
                         font-size: 15px;
                         min-height: auto;
                     }
