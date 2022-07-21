@@ -184,7 +184,7 @@ export class CurrentUserController {
 		this.userState = {
 			bought: 0,
 			claimed: 0,
-			reserved: 4,
+			reserved: 0,
 			tokens: [],
 		}
 	}
@@ -243,8 +243,6 @@ export class CurrentUserController {
 
 		//@ts-ignore
 		range(i).forEach(e=>tkn.push(e + 1))
-		console.log(i, tkn)
-		console.log({ ...state, tokens: tkn, claimed: i, reserved: 5 })
 		this.userState = state;
 
 

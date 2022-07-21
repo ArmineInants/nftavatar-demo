@@ -1,4 +1,3 @@
-import { NOVATAR_URL } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
 import { Resilient } from 'utils/resilient'
@@ -49,6 +48,7 @@ class AvatarModel {
 
 	/** @get Date then ava may be minted {timestamp} */
 	public get mintedAt(): number {
+		console.log(this._scope.mintedAt)
 		return Number(this._scope.mintedAt)
 	}
 
@@ -150,7 +150,7 @@ class AvatarModel {
 	 * @param size {IMG_SIZE} image size
 	 */
 	public getImgUrl(size: IMG_SIZE): string | null {
-		return this._scope.fileName && this.isMinted ? `${NOVATAR_URL}/${IMG_SIZE[size]}/${this._scope.fileName}` : null
+		return this._scope.fileName && this.isMinted && controller.appSettings?.imageCdnUrl ? `${controller.appSettings.imageCdnUrl}/${IMG_SIZE[size]}/${this._scope.fileName}` : null
 	}
 	/**
 	 * Call claim operation for current avatar.

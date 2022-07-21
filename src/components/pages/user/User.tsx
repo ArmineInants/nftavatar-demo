@@ -84,7 +84,7 @@ export const User: React.FC = observer(() => {
 
 				<div className={style.profile__content}>
 					<UserProfileTabs />
-					<UserProfileHeader isSelfProfile={userProfile.isSelf} reserved={userState.reserved} />
+					<UserProfileHeader isSelfProfile={userProfile.isSelf} reserved={userState.reserved + userState.bought} />
 
 					{userProfile.isSelf && (
 						<>

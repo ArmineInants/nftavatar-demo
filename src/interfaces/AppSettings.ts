@@ -14,4 +14,5 @@ export interface IAppSettings {
 	maintenance: {
 		enabled: boolean;
 	};
+	imageCdnUrl: string;
 }
