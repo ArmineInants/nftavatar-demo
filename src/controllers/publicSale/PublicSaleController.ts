@@ -10,7 +10,6 @@ import { handleWeb3Error } from 'utils/handleWeb3Error';
 import { ERoute } from 'enum/route';
 import { EAsyncState } from 'enum/async';
 
-import { PUBLICSALE_AMOUNTS } from 'constants/constants';
 import { commonNetworkError } from 'utils/errorHandler';
 
 export enum ESaleStageState {
