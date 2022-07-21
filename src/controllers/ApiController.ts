@@ -74,7 +74,8 @@ class ApiController {
 				},
 				maintenance: {
 					enabled: isProd(),
-				}
+				},
+				imageCdnUrl: '',
 			};
 		}
 		return response.data;

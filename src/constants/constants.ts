@@ -12,8 +12,6 @@ export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
 
-export const NOVATAR_URL = process.env.NOVATAR_S3_CDN_URL || 'https://images-gcl.nftbaby.dev';
-
 // export const PUBLICSALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
 export const PUBLICSALE_DATE = 1658595600000;
 
