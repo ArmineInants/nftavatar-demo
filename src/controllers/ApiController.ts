@@ -231,13 +231,13 @@ class ApiController {
 		});
 	}
 
-	async getAvatarsInfo(ids: number[]) {
+	async getAvatarsInfo(ids: number[]): Promise<API.AvatarInfo.Result[]> {
 		const res = (await axiosAvatarInstance.post<any, API.AvatarInfo.Response>('/info', { ids }))
 
 		// return Promise.resolve([
 		// 	{
 		// 		id: 1,
-		// 		mintedAt: 0, // timestamp the Ava was minted
+		// 		mintedAt: 1658595600000, // timestamp the Ava was minted
 		// 		grownAt: 0, // timestamp the Ava was Grow Up
 		// 		json: '', // something not discovered
 		// 		ipfsJsonUrl: '', // url to IPFS ava image
@@ -245,7 +245,7 @@ class ApiController {
 		// 	},
 		// 	{
 		// 		id: 2,
-		// 		mintedAt: 1242134124124, // timestamp the Ava was minted
+		// 		mintedAt: 0, // timestamp the Ava was minted
 		// 		grownAt: 0, // timestamp the Ava was Grow Up
 		// 		json: '', // something not discovered
 		// 		ipfsJsonUrl: '', // url to IPFS ava image
