@@ -10,7 +10,7 @@ import { langService } from 'services/LangService';
 
 import { arrayify, hexConcat, zeroPad } from 'utils/web3';
 import AvatarMarketAbi from 'abi/AvatarMarket.json';
-// import AvatarTokenAbi from 'abi/AvatarToken.json';
+import AvatarTokenAbi from 'abi/AvatarToken.json';
 // import AccessControlManagerAbi from 'abi/AccessControlManager.json';
 import { sleep } from 'utils/sleep';
 
@@ -33,7 +33,7 @@ class Web3Controller {
 	private currentAccount: any = null;
 	private accounts: any = null;
 	private avatarMarketContract: any = null;
-	// private avatarTokenContract: any = null;
+	private avatarTokenContract: any = null;
 	// private accessControlManager: any = null;
 
 	private contractInfo: { [key: string]: string } = {};
@@ -71,10 +71,10 @@ class Web3Controller {
 			AvatarMarketAbi,
 			this.getContractAddress('AvatarMarket')
 		);
-		// this.avatarTokenContract = new this.web3.eth.Contract(
-		// 	AvatarTokenAbi,
-		// 	this.getContractAddress('AvatarToken')
-		// );
+		this.avatarTokenContract = new this.web3.eth.Contract(
+			AvatarTokenAbi,
+			this.getContractAddress('AvatarToken')
+		);
 		// this.accessControlManager = new this.web3.eth.Contract(
 		// 	AccessControlManagerAbi,
 		// 	this.getContractAddress('AccessControlManager')
@@ -109,7 +109,19 @@ class Web3Controller {
 
 	mintAvatars = (address: string, count: number) => {
 		return this.needInit(async () => {
-			return await this.executeMethod(this.avatarMarketContract, 'claim', [address, count]);
+			return await this.executeMethod(this.avatarMarketContract, 'claim', [address.toLowerCase(), count]);
+		})
+	}
+
+	growUp = (address: string, count: number) => {
+		return this.needInit(async () => {
+			return await this.executeMethod(this.avatarTokenContract, 'growUp', [address.toLowerCase()], {
+				value:
+					count *
+					parseFloat(
+						await this.getGrowUpPrice()
+					),
+			});
 		})
 	}
 
@@ -426,6 +438,11 @@ class Web3Controller {
 	getPublicPrice = async () =>
 		this.needInit(async () => {
 			return await this.avatarMarketContract.methods.publicPrice().call();
+		});
+
+	getGrowUpPrice = async () =>
+		this.needInit(async () => {
+			return await this.avatarTokenContract.methods.priceOfGrowingUp().call();
 		});
 
 	getCurrentWalletId = (): string | null => {

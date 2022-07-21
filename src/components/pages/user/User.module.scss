@@ -7,61 +7,8 @@
     flex: 1;
     margin-top: 48px;
     margin-bottom: 72px;
-
-    &__card {
-        display: flex;
-        flex-direction: column;
-        align-self: flex-start;
-        align-items: center;
-        padding: 48px 56px;
-        max-width: 264px;
-        border: 2px solid rgba(34, 27, 88, 0.92);
-        margin-right: 27px;
-
-        &__avatar {
-            height: 168px;
-            width: 168px;
-            border: 3px solid #251f97;
-        }
-
-        &__myWallet {
-            margin-top: 24px;
-            font-size: 24px;
-            line-height: 26px;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            color: #FFFFFF;
-            white-space: nowrap;
-        }
-
-        &__nickname {
-            margin-top: 16px;
-            font-family: $fontFamilySecond;
-            font-size: 18px;
-            line-height: 28px;
-            height: 28px;
-            color: #ACDBFD;
-        }
-
-        &__buttons {
-            display: flex;
-            flex-direction: column;
-            margin-top: 24px;
-
-            &__firstButton,
-            &__secondButton {
-                font-weight: bold !important;
-                font-size: 16px;
-                line-height: 150%;
-                letter-spacing: 0.04em;
-                text-transform: uppercase;
-                width: 152px !important;
-            }
-
-            &__secondButton {
-                margin-top: 20px;
-            }
-        }
+    button {
+        cursor: pointer;
     }
 
     &__content {
@@ -164,7 +111,7 @@
                     }
 
                     @include respond-to($mobile) {
-                        width: 143px !important;
+                        width: 132px !important;
                         font-size: 14px;
                     }
                 }
@@ -244,38 +191,11 @@
             }
         }
     }
-
     @include respond-to($tablet) {
         margin-bottom: 64px;
-
-        &__card {
-            max-width: 151px;
-            padding: 0 0 27px 0;
-
-            &__avatar {
-                margin: -2px -1px 0 -1px;
-                height: 150px;
-                width: 151px;
-            }
-
-            &__buttons {
-                &__firstButton,
-                &__secondButton {
-                    white-space: nowrap;
-                    width: 118px !important;
-                }
-            }
-        }
-
         &__content {
             &__avatars {
                 grid-template-columns: repeat(auto-fill, 240px);
-
-                &__buttonWrapper {
-                    &__icon {
-                        margin-right: 8px;
-                    }
-                }
 
                 &__buttonWrapper,
                 &__avatar {
@@ -284,49 +204,12 @@
             }
         }
     }
-
     @include respond-to($mobile) {
         margin-top: 32px;
         margin-bottom: 48px;
         flex-direction: column;
-
-        &__card {
-            padding: 0;
-            border: none;
-            margin-right: unset;
-            align-self: center;
-            max-width: unset;
-
-            &__avatar {
-                height: 168px;
-                width: 168px;
-                margin: 0;
-            }
-
-            &__buttons {
-                flex-direction: row;
-                justify-content: center;
-
-                &__secondButton {
-                    margin-top: 0;
-                    margin-left: 20px;
-                }
-            }
-        }
-
         &__content {
             margin-top: 49px;
-
-            &__title {
-                margin-top: 40px;
-                font-size: 44px;
-                line-height: 48px;
-
-                &__count {
-                    margin-left: 16px;
-                }
-            }
-
             &__avatars {
                 grid-template-columns: repeat(auto-fill, 156px);
                 margin-top: 24px;
@@ -334,7 +217,22 @@
 
                 &__buttonWrapper,
                 &__avatar {
-                    height: 155px;
+                    height: 156px;
+                }
+            }
+        }
+    }
+    @include respond-to($watch) {
+        &__content {
+            margin-top: 49px;
+            &__avatars {
+                grid-template-columns: repeat(auto-fill, 140px);
+                margin-top: 24px;
+                gap: 8px;
+
+                &__buttonWrapper,
+                &__avatar {
+                    height: 140px;
                 }
             }
         }

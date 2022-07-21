@@ -13,7 +13,6 @@ import { observer } from 'mobx-react-lite';
 import { formatDate } from 'utils/formatDate';
 
 export const NovacityMainBlock: React.FC = observer(() => {
-	const { scrollIntoView } = controller.home.appearingNovacity;
 	const { isPublicsaleDateNotExpired, publicsaleDate } = controller.home;
 
 	return (
@@ -31,7 +30,7 @@ export const NovacityMainBlock: React.FC = observer(() => {
 					{isPublicsaleDateNotExpired ? (
 						<>
 							<Button
-								onClick={() => scrollIntoView('novacity-block2-section')}
+								onClick={() => viewportScrollTo('avatar-reservation', 'smooth')}
 								size="medium"
 								fontSize="small"
 								elevation={false}

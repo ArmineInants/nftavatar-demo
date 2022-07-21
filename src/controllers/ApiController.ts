@@ -11,13 +11,19 @@ import { getApiHost } from 'utils/url';
 import { IAppSettings } from 'interfaces/AppSettings';
 import { controller } from 'controllers/RootController';
 import { isProd } from 'utils/url';
+import { API } from 'interfaces/api.interfaces';
 
 const apiHostUrl = getApiHost('https');
 const apiUserUrl = apiHostUrl + '/user/v1';
+const apiAvatarUrl = apiHostUrl + '/avatar/v1';
 const apiUrl = apiHostUrl + '/api/v1';
 
 const axiosUserInstance = axios.create({
 	baseURL: apiUserUrl,
+});
+
+const axiosAvatarInstance = axios.create({
+	baseURL: apiAvatarUrl,
 });
 
 const axiosInstance = axios.create({
@@ -141,12 +147,7 @@ class ApiController {
 		clearAuthTokens();
 	}
 
-	async changeSettings(
-		walletId: string,
-		nickname: string,
-		//email: string,
-		avatarId: number | null
-	) {
+	async changeSettings(walletId: string, nickname: string, avatarId: number | null) {
 		// TODO: типизировать реквесты и респонсы
 		const requestData: any = {
 			walletAddress: walletId,
@@ -193,126 +194,28 @@ class ApiController {
 
 	async getSupply() {
 		const response = await axiosInstance.get('/market');
-
 		return response.data.result;
 	}
+
 	async clearUnreadTransactions() {
 		// return await axiosUserInstance.post('/user/clearUnreadTransactions');
 	}
+
 	async withdrawalBalance() {
 		// return await axiosUserInstance.post('/user/withdraw');
 	}
 
-	async getTransactionsByPaginate(
-		from: number,
-		limit: number,
-		sortBy: string,
-		sortDirection: string
-	) {
+	async getTransactionsByPaginate(from: number, limit: number, sortBy: string, sortDirection: string) {
 		return await axiosUserInstance.get(
 			`/account/transactions?from=${from}&limit=${limit}&sortBy=${sortBy}&sortDirection=${sortDirection}`
 		);
 	}
-
-	// async getNovatarsByPage(params: INovatarListParams) {
-	// 	return await axiosInstance.get(
-	// 		`/Novatars?${NovatarListParamsToUrlParams(params).toString()}`
-	// 	);
-	// }
 
 	async getLatestUpdates() {
 		return await axios.get(`${process.env.PUBLIC_URL}/latest-updates.json`);
 	}
 
 	// Adult +++
-
-	async getNovatarSelf(id: string) {
-		return axiosInstance.get(`/Novatar/${id}`);
-	}
-
-	async setNovatarName(id: string, name: string) {
-		return axiosInstance.post(`/Novatar/${id}/name`, {
-			value: name,
-		});
-	}
-
-	async setNovatarBiography(id: string, biography: string) {
-		return axiosInstance.post(`/Novatar/${id}/biography`, {
-			value: biography,
-		});
-	}
-
-	// todo userId is unused variable here
-	async setNovatarLikeOrDislike(id: string, userId: string) {
-		const resp = await axiosInstance.post(`/Novatar/${id}/like`);
-		return resp.data;
-	}
-
-	async putNovatarToArena(NovatarId: string) {
-		return axiosInstance.post(`/arena/add/${NovatarId}`);
-	}
-
-	async putNovatarOnSale(
-		NovatarId: string,
-		startPrice: number,
-		endPrice: number,
-		duration: number
-	) {
-		return axiosInstance.post(`/Novatar/putOnSale/${NovatarId}`, {
-			startPrice,
-			endPrice,
-			duration,
-		});
-	}
-
-	async withdrawNovatarFromSale(NovatarId: string) {
-		return axiosInstance.post(`/Novatar/withdrawFromSale/${NovatarId}`);
-	}
-
-	async putNovatarOnSiring(
-		NovatarId: string,
-		startPrice: number,
-		endPrice: number,
-		duration: number
-	) {
-		return axiosInstance.post(`/Novatar/putForSiring/${NovatarId}`, {
-			startPrice,
-			endPrice,
-			duration,
-		});
-	}
-
-	async withdrawNovatarFromSiring(NovatarId: string) {
-		return axiosInstance.post(`/Novatar/removeFromSiring/${NovatarId}`);
-	}
-
-	async reportNovatar(NovatarId: string, text: string) {
-		return axiosInstance.post(`/Novatar/${NovatarId}/claim`, {
-			description: text,
-		});
-	}
-
-	async getNovatarBreedingCost(firstNovatarId: string, secondNovatarId: string) {
-		return axiosInstance.post(`/Novatar/breed/costs`, {
-			sireId: firstNovatarId,
-			dameId: secondNovatarId,
-		});
-	}
-
-	async buyNovatar(NovatarId: string, user: string) {
-		const response = await axiosInstance.post(`/Novatar/buy`, {
-			NovatarId,
-			user,
-		});
-
-		if (response.data.success) return true;
-	}
-
-	async giftNovatar(NovatarId: string, walletId: string) {
-		return axiosInstance.post(`/Novatar/gift/${NovatarId}`, {
-			walletId,
-		});
-	}
 
 	async reportUser(walletId: string, text: string) {
 		return await axiosUserInstance.post(`/user/${walletId}/claim`, {
@@ -328,35 +231,31 @@ class ApiController {
 		});
 	}
 
-	async getNovatar(novatarId: string) {
-		return await axiosInstance.get(`/novatar/${novatarId}`);
-	}
+	async getAvatarsInfo(ids: number[]): Promise<API.AvatarInfo.Result[]> {
+		const res = (await axiosAvatarInstance.post<any, API.AvatarInfo.Response>('/info', { ids }))
 
-	async setNovatarBio(novatarId: string, value: string) {
-		return await axiosInstance.post(`/novatar/${novatarId}/biography`, {
-			value,
-		});
-	}
-
-	// async getNovatarsByPage(params: INovatarListParams) {
-	// 	return await axiosInstance.get(`/novatars?${NovatarListParamsToUrlParams(params).toString()}`);
-	// }
-
-	async getNovatarsExpDate() {
-		return await axiosInstance.get('/novatars/exp/date');
-	}
-
-	async getNovatarsSupply() {
-		const response = await axiosInstance.get('/novatars/supply');
-
-		return response.data;
-	}
-
-	async getNovatarsUserSupply() {
-		const response = await axiosInstance.get('/novatars/user/supply');
-
-		return response.data;
+		// return Promise.resolve([
+		// 	{
+		// 		id: 1,
+		// 		mintedAt: 1658595600000, // timestamp the Ava was minted
+		// 		grownAt: 0, // timestamp the Ava was Grow Up
+		// 		json: '', // something not discovered
+		// 		ipfsJsonUrl: '', // url to IPFS ava image
+		// 		fileName: '/img' // url to S3 ava image
+		// 	},
+		// 	{
+		// 		id: 2,
+		// 		mintedAt: 0, // timestamp the Ava was minted
+		// 		grownAt: 0, // timestamp the Ava was Grow Up
+		// 		json: '', // something not discovered
+		// 		ipfsJsonUrl: '', // url to IPFS ava image
+		// 		fileName: '/img' // url to S3 ava image
+		// 	},
+		// ])
+		return res.data.result
 	}
 }
 
 export const apiController = new ApiController();
+
+(window as any).api = apiController
