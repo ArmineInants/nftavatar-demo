@@ -203,23 +203,15 @@ export class PublicSaleController {
 	};
 
 	public claim = async (count: number) => {
-		try {
-			const { walletId } = controller.currentUser;
-			if (walletId) {
-				await web3Controller.mintAvatars(walletId, count);
-			}
-		} catch (e) {
-			handleWeb3Error(e);
+		const { walletId } = controller.currentUser;
+		if (walletId) {
+			await web3Controller.mintAvatars(walletId, count);
 		}
 	};
 
 	public growUp = async (tokenId: number) => {
-		try {
-			if (tokenId) {
-				await web3Controller.growUp(String(tokenId), 1);
-			}
-		} catch (e) {
-			handleWeb3Error(e);
+		if (tokenId) {
+			await web3Controller.growUp(String(tokenId), 1);
 		}
 	};
 
