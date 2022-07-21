@@ -64,7 +64,7 @@ export const User: React.FC = observer(() => {
 		return <NotFound />;
 	}
 
-	const avatarCards = activeTab === 1 ? avatars : avatars.filter(avatar => avatar.isMinted);
+	const avatarCards = activeTab === 1 ? avatars : avatars.filter(avatar => !!avatar.mintedAt);
 
 	return (
 		<ConstrainedBox>

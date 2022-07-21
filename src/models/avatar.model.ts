@@ -2,7 +2,7 @@ import { NOVATAR_URL } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
 
-enum ENovatarUrlSize {
+export enum ENovatarUrlSize {
     med = 'med',
     small = 'small',
     large = 'large',
@@ -36,19 +36,15 @@ class AvatarModel {
 		return this._scope.id
 	}
 
-	public get fileName() {
-		return this._scope.fileName
+	public get mintedAt(): number {
+		return Number(this._scope.mintedAt)
 	}
 
-	public get mintedAt() {
-		return this._scope.mintedAt
-	}
-
-	public get grownAt() {
+	public get grownAt(): number {
 		return Number(this._scope.grownAt)
 	}
 
-	public get imageUrl() {
+	private get _imageUrl(): string {
 		return this._scope.fileName
 	}
 
@@ -65,11 +61,11 @@ class AvatarModel {
 	}
 
 	public get canGrowUp() {
-		return !!this.isMinted && !this.grownAt && new Date().valueOf() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+		return !!this.mintedAt && !this.grownAt && new Date().valueOf() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
 
-	public get growUpDate() {
-		return !!this.mintedAt ? (controller.testGrowUpDate || (Number(controller.home.publicSaleController.publicsale.growUpTime) + Number(this.mintedAt)) * 1000) : 0
+	public get growUpDate(): number {
+		return !!this.mintedAt && !this.grownAt ? (controller.testGrowUpDate || (Number(controller.home.publicSaleController.publicsale.growUpTime) + Number(this.mintedAt)) * 1000) : 0
 	}
 
 	public get canClaim() {
@@ -80,12 +76,8 @@ class AvatarModel {
 		return !!this.id
 	}
 
-	public get isMinted() {
-		return !!this.mintedAt && !controller.home.isPublicsaleDateNotExpired;
-	}
-
-	public get novatarSmallUrl() {
-		return this.fileName ? `${NOVATAR_URL}/${ENovatarUrlSize.large}/${this.fileName}` : '';
+	public getImageUrl(size: ENovatarUrlSize) {
+		return this._imageUrl ? `${NOVATAR_URL}/${size}/${this._imageUrl}` : '';
 	}
 
 	public static create(avaObject: AvaState) {
@@ -125,7 +117,7 @@ class AvatarModel {
 		const checkAvatarInfoInterval = chainOperationInProgress && setInterval(() => {
 			controller.currentUser.forceUpdateAvaInfo();
 		}, 20000);
-		if (mintInProgress && this.mintedAt && checkAvatarInfoInterval) {
+		if (mintInProgress && !!this.mintedAt && checkAvatarInfoInterval) {
 			clearInterval(checkAvatarInfoInterval);
 			window.localStorage.removeItem(`avatar-${this.id}`)
 			this._claimInProgress = false;
