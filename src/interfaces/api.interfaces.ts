@@ -9,8 +9,8 @@ export namespace API {
 	export namespace AvatarInfo {
 		export interface Result {
 			id: number, // number of token in BlockChain (polygon ID)
-			mintedAt: number, // timestamp the Ava was minted
-			grownAt: number, // timestamp the Ava was Grow Up
+			mintedAt: string, // timestamp the Ava was minted
+			grownAt: string, // timestamp the Ava was Grow Up
 			json: any, // something not discovered
 			ipfsJsonUrl: string, // url to IPFS ava image
 			fileName: string // url to S3 ava image

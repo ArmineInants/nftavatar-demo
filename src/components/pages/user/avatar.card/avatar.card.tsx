@@ -3,7 +3,7 @@ import { observer } from 'mobx-react-lite';
 import style from './avatar.card.module.scss';
 import reservedAvatarImg from 'static/images/novatarChild.png';
 import { Button } from 'components/common/buttons/Button/Button';
-import { AvatarModel, ENovatarUrlSize } from 'models/avatar.model';
+import { AvatarModel} from 'models/avatar.model';
 import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
 import cx from 'classnames';
 import DateIcon from 'static/icons/Profile/DateIcon.svg';
@@ -11,17 +11,68 @@ import { controller } from 'controllers/RootController';
 
 
 interface Props {
-	avatar: AvatarModel;
-	index: number;
+	avatar: AvatarModel
+	index: number
 }
 
+// interface ActionRenderProps {
+// 	avatar: AvatarModel;
+// 	mintStarted: boolean;
+// }
+
+const ActionRender: any =({avatar, mintStarted}) => {
+	if (!mintStarted) {
+		return (
+			<>
+				{!avatar.canClaim &&
+					<Button
+						accent
+						buttonType="default"
+						disabled
+						size="small"
+					>
+						Mint is soon
+					</Button>
+				}
+			</>
+		);
+	}
+	if (avatar.mintedAt) {
+		return (
+			<Button
+				accent
+				buttonType="default"
+				isLoading={avatar.mining}
+				disabled={!avatar.canGrowUp}
+				size="small"
+				onClick={() => avatar.growUp()}
+			>
+				make an adult
+			</Button>
+		);
+	}
+	if (avatar.canClaim) {
+		return (
+			<Button
+				accent
+				buttonType="default"
+				isLoading={avatar.mining}
+				size="small"
+				onClick={() => avatar.claim()}
+			>
+				Mint
+			</Button>
+		);
+	}
+};
+
 const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
+	console.log(avatar.canGrowUp)
 	const {isPublicsaleDateNotExpired} = controller.home;
-	const isStatusMinted = !!avatar.mintedAt && !isPublicsaleDateNotExpired;
 	return (
 		<div className={style.avatars__avatar}>
 			<div className={style.border} />
-			{!!avatar.growUpDate && !!isStatusMinted && !avatar.canGrowUp &&
+			{avatar.isGrowTimerShown &&
 				<div className={cx(style.timerWrap)}>
 					<div className={cx(style.timerOuter, 'hidden-mobile')}>
 						<Timer
@@ -47,42 +98,15 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 					</div>
 				</div>
 			}
-			<img className={style.novatarImg} src={(!!isStatusMinted && avatar.getImageUrl(ENovatarUrlSize.large)) || reservedAvatarImg} alt={'Novatar child'} />
-			{!avatar.grownAt &&
+
+			<img className={style.novatarImg}
+				src={(avatar.getImgUrl(AvatarModel.IMG_SIZE.large)) || reservedAvatarImg}
+				alt={'Novatar child'}
+			/>
+
+			{!avatar.grownAt && avatar.isReserved &&
 				<div className={style.actionBtn}>
-					{!avatar.canClaim &&
-						<Button
-							accent
-							buttonType="default"
-							disabled
-							size="small"
-						>
-							Mint is soon
-						</Button>
-					}
-					{!!avatar.canClaim && !avatar.mintedAt &&
-						<Button
-							accent
-							buttonType="default"
-							isLoading={avatar.chainOperationInProgress}
-							size="small"
-							onClick={() => avatar.claim()}
-						>
-							Mint
-						</Button>
-					}
-					{!!isStatusMinted &&
-						<Button
-							accent
-							buttonType="default"
-							isLoading={avatar.chainOperationInProgress}
-							disabled={!avatar.canGrowUp}
-							size="small"
-							onClick={() => avatar.growUp()}
-						>
-							make an adult
-						</Button>
-					}
+					<ActionRender avatar={avatar} mintStarted={!isPublicsaleDateNotExpired} />
 				</div>
 			}
 		</div>

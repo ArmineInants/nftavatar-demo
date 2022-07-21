@@ -288,3 +288,5 @@ export class RootController {
 }
 
 export const controller = new RootController();
+
+(window as any).root = controller

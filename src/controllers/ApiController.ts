@@ -231,7 +231,7 @@ class ApiController {
 		});
 	}
 
-	async getAvatarsInfo(ids: number[]) {
+	async getAvatarsInfo(ids: number[]): Promise<API.AvatarInfo.Result[]> {
 		const res = (await axiosAvatarInstance.post<any, API.AvatarInfo.Response>('/info', { ids }))
 
 		// return Promise.resolve([
