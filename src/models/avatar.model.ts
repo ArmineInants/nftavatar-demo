@@ -1,6 +1,7 @@
 import { REVEAL_DATE } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
+import { handleWeb3Error } from "utils/handleWeb3Error"
 import { Resilient } from 'utils/resilient'
 
 
@@ -159,9 +160,13 @@ class AvatarModel {
 	 * Progress status automatically restores from localStorage after reloading browser page
 	 */
 	public async claim() {
-		if (this.canClaim) return
-		await controller.home.publicSaleController.claim(1)
-		this._updateInfo(IPC.MINT).then()
+		try {
+			await controller.home.publicSaleController.claim(1)
+			this._updateInfo(IPC.MINT).then()
+		} catch(e) {
+			this._removeThrottle(IPC.MINT)
+			handleWeb3Error(e);
+		}
 	}
 
 	/**
@@ -170,8 +175,13 @@ class AvatarModel {
 	 * Progress status automatically restores from localStorage after reloading browser page
 	 */
 	public async growUp() {
-		await controller.home.publicSaleController.growUp(this.id)
-		this._updateInfo(IPC.GROWTH).then()
+		try {
+			await controller.home.publicSaleController.growUp(this.id)
+			this._updateInfo(IPC.GROWTH).then()
+		} catch(e) {
+			this._removeThrottle(IPC.MINT)
+			handleWeb3Error(e);
+		}
 	}
 
 	/**
