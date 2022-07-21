@@ -10,7 +10,6 @@ import { handleWeb3Error } from 'utils/handleWeb3Error';
 import { ERoute } from 'enum/route';
 import { EAsyncState } from 'enum/async';
 
-import { PUBLICSALE_AMOUNTS } from 'constants/constants';
 import { commonNetworkError } from 'utils/errorHandler';
 
 export enum ESaleStageState {
@@ -47,7 +46,6 @@ export class PublicSaleController {
 	root: RootController;
 	publicsale: IPublicSale;
 	userReservedItems: IUserReservedItems;
-	userAvailablesToBuyCount: number;
 	reservationPending: {
 		itemsSnapshot: number | null;
 		pending: boolean;
@@ -75,7 +73,6 @@ export class PublicSaleController {
 			count: 0,
 			isLocked: false,
 		};
-		this.userAvailablesToBuyCount = 5;
 		this.reservationPending = {
 			pending: false,
 			itemsSnapshot: null,
@@ -163,13 +160,10 @@ export class PublicSaleController {
 				count: itemsUserSupply.state.reserved,
 				isLocked: false,
 			};
-
-			this.userAvailablesToBuyCount = PUBLICSALE_AMOUNTS - itemsUserSupply.state.reserved;
 		}
 	};
 
 	reset = () => {
-		this.userAvailablesToBuyCount = 0;
 		this.userReservedItems = {
 			count: 0,
 			isLocked: false,
@@ -302,14 +296,6 @@ export class PublicSaleController {
 			}
 
 			await this.refresh();
-
-			if (this.userAvailablesToBuyCount < 1) {
-				this.root.toast.makeToast(
-					'We are sorry, this transaction cannot be completed, you reached your limit of 5 s per wallet.',
-					'error'
-				);
-				return;
-			}
 
 			await this._buy(walletId, itemsCount);
 

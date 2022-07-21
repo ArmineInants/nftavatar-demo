@@ -68,7 +68,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	// const stageLeft = numberWithSpaces(currentSale.quantity);
 
 	const maxCount = 5;
-	const avatarsLeft = maxCount - Number(userState.reserved);
+	const avatarsLeft = isPublicsaleDateNotExpired ? maxCount - Number(userState.reserved) : maxCount;
 
 	const increaseAmount = () => {
 		if (avatarsLeft && reservedAvatarsCount + 1 > avatarsLeft) {
