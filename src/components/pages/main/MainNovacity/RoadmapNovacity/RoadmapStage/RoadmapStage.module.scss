@@ -83,6 +83,7 @@
                     height: 48px;
                     border-radius: 24px;
                     margin-right: 10px;
+                    cursor: pointer;
 
                     @include respond-to($tablet) {
                         width: 32px;

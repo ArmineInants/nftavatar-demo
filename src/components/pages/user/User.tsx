@@ -51,14 +51,16 @@ const UserProfileHeader = ({ isSelfProfile, reserved }) => {
  * Main Profile Page
  */
 export const User: React.FC = observer(() => {
-	const { userProfile } = controller
+	const { userProfile, currentUser } = controller
 
 	const {
-		userState,
 		maximumNovatars,
 		activeTab,
 		avatars,
-	} = userProfile
+	} = userProfile;
+	const {
+		userState,
+	} = currentUser;
 
 	if (controller.userProfile.isPageNotFound()) {
 		return <NotFound />;
@@ -80,25 +82,27 @@ export const User: React.FC = observer(() => {
 				]}
 			/>
 			<div className={style.profile}>
-				{ userProfile.isSelf && <UserCard /> }
+				<UserCard />
 
 				<div className={style.profile__content}>
 					<UserProfileTabs />
-					<UserProfileHeader isSelfProfile={userProfile.isSelf} reserved={userState.reserved + userState.bought} />
+					<UserProfileHeader isSelfProfile={userProfile.isSelf} reserved={activeTab === 1 ? userState.reserved + userState.bought : userState.bought + userState.claimed} />
 
 					{userProfile.isSelf && (
 						<>
-							<p className={style.profile__content__description}>
-								Here you will see all the bought Novatars, they will appear after
-								the transaction completes on the blockchain. In case you will not
-								see your Novatar immediately after buying it, please wait a bit or
-								follow the status change of your transaction on the blockchain.
-							</p>
+							{activeTab === 1 &&
+								<p className={style.profile__content__description}>
+									Here you will see all the bought Novatars, they will appear after
+									the transaction completes on the blockchain. In case you will not
+									see your Novatar immediately after buying it, please wait a bit or
+									follow the status change of your transaction on the blockchain.
+								</p>
+							}
 
 							<div className={style.profile__content__avatars}>
 								<GetNewAvaCard />
 								{avatarCards.map((ava, i) => <AvatarCard avatar = {ava} key={i} index={i + 1} />)}
-								{range(maximumNovatars - avatarCards.length).map((_, i) => <AvatarCardStub key={i} />)}
+								{avatarCards.length < maximumNovatars && range(maximumNovatars - avatarCards.length).map((_, i) => <AvatarCardStub key={i} />)}
 							</div>
 
 							<div className={style.subscribeForUpdates}>

@@ -17,6 +17,7 @@ export const UserCard: React.FC = observer(() => {
 		openSettingsModal,
 		copyWalletToClipboard,
 		isBlocked,
+		isSelf,
 	} = userProfile;
 
 	return (
@@ -45,16 +46,18 @@ export const UserCard: React.FC = observer(() => {
 			</div>
 		)}
 		<div className={style.card__buttons}>
-			<Button
-				onClick={openSettingsModal}
-				classNames={[style.card__buttons__firstButton]}
-				size="small"
-				fontSize="small"
-				heightToWidth="high"
-				height={48}
-			>
-				Settings
-			</Button>
+			{isSelf &&
+				<Button
+					onClick={openSettingsModal}
+					classNames={[style.card__buttons__firstButton]}
+					size="small"
+					fontSize="small"
+					heightToWidth="high"
+					height={48}
+				>
+					Settings
+				</Button>
+			}
 			<Button
 				onClick={copyWalletToClipboard}
 				classNames={[style.card__buttons__secondButton]}
