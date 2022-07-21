@@ -63,6 +63,7 @@ export class HomeController {
 				if (!this.isPublicsaleDateNotExpired) {
 					clearInterval(checkPublicsaleDateInterval);
 					await this.root.home.publicSaleController.onArrive();
+					this.appearingNovacity.setSalesStatusAppeared();
 				}
 			}
 		);
