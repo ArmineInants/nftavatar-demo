@@ -163,8 +163,6 @@ export class PublicSaleController {
 				count: itemsUserSupply.state.reserved,
 				isLocked: false,
 			};
-
-			this.userAvailablesToBuyCount = PUBLICSALE_AMOUNTS - itemsUserSupply.state.reserved;
 		}
 	};
 
@@ -302,14 +300,6 @@ export class PublicSaleController {
 			}
 
 			await this.refresh();
-
-			if (this.userAvailablesToBuyCount < 1) {
-				this.root.toast.makeToast(
-					'We are sorry, this transaction cannot be completed, you reached your limit of 5 s per wallet.',
-					'error'
-				);
-				return;
-			}
 
 			await this._buy(walletId, itemsCount);
 
