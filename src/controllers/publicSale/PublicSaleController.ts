@@ -47,7 +47,6 @@ export class PublicSaleController {
 	root: RootController;
 	publicsale: IPublicSale;
 	userReservedItems: IUserReservedItems;
-	userAvailablesToBuyCount: number;
 	reservationPending: {
 		itemsSnapshot: number | null;
 		pending: boolean;
@@ -75,7 +74,6 @@ export class PublicSaleController {
 			count: 0,
 			isLocked: false,
 		};
-		this.userAvailablesToBuyCount = 5;
 		this.reservationPending = {
 			pending: false,
 			itemsSnapshot: null,
@@ -167,7 +165,6 @@ export class PublicSaleController {
 	};
 
 	reset = () => {
-		this.userAvailablesToBuyCount = 0;
 		this.userReservedItems = {
 			count: 0,
 			isLocked: false,
