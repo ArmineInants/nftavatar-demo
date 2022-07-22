@@ -205,7 +205,8 @@ export class PublicSaleController {
 	public claim = async (count: number) => {
 		const { walletId } = controller.currentUser;
 		if (walletId) {
-			await web3Controller.mintAvatars(walletId, count);
+			const results = await web3Controller.mintAvatars(walletId, count);
+			this.root.home.openCongratsBuyNovatar(results.transactionHash);
 		}
 	};
 
