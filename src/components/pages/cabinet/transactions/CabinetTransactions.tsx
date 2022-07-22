@@ -33,7 +33,8 @@ export const CabinetTransactions: React.FC = observer(() => {
 				title={
 					totalItems > 0 ? (
 						<span>
-							Transactions <span className={styles.count}>{totalItems}</span>
+							Transactions
+							{/* <span className={styles.count}>{totalItems}</span> */}
 						</span>
 					) : (
 						''
