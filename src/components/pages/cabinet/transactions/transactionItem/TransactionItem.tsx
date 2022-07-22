@@ -15,6 +15,45 @@ interface TransactionItemProps {
 }
 export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction }) => {
 	const isReserved = transaction.objectName === 'AvatarMarket.AvatarPresold';
+	const isMinted = transaction.objectName === 'AvatarToken.AvatarCreated';
+	const getTransactionDesc = () => {
+		if (isReserved) {
+			if (transaction.isReservedForAnotherUser) {
+				return (
+					<>
+						Congratulations! You have reserved a {' '}
+						<span className={styles.underline}>Novatar</span> for{' '}
+						{JSON.parse(transaction.data).to} wallet!
+					</>
+				);
+			}
+			if (transaction.isReservedByAnotherUser) {
+				return (
+					<>
+						Congratulations! {JSON.parse(transaction.data).buyer} wallet
+						reserved a {' '}<span className={styles.underline}>Novatar</span> for
+						you!
+					</>
+				);
+			}
+			return (
+				<>
+					You have secured your spot for further minting of your {' '}
+					<span className={styles.underline}>Novatar!</span> You will have a
+					chance to mint your{' '}
+					<span className={styles.underline}>Novatar</span> free of charge and
+					with your preferred gas price later on.
+				</>
+			);
+		};
+		if (isMinted) {
+			return (
+				<>
+					You have minted a baby {' '}<span className={styles.underline}>Novatar {JSON.parse(transaction.data).tokenId}</span>. You can transform it into an adult later on. 
+				</>
+			);
+		}
+	}
 	return (
 		<div className={styles['transaction']}>
 			<div className={styles['transaction__status']}>
@@ -33,29 +72,7 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
 							'primary-font-color'
 						)}
 					>
-						{!isReserved ? (
-							transaction.objectName
-						) : transaction.isReservedForAnotherUser ? (
-							<>
-								Congratulations! You have reserved a{' '}
-								<span className={styles.underline}>Novatar</span> for{' '}
-								{JSON.parse(transaction.data).to} wallet!
-							</>
-						) : transaction.isReservedByAnotherUser ? (
-							<>
-								Congratulations! {JSON.parse(transaction.data).buyer} wallet
-								reserved a <span className={styles.underline}>Novatar</span> for
-								you!
-							</>
-						) : (
-							<>
-								You have secured your spot for further minting of your{' '}
-								<span className={styles.underline}>Novatar!</span> You will have a
-								chance to mint your{' '}
-								<span className={styles.underline}>Novatar</span> free of charge and
-								with your preferred gas price later on.
-							</>
-						)}
+						{getTransactionDesc()}
 					</p>
 					<p className="body-font-12">
 						{

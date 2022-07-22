@@ -5,7 +5,7 @@ import { EAsyncState } from 'enum/async';
 import { ITransaction } from 'interfaces/Transaction';
 import { action, makeObservable, observable, toJS } from 'mobx';
 
-const TRANSACTIONS_LIMIT = 10;
+const TRANSACTIONS_LIMIT = 22;
 const SORT_BY = 'date';
 const SORT_DIRECTION = 'DESC';
 
@@ -65,7 +65,7 @@ export class UserTransactionsController extends PaginateController {
 			);
 
 			this.transactions = result.data.result?.data
-				.filter((item: ITransaction) => !!item.data)
+				.filter((item: ITransaction) => !!item.data && (item.objectName === 'AvatarMarket.AvatarPresold' || item.objectName === 'AvatarToken.AvatarCreated'))
 				.map((item: ITransaction) => {
 					const itemData = JSON.parse(item.data);
 					if (itemData.buyer !== itemData.to) {
