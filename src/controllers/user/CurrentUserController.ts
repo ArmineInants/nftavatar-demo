@@ -98,7 +98,7 @@ export class CurrentUserController {
 		for(const id of ids) {
 			let target: AvatarModel
 			const ava = this.mintedAvatars.find(ava => ava.id === id)
-			const firstReserved = this.reservedAvatars.find(ava => ava.id === 0)
+			const firstReserved = this.reservedAvatars.find(ava => ava.id >= 0 && ava.id < 1)
 
 			if (!!ava) {
 				target = ava
@@ -120,8 +120,8 @@ export class CurrentUserController {
 	 */
 	private _updateReservedAvaList(): void {
 		this._reservedAvatars = []
-		const inst = AvatarModel.create({ ...AvatarModel.defState, id: 0 })
-		range(this._reservedCnt).map(() => this._reservedAvatars.push(inst))
+		const inst = (inx) => AvatarModel.create({ ...AvatarModel.defState, id: inx/10 })
+		range(this._reservedCnt).map((inx) => this._reservedAvatars.push(inst(inx)))
 	}
 
 	/**
