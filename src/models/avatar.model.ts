@@ -65,7 +65,6 @@ class AvatarModel {
 
 	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
 	public get canGrowUp() {
-		console.log(!!this.mintedAt, !this.grownAt, new Date().valueOf() > this.growUpDate)
 		return !!this.mintedAt && !this.grownAt && new Date().getTime() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
 
