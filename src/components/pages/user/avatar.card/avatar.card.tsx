@@ -89,7 +89,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 			} */}
 
 			<img className={style.novatarImg}
-				src={(avatar.getImgUrl(AvatarModel.IMG_SIZE.large)) || reservedAvatarImg}
+				src={(avatar.getImgUrl(AvatarModel.IMG_SIZE.med)) || reservedAvatarImg}
 				alt={'Novatar child'}
 			/>
 

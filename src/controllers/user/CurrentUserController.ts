@@ -120,7 +120,7 @@ export class CurrentUserController {
 	 */
 	private _updateReservedAvaList(): void {
 		this._reservedAvatars = []
-		const inst = (inx) => AvatarModel.create({ ...AvatarModel.defState, id: inx/10 })
+		const inst = (inx) => AvatarModel.create({ ...AvatarModel.defState, id: inx/100 })
 		range(this._reservedCnt).map((inx) => this._reservedAvatars.push(inst(inx)))
 	}
 
@@ -178,6 +178,8 @@ export class CurrentUserController {
 		this.isRegistrationComplete = false
 		this.nickname = null
 		this.walletId = null
+		this._mintedAvatars = [];
+		this._reservedAvatars = [];
 		this.userState = {
 			bought: 0,
 			claimed: 0,
