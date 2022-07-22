@@ -48,7 +48,7 @@ const steps: IRoadmapStage[] = [
 	},
 	{
 		icon: third,
-		description: ' We are offering a unique digital identity to be used not only in Web 2.0 social media but in the emerging digital future. Novatars are diverse and inclusive - they are to represent your individuality freely.',
+		description: 'We are offering a unique digital identity to be used not only in Web 2.0 social media but in the emerging digital future. Novatars are diverse and inclusive - they are to represent your individuality freely.',
 		title: 'Your Own NOVatar',
 	},
 	{
@@ -83,7 +83,7 @@ const steps: IRoadmapStage[] = [
 	},
 	{
 		icon: ten,
-		description:`'Novatar owners will be able to purchase digital apartments in Novacity and furnish them as they wish. Apartments' prices will range according to a location in NovatarCity and interior design. The first 5000 apartments will be gifted to Novatar owners.`,
+		description:`Novatar owners will be able to purchase digital apartments in Novacity and furnish them as they wish. Apartments' prices will range according to a location in NovatarCity and interior design. The first 5000 apartments will be gifted to Novatar owners.`,
 		title: 'Digital Real Estate',
 	},
 ];
