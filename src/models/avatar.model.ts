@@ -43,6 +43,8 @@ class AvatarModel {
 
 	private _resilient = new Resilient()
 
+	private _loading = false;
+
 	/** @get Ava ID in blockchain */
 	public get id(): number {
 		return this._scope.id
@@ -60,7 +62,8 @@ class AvatarModel {
 
 	/** @get Is the blockchain operation (claim, growUp) in the progress or the server has not updates DB yet. */
 	public get mining(): boolean {
-		return this._resilient.col(IPC.MINT).has(this.id) || this._resilient.col(IPC.GROWTH).has(this.id)
+		// return this._resilient.col(IPC.MINT).has(this.id) || this._resilient.col(IPC.GROWTH).has(this.id)
+		return this._loading;
 	}
 
 	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
@@ -81,7 +84,7 @@ class AvatarModel {
 
 	/** @get The sign is the current ava is Reserved and has not been claimed (minted) */
 	public get isReserved() {
-		return !!this.id
+		return this.id === 0
 	}
 
 	public get isMinted(): boolean {
@@ -113,25 +116,25 @@ class AvatarModel {
 		this._resilient.col(key).delete(this.id)
 	}
 
-	private _setThrottle() {
-		if(this._throttle) return
+	// private _setThrottle() {
+	// 	if(this._throttle) return
 
-		this._throttle = setInterval(async () => {
-			await controller.currentUser.forceUpdateAvaInfo([this.id])
+	// 	this._throttle = setInterval(async () => {
+	// 		await controller.currentUser.forceUpdateAvaInfo([this.id])
 
-			if (!!this.mintedAt && this._resilient.col(IPC.MINT).has(this.id))
-				this._removeThrottle(IPC.MINT)
+	// 		if (!!this.mintedAt && this._resilient.col(IPC.MINT).has(this.id))
+	// 			this._removeThrottle(IPC.MINT)
 
-			if(!!this.grownAt && this._resilient.col(IPC.GROWTH).has(this.id))
-				this._removeThrottle(IPC.GROWTH)
-			// todo брать из settings & 20000 как дефолт
-		}, 20000)
-	}
+	// 		if(!!this.grownAt && this._resilient.col(IPC.GROWTH).has(this.id))
+	// 			this._removeThrottle(IPC.GROWTH)
+	// 		// todo брать из settings & 20000 как дефолт
+	// 	}, 20000)
+	// }
 
-	private async _updateInfo(key: IPC) {
-		this._resilient.col(key).set(this.id)
-		this._setThrottle()
-	}
+	// private async _updateInfo(key: IPC) {
+	// 	this._resilient.col(key).set(this.id)
+	// 	this._setThrottle()
+	// }
 
 	/**
 	 * Return instance of AvatarModel
@@ -159,11 +162,14 @@ class AvatarModel {
 	 * Progress status automatically restores from localStorage after reloading browser page
 	 */
 	public async claim() {
+		this._loading = true;
 		try {
 			await controller.home.publicSaleController.claim(1)
-			this._updateInfo(IPC.MINT).then()
+			// this._updateInfo(IPC.MINT).then()
+			this._loading = false;
 		} catch(e) {
-			this._removeThrottle(IPC.MINT)
+			// this._removeThrottle(IPC.MINT)
+			this._loading = false;
 			handleWeb3Error(e);
 		}
 	}
@@ -174,11 +180,14 @@ class AvatarModel {
 	 * Progress status automatically restores from localStorage after reloading browser page
 	 */
 	public async growUp() {
+		this._loading = true;
 		try {
 			await controller.home.publicSaleController.growUp(this.id)
-			this._updateInfo(IPC.GROWTH).then()
+			this._loading = false;
+			// this._updateInfo(IPC.GROWTH).then()
 		} catch(e) {
-			this._removeThrottle(IPC.MINT)
+			// this._removeThrottle(IPC.MINT)
+			this._loading = false;
 			handleWeb3Error(e);
 		}
 	}
