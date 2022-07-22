@@ -98,6 +98,7 @@ export class UserProfileController extends PageController {
 		// Если происходит попытка запросить юзера по кошельку текущего пользователя (например при заходе на свой профиль)
 		// то обновится информация из бэка и занесутся данные из currentUser
 		if (this.isSelf) {
+			console.log('here')
 			await this.root.currentUser.refreshUserData();
 			this.nickname = this.root.currentUser.nickname;
 			this.avatarId = this.root.currentUser.avatarId;

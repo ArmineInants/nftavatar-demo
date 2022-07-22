@@ -18,9 +18,6 @@ import { getRefreshToken, IAuthTokens, setAuthTokens } from 'utils/axiosjwt'
 import { AvatarModel } from 'models/avatar.model'
 import range from 'lodash/range'
 
-let i = 2
-const tkn = []
-
 export class CurrentUserController {
 	protected root: RootController
 
@@ -238,11 +235,6 @@ export class CurrentUserController {
 		this.avatarId = avatarId
 		this.walletId = walletAddress
 
-		// todo remove after test
-		i++
-
-		//@ts-ignore
-		range(i).forEach(e=>tkn.push(e + 1))
 		this.userState = state;
 
 
