@@ -3,9 +3,9 @@ import { observer } from 'mobx-react-lite';
 import style from './avatar.card.module.scss';
 import reservedAvatarImg from 'static/images/novatarChild.png';
 import { AvatarModel} from 'models/avatar.model';
-// import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
-// import cx from 'classnames';
-// import DateIcon from 'static/icons/Profile/DateIcon.svg';
+import { Timer } from 'components/pages/main/MainPreSale/MainScreen/Timer/Timer';
+import cx from 'classnames';
+import DateIcon from 'static/icons/Profile/DateIcon.svg';
 import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 
@@ -61,7 +61,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 	return (
 		<div className={style.avatars__avatar}>
 			<div className={style.border} />
-			{/* {avatar.isGrowTimerShown &&
+			{avatar.isGrowTimerShown &&
 				<div className={cx(style.timerWrap)}>
 					<div className={cx(style.timerOuter, 'hidden-mobile')}>
 						<Timer
@@ -86,7 +86,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 						/>
 					</div>
 				</div>
-			} */}
+			}
 
 			<img className={style.novatarImg}
 				src={(avatar.getImgUrl(AvatarModel.IMG_SIZE.med)) || reservedAvatarImg}

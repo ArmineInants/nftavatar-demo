@@ -96,7 +96,7 @@ class AvatarModel {
 	}
 
 	public get isGrowTimerShown(): boolean {
-		return this.isMinted && !this.isGrown && !this.canGrowUp && !controller.home.isPublicsaleDateNotExpired;
+		return this.isMinted && !this.isGrown && !(new Date().getTime() > this.growUpDate);
 	}
 
 	/**
