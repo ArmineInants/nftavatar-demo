@@ -49,41 +49,40 @@
 
     .block1Left {
         position: absolute;
-        left: calc((100vw - 1440px) / 2 - 241px);
-        height: 2060px;
+        left: calc((100vw - 1440px) / 2 - 225px);
         width: 670px;
-        height: 2060px;
-        top: -96px;
-        z-index: 1;
+        height: 1501px;
+        top: -149px;
+        z-index: 4;
         @include respond-to($largeDesktop) {
             width: 670px;
-            height: 2060px;
-            left: -70px;
-            top: -96px;
+            height: 1501px;
+            left: 0;
+            top: -149px;
         }
         @include respond-to($laptop) {
-            width: 614px;
-            height: 1888px;
-            top: -64px;
-            left: calc((100vw - 1280px)/2 - 240px);
+            height: 1122.3297119140625px;
+            width: 500.7587890625px;
+            top: -47.410400390625px;
+            left: calc((100vw - 1280px)/2 - 118px);
         }
         @include respond-to($tablet) {
-            width: 451px;
-            height: 1386px;
-            top: 102px;
-            left: -158px;
+            width: 373px;
+            height: 835px;
+            left: -137px;
+            top: -10px;
         }
         @include respond-to($mobile) {
-            height: 395.91px;
-            width: 165px;
-            top: 723px;
-            left: -6px;
+            width: 234.5px;
+            height: 438.5px;
+            left: -28px;
+            top: 227px;          
         }
         @include respond-to($watch) {
-            top: 437px;
-            left: 0;
-            height: 398px;
-            width: 175px;
+            width: 234.5px;
+            height: 438.5px;
+            left: -48px;
+            top: 227px;      
         }
     }
     .block1Right {
@@ -92,7 +91,7 @@
         height: 2231px;
         right: calc((100vw - 1440px) / 2 - 240px);
         top: -94px;
-        z-index: 1;
+        z-index: 5;
         @include respond-to($largeDesktop) {
             top: -63px;
             right: 0;
@@ -119,6 +118,113 @@
             top: 215px;
             width: 170px;
             height: 511px;
+            right: -20px;
+        }
+    }
+
+    .constructionLeft {
+        position: absolute;
+        width: 753px;
+        height: 881px;
+        left: calc((100vw - 1440px) / 2 - 228px);
+        top: 1154px;
+        z-index: 3;
+        @include respond-to($largeDesktop) {
+            left: 0px;
+            top: 1154px;
+        }
+        @include respond-to($laptop) {
+            height: 658.13px;
+            width: 562.5px;
+            top: 847px;
+            left: calc((100vw - 1280px) / 2 - 80px);
+        }
+        @include respond-to($tablet) {
+            width: 563px;
+            height: 483.84px;
+            top: 695px;
+            left: calc((100vw - 768px)/2 - 139px);
+        }
+        @include respond-to($mobile) {
+            height: 219.06px;
+            width: 163.66px;
+            left: 0;
+            top: 592px;
+        }
+        @include respond-to($watch) {
+            height: 219.06px;
+            width: 163.66px;
+            left: -20px;
+            top: 592px;
+        }
+
+    }
+
+    .constructionRight {
+        position: absolute;
+        width: 716px;
+        height: 886px;
+        top: 1221px;
+        right: calc((100vw - 1440px) / 2 - 218px);
+        z-index: 4;
+        @include respond-to($largeDesktop) {
+            top: 1221px;
+            right: 0;
+        }
+        @include respond-to($laptop) {
+            height: 662.48px;
+            width: 535px;
+            top: 897px;
+            right: calc((100vw - 1280px) / 2 - 29px);
+        }
+        @include respond-to($tablet) {
+            height: 464px;
+            width: 375px;
+            top: 725px;
+            right: calc((100vw - 768px)/2 - 82px);
+        }
+        @include respond-to($mobile) {
+            height: 234px;
+            width: 147px;
+            top: 601px;
+            right: 0px;
+        }
+        @include respond-to($watch) {
+            top: 601px;
+            right: -20px;
+        }
+    }
+    .casino {
+        position: absolute;
+        width: 855px;
+        height: 947.68px;
+        top: 1223px;
+        right: calc((100vw - 1440px) / 2 - 188px);
+        z-index: 4;
+        @include respond-to($largeDesktop) {
+            top: 1194px;
+            right: 0;
+        }
+        @include respond-to($laptop) {
+            width: 610px;
+            height: 676px;
+            top: 880px;
+            right: calc((100vw - 1280px) / 2 - 77px);
+        }
+        @include respond-to($tablet) {
+            width: 432px;
+            height: 479px;
+            top: 709px;
+            right: calc((100vw - 768px)/2 - 53px);
+        }
+        @include respond-to($mobile) {
+            width: 189px;
+            height: 244.82px;
+            top: 593px;
+            right: 0px;
+        }
+        @include respond-to($watch) {
+            top: 591px;
             right: -20px;
         }
     }
@@ -668,14 +774,14 @@
     @include respond-to($mobile) {
         width: 41px;
         height: 47px;
-        left: 121px;
-        top: 834px;
+        left: 138px;
+        top: 413px;
     }
     @include respond-to($watch) {
         width: 41px;
         height: 47px;
-        left: 122px;
-        top: 545px;
+        left: 118px;
+        top: 413px;
     }
     .tooltip {
         display: flex;

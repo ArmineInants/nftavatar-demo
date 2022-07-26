@@ -14,14 +14,41 @@ import block1LeftMobileWebp from './images/block-1-left-side_mobile.webp';
 import block1LeftMobile2x from './images/block-1-left-side_mobile@2x.png';
 import block1LeftMobile2xWebp from './images/block-1-left-side_mobile@2x.webp';
 
-import block1RightDesktop from './images/block-1-rightt-side_desktop.png';
-import block1RightDesktopWebp from './images/block-1-rightt-side_desktop.webp';
-import block1RightDesktop2x from './images/block-1-rightt-side_desktop@2x.png';
-import block1RightDesktop2xWebp from './images/block-1-rightt-side_desktop@2x.webp';
+import block1RightDesktop from './images/block-1-right-side_desktop.png';
+import block1RightDesktopWebp from './images/block-1-right-side_desktop.webp';
+import block1RightDesktop2x from './images/block-1-right-side_desktop@2x.png';
+import block1RightDesktop2xWebp from './images/block-1-right-side_desktop@2x.webp';
 import block1RightMobile from './images/block-1-right-side_mobile.png';
 import block1RightMobileWebp from './images/block-1-right-side_mobile.webp';
 import block1RightMobile2x from './images/block-1-right-side_mobile@2x.png';
 import block1RightMobile2xWebp from './images/block-1-right-side_mobile@2x.webp';
+
+import constructionLeftDesktop from './images/construction-left_desktop.png';
+import constructionLeftDesktopWebp from './images/construction-left_desktop.webp';
+import constructionLeftDesktop2x from './images/construction-left_desktop@2x.png';
+import constructionLeftDesktop2xWebp from './images/construction-left_desktop@2x.webp';
+import constructionLeftMobile from './images/construction-left_mobile.png';
+import constructionLeftMobileWebp from './images/construction-left_mobile.webp';
+import constructionLeftMobile2x from './images/construction-left_mobile@2x.png';
+import constructionLeftMobile2xWebp from './images/construction-left_mobile@2x.webp';
+
+import constructionRightDesktop from './images/construction-right_desktop.png';
+import constructionRightDesktopWebp from './images/construction-right_desktop.webp';
+import constructionRightDesktop2x from './images/construction-right_desktop@2x.png';
+import constructionRightDesktop2xWebp from './images/construction-right_desktop@2x.webp';
+import constructionRightMobile from './images/construction-right_mobile.png';
+import constructionRightMobileWebp from './images/construction-right_mobile.webp';
+import constructionRightMobile2x from './images/construction-right_mobile@2x.png';
+import constructionRightMobile2xWebp from './images/construction-right_mobile@2x.webp';
+
+import casinoDesktop from './images/casino_desktop.png';
+import casinoDesktopWebp from './images/casino_desktop.webp';
+import casinoDesktop2x from './images/casino_desktop@2x.png';
+import casinoDesktop2xWebp from './images/casino_desktop@2x.webp';
+import casinoMobile from './images/casino_mobile.png';
+import casinoMobileWebp from './images/casino_mobile.webp';
+import casinoMobile2x from './images/casino_mobile@2x.png';
+import casinoMobile2xWebp from './images/casino_mobile@2x.webp';
 
 import block2LeftDesktop from './images/block-3-left-side_desktop.png';
 import block2LeftDesktopWebp from './images/block-3-left-side_desktop.webp';
@@ -62,15 +89,15 @@ import block4MobileWebp from './images/block6_mobile.webp';
 import block4Mobile2x from './images/block6_mobile@2x.png';
 import block4Mobile2xWebp from './images/block6_mobile@2x.webp';
 
-import airship from './images/airship.png';
-import airshipWebp from './images/airship.webp';
-import airship2x from './images/airship@2x.png';
-import airship2xWebp from './images/airship@2x.webp';
+// import airship from './images/airship.png';
+// import airshipWebp from './images/airship.webp';
+// import airship2x from './images/airship@2x.png';
+// import airship2xWebp from './images/airship@2x.webp';
 
-import flyingHouse from './images/flying-house.png';
-import flyingHouseWebp from './images/flying-house.webp';
-import flyingHouse2x from './images/flying-house@2x.png';
-import flyingHouse2xWebp from './images/flying-house@2x.webp';
+// import flyingHouse from './images/flying-house.png';
+// import flyingHouseWebp from './images/flying-house.webp';
+// import flyingHouse2x from './images/flying-house@2x.png';
+// import flyingHouse2xWebp from './images/flying-house@2x.webp';
 
 import bridgeLarge from './images/bridge_large.png';
 import bridgeLargeWebp from './images/bridge_large.webp';
@@ -177,6 +204,8 @@ export const NovacityLayout: React.FC = observer(() => {
 		lottie6 = line6Laptop;
 	}
 
+	const constructed = true;
+
 	const goToGraffiti = () => {
 		history.push(ERoute.Graffiti);
 	};
@@ -217,6 +246,48 @@ export const NovacityLayout: React.FC = observer(() => {
 					mobileWebp={block1RightMobileWebp}
 					mobileWebp2x={block1RightMobile2xWebp}
 				/>
+				<Image
+					id={'novacity-construction-left'}
+					alt=""
+					className={styles.constructionLeft}
+					desktop={constructionLeftDesktop}
+					desktop2x={constructionLeftDesktop2x}
+					desktopWebp={constructionLeftDesktopWebp}
+					desktopWebp2x={constructionLeftDesktop2xWebp}
+					mobile={constructionLeftMobile}
+					mobile2x={constructionLeftMobile2x}
+					mobileWebp={constructionLeftMobileWebp}
+					mobileWebp2x={constructionLeftMobile2xWebp}
+				/>
+				{constructed ?
+					<Image
+						id={'novacity-casino'}
+						alt=""
+						className={styles.casino}
+						desktop={casinoDesktop}
+						desktop2x={casinoDesktop2x}
+						desktopWebp={casinoDesktopWebp}
+						desktopWebp2x={casinoDesktop2xWebp}
+						mobile={casinoMobile}
+						mobile2x={casinoMobile2x}
+						mobileWebp={casinoMobileWebp}
+						mobileWebp2x={casinoMobile2xWebp}
+					/>
+					:
+					<Image
+						id={'novacity-construction-right'}
+						alt=""
+						className={styles.constructionRight}
+						desktop={constructionRightDesktop}
+						desktop2x={constructionRightDesktop2x}
+						desktopWebp={constructionRightDesktopWebp}
+						desktopWebp2x={constructionRightDesktop2xWebp}
+						mobile={constructionRightMobile}
+						mobile2x={constructionRightMobile2x}
+						mobileWebp={constructionRightMobileWebp}
+						mobileWebp2x={constructionRightMobile2xWebp}
+					/>
+				}
 
 				<Image
 					alt=""
@@ -285,7 +356,7 @@ export const NovacityLayout: React.FC = observer(() => {
 
 				</div>
 
-				<Image
+				{/* <Image
 					alt=""
 					id={'airship'}
 					className={styles.airship}
@@ -312,7 +383,7 @@ export const NovacityLayout: React.FC = observer(() => {
 						mobileWebp={flyingHouseWebp}
 						mobileWebp2x={flyingHouseWebp}
 					/>
-				}
+				} */}
 				<Image
 					alt=""
 					className={styles.bridge}
