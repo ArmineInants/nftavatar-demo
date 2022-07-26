@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { observer } from 'mobx-react-lite';
 import style from './avatar.card.module.scss';
 import reservedAvatarImg from 'static/images/novatarChild.png';
@@ -17,19 +17,6 @@ interface Props {
 
 const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 	const {isPublicsaleDateNotExpired} = controller.home;
-	const [isGrowUpDateNotExpired, setIsGrowUpDateNotExpired] = useState(new Date().getTime() < avatar.growUpDate);
-	useEffect(() => {
-		let checkGrowupInterval: any = null;
-
-		if (avatar.isGrowTimerShown && isGrowUpDateNotExpired && !checkGrowupInterval) {
-			checkGrowupInterval = setInterval(() => {
-				setIsGrowUpDateNotExpired(new Date().getTime() < avatar.growUpDate);
-			}, 1000);
-		} else if (!isGrowUpDateNotExpired && checkGrowupInterval) {
-			clearInterval(checkGrowupInterval);
-			setIsGrowUpDateNotExpired(false)
-		}
-	}, [isGrowUpDateNotExpired]);
 
 	const renderActionButtons = () => {
 		if (isPublicsaleDateNotExpired) {
@@ -50,7 +37,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 					accent
 					buttonType="default"
 					isLoading={avatar.mining}
-					disabled={isGrowUpDateNotExpired}
+					disabled={!avatar.canGrowUp}
 					size="small"
 					onClick={() => avatar.growUp()}
 				>
@@ -75,7 +62,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 	return (
 		<div className={style.avatars__avatar}>
 			<div className={style.border} />
-			{avatar.isGrowTimerShown && isGrowUpDateNotExpired &&
+			{avatar.isGrowTimerShown &&
 				<div className={cx(style.timerWrap)}>
 					<div className={cx(style.timerOuter, 'hidden-mobile')}>
 						<Timer

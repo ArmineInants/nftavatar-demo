@@ -105,7 +105,6 @@ export class RootController {
 		this.router = new RouterController(this);
 		this.analytics = new AnalyticsController(this);
 		this.storage = new StorageController(this);
-		this.testGrowUpDate = 0;
 		makeAutoObservable(this);
 		this._setPublicSaleTestActions();
 		// document.getElementById('warmupScreen')?.remove();
@@ -116,7 +115,7 @@ export class RootController {
 			setTime: (minutes: number) =>
 				this.home.setPublicsaleDate(new Date().getTime() + (minutes || 0) * 60000),
 			setGrowTime: (minutes: number) =>
-				this.testGrowUpDate = new Date().getTime() + (minutes || 0) * 60000,
+				this.home.setGrowupDate(new Date().getTime() + (minutes || 0) * 60000),
 			setAmount: (left: number) => {
 				this.home.publicSaleController.publicsale.left = left;
 				this.home.publicSaleController.setFinals();

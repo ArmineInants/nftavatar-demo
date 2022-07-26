@@ -5,7 +5,7 @@ import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
-import { PUBLICSALE_DATE } from 'constants/constants';
+import { PUBLICSALE_DATE, REVEAL_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
 import { NovacityAppearController } from './AppearControllerNovacity';
 import { ModalTemplateController } from './ModalTemplateController';
@@ -28,10 +28,12 @@ export class HomeController {
 	publicsaleDate = PUBLICSALE_DATE;
 	isPresaleDateNotExpired = false;
 	isPublicsaleDateNotExpired = new Date().valueOf() < this.publicsaleDate;
+	growupDate: number;
+	isGrowupDateNotExpired: boolean;
 	isOpenedTwitterModal = false;
 	isAndroidWalletAppWarningOpened = false;
 	androidWalletAppWarningCallback: () => any = () => false;
-
+	
 	constructor(root: RootController) {
 		this.root = root;
 		// this.parallax = new PresaleLandingParallaxController();
@@ -39,7 +41,9 @@ export class HomeController {
 		this.appearingNovacity = new NovacityAppearController();
 		this.reserveController = new ReservesController(root);
 		this.publicSaleController = new PublicSaleController(root);
-
+		
+		this.growupDate = (Number(this.publicSaleController.publicsale.growUpTime) + REVEAL_DATE) * 1000;
+		this.isGrowupDateNotExpired = new Date().valueOf() < this.growupDate;
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
 		this.modalTemplate = new ModalTemplateController();
@@ -57,6 +61,9 @@ export class HomeController {
 		const checkPublicsaleDateInterval = setInterval(() => {
 			this.isPublicsaleDateNotExpired = new Date().valueOf() < this.publicsaleDate;
 		}, 1000);
+		const checkGrowUpDateInterval = setInterval(() => {
+			this.isGrowupDateNotExpired = new Date().valueOf() < this.growupDate;
+		}, 1000);
 		reaction(
 			() => this.isPublicsaleDateNotExpired,
 			async () => {
@@ -64,6 +71,14 @@ export class HomeController {
 					clearInterval(checkPublicsaleDateInterval);
 					await this.root.home.publicSaleController.onArrive();
 					this.appearingNovacity.setSalesStatusAppeared();
+				}
+			}
+		);
+		reaction(
+			() => this.isGrowupDateNotExpired,
+			async () => {
+				if (!this.isGrowupDateNotExpired) {
+					clearInterval(checkGrowUpDateInterval);
 				}
 			}
 		);
@@ -115,5 +130,8 @@ export class HomeController {
 
 	setPublicsaleDate = (date: number) => {
 		this.publicsaleDate = date;
+	};
+	setGrowupDate = (date: number) => {
+		this.growupDate = date;
 	};
 }

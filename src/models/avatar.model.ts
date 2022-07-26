@@ -1,4 +1,3 @@
-import { REVEAL_DATE } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
 import { handleWeb3Error } from "utils/handleWeb3Error"
@@ -68,13 +67,13 @@ class AvatarModel {
 
 	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
 	public get canGrowUp() {
-		return !!this.mintedAt && !this.grownAt && new Date().getTime() > this.growUpDate; // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+		return !!this.mintedAt && !this.grownAt && !controller.home.isGrowupDateNotExpired; // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
 
 	/** @get Return growUp Date {Timestamp} */
 	public get growUpDate(): number {
 		// todo убрать тестовые пропсы
-		return !!this.isMinted ? (controller.testGrowUpDate || (Number(controller.home.publicSaleController.publicsale.growUpTime) + REVEAL_DATE) * 1000) : 0
+		return !!this.isMinted ? controller.home.growupDate : 0
 	}
 
 	/** @get Current ava may be claimed (minted) if public sale is active */
@@ -96,7 +95,7 @@ class AvatarModel {
 	}
 
 	public get isGrowTimerShown(): boolean {
-		return this.isMinted && !this.isGrown && !this.canGrowUp;
+		return this.isMinted && !this.isGrown && controller.home.isGrowupDateNotExpired;
 	}
 
 	/**
