@@ -2,7 +2,7 @@ import { REVEAL_DATE } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
 import { handleWeb3Error } from "utils/handleWeb3Error"
-import { Resilient } from 'utils/resilient'
+// import { Resilient } from 'utils/resilient'
 
 
 enum IMG_SIZE {
@@ -31,17 +31,17 @@ const defaultState = {
 }
 
 /** Collection keys for be able to keep and restore mining progress in LS. See utils.resilient. */
-enum IPC {
-	MINT = 'MINT',
-	GROWTH = 'GROWTH'
-}
+// enum IPC {
+// 	MINT = 'MINT',
+// 	GROWTH = 'GROWTH'
+// }
 
 class AvatarModel {
 	private _scope: AvaStateI
 
-	private _throttle: ReturnType<typeof setInterval>
+	// private _throttle: ReturnType<typeof setInterval>
 
-	private _resilient = new Resilient()
+	// private _resilient = new Resilient()
 
 	private _loading = false;
 
@@ -68,7 +68,7 @@ class AvatarModel {
 
 	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
 	public get canGrowUp() {
-		return !!this.mintedAt && !this.grownAt && new Date().getTime() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+		return !!this.mintedAt && !this.grownAt && new Date().getTime() > this.growUpDate; // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
 
 	/** @get Return growUp Date {Timestamp} */
@@ -96,7 +96,7 @@ class AvatarModel {
 	}
 
 	public get isGrowTimerShown(): boolean {
-		return this.isMinted && !this.isGrown && !(new Date().getTime() > this.growUpDate);
+		return this.isMinted && !this.isGrown && !this.canGrowUp;
 	}
 
 	/**
@@ -111,10 +111,10 @@ class AvatarModel {
 		})
 	}
 
-	private _removeThrottle(key: IPC): void {
-		clearInterval(this._throttle)
-		this._resilient.col(key).delete(this.id)
-	}
+	// private _removeThrottle(key: IPC): void {
+	// 	clearInterval(this._throttle)
+	// 	this._resilient.col(key).delete(this.id)
+	// }
 
 	// private _setThrottle() {
 	// 	if(this._throttle) return
@@ -141,7 +141,7 @@ class AvatarModel {
 	 * @param avaObject {AvaStateI} raw API avatar info object
 	 */
 	public static create(avaObject: AvaStateI) {
-		return new AvatarModel(avaObject)
+		return new AvatarModel(avaObject);
 	}
 
 	/** Provide default state object for avatar model. It is used for initiate AvatarModel with default state. */
