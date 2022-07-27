@@ -16,6 +16,7 @@ interface TransactionItemProps {
 export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction }) => {
 	const isReserved = transaction.objectName === 'AvatarMarket.AvatarPresold';
 	const isMinted = transaction.objectName === 'AvatarToken.AvatarCreated';
+	const isGrown = transaction.objectName === 'AvatarToken.AvatarGrown';
 	const getTransactionDesc = () => {
 		if (isReserved) {
 			if (transaction.isReservedForAnotherUser) {
@@ -50,6 +51,13 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({ transaction })
 			return (
 				<>
 					You have minted a baby {' '}<span className={styles.underline}>Novatar {JSON.parse(transaction.data).tokenId}</span>. You can transform it into an adult later on. 
+				</>
+			);
+		}
+		if (isGrown) {
+			return (
+				<>
+					Your {' '}<span className={styles.underline}>Novatar {JSON.parse(transaction.data).tokenId}</span>{' '} aged from a baby into an adult.
 				</>
 			);
 		}
