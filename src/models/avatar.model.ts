@@ -200,7 +200,11 @@ class AvatarModel {
 	}
 
 	public async update(): Promise<void> {
-		await controller.currentUser.forceUpdateAvaInfo([this.id])
+		if(this.mining) {
+			this._setThrottle()
+		} else {
+			await controller.currentUser.forceUpdateAvaInfo([this.id])
+		}
 	}
 }
 
