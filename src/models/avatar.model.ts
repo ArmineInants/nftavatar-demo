@@ -1,4 +1,3 @@
-import { REVEAL_DATE } from "constants/constants"
 import { controller } from "controllers/RootController"
 import { computed, makeAutoObservable } from "mobx"
 import { handleWeb3Error } from "utils/handleWeb3Error"
@@ -62,19 +61,17 @@ class AvatarModel {
 
 	/** @get Is the blockchain operation (claim, growUp) in the progress or the server has not updates DB yet. */
 	public get mining(): boolean {
-		// return this._resilient.col(IPC.MINT).has(this.id) || this._resilient.col(IPC.GROWTH).has(this.id)
-		return this._loading;
+		return this._loading || this._resilient.col(IPC.GROWTH).has(this.id);
 	}
 
 	/** @get Current ava may growUp if it is minted and the growUp the date of growUp passed */
 	public get canGrowUp() {
-		return !!this.mintedAt && !this.grownAt && new Date().getTime() > this.growUpDate // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
+		return !!this.mintedAt && !this.grownAt && !controller.home.isGrowupDateNotExpired; // условие - яйцо сминчено, не взрослело и функция взросления в системе открыта
 	}
 
 	/** @get Return growUp Date {Timestamp} */
 	public get growUpDate(): number {
-		// todo убрать тестовые пропсы
-		return !!this.isMinted ? (controller.testGrowUpDate || (Number(controller.home.publicSaleController.publicsale.growUpTime) + REVEAL_DATE) * 1000) : 0
+		return !!this.isMinted ? controller.home.growupDate : 0
 	}
 
 	/** @get Current ava may be claimed (minted) if public sale is active */
@@ -96,7 +93,7 @@ class AvatarModel {
 	}
 
 	public get isGrowTimerShown(): boolean {
-		return this.isMinted && !this.isGrown && !this.canGrowUp && !controller.home.isPublicsaleDateNotExpired;
+		return this.isMinted && !this.isGrown && controller.home.isGrowupDateNotExpired;
 	}
 
 	/**
@@ -112,36 +109,38 @@ class AvatarModel {
 	}
 
 	private _removeThrottle(key: IPC): void {
+		this._loading = false;
 		clearInterval(this._throttle)
 		this._resilient.col(key).delete(this.id)
 	}
 
-	// private _setThrottle() {
-	// 	if(this._throttle) return
+	private _setThrottle() {
+		if(this._throttle) return
 
-	// 	this._throttle = setInterval(async () => {
-	// 		await controller.currentUser.forceUpdateAvaInfo([this.id])
+		this._throttle = setInterval(async () => {
+			await controller.currentUser.forceUpdateAvaInfo([this.id])
 
-	// 		if (!!this.mintedAt && this._resilient.col(IPC.MINT).has(this.id))
-	// 			this._removeThrottle(IPC.MINT)
+			// if (!!this.mintedAt && this._resilient.col(IPC.MINT).has(this.id))
+			// 	this._removeThrottle(IPC.MINT)
 
-	// 		if(!!this.grownAt && this._resilient.col(IPC.GROWTH).has(this.id))
-	// 			this._removeThrottle(IPC.GROWTH)
-	// 		// todo брать из settings & 20000 как дефолт
-	// 	}, 20000)
-	// }
+			if(!!this.grownAt && this._resilient.col(IPC.GROWTH).has(this.id))
+				this._removeThrottle(IPC.GROWTH)
+			// todo брать из settings & 20000 как дефолт
+		}, 20000)
+	}
 
-	// private async _updateInfo(key: IPC) {
-	// 	this._resilient.col(key).set(this.id)
-	// 	this._setThrottle()
-	// }
+	private async _updateInfo(key: IPC) {
+		// this._loading = true;
+		this._resilient.col(key).set(this.id)
+		this._setThrottle()
+	}
 
 	/**
 	 * Return instance of AvatarModel
 	 * @param avaObject {AvaStateI} raw API avatar info object
 	 */
 	public static create(avaObject: AvaStateI) {
-		return new AvatarModel(avaObject)
+		return new AvatarModel(avaObject);
 	}
 
 	/** Provide default state object for avatar model. It is used for initiate AvatarModel with default state. */
@@ -183,10 +182,10 @@ class AvatarModel {
 		this._loading = true;
 		try {
 			await controller.home.publicSaleController.growUp(this.id)
+			this._updateInfo(IPC.GROWTH).then()
 			this._loading = false;
-			// this._updateInfo(IPC.GROWTH).then()
 		} catch(e) {
-			// this._removeThrottle(IPC.MINT)
+			this._removeThrottle(IPC.GROWTH)
 			this._loading = false;
 			handleWeb3Error(e);
 		}
@@ -201,7 +200,11 @@ class AvatarModel {
 	}
 
 	public async update(): Promise<void> {
-		await controller.currentUser.forceUpdateAvaInfo([this.id])
+		if(this.mining) {
+			this._setThrottle()
+		} else {
+			await controller.currentUser.forceUpdateAvaInfo([this.id])
+		}
 	}
 }
 
