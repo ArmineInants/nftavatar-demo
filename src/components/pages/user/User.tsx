@@ -41,7 +41,8 @@ const UserProfileHeader = ({ isSelfProfile, reserved }) => {
 	const text: string = isSelfProfile ? 'My Novatars' : 'Novatars'
 	const count: string = !!reserved && isSelfProfile ? reserved : ''
 	return (
-		<h1 className={style.profile__content__title}> {text}
+		<h1 className={style.profile__content__title}>
+			<span className={style.profile__content__title__text}>{text}</span>
 			<span className={style.profile__content__title__count}>{count}</span>
 		</h1>
 	)
