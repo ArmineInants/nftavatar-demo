@@ -28,8 +28,10 @@
             white-space: nowrap;
 
             &__count {
-                margin-left: 20px;
                 color: #ACDBFD;
+            }
+            &__text {
+                margin-right: 20px;
             }
         }
 
@@ -210,6 +212,14 @@
         flex-direction: column;
         &__content {
             margin-top: 49px;
+            &__title {
+                font-size: 42px;
+                display: flex;
+                flex-wrap: wrap;
+                &__text {
+                    margin-right: 16px;
+                }
+            }
             &__avatars {
                 grid-template-columns: repeat(auto-fill, 156px);
                 margin-top: 24px;
@@ -225,6 +235,9 @@
     @include respond-to($watch) {
         &__content {
             margin-top: 49px;
+            &__title {
+                font-size: 36px;
+            }
             &__avatars {
                 grid-template-columns: repeat(auto-fill, 140px);
                 margin-top: 24px;
