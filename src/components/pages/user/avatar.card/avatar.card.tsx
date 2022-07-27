@@ -16,7 +16,7 @@ interface Props {
 }
 
 const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
-	const {isPublicsaleDateNotExpired} = controller.home;
+	const {isPublicsaleDateNotExpired, growupDate} = controller.home;
 
 	const renderActionButtons = () => {
 		if (isPublicsaleDateNotExpired) {
@@ -67,7 +67,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 					<div className={cx(style.timerOuter, 'hidden-mobile')}>
 						<Timer
 							title={''}
-							deadlineDate={avatar.growUpDate}
+							deadlineDate={growupDate}
 							theme="smallBobble"
 							isReminderVisible={false}
 							noBackground
@@ -79,7 +79,7 @@ const AvatarCard: React.FC<Props> = observer(({ avatar, index}) => {
 						<p>Before access to «Make an adult»</p>
 						<Timer
 							title={''}
-							deadlineDate={avatar.growUpDate}
+							deadlineDate={growupDate}
 							theme="smallBobble"
 							isReminderVisible={false}
 							noBackground

@@ -14,7 +14,7 @@ export const PROD_HOSTNAME = 'thenovatar.com';
 
 // export const PUBLICSALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
 export const PUBLICSALE_DATE = 1658595600000;
-export const REVEAL_DATE = 1672516800000; //TODO: update to real date
+export const REVEAL_DATE = 1689192000000; //TODO: update to real date
 
 enum ESaleStageState {
 	Pending,

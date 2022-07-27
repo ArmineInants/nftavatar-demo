@@ -41,8 +41,7 @@ export class HomeController {
 		this.appearingNovacity = new NovacityAppearController();
 		this.reserveController = new ReservesController(root);
 		this.publicSaleController = new PublicSaleController(root);
-		
-		this.growupDate = (Number(this.publicSaleController.publicsale.growUpTime) + REVEAL_DATE) * 1000;
+		this.growupDate = (Number(this.publicSaleController.publicsale.growUpTime) * 1000 + REVEAL_DATE);
 		this.isGrowupDateNotExpired = new Date().valueOf() < this.growupDate;
 		this.video = new HomeVideoController();
 		this.gallery = new HomeGalleryController();
