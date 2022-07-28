@@ -123,6 +123,9 @@ export class RootController {
 				this.home.publicSaleController.publicsale.price = price;
 				this.home.publicSaleController.setFinals();
 			},
+			construct: () => {
+				this.home.casinoConstructed = true;
+			},
 		};
 	}
 

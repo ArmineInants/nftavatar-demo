@@ -89,15 +89,10 @@ import block4MobileWebp from './images/block6_mobile.webp';
 import block4Mobile2x from './images/block6_mobile@2x.png';
 import block4Mobile2xWebp from './images/block6_mobile@2x.webp';
 
-// import airship from './images/airship.png';
-// import airshipWebp from './images/airship.webp';
-// import airship2x from './images/airship@2x.png';
-// import airship2xWebp from './images/airship@2x.webp';
-
-// import flyingHouse from './images/flying-house.png';
-// import flyingHouseWebp from './images/flying-house.webp';
-// import flyingHouse2x from './images/flying-house@2x.png';
-// import flyingHouse2xWebp from './images/flying-house@2x.webp';
+import airship from './images/airship.png';
+import airshipWebp from './images/airship.webp';
+import airship2x from './images/airship@2x.png';
+import airship2xWebp from './images/airship@2x.webp';
 
 import bridgeLarge from './images/bridge_large.png';
 import bridgeLargeWebp from './images/bridge_large.webp';
@@ -121,10 +116,6 @@ import car1 from './images/car1@2x.png';
 import car1Webp from './images/car1@2x.webp';
 import car1shadow from './images/car1shadow@2x.png';
 import car1shadowWebp from './images/car1shadow@2x.webp';
-import car2 from './images/car2@2x.png';
-import car2Webp from './images/car2@2x.webp';
-import car2shadow from './images/car2shadow@2x.png';
-import car2shadowWebp from './images/car2shadow@2x.webp';
 
 import grafityBtn from './images/grafityBtn.png';
 
@@ -170,6 +161,7 @@ export const NovacityLayout: React.FC = observer(() => {
 
 	const [isOpenedTooltip, setIsOpenedTooltip] = useState(true);
 	const {playLottie1, playLottie2, playLottie3, playLottie4, playLottie5, playLottie6} = controller.home.appearingNovacity;
+	const {casinoConstructed} = controller.home;
 	let lottie1 = line1;
 	let lottie2 = line2;
 	let lottie3: any = line3;
@@ -203,8 +195,6 @@ export const NovacityLayout: React.FC = observer(() => {
 		lottie5 = line5Laptop;
 		lottie6 = line6Laptop;
 	}
-
-	const constructed = true;
 
 	const goToGraffiti = () => {
 		history.push(ERoute.Graffiti);
@@ -259,7 +249,7 @@ export const NovacityLayout: React.FC = observer(() => {
 					mobileWebp={constructionLeftMobileWebp}
 					mobileWebp2x={constructionLeftMobile2xWebp}
 				/>
-				{constructed ?
+				{casinoConstructed ?
 					<Image
 						id={'novacity-casino'}
 						alt=""
@@ -356,7 +346,7 @@ export const NovacityLayout: React.FC = observer(() => {
 
 				</div>
 
-				{/* <Image
+				<Image
 					alt=""
 					id={'airship'}
 					className={styles.airship}
@@ -369,21 +359,6 @@ export const NovacityLayout: React.FC = observer(() => {
 					mobileWebp={airshipWebp}
 					mobileWebp2x={airshipWebp}
 				/>
-				{!isWatchWidth() &&
-					<Image
-						id={'flyingHouse'}
-						alt=""
-						className={styles.flyingHouse}
-						desktop={flyingHouse}
-						desktop2x={flyingHouse2x}
-						desktopWebp={flyingHouseWebp}
-						desktopWebp2x={flyingHouse2xWebp}
-						mobile={flyingHouse}
-						mobile2x={flyingHouse}
-						mobileWebp={flyingHouseWebp}
-						mobileWebp2x={flyingHouseWebp}
-					/>
-				} */}
 				<Image
 					alt=""
 					className={styles.bridge}
@@ -413,7 +388,7 @@ export const NovacityLayout: React.FC = observer(() => {
 					mobileWebp={trainWebp}
 					mobileWebp2x={trainWebp}
 				/>
-				{!isWatchWidth() &&
+				{!isMobileWidth() &&
 					<>
 						<Image
 							alt=""
@@ -426,18 +401,6 @@ export const NovacityLayout: React.FC = observer(() => {
 							className={styles.car1shadow}
 							desktop={car1shadow}
 							desktopWebp={car1shadowWebp}
-						/>
-						<Image
-							alt=""
-							className={styles.car2}
-							desktop={car2}
-							desktopWebp={car2Webp}
-						/>
-						<Image
-							alt=""
-							className={styles.car2shadow}
-							desktop={car2shadow}
-							desktopWebp={car2shadowWebp}
 						/>
 					</>
 				}
