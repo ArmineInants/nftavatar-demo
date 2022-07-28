@@ -24,7 +24,7 @@ export const NovacityMainBlock: React.FC = observer(() => {
 					</h1>
 					<div className={style.textBlock}>
 						<p className={'p-novacity'}>
-							{isMobileOrTabletWidth() ? <>Novatars enter WebScapes as <br className={cx('show-tablet', 'hidden-mobile')} />babies and become adults 30 days after Reveal to live and explore the NovatarCity.</> : 'The NovatarCity is located in WebScapes - the world between the Blockchain and real life. It is meant to be the home for your new identities - the Novatars.'}
+							{isMobileOrTabletWidth() ? <>Novatars enter WebScapes as <br className={cx('show-tablet', 'hidden-mobile')} />babies and become adults 9 days after Reveal to live and explore the NovatarCity.</> : 'The NovatarCity is located in WebScapes - the world between the Blockchain and real life. It is meant to be the home for your new identities - the Novatars.'}
 						</p>
 					</div>
 					{isPublicsaleDateNotExpired ? (
