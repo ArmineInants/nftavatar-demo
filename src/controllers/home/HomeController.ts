@@ -56,6 +56,7 @@ export class HomeController {
 		// this.parallax.init();
 		if (!this.isPublicsaleDateNotExpired) {
 			this.root.home.publicSaleController.onArrive();
+			this.growupDate = (Number(this.publicSaleController.publicsale.growUpTime) * 1000 + REVEAL_DATE);
 		}
 		const checkPublicsaleDateInterval = setInterval(() => {
 			this.isPublicsaleDateNotExpired = new Date().valueOf() < this.publicsaleDate;
