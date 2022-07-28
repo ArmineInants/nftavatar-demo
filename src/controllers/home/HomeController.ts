@@ -32,6 +32,7 @@ export class HomeController {
 	isGrowupDateNotExpired: boolean;
 	isOpenedTwitterModal = false;
 	isAndroidWalletAppWarningOpened = false;
+	casinoConstructed = false;
 	androidWalletAppWarningCallback: () => any = () => false;
 	
 	constructor(root: RootController) {
@@ -56,6 +57,7 @@ export class HomeController {
 		// this.parallax.init();
 		if (!this.isPublicsaleDateNotExpired) {
 			this.root.home.publicSaleController.onArrive();
+			this.growupDate = (Number(this.publicSaleController.publicsale.growUpTime) * 1000 + REVEAL_DATE);
 		}
 		const checkPublicsaleDateInterval = setInterval(() => {
 			this.isPublicsaleDateNotExpired = new Date().valueOf() < this.publicsaleDate;
