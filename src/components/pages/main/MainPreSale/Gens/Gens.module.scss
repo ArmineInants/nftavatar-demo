@@ -220,6 +220,7 @@
     }
     .lineMob14 {
         left: 114px;
+        height: 220px;
     }
     .active {
         .lineMob {
@@ -431,21 +432,21 @@
 
     @include respond-to($laptop) {
         margin-top: -100px;
-        height: 766px;
+        height: 792px;
     }
     @include respond-to($tablet) {
         margin-top: 95px;
-        height: 926px;
+        height: 871px;
     }
     @include respond-to($mobile) {
         margin-top: 0;
-        height: 590px;
+        height: 530px;
         .scrollWrapper {
             padding: 300px 0 210px;
         }
     }
     @include respond-to($watch) {
-        height: 424px;
+        height: 400px;
     }
     
     .genBlock {
@@ -654,7 +655,7 @@
         }
         .content {
             picture {
-                width: 276px;
+                width: 238px;
                 img {
                     border: none;
                     background: none;

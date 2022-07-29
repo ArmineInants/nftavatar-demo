@@ -75,8 +75,6 @@ import block3ClearWebp from './images/block4-5clear.webp';
 import block3ClearMobile from './images/block4-5clear_mobile.png';
 import block3ClearMobileWebp from './images/block4-5clear_mobile.webp';
 
-import catLaptop from './images/cat_laptop.png';
-import catLaptopWebp from './images/cat_laptop.webp';
 import catDesktop from './images/cat_desktop@2x.png';
 import catDesktopWebp from './images/cat_desktop@2x.webp';
 
@@ -248,13 +246,11 @@ export const NovacityLayout: React.FC = observer(() => {
 					mobileWebp={block3ClearMobileWebp}
 				/>
 
-				{!isWatchWidth() &&
+				{!isMobileWidth() &&
 					<Image
 						alt=""
 						id={'cat'}
 						className={(styles.cat)}
-						laptop={catLaptop}
-						laptopWebp={catLaptopWebp}
 						desktop={catDesktop}
 						desktopWebp={catDesktopWebp}
 					/>

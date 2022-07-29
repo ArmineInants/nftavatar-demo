@@ -12,13 +12,13 @@
         height: 538px;
     }
     @include respond-to($tablet) {
-        height: 491px;
+        height: 325px;
     }
     @include respond-to($mobile) {
-        height: 331px;
+        height: 295px;
     }
     @include respond-to($watch) {
-        height: 249px;
+        height: 320px;
     }
     .box {
         position: relative;
@@ -34,9 +34,6 @@
         text-align: center;
         z-index: 1;
         position: relative;
-        @include respond-to($tablet) {
-            width: 45%;
-        }
         @include respond-to($mobile) {
             width: 329px;
         }
@@ -56,31 +53,11 @@
             line-height: 48px;
         }
         @include respond-to($watch) {
-            font-size: 33px;
-            line-height: 28px;
+            font-size: 44px;
+            line-height: 48px;
         }
         img {
             position: absolute;
-        }
-    }
-    .question1 {
-        width: 42px;
-        left: -50px;
-        top: -25px;
-        @include respond-to($tablet) {
-            width: 33px;
-            left: 0px;
-            top: -3px;
-        }
-    }
-    .question2 {
-        width: 32px;
-        right: -42px;
-        bottom: -12px;
-        @include respond-to($tablet) {
-            width: 22px;
-            right: -1px;
-            bottom: 12px;
         }
     }
     p {
@@ -90,8 +67,13 @@
             max-width:  692px;
         }
         @include respond-to($tablet) {
-            max-width: 274px;
+            max-width: 474px;
             font-size: 16px;
+            line-height: 24px;
+        }
+
+        @include respond-to($mobile) {
+            max-width: 271px;
         }
 
         @include respond-to($watch) {
@@ -111,6 +93,9 @@
             right: 4px;
             width: calc(100% - 8px);
             top: -124px;
+        }
+        @include respond-to($laptop) {
+            top: -83px;
         }
     }
 }

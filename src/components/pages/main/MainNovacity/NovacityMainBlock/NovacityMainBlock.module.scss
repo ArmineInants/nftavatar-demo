@@ -5,12 +5,12 @@
 
 .section {
     position: relative;
-    height: 864px;
+    height: 835px;
     margin-top: 141px;
 
     @include respond-to($laptop) {
         margin-top: 127px;
-        height: 493px;
+        height: 510px;
     }
     @include respond-to($tablet) {
         margin-top: 76px;
