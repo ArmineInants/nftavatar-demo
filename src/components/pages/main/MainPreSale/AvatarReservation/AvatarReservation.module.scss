@@ -1176,7 +1176,7 @@
         box-shadow: 0px 0px 30px #ffc404, inset 0px 0px 30px #ffc404;
     }
     @include respond-to($laptop) {
-        height: 597px;
+        height: 527px;
     }
     @include respond-to($tablet) {
         height: 980px;

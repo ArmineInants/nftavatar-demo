@@ -288,8 +288,8 @@
 	line-height: 36px;
 	@include respond-to($tablet) {
 		margin-top: 8px;
-		font-size: 18px;
-		line-height: 28px;
+		font-size: 16px;
+		line-height: 24px;
 	}
 	@include respond-to($mobile) {
 		font-size: 16px;
@@ -297,7 +297,7 @@
 	}
 	@include respond-to($watch) {
 		font-size: 14px;
-		line-height: 24px;
+		line-height: 22px;
 	}
 }
 

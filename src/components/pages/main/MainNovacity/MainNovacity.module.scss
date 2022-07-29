@@ -38,11 +38,11 @@
         }
         @include respond-to($tablet) {
             margin-top: 95px;
-            height: 926px;
+            height: 871px;
         }
         @include respond-to($mobile) {
             margin-top: 0;
-            height: 590px;
+            height: 530px;
         }
         @include respond-to($watch) {
             height: 424px;
