@@ -24,7 +24,6 @@ interface sectionProps {
 	style?: any;
 	useFirst?: boolean;
 	useOnce?: boolean;
-	lotties?: {elementId?: string; name: 'playLottie1' | 'playLottie2' | 'playLottie3' | 'playLottie4' | 'playLottie5' | 'playLottie6'; timeout: number}[];
 };
 
 const elementsInLayout = ['flyingHouse', 'airship', 'train'];
@@ -33,58 +32,22 @@ const sections : sectionProps[] = [
 		id: 'novacity-block1-section',
 		style: styleBlock1,
 		useFirst: true,
-		lotties: [
-			{
-				name: 'playLottie1',
-				timeout: 2000,
-			},
-		]
 	},
 	{
 		id: 'novacity-block2-section',
 		style: styleBlock2,
-		lotties: [
-			{
-				elementId: 'novacity-block2-row1',
-				name: 'playLottie2',
-				timeout: 1000,
-			},
-			{
-				elementId: 'novacity-block2-row2',
-				name: 'playLottie3',
-				timeout: 2000,
-			},
-		]
 	},
 	{
 		id: 'novacity-block3-section',
-		lotties: [
-			{
-				name: 'playLottie4',
-				timeout: 1000,
-			},
-		]
 	},
 	{
 		id: 'genes',
 		style: styleGens,
 		useOnce: true,
-		lotties: [
-			{
-				name: 'playLottie5',
-				timeout: 2000,
-			},
-		]
 	},
 	{
 		id: 'avatar-reservation',
 		style: styleBlock5,
-		lotties: [
-			{
-				name: 'playLottie6',
-				timeout: 2000,
-			},
-		],
 	},
 	{
 		id: 'roadmap-novacity',
@@ -94,12 +57,6 @@ const sections : sectionProps[] = [
 
 export class NovacityAppearController {
 	isFirstLoad = true;
-	playLottie1 = false;
-	playLottie2 = false;
-	playLottie3 = false;
-	playLottie4 = false;
-	playLottie5 = false;
-	playLottie6 = false;
 
 	constructor() {
 		makeAutoObservable(this);
@@ -170,14 +127,6 @@ export class NovacityAppearController {
 					this.setClass(section.id, section.style, [`appeared${section.useFirst && this.isFirstLoad ? '-first' : ''}`]);
 					if (section.useFirst && this.isFirstLoad) {
 						this.isFirstLoad = false;
-					}
-				}
-			}
-			if (section.lotties && section.lotties.length) {
-				for (const lottie of section.lotties) {
-					const elementForLottieVisibility = document.getElementById(lottie.elementId || section.id);
-					if (elementForLottieVisibility && elementInViewport(elementForLottieVisibility)) {
-						setTimeout(() => this[lottie.name] = true, lottie.timeout);
 					}
 				}
 			}
