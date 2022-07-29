@@ -44,24 +44,20 @@
     }
 }
 
-.flyingHouse, .airship {
-    transform: translateX(-30px);
+.airship {
+    transform: translateX(30px);
 }
 
 .train {
-    transform: translateX(100px);
-}
-
-.flyingHouse-appeared {
-    animation: appearLeft30 3s ease-out both;
+    transform: translateX(-100px);
 }
 
 .airship-appeared {
-    animation: appearLeft30 4s ease-out both;
+    animation: appearRight30 4s ease-out both;
 }
 
 .train-appeared {
-    animation: appearRight100 5s ease-out both;
+    animation: appearLeft100 5s ease-out both;
 }
 
 .car1, .car2 {
@@ -236,9 +232,9 @@
     }
 }
 
-@keyframes appearLeft30 {
+@keyframes appearRight30 {
     0% {
-        transform: translateX(-30px);
+        transform: translateX(30px);
     }
     100% {
         transform: translateX(0);
@@ -254,9 +250,9 @@
     }
 }
 
-@keyframes appearRight100 {
+@keyframes appearLeft100 {
     0% {
-        transform: translateX(100px);
+        transform: translateX(-100px);
     }
     100% {
         transform: translateX(0);

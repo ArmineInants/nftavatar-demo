@@ -4,19 +4,21 @@
 
 .section2 {
     position: relative;
-    height: 1547px;
+    height: 1575px;
     margin-top: 100px;
     @include respond-to($laptop) {
-        height: 943px;
+        height: 1195px;
     }
     @include respond-to($tablet) {
-        height: 1706px;
+        height: 1143px;
     }
     @include respond-to($mobile) {
-        height: 940px;
+        margin-top: 420px;
+        height: 690px;
     }
     @include respond-to($watch) {
-        height: 710px;
+        margin-top: 180px;
+        height: 689px;
         padding: 0 12px;
     }
     .wrapper {
@@ -26,34 +28,38 @@
         justify-content: center;
         align-items: center;
         text-align: center;
-        &::after {
-            box-shadow: inset 0 0 1269px rgb(18 12 64 / 94%);
-            content: "";
-            filter: blur(31px);
-            position: absolute;
-            inset: -12px;
-            z-index: 0;
-            border-radius: 45px;
-            @include respond-to($mobile) {
-                display: none;
-            }
-
-        }
         & * {
             z-index: 1;
         }
     }
     .title {
-        @include respond-to($mobile) {
-            font-size: 44px;
-            line-height: 48px;
+        font-size: 72px;
+        line-height: 62px;
+        @include respond-to($tablet) {
+            max-width: 531px;
+            font-size: 40px;
+            line-height: 40px;
         }
-        @include respond-to($watch) {
+        @include respond-to($mobile) {
+            max-width: 300px;
             font-size: 34px;
             line-height: 36px;
         }
+        @include respond-to($watch) {
+            max-width: 296px;
+        }
     }
     .title2 {
+        font-size: 48px;
+        line-height: 50px;
+        @include respond-to($tablet) {
+            font-size: 40px;
+            line-height: 42px;
+        }
+        @include respond-to($mobile) {
+            font-size: 34px;
+            line-height: 36px;
+        }
         span {
             position: relative;
             img {
@@ -68,7 +74,7 @@
     p {
         max-width:  705px;
         @include respond-to($laptop) {
-            max-width:  689px;
+            max-width:  700px;
         }
         @include respond-to($tablet) {
             max-width: 531px;
@@ -77,32 +83,29 @@
             max-width: 329px;
         }
         @include respond-to($watch) {
-            max-width: 296px;
+            max-width: 280px;
             line-height: 22px;
         }
     }
     .row2 {
-        margin-top: 183px;
+        margin-top: 847px;
         @include respond-to($laptop) {
-            margin-top: 164px;
+            margin-top: 597px;
         }
         @include respond-to($tablet) {
-            margin-top: 451px;
+            margin-top: 516px;
         }
         @include respond-to($mobile) {
-            margin-top: 395px;
+            margin-top: 341px;
         }
         @include respond-to($watch) {
-            margin-top: 109px;
+            margin-top: 347px;
         }
         p {
             margin-top: 12px;
-            max-width:  661px;
-            @include respond-to($laptop) {
-                max-width:  652px;
-            }
+            max-width:  685px;
             @include respond-to($tablet) {
-                max-width: 523px;
+                max-width: 455px;
             }
             @include respond-to($mobile) {
                 margin-top: 8px;

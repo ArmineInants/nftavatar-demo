@@ -32,6 +32,7 @@ export class HomeController {
 	isGrowupDateNotExpired: boolean;
 	isOpenedTwitterModal = false;
 	isAndroidWalletAppWarningOpened = false;
+	casinoConstructed = false;
 	androidWalletAppWarningCallback: () => any = () => false;
 	
 	constructor(root: RootController) {

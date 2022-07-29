@@ -5,23 +5,23 @@
 
 .section {
     position: relative;
-    height: 864px;
+    height: 835px;
     margin-top: 141px;
 
     @include respond-to($laptop) {
         margin-top: 127px;
-        height: 712px;
+        height: 510px;
     }
     @include respond-to($tablet) {
         margin-top: 76px;
-        height: 710px;
+        height: 430px;
     }
     @include respond-to($mobile) {
-        margin-top: 87px;
+        margin-top: 68px;
         height: 360px;
     }
     @include respond-to($watch) {
-        margin-top: 78px;
+        margin-top: 64px;
         height: 602px;
     }
     .wrapper {
@@ -32,7 +32,7 @@
         margin-left: 81px;
         max-width: 600px;
         @include respond-to($laptop) {
-            margin-left: 46px;
+            margin-left: 80px;
         }
         @include respond-to($tablet) {
             margin-left: 66px;
@@ -56,6 +56,10 @@
             @include respond-to($tablet) {
                 font-size: 53px;
                 line-height: 60px;
+            }
+            @include respond-to($mobile) {
+                font-size: 53px;
+                line-height: 58px;
             }
             @include respond-to($watch) {
                 font-size: 48px;
@@ -105,12 +109,6 @@
 .mintBlock {
     opacity: 0;
     margin-top: 20px;
-    @include respond-to($laptop) {
-        margin-left: 0px;
-    }
-    @include respond-to($tablet) {
-        margin-top: 12px;
-    }
     & > div {
         background: rgba(34, 27, 88, 0.92);
         border: 2px solid #DA20CC;
@@ -175,6 +173,25 @@
         }
         .mintBtn {
             margin: 16px auto 0;
+        }
+    }
+    @include respond-to($laptop) {
+        margin-left: 0px;
+    }
+    @include respond-to($tablet) {
+        margin-top: 12px;
+        & > div {
+            padding: 12px;
+            .mintBtn {
+                margin: 6px auto 0;
+            }
+        }
+    }
+    @include respond-to($mobile) {
+        & > div {
+            .mintBtn {
+                margin: 12px auto 0;
+            }
         }
     }
 }

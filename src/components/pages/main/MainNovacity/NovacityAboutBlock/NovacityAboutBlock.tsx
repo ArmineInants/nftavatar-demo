@@ -13,7 +13,7 @@ export const NovacityAboutBlock: React.FC = () => {
 					about novatarcity
 				</h1>
 				<p className={'p-novacity'}>
-					{isMobileWidth() ? 'NovatarCity is an infinite embodiment of freedom - the utopia where identities are free of prejudice and pressure.' : 'NovatarCity is the center of WebScapes and is seemingly infinite. It is the embodiment of freedom - the cyber utopia where each identity is free of prejudice and pressure.'}
+					{isMobileWidth() ? 'All Novatars can have their own apartments. Also anyone can get a "personal floor" and place ads in it.' : 'All Novatars can have their own apartments. Also anyone can get a "personal floor" and place ads in it. Casino and Cabaret are the first constructed extra floors of the NovatarCity.'}
 				</p>
 			</div>
 			<div className={cx(style.wrapper, style.row2)} id={'novacity-block2-row2'}>
