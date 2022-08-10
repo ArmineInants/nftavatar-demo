@@ -8,13 +8,14 @@ import style from 'components/layout/footer/Footer.module.scss';
 import { ERoute } from 'enum/route';
 import { Socials } from 'components/common/Socials/Socials';
 import { Logo } from 'components/common/Logo/Logo';
-import NewBadge from 'components/common/NewBadge';
+// import NewBadge from 'components/common/NewBadge';
 import { Link } from 'components/common/Link/Link';
 import { CURRENT_YEAR } from 'constants/constants';
 import { langService } from 'services/LangService';
 import { avatarPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
+import { viewportScrollTo } from 'utils/viewport';
 
 interface FooterProps {
 	transparent?: boolean;
@@ -40,7 +41,6 @@ const isTripleClick = (() => {
 /***********************************************/
 
 export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
-	const { scrollIntoView } = controller.home.appearingNovacity;
 	const history = useHistory()
 
 	const onClick = () => {
@@ -65,26 +65,26 @@ export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
 							<li className={style.usefulLinks__list__item}>
 								<Link
 									to={ERoute.Main}
-									onClick={() => scrollIntoView('novacity-block2-section')}
+									onClick={() => viewportScrollTo('how-it-works')}
 								>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} onClick={() => scrollIntoView('roadmap-novacity')}>
+								<Link to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
 									Roadmap
 								</Link>
 							</li>
 						</ul>
 						<ul className={style.usefulLinks__list}>
-							<li className={style.usefulLinks__list__item}>
+							{/* <li className={style.usefulLinks__list__item}>
 								<Link to={ERoute.Comics} id="Comics">
 									Comics
 									<NewBadge
 										className={style.newBadge}
 									/>
 								</Link>
-							</li>
+							</li> */}
 							<li className={style.usefulLinks__list__item}>
 								<Link href={avatarPaperPath}>Novatar Paper</Link>
 							</li>

@@ -154,8 +154,4 @@ export class NovacityAppearController {
 	setSalesStatusAppeared = () => {
 		this.setClass('sales-status', styleSalesStatus, ['appeared'])
 	}
-
-	scrollIntoView = (elementId: string) => {
-		viewportScrollTo(elementId);
-	};
 }

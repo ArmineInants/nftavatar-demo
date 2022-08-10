@@ -17,7 +17,7 @@ import { Gallery } from './Gallery/Gallery';
 import { SocialMedia } from './SocialMedia/SocialMedia';
 import { NovatarInBlue } from './NovatarInBlue/NovatarInBlue';
 import { VerifiedAddress } from './VerifiedAddress/VerifiedAddress';
-import { SalePhases } from './SalePhases/SalePhases';
+// import { SalePhases } from './SalePhases/SalePhases';
 import { Specialness } from './Specialness/Specialness';
 
 export const MainPreSale: React.FC = () => {
@@ -39,7 +39,7 @@ export const MainPreSale: React.FC = () => {
 			<LazyLoad offset={500} once>
 				<SocialMedia />
 			</LazyLoad>
-			<SalePhases />
+			{/* <SalePhases /> */}
 			<AvatarReservation />
 			<VerifiedAddress />
 			<Roadmap />

@@ -9,13 +9,12 @@ export const RoadmapStage: React.FC<IRoadmapStage> = ({
 	title,
 	description,
 	status,
-	increased,
 }) => (
 	<div className={cx(styles.phase, styles[`phase${status}`])}>
 		<div className={styles.label}>
 			{label}
 			<div className={styles.wrapperCheck}>
-				<div className={`${styles.check} ${increased ? styles.big : ''}`} />
+				<div className={styles.check} />
 			</div>
 		</div>
 		<div className={styles.content}>

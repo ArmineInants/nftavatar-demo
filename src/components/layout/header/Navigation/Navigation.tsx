@@ -6,12 +6,12 @@ import NewBadge from 'components/common/NewBadge';
 import { COMMON_PATHS } from 'utils/navigation';
 import { controller } from 'controllers/RootController';
 import { observer } from 'mobx-react-lite';
+import { viewportScrollTo } from 'utils/viewport';
 
 export const Navigation: React.FC = observer(() => {
 	const location = useLocation();
 	const [currentRoute, setCurrentRoute] = useState<string>(location.pathname);
 	const { highlightedPages } = controller.router;
-	const { scrollIntoView } = controller.home.appearingNovacity;
 
 	useEffect(() => {
 		setCurrentRoute(location.pathname);
@@ -46,7 +46,7 @@ export const Navigation: React.FC = observer(() => {
 							onClick={(e) => {
 								if (path.blockId) {
 									e.stopPropagation();
-									scrollIntoView(path.blockId);
+									viewportScrollTo(path.blockId);
 								}
 							}}
 							id={path.name}

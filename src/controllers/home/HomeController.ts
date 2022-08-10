@@ -2,12 +2,12 @@ import { makeAutoObservable, reaction } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
 // import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
-// import { HomeAppearController } from 'controllers/home/AppearController';
+import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
 import { PUBLICSALE_DATE, REVEAL_DATE } from 'constants/constants';
 import { ReservesController } from 'controllers/presale/ReserveController';
-import { NovacityAppearController } from './AppearControllerNovacity';
+// import { NovacityAppearController } from './AppearControllerNovacity';
 import { ModalTemplateController } from './ModalTemplateController';
 import { PublicSaleController } from 'controllers/publicSale/PublicSaleController';
 
@@ -17,8 +17,8 @@ export class HomeController {
 	isCongratsOpen = false;
 	congratsTransactionHash: string | null = null;
 
-	// appearing: HomeAppearController;
-	appearingNovacity: NovacityAppearController;
+	appearing: HomeAppearController;
+	// appearingNovacity: NovacityAppearController;
 	reserveController: ReservesController;
 	publicSaleController: PublicSaleController;
 	// parallax: PresaleLandingParallaxController;
@@ -38,8 +38,8 @@ export class HomeController {
 	constructor(root: RootController) {
 		this.root = root;
 		// this.parallax = new PresaleLandingParallaxController();
-		// this.appearing = new HomeAppearController();
-		this.appearingNovacity = new NovacityAppearController();
+		this.appearing = new HomeAppearController();
+		// this.appearingNovacity = new NovacityAppearController();
 		this.reserveController = new ReservesController(root);
 		this.publicSaleController = new PublicSaleController(root);
 		this.growupDate = (Number(this.publicSaleController.publicsale.growUpTime) * 1000 + REVEAL_DATE);
@@ -52,8 +52,8 @@ export class HomeController {
 	}
 
 	onArrive(): void {
-		// this.appearing.init();
-		this.appearingNovacity.init();
+		this.appearing.init();
+		// this.appearingNovacity.init();
 		// this.parallax.init();
 		if (!this.isPublicsaleDateNotExpired) {
 			this.root.home.publicSaleController.onArrive();
@@ -71,7 +71,7 @@ export class HomeController {
 				if (!this.isPublicsaleDateNotExpired) {
 					clearInterval(checkPublicsaleDateInterval);
 					await this.root.home.publicSaleController.onArrive();
-					this.appearingNovacity.setSalesStatusAppeared();
+					// this.appearingNovacity.setSalesStatusAppeared();
 				}
 			}
 		);

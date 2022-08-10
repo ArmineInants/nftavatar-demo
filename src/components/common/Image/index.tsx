@@ -50,7 +50,7 @@ const Image: React.FC<IImageProps> = ({
 	className,
 	style,
 	alt,
-	loading = 'lazy',
+	loading = 'eager',
 	withShimmer,
 	id,
 

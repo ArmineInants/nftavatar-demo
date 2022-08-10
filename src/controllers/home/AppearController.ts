@@ -18,6 +18,10 @@ export class HomeAppearController {
 		}
 	};
 
+	leave = (): void => {
+		window.removeEventListener('scroll', this.definePresentation);
+	};
+
 	definePresentation = (): void => {
 		if (!this.animationEnabled) {
 			this.removeClass('how-it-works-section', styleHowItWorks);

@@ -35,6 +35,7 @@ import { useWindowDimensions } from 'hooks/useWindowDimensions';
 // 	window.__forceSmoothScrollPolyfill__ = true;
 // }
 smoothscroll.polyfill();
+const isNovacityMode = false;
 
 const App: React.FC = observer(() => {
 	const { currentPage, prevPage } = controller.router;
@@ -111,7 +112,7 @@ const App: React.FC = observer(() => {
 				{
 					((currentPage !== ERoute.Graffiti) || shouldShowWrongNetworkBanner) && (
 						<Footer
-							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main}
+							transparent={!shouldShowWrongNetworkBanner && currentPage === ERoute.Main && isNovacityMode}
 							id={`${width}-footer`}
 						/>
 					)
