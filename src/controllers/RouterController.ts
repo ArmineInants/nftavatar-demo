@@ -85,7 +85,7 @@ const getPageListeners = (root: RootController): IPageListeners => ({
 				return;
 			}
 			prevPathname = window.location.pathname;
-			root.home.appearingNovacity.leave();
+			root.home.appearing.leave();
 			// root.onboarding.endTour();
 		},
 	},

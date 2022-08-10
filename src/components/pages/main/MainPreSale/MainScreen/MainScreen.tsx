@@ -28,12 +28,12 @@ import babyWebp2x from './components/baby_desktop@2x.webp';
 
 import InfoCard from './InfoCard';
 import style from './MainScreen.module.scss';
+import { viewportScrollTo } from 'utils/viewport';
 
 const calendarHref = 'https://www.google.com/calendar/render?action=TEMPLATE&text=Novatar+Sales+Start&details=Novatar+is+tech+advanced+NFT-collection+of+babies+that+can+grow+up+into+adults.+We+genuinely+are+endeavoring+to+revolutionize+the+experience+users+have+with+NFTs+while+celebrating+inclusivity%2C+diversity+and+self-expression.+During+the+first+Wishlist+Sales+Round+we+have+successfully+sold+1%2C500+Novatars+for+0.1+ETH+each.+%0A%0AOn+April+4+we+will+start+the+first+Sales+Phase+of+Novatar%2C+during+which+500+Novatars+will+be+offered+with+a+price+of+0.11+ETH.+The+next+Round+will+contain+1%2C000+Novatars+and+will+be+offered+for+0.12+ETH+for+each+NFT.%0A%0AGet+your+Novatar+through+one+of+the+Sales+Phases%21+First+2+Phases+%2820k+Novatars%29+will+offer+Novatars+in+batches+of+1%2C000%2C+with+the+price+increasing+by+0.01+ETH+for+each+consecutive+batch.+The+last+phase+is+a+Dutch+Auction.%0A%0AWebsite%3A+thenovatar.com&dates=20220404T160000Z%2F20220404T161000Z';
 
 export const MainScreen: React.FC = observer(() => {
-	const { currentSale } = controller.home.reserveController;
-	const { scrollIntoView } = controller.home.appearingNovacity;
+	const { currentSale } = controller.home.publicSaleController;
 	const { publicsaleDate } = controller.home;
 	const status = currentSale.state;
 	const isSoon = currentSale.isSoon;
@@ -117,7 +117,7 @@ export const MainScreen: React.FC = observer(() => {
 									buttonType="battery"
 									size="small"
 									disabled={false}
-									onClick={() => scrollIntoView('avatar-reservation')}
+									onClick={() => viewportScrollTo('avatar-reservation')}
 									isLoading={false}
 									width={264}
 									height={80}
@@ -176,7 +176,7 @@ export const MainScreen: React.FC = observer(() => {
 						</div>
 						<div className={style.whyYourNovatar}>
 							<WhyYourNovatar
-								onClick={() => scrollIntoView('specialness-section')}
+								onClick={() => viewportScrollTo('specialness-section')}
 								big={status === ESaleStageState.Live}
 							/>
 						</div>

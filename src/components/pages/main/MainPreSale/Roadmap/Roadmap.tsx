@@ -25,7 +25,6 @@ export interface IRoadmapStage {
 	title: string;
 	label: string;
 	description?: string;
-	increased?: boolean;
 	status: TRoadMapType;
 }
 
@@ -38,10 +37,12 @@ type TRoadmapStep = {
 
 const ROADMAP_STEPS_STATUSES = [
 	TRoadMapType.DONE,
-	TRoadMapType.DONE,
-	TRoadMapType.DONE,
-	TRoadMapType.DONE,
 	TRoadMapType.IN_PROGRESS,
+	TRoadMapType.SOON,
+	TRoadMapType.SOON,
+	TRoadMapType.SOON,
+	TRoadMapType.SOON,
+	TRoadMapType.SOON,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
 	TRoadMapType.SOON,
@@ -49,52 +50,53 @@ const ROADMAP_STEPS_STATUSES = [
 
 const steps = {
 	1: {
-		description:
-			'Novatars is not a regular avatars collection: it’s a technologically advanced futuristic project with a limited collection of 25k baby avatars that can grow up on the blockchain and transform into adults.',
-		title: 'NOVATAR PROJECT LAUNCH',
+		title: 'The Start',
+		description: 'Novatars are set to revolutionize people’s experience with NFTs. They are here to be your unique Digital Identity and your Body in a Web 3.0 world.',
 		date: '',
 	},
 	2: {
-		description:
-			'The project is imitating the real life-cycle of a human on the blockchain thus being not only the first but also the only project with an “aging technology” on the blockchain. Once the owner decides to age the baby acquires more genes while keeping the basic genes from the start. The Novatar owners have the chance to age their baby Novatar 30 days after the Reveal.',
-		title: 'AGING TECHNOLOGY ON THE BLOCKCHAIN',
+		title: 'Novatars Aging',
+		description: 'Novatars are born as babies and are the first-ever NFT-avatars to age. Their aging is not random, and each baby is born with a set of genes, making them unique.',
 		date: '',
 	},
 	3: {
-		description:
-			'We have deployed the Smart Contracts of the project, so now everyone can see and validate the project’s development level and potential. The contracts have been verified by Etherscan. ',
-		title: 'SMART CONTRACTS',
+		description: 'We are offering a unique digital identity to be used not only in Web 2.0 social media but in the emerging digital future. Novatars are diverse and inclusive - they are to represent your individuality freely.',
+		title: 'Your Own NOVatar',
 		date: '',
 	},
 	4: {
-		description:
-		  'Only 1 500 Novatars were available for the Wishlist Sales stage. Lucky owners got their Novatars and soon they will be able to use them as profile pic NFTs on Twitter and other social media platforms.',
-		title: 'Wishlist',
+		description: 'WebScapes welcomes anyone who claimed their Novatar identity and is ready to become their new home.',
+		title: 'The World Between Worlds',
 		date: '',
 	},
 	5: {
-		description:
-			'After the Wishlist Sales of 1 500 Novatars, we started our Sales phases with gradually increasing price per Novatar (the last phase is a Dutch Auction). Secure your spot today with an affordable price to mint your Novatar later on with your preferred gas charge. ',
-		title: 'Sales Phase',
+		description: 'Novatars’ world is not only about individual freedom - it is about artistic one. NovatarCity will include a unique art space where talented artists exhibit their works.',
+		title: 'Novatar Art Space',
 		date: '',
-		increased: true,
 	},
 	6: {
-		description:
-			'A Dutch Auction will be announced and organized on our official website for a limited number of Novatars. ',
-		title: 'DUTCH AUCTION',
+		description: 'Novatars is the bridge between Web 2.0 and Web 3.0. It’s not only transformative in the way people use their NFTs. It is both aging and shifting to digital worlds.',
+		title: 'Transformation',
 		date: '',
 	},
 	7: {
-		description:
-			'Twitter pioneered with Twitter Blue bringing hexagon-shaped NFT profile pictures. Reddit, Facebook, and Instagram didn’t wait long to make such announcements making NFT avatars a new trend. We’ve started working on Novatars before the social media giants created the hype about officially recognizing NFTs for avatars.',
-		title: 'USING YOUR NOVATAR AS A PROFILE \nPIC NFT ON TWITTER ',
+		description: 'The NovatarCity was created as a utopian safe space for any digital identity. We are to develop this space further to achieve the genuine Web 3.0 experience.',
+		title: 'Vision',
 		date: '',
 	},
 	8: {
-		description:
-			'The Novatar has emerged as an NFT project focusing on human avatars which can serve as the new digital identity on social media and Metas. The development perspectives of the NFT sector and social media movement towards NFT inclusion into networking functionality headed by Twitter, once again prove the relevance of Novatars that emerge just in time to be showcased as verified NFT profile pictures on social networks.',
-		title: 'NOVATAR FURTHER EXPANSION',
+		description: 'NovatarCity is to become tangible and to be experienced - in other words, to be a real Metaverse.',
+		title: 'Metaverse',
+		date: '',
+	},
+	9: {
+		title: 'The Ever-expanding City',
+		description: 'NovatarCity will constantly be enhanced with new levels: digital art gallery, casino, lounge, and more. Some places will be exclusive for Novatar owners, and some adult ones like "Cabaret" will require to have an adult Novatar.',
+		date: '',
+	},
+	10: {
+		description:`Novatar owners will be able to purchase digital apartments in Novacity and furnish them as they wish. Apartments' prices will range according to a location in NovatarCity and interior design. The first 5000 apartments will be gifted to Novatar owners.`,
+		title: 'Digital Real Estate',
 		date: '',
 	},
 };

@@ -110,11 +110,6 @@
             transform: rotate(45deg);
             background-color: #4F6AAB;
             margin-bottom: 5px;
-
-            &.big {
-                min-width: 26px;
-                min-height: 26px;
-            }
         }
     }
 
@@ -140,6 +135,10 @@
         .label .check {
             background-color: #FFC404;
             box-shadow: 0px 0px 50px rgba(255, 196, 4, 0.6);
+        }
+        .check {
+            min-width: 26px;
+            min-height: 26px;
         }
 
         .line {
