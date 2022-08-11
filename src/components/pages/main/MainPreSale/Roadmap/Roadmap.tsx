@@ -37,14 +37,8 @@ type TRoadmapStep = {
 
 const ROADMAP_STEPS_STATUSES = [
 	TRoadMapType.DONE,
+	TRoadMapType.DONE,
 	TRoadMapType.IN_PROGRESS,
-	TRoadMapType.SOON,
-	TRoadMapType.SOON,
-	TRoadMapType.SOON,
-	TRoadMapType.SOON,
-	TRoadMapType.SOON,
-	TRoadMapType.SOON,
-	TRoadMapType.SOON,
 	TRoadMapType.SOON,
 ];
 
@@ -64,41 +58,41 @@ const steps = {
 		title: 'Your Own NOVatar',
 		date: '',
 	},
+	// 4: {
+	// 	description: 'WebScapes welcomes anyone who claimed their Novatar identity and is ready to become their new home.',
+	// 	title: 'The World Between Worlds',
+	// 	date: '',
+	// },
+	// 5: {
+	// 	description: 'Novatars’ world is not only about individual freedom - it is about artistic one. NovatarCity will include a unique art space where talented artists exhibit their works.',
+	// 	title: 'Novatar Art Space',
+	// 	date: '',
+	// },
 	4: {
-		description: 'WebScapes welcomes anyone who claimed their Novatar identity and is ready to become their new home.',
-		title: 'The World Between Worlds',
-		date: '',
-	},
-	5: {
-		description: 'Novatars’ world is not only about individual freedom - it is about artistic one. NovatarCity will include a unique art space where talented artists exhibit their works.',
-		title: 'Novatar Art Space',
-		date: '',
-	},
-	6: {
 		description: 'Novatars is the bridge between Web 2.0 and Web 3.0. It’s not only transformative in the way people use their NFTs. It is both aging and shifting to digital worlds.',
 		title: 'Transformation',
 		date: '',
 	},
-	7: {
-		description: 'The NovatarCity was created as a utopian safe space for any digital identity. We are to develop this space further to achieve the genuine Web 3.0 experience.',
-		title: 'Vision',
-		date: '',
-	},
-	8: {
-		description: 'NovatarCity is to become tangible and to be experienced - in other words, to be a real Metaverse.',
-		title: 'Metaverse',
-		date: '',
-	},
-	9: {
-		title: 'The Ever-expanding City',
-		description: 'NovatarCity will constantly be enhanced with new levels: digital art gallery, casino, lounge, and more. Some places will be exclusive for Novatar owners, and some adult ones like "Cabaret" will require to have an adult Novatar.',
-		date: '',
-	},
-	10: {
-		description:`Novatar owners will be able to purchase digital apartments in Novacity and furnish them as they wish. Apartments' prices will range according to a location in NovatarCity and interior design. The first 5000 apartments will be gifted to Novatar owners.`,
-		title: 'Digital Real Estate',
-		date: '',
-	},
+	// 7: {
+	// 	description: 'The NovatarCity was created as a utopian safe space for any digital identity. We are to develop this space further to achieve the genuine Web 3.0 experience.',
+	// 	title: 'Vision',
+	// 	date: '',
+	// },
+	// 8: {
+	// 	description: 'NovatarCity is to become tangible and to be experienced - in other words, to be a real Metaverse.',
+	// 	title: 'Metaverse',
+	// 	date: '',
+	// },
+	// 9: {
+	// 	title: 'The Ever-expanding City',
+	// 	description: 'NovatarCity will constantly be enhanced with new levels: digital art gallery, casino, lounge, and more. Some places will be exclusive for Novatar owners, and some adult ones like "Cabaret" will require to have an adult Novatar.',
+	// 	date: '',
+	// },
+	// 10: {
+	// 	description:`Novatar owners will be able to purchase digital apartments in Novacity and furnish them as they wish. Apartments' prices will range according to a location in NovatarCity and interior design. The first 5000 apartments will be gifted to Novatar owners.`,
+	// 	title: 'Digital Real Estate',
+	// 	date: '',
+	// },
 };
 
 const ROADMAP: TRoadmapStep[] = map(steps, (step, index: string) => {

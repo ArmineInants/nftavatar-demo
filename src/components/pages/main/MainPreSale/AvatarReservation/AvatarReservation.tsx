@@ -182,7 +182,6 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 
 							<p className={style.description}>
 								Join the Novatar Sales and get your unique virtual identity.
-								Buying your Novatar NOW gives the opportunity to secure your spot for further minting with the preferred gas fee.
 							</p>
 							{/* <div className={style.furtherSales}>
 								<div className={style.furtherSales__square} />
@@ -284,12 +283,12 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 						<div className={style.block__content}>
 							<div className={style.upperText}>
 								{isPublicsaleDateNotExpired ? 'Get your novatar' : 'Mint your novatar'}
-								<div className={style.infoBtn}>
+								{/* <div className={style.infoBtn}>
 									<span>?</span>
 									<div className={classNames(style.infoTultip)}>
 										Your baby-NFT will appear on your Wallet only after Minting (free for you, only gas will be required). This is a standard approach for sales in the NFT sphere and we guarantee that you will receive your Novatar after you mint it later on.
 									</div>
-								</div>
+								</div> */}
 							</div>
 							<div className={style.price}>
 								{`${currentSale.price} ETH`}
