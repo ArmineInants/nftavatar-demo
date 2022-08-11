@@ -149,6 +149,6 @@ export const STEPS_CONFIG = {
 };
 
 export const CONTRACT_ADDRESSES = [
-	['novatar TOKEN', '0xC4BF56FF8000F0864C8298eA7FDbcbb7376DA357'],
+	['novatar TOKEN', '0xeb7bC5FbB3e4FDdca2CF6c6E0Af3Ab20BDB1bBA2'],
 	['novatar Market', '0x616a549dAc470585D32A119649039f2e09c2098e'],
 ];

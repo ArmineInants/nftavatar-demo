@@ -69,8 +69,8 @@ export const Specialness: React.FC = () => {
 				<div className={style.wrapper}>
 					<div className={cx(style.upperBlock, 'hidden-mobile')}>
 						<div className={style.infoBlock}>
-							<h2>Some Novatars will develop <br className={'show-tablet'} /><span className={'accentText'}>super rare</span> genes after the Reveal</h2>
-							<div className={style.description}>All Novatars are different - they vary in many ways, just like real people. But some Novatars will become more valuable and rare after the Reveal, due to their hidden genes!</div>
+							<h2>Some Novatars develop <br className={'show-tablet'} /><span className={'accentText'}>super Rare</span> genes</h2>
+							<div className={style.description}>All Novatars are different - they vary in many ways, just like real people. But some Novatars become more valuable and rare, due to their hidden genes!</div>
 						</div>
 						<div className={style.imgBlock}>
 							<div className={style.imageLeft}>

@@ -36,9 +36,9 @@ const WhyYourNovatar: React.FC<{ onClick: () => void; big?: boolean }> = ({ onCl
 			classNamePicture={style.picture}
 		/>
 		<div className={style.text}>
-			Why your Novatar can become more
+			Find out why your Novatar can become more 
 			<div className={style.secondRow}>
-				<span className={style.accent}>valuable</span> than others after the Reveal?
+				<span className={style.accent}>valuable</span> than others?
 				<ChevronIcon />
 			</div>
 		</div>
