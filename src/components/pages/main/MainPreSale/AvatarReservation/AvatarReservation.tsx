@@ -184,7 +184,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 								Join the Novatar Sales and get your unique virtual identity.
 								Buying your Novatar NOW gives the opportunity to secure your spot for further minting with the preferred gas fee.
 							</p>
-							<div className={style.furtherSales}>
+							{/* <div className={style.furtherSales}>
 								<div className={style.furtherSales__square} />
 								<span className={style.furtherSales__text}>
 									THE FINAL SALES WILL BE A DUTCH AUCTION
@@ -207,7 +207,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 								</div>
 
 								<div className={style.rightBlock}>
-									{/* {
+									{
 										status === ESaleStageState.Pending && (
 											<>
 												<div className={style.rightBlock__header}>
@@ -227,7 +227,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 												/>
 											</>
 										)
-									} */}
+									}
 									{
 										status === ESaleStageState.Live && (
 											<>
@@ -252,7 +252,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 										)
 									}
 								</div>
-							</div>
+							</div> */}
 						</div>
 					</ConstrainedBox>
 				</section>

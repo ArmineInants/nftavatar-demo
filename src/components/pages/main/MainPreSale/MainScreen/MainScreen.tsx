@@ -126,7 +126,7 @@ export const MainScreen: React.FC = observer(() => {
 									classNames={[style.button]}
 								>
 									<span className={style.label}>
-										{ status === ESaleStageState.Live && !isSoon ? 'buy now' : 'Get a Novatar'}
+										{ status === ESaleStageState.Live && !isSoon ? 'mint now' : 'Get a Novatar'}
 									</span>
 									<ArrowIcon className={style.icon} />
 								</Button>
