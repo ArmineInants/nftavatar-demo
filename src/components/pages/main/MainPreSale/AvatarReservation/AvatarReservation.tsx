@@ -10,7 +10,7 @@ import { ConstrainedBox } from 'components/layout/constraints/ConstrainedBox';
 import { controller } from 'controllers/RootController';
 import { Button } from 'components/common/buttons/Button/Button';
 import Image from 'components/common/Image';
-import { numberWithSpaces } from 'utils/numbers';
+// import { numberWithSpaces } from 'utils/numbers';
 // import { Timer } from '../MainScreen/Timer/Timer';
 
 import outlineIconDesk from './components/outline-desktop.svg';
@@ -22,7 +22,7 @@ import outlineFinishedIconTab from './components/outline-finished-tablet.svg';
 import outlineFinishedIconMob from './components/outline-finished-mobile.svg';
 import outlineIconTab from './components/outline-tablet.svg';
 import outlineIconMob from './components/outline-mobile.svg';
-import presaleAvatar from './components/presale-avatar.png';
+// import presaleAvatar from './components/presale-avatar.png';
 import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
 import centerSoldIcon from './components/muskWoman.png';
@@ -65,7 +65,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
 	const isRegistered = controller.currentUser.isRegistered();
-	const stageLeft = numberWithSpaces(currentSale.quantity);
+	// const stageLeft = numberWithSpaces(currentSale.quantity);
 
 	const maxCount = 5;
 	const avatarsLeft = isPublicsaleDateNotExpired ? maxCount - Number(userState.reserved) : maxCount;
