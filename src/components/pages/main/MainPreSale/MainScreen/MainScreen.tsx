@@ -117,7 +117,7 @@ export const MainScreen: React.FC = observer(() => {
 									buttonType="battery"
 									size="small"
 									disabled={false}
-									onClick={() => viewportScrollTo('avatar-reservation')}
+									onClick={() => viewportScrollTo('avatar-reservation', 'smooth')}
 									isLoading={false}
 									width={264}
 									height={80}
