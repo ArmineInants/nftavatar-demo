@@ -36,9 +36,9 @@ export const MainPreSale: React.FC = () => {
 				<Gens />
 			</LazyLoad>
 			<Gallery />
-			{/* <LazyLoad offset={500} once> */}
+			<LazyLoad offset={500} once className={styles.socials}>
 				<SocialMedia />
-			{/* </LazyLoad> */}
+			</LazyLoad>
 			{/* <SalePhases /> */}
 			<AvatarReservation />
 			<VerifiedAddress />
