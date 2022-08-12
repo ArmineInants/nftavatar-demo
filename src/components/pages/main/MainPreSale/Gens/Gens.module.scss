@@ -389,6 +389,11 @@
         }
 
     }
+    @include respond-to($mobile) {
+        .genBlock {
+            width: unset;
+        }
+    }
 
 }
 
