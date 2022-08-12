@@ -7,19 +7,26 @@
 	position: fixed;
 	align-items: center;
 	height: $headerHeight;
-	background: linear-gradient(180deg, #120C40 0%, rgba(18, 12, 64, 0) 100%);
+	// background: linear-gradient(180deg, #120C40 0%, rgba(18, 12, 64, 0) 100%);
+	background: #120C40;
 	z-index: 100;
 	// transform: translateY(-100%);
 	transition: transform 0.5s;
 	// animation: top-to-bottom 0.5s linear both;
 
-	&.hidden {
-		transform: translateY(-100%);
-		transition: transform 0.5s;
-	}
+	// &.hidden {
+	// 	transform: translateY(-100%);
+	// 	transition: transform 0.5s;
+	// }
 
-	&.visible {
-		transition: transform 0.5s;
+	// &.visible {
+	// 	transition: transform 0.5s;
+	// }
+
+	&.scrolled {
+		background-color: rgba(34,27,88,.8);
+		-webkit-backdrop-filter: blur(28px);
+		backdrop-filter: blur(28px);
 	}
 
 	&--openMenu {

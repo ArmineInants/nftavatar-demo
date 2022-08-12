@@ -51,13 +51,13 @@ export const MobileBurgerMenu: React.FC<{
 				)}
 			>
 				{isOpenedMenu ? <CrossIcon /> : <BurgerIcon />}
-				{
+				{/* {
 					!isOpenedMenu && (
 						<div className={style.newBadge}>
 							New
 						</div>
 					)
-				}
+				} */}
 			</div>
 			<div
 				className={cx(
