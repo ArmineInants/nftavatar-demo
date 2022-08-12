@@ -28,29 +28,29 @@ import profession5 from './components/profession5@2x.png';
 
 const professions = [
 	{
-		label: 'developer',
-		img: profession1,
-		percent: 4,
-	},
-	{
-		label: 'doctor',
-		img: profession2,
-		percent: 3,
-	},
-	{
 		label: 'blogger',
 		img: profession3,
-		percent: 3,
-	},
-	{
-		label: 'astronaut',
-		img: profession4,
-		percent: 1,
+		percent: 6,
 	},
 	{
 		label: 'designer',
 		img: profession5,
+		percent: 4,
+	},
+	{
+		label: 'developer',
+		img: profession1,
 		percent: 1,
+	},
+	{
+		label: 'doctor',
+		img: profession2,
+		percent: 0.5,
+	},
+	{
+		label: 'astronaut',
+		img: profession4,
+		percent: 0.1,
 	},
 ]
 
