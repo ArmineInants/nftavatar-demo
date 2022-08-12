@@ -58,7 +58,8 @@ interface AvatarReservationProps {
 
 export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({reserveBlockOnly = false, forNovacity = false}) => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const { isPublicsaleDateNotExpired } = controller.home;
+	const { isPublicsaleDateNotExpired, appearing } = controller.home;
+	const isInView = appearing.isBuyBlockInView;
 
 	const { reserve, currentSale, reservationPending } = controller.home.publicSaleController;
 	const { userState } = controller.currentUser;
@@ -336,7 +337,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 											id={'reserve_avatar'}
 											disabled={isPending}
 											buttonType={'battery'}
-											animated={true}
+											animated={isInView}
 											isLoading={isPending}
 										>
 											Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH
