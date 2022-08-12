@@ -35,4 +35,16 @@
             margin-top: 32px;
         }
     }
+    .gens {
+        // NOTE: don't touch, фикс height нужен для LazyLoad компонента
+        height: 887px;
+
+        @include respond-to($tablet) {
+            height: 1017px;
+        }
+
+        @include respond-to($mobile) {
+            height: 862px;
+        }
+    }
 }

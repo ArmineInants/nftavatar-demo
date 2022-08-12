@@ -129,6 +129,9 @@ $cardPaddingTopMobile: 20px;
                 @include respond-to($tablet) {
                     padding-bottom: 48px;
                 }
+                @include respond-to($mobile) {
+                    padding-bottom: 0;
+                }
             }
             &__socialWindow {
                 height: 450px;
