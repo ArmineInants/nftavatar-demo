@@ -33,11 +33,11 @@ export const COMMON_PATHS: ICommonPath[] = [
 		name: 'Roadmap',
 		blockId: 'roadmap',
 	},
-	// {
-	// 	url: ERoute.Comics,
-	// 	name: 'Comics',
-	// 	isNew: true,
-	// },
+	{
+		url: ERoute.Comics,
+		name: 'Comics',
+		isNew: true,
+	},
 	{
 		url: avatarPaperPath as ERoute,
 		name: 'Novatar Paper',

@@ -1,7 +1,6 @@
 import { makeAutoObservable, reaction } from 'mobx';
 import { controller, RootController } from 'controllers/RootController';
 import { HomeVideoController } from 'controllers/home/HomeVideoController';
-// import { PresaleLandingParallaxController } from 'controllers/presale/PresaleParallaxController';
 import { HomeAppearController } from 'controllers/home/AppearController';
 import { isMobileWidth } from 'utils/responsive';
 import { HomeGalleryController } from './HomeGalleryController';
