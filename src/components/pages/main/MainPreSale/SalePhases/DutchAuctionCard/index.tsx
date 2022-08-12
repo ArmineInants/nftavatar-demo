@@ -9,7 +9,6 @@ import style from './DutchAuctionCard.module.scss';
 const DutchAuctionCard: React.FC<{phase: IPhase; stages?: IPhaseStep[]}> = ({
   phase: {
     state,
-    quantity,
     startPrice,
   },
   stages,
