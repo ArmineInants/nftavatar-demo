@@ -236,13 +236,11 @@ $cardPaddingTopMobile: 20px;
             width: 100%;
             height: 210px !important;
             border-radius: 6px 6px 0 0;
-            background-image: url('./components/BG.png');
             background-repeat: no-repeat;
             background-size: cover;
-
-            @include respond-to($tablet){
-                background-image: url('./components/BGMobile.png');
-            }
+            @include setBackground(
+                '~./components/BG.png' false, '~./components/BGMobile.png' false
+            );
 
             @include respond-to($mobile) {
                 height: 146px !important;
@@ -318,7 +316,6 @@ $cardPaddingTopMobile: 20px;
                 line-height: 28px;
                 display: flex;
                 align-items: center;
-                // gap: 8px;
                 img {
                     margin-right: 8px;
                 }
@@ -330,31 +327,18 @@ $cardPaddingTopMobile: 20px;
         .meta {
             text-align: center;
             @include respond-to($tablet) {
-                // width: calc(50% - 12px);
                 margin-right: 12px;
             }
             @include respond-to($mobile) {
                 margin-right: 8px;
             }
-            // @include respond-to($mobile) {
-            //     width: 328px;
-            // }
             .bio {
                 padding-top: 96px;
             }
-            // .backgroundPicture {
-            //     @include respond-to($tablet) {
-            //         width: 328px;
-            //     }
-            //     @include respond-to($mobile) {
-            //         width: 328px;
-            //     }
-            // }
             .backgroundPicture {
-                background-image: url('./components/BGActive.png');
-                @include respond-to($tablet){
-                    background-image: url('./components/BGMobileActive.png');
-                }
+                @include setBackground(
+                    '~./components/BGActive.png' false, '~./components/BGMobileActive.png' false
+                );
             }
             .avatar {
                 top: 90px;
@@ -395,32 +379,16 @@ $cardPaddingTopMobile: 20px;
         .reddit {
             text-align: center;
             @include respond-to($tablet) {
-                // width: calc(50% - 12px);
                 margin-left: 12px;
             }
             @include respond-to($mobile) {
                 margin-left: 8px;
             }
-            // @include respond-to($mobile) {
-            //     width: 328px;
-            // }
             .bio {
                 padding-top: 120px;
             }
-            // .backgroundPicture {
-            //     @include respond-to($tablet) {
-            //         width: 328px;
-            //     }
-            //     @include respond-to($mobile) {
-            //         width: 328px;
-            //     }
-            // }
             .avatar {
                 top: 110px;
-                // left: calc((360px - 204px) / 2);
-                // @include respond-to($tablet) {
-                //     left: calc((328px - 204px) / 2);
-                // }
 
                 @include respond-to($mobile) {
                     top: 40px;
@@ -458,7 +426,6 @@ $cardPaddingTopMobile: 20px;
             width: 204px;
             background-repeat: no-repeat;
             background-size: cover;
-            //top: -102px;
             @include respond-to($tablet){
                 left: 20px;
             }
@@ -469,7 +436,6 @@ $cardPaddingTopMobile: 20px;
         .content {
             position: relative;
             width: 100%;
-            //padding: 84px 58px 32px 89px;
             @include respond-to($tablet){
                 padding: 84px 58px 32px 50px;
             }
@@ -511,14 +477,8 @@ $cardPaddingTopMobile: 20px;
                     line-height: 28px;
                 }
             }
-            //.greyText {
-            //    font-size: 14px;
-            //    line-height: 28px;
-            //    color: #55636E;
-            //}
             .date {
                 color: #546471;
-                //padding-left: 8px;
             }
         }
 
@@ -586,7 +546,9 @@ $cardPaddingTopMobile: 20px;
         width: 204px;
         height: 202px;
         animation: resizeAvatar 3s ease-in-out both infinite 0s;
-        background-image: url('./components/Avatar-hexagon.png');
+        @include setBackground(
+            '~./components/Avatar-hexagon.png' true
+        );
         background-repeat: no-repeat;
         background-size: cover;
     }
@@ -615,7 +577,10 @@ $cardPaddingTopMobile: 20px;
         width: 234px !important;
         height: 234px;
         animation: resizeAvatar 3s ease-in-out both infinite 1s;
-        background-image: url('./components/Avatar-round.png');
+        // background-image: url('./components/Avatar-round.png');
+        @include setBackground(
+            '~./components/Avatar-round.png' true
+        );
         left: calc(50% - 117px) !important;
         //top: -117px !important;
     }
@@ -636,8 +601,10 @@ $cardPaddingTopMobile: 20px;
         width: 204px;
         height: 202px;
         left: calc(50% - 102px) !important;
-        background-image: url('./components/Avatar-round.png');
         animation: resizeAvatar 3s ease-in-out both infinite 2s;
+        @include setBackground(
+            '~./components/Avatar-round.png' true
+        );
     }
 }
 
