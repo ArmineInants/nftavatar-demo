@@ -6,17 +6,7 @@ $cardHeightMobile: 370px;
 $cardPaddingTopMobile: 20px;
 
 .section {
-    margin-top: 128px;
-    margin-bottom: 120px;
     position: relative;
-    @include respond-to($tablet) {
-        margin-bottom: 48px;
-        margin-top: 100px;
-    }
-    @include respond-to($mobile) {
-        margin-bottom: 0;
-        margin-top: 80px;
-    }
     .wrapper {
         //text-align: center;
         position: relative;
