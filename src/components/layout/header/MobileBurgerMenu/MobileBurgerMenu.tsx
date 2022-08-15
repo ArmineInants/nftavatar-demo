@@ -13,6 +13,7 @@ import { browserType } from 'utils/browser';
 import { EBrowser } from 'enum/browser';
 import { Button } from 'components/common/buttons/Button/Button';
 import { Socials } from 'components/common/Socials/Socials';
+import { viewportScrollTo } from 'utils/viewport';
 
 export const MobileBurgerMenu: React.FC<{
 	isOpenedMenu: boolean;
@@ -21,7 +22,6 @@ export const MobileBurgerMenu: React.FC<{
 	const { gameStartHandler } = controller;
 	const { currentPage } = controller.router;
 	const { isRegistered } = controller.currentUser;
-	const { scrollIntoView } = controller.home.appearingNovacity;
 
 	useEffect(() => {
 		setIsOpenedMenu(false);
@@ -78,7 +78,7 @@ export const MobileBurgerMenu: React.FC<{
 										onClick={() => {
 											setIsOpenedMenu(false);
 											if (path.blockId) {
-												scrollIntoView(path.blockId);
+												viewportScrollTo(path.blockId);
 											}
 										}}
 										className={style.mobileBurgerMenu__body__nav__item}

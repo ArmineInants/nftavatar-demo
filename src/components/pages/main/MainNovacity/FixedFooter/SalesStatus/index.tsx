@@ -23,7 +23,6 @@ export interface SalesStatusProps {
 
 const SalesStatus: React.FC<SalesStatusProps> = observer(({ id }) => {
 	const {isPublicsaleDateNotExpired} = controller.home;
-	const { activePhase } = controller.home.reserveController;
 
 	const handleClick = () => {
 		viewportScrollTo('avatar-reservation', 'smooth');
@@ -51,14 +50,14 @@ const SalesStatus: React.FC<SalesStatusProps> = observer(({ id }) => {
 				/>
 			}
 			<div className={style.phase}>
-				{isPublicsaleDateNotExpired ? `Phase ${activePhase} is` : 'Mint is'}
+				Mint is
 				<div className={style.circle} />
 				<div className={style.live}>
 					live
 				</div>
 			</div>
 			<div className={style.getYourNovatar}>
-				{isPublicsaleDateNotExpired ? 'Get your Novatar' : 'Mint your Novatar' }
+				Mint your Novatar
 				<ChevronIcon
 					className={style.icon}
 				/>

@@ -50,9 +50,7 @@ export const HowItWorks: React.FC = () => {
 									<h4>Grow up</h4>
 									<p className={'body-font-20'}>
 										Here on Novatar you are given the supernatural power to
-										choose on either becoming an adult or staying a baby. The
-										“aging” button will be available on the website 30 days
-										after minting.
+										choose on either becoming an adult or staying a baby. The "aging" button is available on the website now.
 									</p>
 								</div>
 							</div>

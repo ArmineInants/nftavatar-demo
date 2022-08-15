@@ -13,15 +13,15 @@ import Image from 'components/common/Image';
 // import { numberWithSpaces } from 'utils/numbers';
 // import { Timer } from '../MainScreen/Timer/Timer';
 
-// import outlineIconDesk from './components/outline-desktop.svg';
-// import outlineLiveIconDesk from './components/outline-live-dektop.svg';
-// import outlineLiveIconTab from './components/outline-live-tablet.svg';
-// import outlineLiveIconMob from './components/outline-live-mobile.svg';
+import outlineIconDesk from './components/outline-desktop.svg';
+import outlineLiveIconDesk from './components/outline-live-dektop.svg';
+import outlineLiveIconTab from './components/outline-live-tablet.svg';
+import outlineLiveIconMob from './components/outline-live-mobile.svg';
 import outlineFinishedIconDesk from './components/outline-finished-desktop.svg';
 import outlineFinishedIconTab from './components/outline-finished-tablet.svg';
 import outlineFinishedIconMob from './components/outline-finished-mobile.svg';
-// import outlineIconTab from './components/outline-tablet.svg';
-// import outlineIconMob from './components/outline-mobile.svg';
+import outlineIconTab from './components/outline-tablet.svg';
+import outlineIconMob from './components/outline-mobile.svg';
 // import presaleAvatar from './components/presale-avatar.png';
 import rightSoldIcon from './components/leftWoman.png';
 import leftSoldIcon from './components/rightWoman.png';
@@ -30,9 +30,9 @@ import avatarsSoldIcon from './components/sold-avatars-mob.png';
 import { ESaleStageState } from '../../../../../controllers/presale/ReserveController';
 import { ReactComponent as BoxMinus } from './components/Button-minus-disabled.svg';
 import { ReactComponent as BoxPlus } from './components/Button-plus-disabled.svg';
-// import SoldImage from './components/sold-out.png';
-// import SoldImageMob from './components/sold-out-mobile.png';
-// import SoldImageTab from './components/sold-out-tablet.png';
+import SoldImage from './components/sold-out.png';
+import SoldImageMob from './components/sold-out-mobile.png';
+import SoldImageTab from './components/sold-out-tablet.png';
 import { ReactComponent as Box } from './components/mini-box.svg';
 
 import reservationDesktop from './components/reservation_desktop.png';
@@ -58,9 +58,10 @@ interface AvatarReservationProps {
 
 export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({reserveBlockOnly = false, forNovacity = false}) => {
 	const [reservedAvatarsCount, setReservedAvatarsCount] = useState(1);
-	const { isPublicsaleDateNotExpired } = controller.home;
+	const { isPublicsaleDateNotExpired, appearing } = controller.home;
+	const isInView = appearing.isBuyBlockInView;
 
-	const { reserve, currentSale, reservationPending } = isPublicsaleDateNotExpired ? controller.home.reserveController : controller.home.publicSaleController;
+	const { reserve, currentSale, reservationPending } = controller.home.publicSaleController;
 	const { userState } = controller.currentUser;
 	const isPending = reservationPending.pending;
 	const status = currentSale.state;
@@ -89,35 +90,35 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 		await reserve(reservedAvatarsCount);
 	};
 
-	// let props: any = {};
-	// switch (status) {
-	// 	case ESaleStageState.Live: {
-	// 		props = {
-	// 			title: `Phase ${activePhase} Sales are`,
-	// 			status: 'live',
-	// 			outline: outlineLiveIconDesk,
-	// 			outlineTablet: outlineLiveIconTab,
-	// 			outlineMobile: outlineLiveIconMob,
-	// 		};
-	// 		break;
-	// 	}
-	// 	case ESaleStageState.Pending: {
-	// 		props = {
-	// 			title: 	`Phase ${activePhase} is`,
-	// 			status: 'coming',
-	// 			outline: outlineIconDesk,
-	// 			outlineTablet: outlineIconTab,
-	// 			outlineMobile: outlineIconMob,
-	// 		};
-	// 		break;
-	// 	}
-	// 	default:
-	// 		break;
-	// }
+	let props: any = {};
+	switch (status) {
+		case ESaleStageState.Live: {
+			props = {
+				title: `Mint is`,
+				status: 'live',
+				outline: outlineLiveIconDesk,
+				outlineTablet: outlineLiveIconTab,
+				outlineMobile: outlineLiveIconMob,
+			};
+			break;
+		}
+		case ESaleStageState.Pending: {
+			props = {
+				title: 	`Mint is`,
+				status: 'coming',
+				outline: outlineIconDesk,
+				outlineTablet: outlineIconTab,
+				outlineMobile: outlineIconMob,
+			};
+			break;
+		}
+		default:
+			break;
+	}
 
 	return (
 		<>
-			{/* {!reserveBlockOnly &&
+			{!reserveBlockOnly &&
 				<section
 					className={classNames(style.section, {
 						[style.finished]: status === ESaleStageState.SoldOut,
@@ -182,9 +183,8 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 
 							<p className={style.description}>
 								Join the Novatar Sales and get your unique virtual identity.
-								Buying your Novatar NOW gives the opportunity to secure your spot for further minting with the preferred gas fee.
 							</p>
-							<div className={style.furtherSales}>
+							{/* <div className={style.furtherSales}>
 								<div className={style.furtherSales__square} />
 								<span className={style.furtherSales__text}>
 									THE FINAL SALES WILL BE A DUTCH AUCTION
@@ -199,19 +199,9 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 											{stageLeft}
 										</div>
 										<div className={style.leftBlock__content__label}>
-											{isSoon ? (
-												<>
-													Novatars will be
-													<br />
-													available soon...
-												</>
-											) : (
-												<>
-													Novatars
-													<br />
-													are available
-												</>
-											)}
+											Novatars
+											<br />
+											are available
 										</div>
 									</div>
 								</div>
@@ -252,7 +242,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 												</div>
 												<div className={style.rightBlock__liveContent}>
 													<div className={style.rightBlock__liveContent__text}>
-														Phase {activePhase} is
+														Mint is
 														<div className={style.rightBlock__liveContent__text__live}>
 															live
 														</div>
@@ -262,11 +252,11 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 										)
 									}
 								</div>
-							</div>
+							</div> */}
 						</div>
 					</ConstrainedBox>
 				</section>
-			} */}
+			}
 			<section id={'avatar-reservation'} className={classNames(style.reserveSection, forNovacity && style.reserveNovacitySection)}>
 				<ConstrainedBox boxClass={style.box}>
 					<div className={style.block}>
@@ -294,12 +284,12 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 						<div className={style.block__content}>
 							<div className={style.upperText}>
 								{isPublicsaleDateNotExpired ? 'Get your novatar' : 'Mint your novatar'}
-								<div className={style.infoBtn}>
+								{/* <div className={style.infoBtn}>
 									<span>?</span>
 									<div className={classNames(style.infoTultip)}>
 										Your baby-NFT will appear on your Wallet only after Minting (free for you, only gas will be required). This is a standard approach for sales in the NFT sphere and we guarantee that you will receive your Novatar after you mint it later on.
 									</div>
-								</div>
+								</div> */}
 							</div>
 							<div className={style.price}>
 								{`${currentSale.price} ETH`}
@@ -347,7 +337,7 @@ export const AvatarReservation: React.FC<AvatarReservationProps> = observer(({re
 											id={'reserve_avatar'}
 											disabled={isPending}
 											buttonType={'battery'}
-											animated={true}
+											animated={isInView}
 											isLoading={isPending}
 										>
 											Total {(currentSale.price * reservedAvatarsCount).toFixed(2)} ETH

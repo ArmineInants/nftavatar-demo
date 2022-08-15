@@ -162,7 +162,7 @@ export const Gens: React.FC<GensProps> = ({forNovacity = false}) => {
 											desktop2x={womanDesktop2x}
 											desktopWebp={womanDesktopWebp}
 											desktopWebp2x={womanDesktopWebp2x}
-											withShimmer
+											// withShimmer
 										/>
 									)}
 									<div className={style.genBlockRight} id={'gens-right'}>

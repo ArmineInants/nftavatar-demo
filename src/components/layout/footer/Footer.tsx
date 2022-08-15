@@ -15,6 +15,7 @@ import { langService } from 'services/LangService';
 import { avatarPaperPath } from 'constants/static';
 import { controller } from 'controllers/RootController';
 import { isCoinbaseBrowser } from 'utils/browser';
+import { viewportScrollTo } from 'utils/viewport';
 
 interface FooterProps {
 	transparent?: boolean;
@@ -40,7 +41,6 @@ const isTripleClick = (() => {
 /***********************************************/
 
 export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
-	const { scrollIntoView } = controller.home.appearingNovacity;
 	const history = useHistory()
 
 	const onClick = () => {
@@ -65,13 +65,13 @@ export const Footer: React.FC<FooterProps> = observer(({ transparent }) => {
 							<li className={style.usefulLinks__list__item}>
 								<Link
 									to={ERoute.Main}
-									onClick={() => scrollIntoView('novacity-block2-section')}
+									onClick={() => viewportScrollTo('how-it-works')}
 								>
 									{langService.getTranslationByPath('pages', 'about', 'title')}
 								</Link>
 							</li>
 							<li className={style.usefulLinks__list__item}>
-								<Link to={ERoute.Main} onClick={() => scrollIntoView('roadmap-novacity')}>
+								<Link to={ERoute.Main} onClick={() => viewportScrollTo('roadmap')}>
 									Roadmap
 								</Link>
 							</li>

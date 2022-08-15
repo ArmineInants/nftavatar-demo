@@ -26,9 +26,14 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 	const changeStylesWhenIsOnTop = throttle(() => {
 		const bodyCoordinates = document.body.getBoundingClientRect();
 
-		if (bodyCoordinates.top > scrollTopRef.current) {
+		// if (bodyCoordinates.top > scrollTopRef.current) {
+		// 	setIsOnTop(false);
+		// } else if (bodyCoordinates.top < scrollTopRef.current) {
+		// 	setIsOnTop(true);
+		// }
+		if (bodyCoordinates.top < 0) {
 			setIsOnTop(false);
-		} else if (bodyCoordinates.top < scrollTopRef.current) {
+		} else {
 			setIsOnTop(true);
 		}
 
@@ -49,7 +54,7 @@ export const Header: React.FC<{width: number}> = observer(({width}) => {
 					showFilledMenu && style['headerWrapper--scrolled'],
 					isOpenedMenu && style['headerWrapper--openMenu'],
 					style['headerWrapper--transparent'],
-					isOnTop ? style.hidden : style.visible,
+					!isOnTop && style.scrolled,
 				)}
 			>
 				<ConstrainedBox>

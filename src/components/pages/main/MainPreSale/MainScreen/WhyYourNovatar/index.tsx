@@ -14,6 +14,7 @@ import threeAdultsMobileWebp2x from '../components/three-adults_mobile@2x.webp';
 import { ReactComponent as ChevronIcon } from '../components/chevron.svg';
 
 import style from './WhyYourNovatar.module.scss';
+import { isMobileWidth } from 'utils/responsive';
 
 const WhyYourNovatar: React.FC<{ onClick: () => void; big?: boolean }> = ({ onClick, big }) => (
 	<div
@@ -36,9 +37,9 @@ const WhyYourNovatar: React.FC<{ onClick: () => void; big?: boolean }> = ({ onCl
 			classNamePicture={style.picture}
 		/>
 		<div className={style.text}>
-			Why your Novatar can become more
+			{ isMobileWidth() ? 'Why your Novatar can become more' : 'Find out why your Novatar can become more'}
 			<div className={style.secondRow}>
-				<span className={style.accent}>valuable</span> than others after the Reveal?
+				<span className={style.accent}>valuable</span> than others?
 				<ChevronIcon />
 			</div>
 		</div>

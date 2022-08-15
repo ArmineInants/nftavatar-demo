@@ -26,12 +26,12 @@ export const COMMON_PATHS: ICommonPath[] = [
 	{
 		url: ERoute.Main,
 		name: 'About',
-		blockId: 'novacity-block2-section',
+		blockId: 'how-it-works',
 	},
 	{
 		url: ERoute.Main,
 		name: 'Roadmap',
-		blockId: 'roadmap-novacity',
+		blockId: 'roadmap',
 	},
 	{
 		url: ERoute.Comics,

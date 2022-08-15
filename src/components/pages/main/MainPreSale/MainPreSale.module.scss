@@ -35,4 +35,22 @@
             margin-top: 32px;
         }
     }
+    .socials {
+        // NOTE: don't touch, фикс height нужен для LazyLoad компонента
+        height: 887px;
+        margin-top: 128px;
+        margin-bottom: 120px;
+
+        @include respond-to($tablet) {
+            height: 1017px;
+            margin-bottom: 48px;
+            margin-top: 100px;
+        }
+
+        @include respond-to($mobile) {
+            height: 862px;
+            margin-bottom: 0;
+            margin-top: 80px;
+        }
+    }
 }

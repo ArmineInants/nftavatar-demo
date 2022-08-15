@@ -28,29 +28,29 @@ import profession5 from './components/profession5@2x.png';
 
 const professions = [
 	{
-		label: 'developer',
-		img: profession1,
-		percent: 4,
-	},
-	{
-		label: 'doctor',
-		img: profession2,
-		percent: 3,
-	},
-	{
 		label: 'blogger',
 		img: profession3,
-		percent: 3,
-	},
-	{
-		label: 'astronaut',
-		img: profession4,
-		percent: 1,
+		percent: 6,
 	},
 	{
 		label: 'designer',
 		img: profession5,
+		percent: 4,
+	},
+	{
+		label: 'developer',
+		img: profession1,
 		percent: 1,
+	},
+	{
+		label: 'doctor',
+		img: profession2,
+		percent: 0.5,
+	},
+	{
+		label: 'astronaut',
+		img: profession4,
+		percent: 0.1,
 	},
 ]
 
@@ -69,8 +69,8 @@ export const Specialness: React.FC = () => {
 				<div className={style.wrapper}>
 					<div className={cx(style.upperBlock, 'hidden-mobile')}>
 						<div className={style.infoBlock}>
-							<h2>Some Novatars will develop <br className={'show-tablet'} /><span className={'accentText'}>super rare</span> genes after the Reveal</h2>
-							<div className={style.description}>All Novatars are different - they vary in many ways, just like real people. But some Novatars will become more valuable and rare after the Reveal, due to their hidden genes!</div>
+							<h2>Some Novatars develop <br className={'show-tablet'} /><span className={'accentText'}>super Rare</span> genes</h2>
+							<div className={style.description}>All Novatars are different - they vary in many ways, just like real people. But some Novatars become more valuable and rare, due to their hidden genes!</div>
 						</div>
 						<div className={style.imgBlock}>
 							<div className={style.imageLeft}>

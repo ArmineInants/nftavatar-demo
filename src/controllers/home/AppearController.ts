@@ -6,6 +6,7 @@ import styleSpecialness from 'components/pages/main/MainPreSale/Specialness/Spec
 
 export class HomeAppearController {
 	animationEnabled = true;
+	isBuyBlockInView = false;
 	isFirstLoad = true;
 	constructor() {
 		makeAutoObservable(this);
@@ -16,6 +17,10 @@ export class HomeAppearController {
 		if (this.animationEnabled) {
 			window.addEventListener('scroll', () => this.definePresentation());
 		}
+	};
+
+	leave = (): void => {
+		window.removeEventListener('scroll', this.definePresentation);
 	};
 
 	definePresentation = (): void => {
@@ -33,6 +38,7 @@ export class HomeAppearController {
 		const sectionHowItWorks = document.getElementById('how-it-works-section');
 		const sectionGenes = document.getElementById('genes');
 		const specialness = document.getElementById('specialness-section');
+		const buyBlock = document.getElementById('avatar-reservation');
 		if (sectionHowItWorks && elementInViewport(sectionHowItWorks)) {
 			this.setClass('how-it-works-section', styleHowItWorks);
 			this.setClass('how-it-works-1', styleHowItWorks);
@@ -56,6 +62,11 @@ export class HomeAppearController {
 		if (specialness && elementInViewport(specialness) && !!this.isFirstLoad) {
 			this.setClass('specialness-section', styleSpecialness);
 			this.isFirstLoad = false;
+		}
+		if (buyBlock && elementInViewport(buyBlock)) {
+			this.isBuyBlockInView = true;
+		} else {
+			this.isBuyBlockInView = false;
 		}
 	};
 
