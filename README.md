@@ -1,5 +1,26 @@
 # The Novatar Project
 
+## Running the frontend (demo mode)
+
+The original backend is no longer available. The app runs with **mocks on by default** (no `.env` needed). The UI and flows are unchanged; once a backend is added and mocks are turned off, the same functionality will work with real data.
+
+1. **Install dependencies**
+   ```bash
+   yarn install
+   ```
+
+2. **Generate the mock service worker** (required once for MSW):
+   ```bash
+   yarn mock:init
+   ```
+
+3. **Start the app**
+   ```bash
+   yarn start
+   ```
+
+All API calls are intercepted by [MSW](https://mswjs.io/) and return mock data. To use a real API instead, set `USE_MOCKS = false` in `src/constants/constants.ts` and configure the API host (e.g. via `.env`). The app is built to work with a real backend—no code changes are required beyond disabling mocks and pointing to your API.
+
 ## Общие настройки
 
 ### Установить техническу заглушку на сайт

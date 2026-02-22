@@ -2,7 +2,7 @@ import { etherscanSubdomains } from 'constants/web3';
 import { controller } from 'controllers/RootController';
 import { EEntityType } from 'enum/entity';
 import { ERoute } from 'enum/route';
-import { PROD_HOSTNAME } from 'constants/constants';
+import { PROD_HOSTNAME, USE_MOCKS } from 'constants/constants';
 
 import { avatarsArray } from 'static/images/Avatars';
 
@@ -22,6 +22,10 @@ export const isGoogleTranslate = () => {
 };
 
 export const getApiHost = (protocol: 'wss' | 'https'): string => {
+	// When using mocks, send API requests to same origin so MSW can intercept them
+	if (typeof window !== 'undefined' && USE_MOCKS) {
+		return window.location.origin;
+	}
 	if (isLocal()) {
 		let currentProtocol: string = protocol;
 		if (

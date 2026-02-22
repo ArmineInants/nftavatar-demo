@@ -12,6 +12,9 @@ export const GITBOOK_URL = 'https://docs.thenovatar.com/';
 
 export const PROD_HOSTNAME = 'thenovatar.com';
 
+/** Use mock API (no backend). Set to false if you have a real API. */
+export const USE_MOCKS = true;
+
 // export const PUBLICSALE_DATE = 1649088000000; //real presale date, uncomment to turn on timer
 export const PUBLICSALE_DATE = 1658595600000;
 export const REVEAL_DATE = 1659024000000;
